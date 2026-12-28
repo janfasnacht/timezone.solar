@@ -2,7 +2,7 @@
   "adapter": "v2-noise-tolerant",
   "fixture": {
     "caseCount": 595,
-    "expectationsHash": "sha256:e6aa6e051ba48ca767a02d28729097ffb5b3d74b0167a8364dc69b4abc05a5ab",
+    "expectationsHash": "sha256:c3024c3e9b7c0631ba900f2db0c4f9824162989bbec371e73382a59df7c980da",
     "resolutionHash": "sha256:af9987bd2f7beb13bcc38163233be852d86652cb40c852f7fc43da0dc433e1e7",
     "setCounts": {
       "realistic": 245,
@@ -12,11 +12,11 @@
   },
   "metrics": {
     "accuracy.overall": {
-      "value": 0.8655,
+      "value": 0.8622,
       "n": 595
     },
     "accuracy.set.realistic": {
-      "value": 1,
+      "value": 0.9918,
       "n": 245
     },
     "accuracy.set.edge": {
@@ -28,11 +28,11 @@
       "n": 181
     },
     "accuracy.field.source": {
-      "value": 0.916,
+      "value": 0.9126,
       "n": 595
     },
     "accuracy.field.target": {
-      "value": 0.9059,
+      "value": 0.9025,
       "n": 595
     },
     "accuracy.field.time": {
@@ -132,7 +132,7 @@
       "n": 18
     },
     "tierSafety": {
-      "value": 0.8943,
+      "value": 0.8901,
       "n": 473
     },
     "tierAccuracy": {
@@ -141,11 +141,11 @@
     },
     "accuracy.provenance.generated-from-parser": {
       "value": 1,
-      "n": 245
+      "n": 243
     },
     "accuracy.provenance.hand-written": {
-      "value": 0.9645,
-      "n": 169
+      "value": 0.9532,
+      "n": 171
     },
     "accuracy.provenance.adversarial": {
       "value": 0.5912,
@@ -185,6 +185,14 @@
     }
   },
   "failingCases": [
+    {
+      "id": 208,
+      "input": "EST London"
+    },
+    {
+      "id": 233,
+      "input": "London EST"
+    },
     {
       "id": 261,
       "input": "Jan Tokyo"
