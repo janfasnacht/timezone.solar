@@ -136,7 +136,7 @@
       "n": 473
     },
     "tierAccuracy": {
-      "value": 0.5849,
+      "value": 0.5966,
       "n": 595
     },
     "accuracy.provenance.generated-from-parser": {
@@ -152,7 +152,7 @@
       "n": 181
     },
     "resolution.answerRate": {
-      "value": 0.75,
+      "value": 0.7571,
       "n": 560
     },
     "resolution.confidentAnswerable": {

@@ -62,7 +62,7 @@ export function ResultCard({ result, isUsingCurrentTime, matchType, onSwap }: Re
         <div className="flex items-baseline justify-between">
           <div>
             <div className="text-[0.85rem] text-muted-foreground">
-              {sourceLabel}{source.country ? `, ${source.country}` : ''}
+              {sourceLabel}{source.country ? `, ${source.country}` : ''}{source.capitalTimeNote ? ` · ${source.capitalTimeNote}` : ''}
             </div>
           </div>
           <div className="text-right">
@@ -92,7 +92,7 @@ export function ResultCard({ result, isUsingCurrentTime, matchType, onSwap }: Re
         {/* Target */}
         <div>
           <div className="mb-1 text-[0.85rem] text-muted-foreground">
-            {targetLabel}{target.country ? `, ${target.country}` : ''}
+            {targetLabel}{target.country ? `, ${target.country}` : ''}{target.capitalTimeNote ? ` · ${target.capitalTimeNote}` : ''}
           </div>
           <div className="flex items-baseline gap-[0.6rem]">
             <span className="font-serif text-[2.25rem] sm:text-[2.75rem] md:text-[4rem] font-semibold leading-none tracking-[-0.03em] text-accent">

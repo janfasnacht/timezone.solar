@@ -27,7 +27,7 @@ export interface LocationRef {
   kind: LocationKind
   country?: string
   entitySlug?: string
-  resolveMethod: 'entity' | 'alias' | 'state' | 'abbreviation' | 'utc-offset' | 'city-db' | 'qualified' | 'fuzzy'
+  resolveMethod: 'entity' | 'alias' | 'state' | 'abbreviation' | 'utc-offset' | 'city-db' | 'qualified' | 'country' | 'fuzzy'
   interpretedAs?: string
   /**
    * The words the user actually typed for this location ("nyc"). Absent when the
@@ -91,6 +91,10 @@ export interface TimezoneInfo {
   iana: string
   city: string
   country?: string
+  /** Set when `city` holds a country: where on the map its time is kept. */
+  capital?: string
+  /** Which of a country's several times this is. */
+  capitalTimeNote?: string
   isDST: boolean
   offsetFromUTC: string
   entitySlug?: string

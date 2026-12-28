@@ -1,6 +1,6 @@
 import { DateTime } from 'luxon'
 import { formatEntityLabel } from '@/engine/entities'
-import type { ConversionResult } from '@/engine/types'
+import type { ConversionResult, TimezoneInfo } from '@/engine/types'
 
 /** Compact time: "3:00 PM" → "3pm", "11:30 AM" → "11.30am", "15:00" → "15.00" */
 export function compactTime(time: string, is24h: boolean): string {
@@ -25,8 +25,8 @@ export function formatDate(iso: string): string {
  */
 export function conversionText(result: ConversionResult, use24h: boolean): string {
   const key = use24h ? 'formattedTime24' : 'formattedTime12'
-  const sourceName = formatEntityLabel(result.source.entitySlug, result.source.city)
-  const targetName = formatEntityLabel(result.target.entitySlug, result.target.city)
+  const name = ({ entitySlug, city, capital, capitalTimeNote }: TimezoneInfo) =>
+    formatEntityLabel(entitySlug, city) + (capitalTimeNote ? ` (${capital} time)` : '')
 
   const sameDay = result.dayBoundary === 'same day'
   const day = (iso: string) => {
@@ -35,7 +35,7 @@ export function conversionText(result: ConversionResult, use24h: boolean): strin
     return dt.isValid ? ` ${dt.toFormat('ccc')}` : ''
   }
 
-  const source = `${result.source[key]}${day(result.sourceDateTime)} ${sourceName}`
-  const target = `${result.target[key]}${day(result.targetDateTime)} ${targetName}`
+  const source = `${result.source[key]}${day(result.sourceDateTime)} ${name(result.source)}`
+  const target = `${result.target[key]}${day(result.targetDateTime)} ${name(result.target)}`
   return `${source} \u2192 ${target}`
 }

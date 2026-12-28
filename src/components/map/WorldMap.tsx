@@ -96,6 +96,8 @@ const DETAIL_ZOOM = 1.25
 export interface MapConversion {
   sourceCity: string
   targetCity: string
+  sourceIana: string
+  targetIana: string
   sourceTime: string
   targetTime: string
   offsetDifference: string
@@ -297,7 +299,8 @@ export function WorldMap({
   // Asking about the city you are in is a valid query. Only the arc is
   // meaningless there, so the pin and label still render.
   const isSameCity = conversion
-    ? normalize(conversion.sourceCity) === normalize(conversion.targetCity)
+    ? normalize(conversion.sourceCity) === normalize(conversion.targetCity) &&
+      conversion.sourceIana === conversion.targetIana
     : false
 
   const effectiveConversion = conversion
@@ -355,21 +358,21 @@ export function WorldMap({
   }, [containerRect, cover, frame, committed])
 
   // Drawn whatever the density pass decides.
-  const pinnedProjected = useMemo(() => {
-    if (!effectiveConversion) return []
-    const out: ProjectedEntity[] = []
-    const seen = new Set<string>()
-    for (const name of [effectiveConversion.sourceCity, effectiveConversion.targetCity]) {
-      if (!name) continue
-      const entity = findEntityForMap(name)
-      if (!entity || seen.has(entity.slug)) continue
-      const point = projection([entity.lng, entity.lat])
-      if (!point) continue
-      seen.add(entity.slug)
-      out.push({ entity, rank: Infinity, x: point[0], y: point[1] })
+  const { sourceProjected, targetProjected, pinnedProjected } = useMemo(() => {
+    const pin = (name: string, iana: string): ProjectedEntity | null => {
+      const entity = findEntityForMap(name, iana)
+      const point = entity && projection([entity.lng, entity.lat])
+      return point ? { entity, rank: Infinity, x: point[0], y: point[1] } : null
     }
-    return out
-  }, [effectiveConversion, projection])
+    const source = conversion ? pin(conversion.sourceCity, conversion.sourceIana) : null
+    const target = conversion ? pin(conversion.targetCity, conversion.targetIana) : null
+    const both = isSameCity ? [source] : [source, target]
+    return {
+      sourceProjected: source,
+      targetProjected: target,
+      pinnedProjected: both.filter((p): p is ProjectedEntity => p !== null),
+    }
+  }, [conversion, isSameCity, projection])
 
   const projectedEntities = useMemo(() => {
     if (!view) return pinnedProjected
@@ -481,19 +484,6 @@ export function WorldMap({
   // How much room each dot may claim, and which one a pointer is on — the dots
   // are drawn a few thousand to a path, so the browser cannot answer the second.
   const dotIndex = useMemo(() => indexDots(projectedEntities), [projectedEntities])
-
-  const { sourceProjected, targetProjected } = useMemo(() => {
-    if (!effectiveConversion) return { sourceProjected: null, targetProjected: null }
-    // `normalize`, not `toLowerCase`: the resolver may answer with a diacritic
-    // form ("Zürich") where the curated entity is ASCII ("Zurich").
-    const src = projectedEntities.find(
-      (c) => normalize(c.entity.displayName) === normalize(effectiveConversion.sourceCity)
-    )
-    const tgt = projectedEntities.find(
-      (c) => normalize(c.entity.displayName) === normalize(effectiveConversion.targetCity)
-    )
-    return { sourceProjected: src ?? null, targetProjected: tgt ?? null }
-  }, [effectiveConversion, projectedEntities])
 
   // Great-circle path between source and target. We oversample the geodesic
   // explicitly because d3-geo's default adaptive resampling is too coarse at

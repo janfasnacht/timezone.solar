@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest'
+import { DateTime } from 'luxon'
+import { getAllCities } from './city-table'
 import { resolveLocation, getSuggestion } from './resolver'
 import { convert } from './converter'
 
@@ -25,29 +27,12 @@ describe('resolver', () => {
       expect(result?.primary.resolveMethod).toBe('entity')
     })
 
-    it('resolves uk → London', () => {
-      const result = resolveLocation('uk')
-      expect(result?.primary.displayName).toBe('London')
-      expect(result?.primary.resolveMethod).toBe('entity')
-    })
-
-    it('resolves japan → Tokyo', () => {
-      const result = resolveLocation('japan')
-      expect(result?.primary.displayName).toBe('Tokyo')
-      expect(result?.primary.resolveMethod).toBe('entity')
-    })
-
     it('resolves hk → Hong Kong', () => {
       const result = resolveLocation('hk')
       expect(result?.primary.displayName).toBe('Hong Kong')
       expect(result?.primary.resolveMethod).toBe('entity')
     })
 
-    it('resolves nz → Auckland', () => {
-      const result = resolveLocation('nz')
-      expect(result?.primary.displayName).toBe('Auckland')
-      expect(result?.primary.resolveMethod).toBe('entity')
-    })
   })
 
   // --- US States ---
@@ -267,7 +252,6 @@ describe('resolver', () => {
     it('refuses a match too far from what was typed', () => {
       // Kemerovo scores better under Fuse than New York does for `nyw york`.
       expect(resolveLocation('Meroe')).toBeNull()
-      expect(resolveLocation('Iceland')).toBeNull()
       expect(resolveLocation('asdf')).toBeNull()
     })
 
@@ -285,6 +269,40 @@ describe('resolver', () => {
       expect(resolveLocation('Kashgar')?.primary.iana).toBe('Asia/Kashgar')
       expect(resolveLocation('Bensonville')?.primary.iana).toBe('Africa/Monrovia')
       expect(resolveLocation('Tromsø')?.primary.iana).toBe('Europe/Oslo')
+    })
+  })
+
+  // --- Countries ---
+
+  describe('countries', () => {
+    it('answers with the capital, under the name of the country', () => {
+      expect(resolveLocation('brazil')?.primary).toMatchObject({
+        displayName: 'Brazil', kind: 'country', iana: 'America/Sao_Paulo',
+      })
+      expect(resolveLocation('Iceland')?.primary.iana).toBe('Atlantic/Reykjavik')
+      expect(resolveLocation('USA')?.primary.displayName).toBe('United States')
+      expect(resolveLocation('uk')?.primary.displayName).toBe('United Kingdom')
+      expect(resolveLocation('nz')?.primary.displayName).toBe('New Zealand')
+    })
+
+    it('never answers one with a place in another', () => {
+      // The dataset's own spellings nobody types.
+      const unspoken = ['Hong Kong S.A.R.', 'Macau S.A.R', 'Vatican (Holy Sea)', 'South Georgia and the Islands', 'Svalbard and Jan Mayen Islands']
+      const clocks = (iana: string) =>
+        [1, 4, 7, 10].map((month) => DateTime.utc(2026, month, 15).setZone(iana).offset).join()
+
+      const clocksOf = new Map<string, Set<string>>()
+      for (const row of getAllCities()) {
+        const known = clocksOf.get(row.country) ?? new Set()
+        clocksOf.set(row.country, known.add(clocks(row.timezone)))
+      }
+
+      const wrong = [...clocksOf].filter(([country, known]) => {
+        const found = resolveLocation(country)?.primary
+        return !unspoken.includes(country) && !(found && known.has(clocks(found.iana)))
+      })
+      // Georgia is the state; it needs asking, not guessing.
+      expect(wrong.map(([country]) => country)).toEqual(['Georgia'])
     })
   })
 
