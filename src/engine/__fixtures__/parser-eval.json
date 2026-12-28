@@ -9063,7 +9063,7 @@
     "difficultyTags": [
       "date-format"
     ],
-    "notes": "Genuinely ambiguous: 5 June or 6 May. The right behaviour is to say which one it picked, not to pick silently. Expectation left with no date on purpose. — 3pm Berlin in London terms, on a date the app must not guess at silently.",
+    "notes": "Genuinely ambiguous: 5 June or 6 May. The right behavior is to say which one it picked, not to pick silently. Expectation left with no date on purpose. — 3pm Berlin in London terms, on a date the app must not guess at silently.",
     "set": "adversarial",
     "split": "dev",
     "provenance": "adversarial",
@@ -10404,7 +10404,7 @@
     "difficultyTags": [
       "structural-ambiguity"
     ],
-    "notes": "Chile, given the neighbour. The fixture marks bare 'Santiago' tier 2 and stops there. — Santiago de Chile and Buenos Aires.",
+    "notes": "Chile, given the neighbor. The fixture marks bare 'Santiago' tier 2 and stops there. — Santiago de Chile and Buenos Aires.",
     "set": "adversarial",
     "split": "dev",
     "provenance": "adversarial",
@@ -11029,7 +11029,7 @@
     "difficultyTags": [
       "long-tail"
     ],
-    "notes": "UTC+6 against UTC+5:45 — a 15-minute difference between neighbours. — Thimphu is 15 minutes ahead of Kathmandu.",
+    "notes": "UTC+6 against UTC+5:45 — a 15-minute difference between neighbors. — Thimphu is 15 minutes ahead of Kathmandu.",
     "set": "adversarial",
     "split": "dev",
     "provenance": "adversarial",

@@ -6,32 +6,14 @@ import { parse } from '../src/engine/parser'
 import { resolveLocation } from '../src/engine/resolver'
 import { loadCityTail } from '../src/engine/city-table'
 import { convert } from '../src/engine/converter'
-import type { ConversionResult, ConversionIntent, DateModifier, DayOfWeek } from '../src/engine/types'
+import { parseDateModifier } from '../src/lib/canonicalUrl'
+import type { ConversionResult, ConversionIntent } from '../src/engine/types'
 
 export const config = { runtime: 'nodejs', maxDuration: 10 }
 
 const fraunces = readFileSync(join(process.cwd(), 'api/fonts/Fraunces-SemiBold.woff'))
 const instrumentSans = readFileSync(join(process.cwd(), 'api/fonts/InstrumentSans-Regular.woff'))
 const instrumentSansSB = readFileSync(join(process.cwd(), 'api/fonts/InstrumentSans-SemiBold.woff'))
-
-const VALID_DAYS: Record<string, DayOfWeek> = {
-  monday: 'monday', tuesday: 'tuesday', wednesday: 'wednesday', thursday: 'thursday',
-  friday: 'friday', saturday: 'saturday', sunday: 'sunday',
-}
-
-function parseDateModifierParam(s: string): DateModifier {
-  if (s === 'tomorrow' || s === 'yesterday' || s === 'today') return s
-  const dashIdx = s.indexOf('-')
-  if (dashIdx > 0) {
-    const anchor = s.slice(0, dashIdx)
-    const day = s.slice(dashIdx + 1)
-    if (['next', 'this', 'last'].includes(anchor) && day in VALID_DAYS) {
-      return { type: 'day-of-week', anchor: anchor as 'next' | 'this' | 'last', day: VALID_DAYS[day] }
-    }
-  }
-  if (s in VALID_DAYS) return { type: 'day-of-week', anchor: 'bare', day: VALID_DAYS[s] }
-  return null
-}
 
 function resolveFromIana(iana: string) {
   const city = iana.split('/').pop()?.replace(/_/g, ' ') ?? iana
@@ -49,7 +31,7 @@ export function runCanonicalConversion(fromIana: string, toIana: string, t: stri
 
   const source = resolveFromIana(fromIana)
   const target = resolveFromIana(toIana)
-  const dateModifier = d ? parseDateModifierParam(d) : null
+  const dateModifier = d ? parseDateModifier(d) : null
 
   const intent: ConversionIntent = {
     source,

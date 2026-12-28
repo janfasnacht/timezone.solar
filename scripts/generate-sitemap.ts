@@ -6,32 +6,9 @@
 
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { TOP_CITIES } from './lib/landing-cities'
 
 const BASE_URL = 'https://timezone.solar'
-
-// Top ~20 global cities that drive the most timezone conversion searches
-const TOP_CITIES = [
-  'new-york',
-  'london',
-  'tokyo',
-  'sydney',
-  'paris',
-  'berlin',
-  'los-angeles',
-  'chicago',
-  'toronto',
-  'dubai',
-  'singapore',
-  'hong-kong',
-  'mumbai',
-  'san-francisco',
-  'seattle',
-  'denver',
-  'sao-paulo',
-  'seoul',
-  'shanghai',
-  'bangkok',
-]
 
 function generateSitemap(): string {
   const urls: { loc: string; priority: string }[] = [

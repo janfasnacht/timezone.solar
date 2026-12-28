@@ -199,7 +199,7 @@ describe('rankFloor', () => {
 })
 
 describe('indexDots', () => {
-  it('gives a dot half the distance to its nearest neighbour', () => {
+  it('gives a dot half the distance to its nearest neighbor', () => {
     const { radii } = indexDots([
       { x: 0, y: 0 },
       { x: 10, y: 0 },
