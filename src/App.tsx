@@ -195,11 +195,13 @@ function App() {
 
   const handleSwap = useCallback(() => {
     if (!result) return
-    const targetCity = result.target.city
-    const sourceCity = result.source.city
-    const timeKey = use24h ? 'formattedTime24' : 'formattedTime12'
-    const targetTime = result.target[timeKey].toLowerCase().replace(/\s/g, '')
-    const display = `${targetCity} ${targetTime} in ${sourceCity}`
+    const from = result.target.city
+    const to = result.source.city
+    const zone = result.target.iana
+    const at = DateTime.fromISO(result.targetDateTime, { zone })
+    if (!at.isValid) return
+    const when = verifiedWhenPhrase(at, DateTime.now().setZone(zone), use24h, from, to, zone)
+    const display = `${when} ${from} to ${to}`
     setInputValue(display)
     setCurrentInputValue(display)
     shouldCanonicalizeRef.current = true

@@ -391,6 +391,42 @@ describe('converter', () => {
       expect(swapped.anchoredToTomorrow).toBe(false)
       expect(swapped.anchorNote).toBeNull()
     })
+
+    it('shows each time in its own zone, whatever zone the browser is in', () => {
+      const zone = Settings.defaultZone
+      Settings.defaultZone = 'Europe/Zurich'
+      try {
+        const swapped = swapResult(convert(intent(NYC, TOKYO, { type: 'absolute', hour: 15, minute: 0 })))
+        expect(swapped.source.formattedTime24).toBe('05:00')
+        expect(swapped.target.formattedTime24).toBe('15:00')
+        expect(swapped.offsetDifference).toBe('-14h')
+      } finally {
+        Settings.defaultZone = zone
+      }
+    })
+
+    // Pinned to Sunday 2026-03-01, 10:00 in New York.
+    it.each<[string, TimeRef, ConversionIntent['dateModifier'], ConversionIntent['dateModifier']]>([
+      ['a named date, on the day it is in the new source',
+        { type: 'absolute', hour: 15, minute: 0 }, { type: 'date', year: null, month: 5, day: 14 },
+        { type: 'date', year: 2026, month: 5, day: 15 }],
+      ['tomorrow, across midnight',
+        { type: 'absolute', hour: 20, minute: 0 }, 'tomorrow', { type: 'date', year: 2026, month: 3, day: 3 }],
+      ['the current time, which a bare time would read as tomorrow',
+        { type: 'now' }, null, { type: 'date', year: 2026, month: 3, day: 2 }],
+      ['no date for a bare time still to come', { type: 'absolute', hour: 15, minute: 0 }, null, null],
+      ['no date for a bare time already past', { type: 'absolute', hour: 8, minute: 0 }, null, null],
+    ])('names %s, and reopens on the same instant', (_, time, dateModifier, expected) => {
+      // Half a minute in, so the current minute has already started.
+      Settings.now = () => DEFAULT_PIN + 30_000
+      const original = convert(intent(NYC, TOKYO, time, dateModifier))
+      const swapped = swapResult(original)
+      expect(swapped.intent.dateModifier).toEqual(expected)
+
+      const minute = (iso: string) => Math.floor(Date.parse(iso) / 60_000)
+      const reopened = convert(swapped.intent)
+      expect(minute(reopened.sourceDateTime)).toBe(minute(original.targetDateTime))
+    })
   })
 
   // --- TimezoneInfo fields ---

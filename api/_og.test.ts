@@ -17,10 +17,12 @@ vi.mock('@vercel/og', () => ({
 }))
 
 let runConversion: typeof import('./_og')['runConversion']
+let runCanonicalConversion: typeof import('./_og')['runCanonicalConversion']
 
 beforeAll(async () => {
   const mod = await import('./_og')
   runConversion = mod.runConversion
+  runCanonicalConversion = mod.runCanonicalConversion
 })
 
 describe('runConversion', () => {
@@ -83,5 +85,12 @@ describe('runConversion', () => {
       const result = runConversion('in 2 hours in London')
       expect(result).not.toBeNull()
     })
+  })
+})
+
+describe('runCanonicalConversion', () => {
+  it('draws the calendar date the link names', () => {
+    const result = runCanonicalConversion('Europe/London', 'America/New_York', '19:00', '2031-03-14')
+    expect(result!.sourceDateTime).toMatch(/^2031-03-14T19:00/)
   })
 })

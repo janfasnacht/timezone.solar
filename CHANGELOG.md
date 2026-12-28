@@ -22,6 +22,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The About page credited city icons the site no longer ships
+- Swapping showed both times in the browser's own timezone. From Zurich, the
+  swap of `3pm nyc to tokyo` read 21:00 on both sides
+- The date on the card and the weekday in copied text were the browser's, a day
+  off when the other place had already passed midnight
+- A swapped conversion keeps its date, in the search box and in the link, and
+  names the day it is in the new starting place
+- The preview image of a link with a calendar date ignored the date
 
 ## [1.7.0] - 2026-09-06
 
