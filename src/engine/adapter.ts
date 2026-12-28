@@ -2,25 +2,11 @@ import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { ParserAdapter, ParserResult } from '@/engine/eval'
 import { parse } from './parser'
-import { parseConfidence, combinedConfidence, assignTier } from './confidence'
+import { parseConfidence, resolveConfidence, combinedConfidence, assignTier } from './confidence'
 import { resolveLocation } from './resolver'
-import { resolveWithConfidence } from './resolver-wrapper'
+import type { ResolveResult } from './types'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-
-/**
- * Resolve the way the product does. `useConversion` calls bare
- * `resolveLocation`; the wrapper adds gating no user reaches, so it is consulted
- * below only for its confidence figure.
- */
-function resolveAsProduct(name: string | null): { iana: string | null; ambiguous: boolean } {
-  if (!name) return { iana: null, ambiguous: false }
-  const result = resolveLocation(name)
-  if (!result) return { iana: null, ambiguous: false }
-  const distinct = new Set(result.alternatives.map((a) => a.iana))
-  distinct.delete(result.primary.iana)
-  return { iana: result.primary.iana, ambiguous: distinct.size > 0 }
-}
 
 export const parserAdapter: ParserAdapter = {
   name: 'v2-noise-tolerant',
@@ -33,34 +19,27 @@ export const parserAdapter: ParserAdapter = {
 
     const parseConf = parseConfidence({ matchType, noiseCount })
 
-    let minResolveConf = 1.0
-    let anyAlternatives = false
+    const target = resolveLocation(parsed.targetLocation)
+    const source = parsed.sourceLocation ? resolveLocation(parsed.sourceLocation) : null
 
-    for (const name of [parsed.targetLocation, parsed.sourceLocation]) {
-      if (!name) continue
-      const resolved = resolveWithConfidence(name)
-      if (resolved) {
-        minResolveConf = Math.min(minResolveConf, resolved.confidence)
-        if (resolved.result.alternatives.length > 0) anyAlternatives = true
-      } else {
-        minResolveConf = 0
-      }
-    }
+    const confidenceOf = (result: ResolveResult | null) =>
+      result ? resolveConfidence(result.primary, result.alternatives) : 0
+    const resolveConf = Math.min(
+      confidenceOf(target),
+      parsed.sourceLocation ? confidenceOf(source) : 1,
+    )
+    const ambiguous = [source, target].some((r) => r !== null && r.alternatives.length > 0)
 
-    const combined = combinedConfidence(parseConf, minResolveConf)
-    const tier = assignTier(combined, anyAlternatives)
-
-    const source = resolveAsProduct(parsed.sourceLocation)
-    const target = resolveAsProduct(parsed.targetLocation)
+    const combined = combinedConfidence(parseConf, resolveConf)
 
     return {
       parsed,
-      tier,
+      tier: assignTier(combined, ambiguous),
       confidence: combined,
       resolution: {
-        sourceIana: source.iana,
-        targetIana: target.iana,
-        ambiguous: source.ambiguous || target.ambiguous,
+        sourceIana: source?.primary.iana ?? null,
+        targetIana: target?.primary.iana ?? null,
+        ambiguous,
       },
     }
   },
@@ -71,6 +50,5 @@ export const parserAdapter: ParserAdapter = {
     resolve(__dirname, 'noise-words.ts'),
     resolve(__dirname, 'confidence.ts'),
     resolve(__dirname, 'resolver.ts'),
-    resolve(__dirname, 'resolver-wrapper.ts'),
   ],
 }

@@ -109,11 +109,13 @@ function cityRowToLocationRef(entry: CityRow, resolveMethod: LocationRef['resolv
   }
 }
 
+/** Same-named cities, largest first, and only one per zone: a second city in a zone already listed gives the same time. */
 function cityRowsToResolveResult(entries: CityRow[], resolveMethod: LocationRef['resolveMethod'], kind: LocationKind = 'city'): ResolveResult {
-  return {
-    primary: cityRowToLocationRef(entries[0], resolveMethod, kind),
-    alternatives: entries.slice(1).map((e) => cityRowToLocationRef(e, resolveMethod, kind)),
-  }
+  const seen = new Set<string>()
+  const [primary, ...alternatives] = entries
+    .filter((e) => !seen.has(e.timezone) && seen.add(e.timezone))
+    .map((e) => cityRowToLocationRef(e, resolveMethod, kind))
+  return { primary, alternatives }
 }
 
 // --- UTC offsets ---

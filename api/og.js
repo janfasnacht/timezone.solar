@@ -16106,10 +16106,9 @@ function cityRowToLocationRef(entry, resolveMethod, kind = "city") {
   };
 }
 function cityRowsToResolveResult(entries, resolveMethod, kind = "city") {
-  return {
-    primary: cityRowToLocationRef(entries[0], resolveMethod, kind),
-    alternatives: entries.slice(1).map((e) => cityRowToLocationRef(e, resolveMethod, kind))
-  };
+  const seen = /* @__PURE__ */ new Set();
+  const [primary, ...alternatives] = entries.filter((e) => !seen.has(e.timezone) && seen.add(e.timezone)).map((e) => cityRowToLocationRef(e, resolveMethod, kind));
+  return { primary, alternatives };
 }
 var UTC_OFFSET_RE = /^(?:utc|gmt)([+-])(\d{1,2})(?::?([0-5]\d))?$/;
 function parseUtcOffset(input) {

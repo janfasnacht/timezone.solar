@@ -3,7 +3,6 @@ import cityTimezones from 'city-timezones'
 import { parse } from './parser'
 import { NOISE_WORDS } from './noise-words'
 import { normalize, resolveLocation } from './resolver'
-import { resolveWithConfidence } from './resolver-wrapper'
 
 /**
  * What the app must refuse to answer. Asserted against whatever city dataset
@@ -49,7 +48,7 @@ describe('query precision', () => {
 
   describe('the resolver refuses what it does not have', () => {
     it.each(UNKNOWN_STRINGS)('%s', (input) => {
-      expect(resolveWithConfidence(input)).toBeNull()
+      expect(resolveLocation(input)).toBeNull()
     })
   })
 
@@ -57,7 +56,7 @@ describe('query precision', () => {
     it.each(NOT_QUERIES)('%s', (input) => {
       const { parsed } = parse(input)
       const target = parsed?.targetLocation ?? null
-      expect(target === null || resolveWithConfidence(target) === null).toBe(true)
+      expect(target === null || resolveLocation(target) === null).toBe(true)
     })
   })
 
