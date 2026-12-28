@@ -2,7 +2,7 @@
 import { ImageResponse } from '@vercel/og'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { parse } from '../src/engine/parser'
+import { readQuery } from '../src/engine/read-query'
 import { resolveLocation } from '../src/engine/resolver'
 import { loadCityTail } from '../src/engine/city-table'
 import { convert } from '../src/engine/converter'
@@ -43,7 +43,7 @@ export function runCanonicalConversion(fromIana: string, toIana: string, t: stri
 }
 
 export function runConversion(q: string, srcIana?: string): ConversionResult | null {
-  const { parsed } = parse(q)
+  const { parsed } = readQuery(q)
   if (!parsed) return null
 
   const target = resolveLocation(parsed.targetLocation)

@@ -1,7 +1,7 @@
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { ParserAdapter, ParserResult } from '@/engine/eval'
-import { parse } from './parser'
+import { readQuery } from './read-query'
 import { parseConfidence, resolveConfidence, combinedConfidence, assignTier } from './confidence'
 import { resolveLocation } from './resolver'
 import type { ResolveResult } from './types'
@@ -11,7 +11,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 export const parserAdapter: ParserAdapter = {
   name: 'v2-noise-tolerant',
   parse(input: string): ParserResult {
-    const { parsed, matchType, noiseCount } = parse(input)
+    const { parsed, matchType, noiseCount } = readQuery(input)
 
     if (!parsed) {
       return { parsed: null, tier: 3, confidence: 0 }
@@ -50,5 +50,6 @@ export const parserAdapter: ParserAdapter = {
     resolve(__dirname, 'noise-words.ts'),
     resolve(__dirname, 'confidence.ts'),
     resolve(__dirname, 'resolver.ts'),
+    resolve(__dirname, 'read-query.ts'),
   ],
 }

@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Two places side by side were read as one name and found nothing. `London NYC`,
+  `3pm berlin new york` and `est pst` now convert from the first to the second
 - `Romania` answered with a city in Brazil, `Algeria` with one in Spain and
   `Yemen` with one in China. About 150 more countries, `Ukraine`, `Iceland` and
   `United Kingdom` among them, found nothing

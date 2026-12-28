@@ -12,27 +12,27 @@
   },
   "metrics": {
     "accuracy.overall": {
-      "value": 0.8622,
+      "value": 0.884,
       "n": 595
     },
     "accuracy.set.realistic": {
-      "value": 0.9918,
+      "value": 1,
       "n": 245
     },
     "accuracy.set.edge": {
-      "value": 0.9645,
+      "value": 0.9763,
       "n": 169
     },
     "accuracy.set.adversarial": {
-      "value": 0.5912,
+      "value": 0.6409,
       "n": 181
     },
     "accuracy.field.source": {
-      "value": 0.9126,
+      "value": 0.9345,
       "n": 595
     },
     "accuracy.field.target": {
-      "value": 0.9025,
+      "value": 0.9244,
       "n": 595
     },
     "accuracy.field.time": {
@@ -48,7 +48,7 @@
       "n": 14
     },
     "accuracy.tag.noise-tolerance": {
-      "value": 0.92,
+      "value": 1,
       "n": 25
     },
     "accuracy.tag.garbage": {
@@ -112,7 +112,7 @@
       "n": 31
     },
     "accuracy.tag.search-box": {
-      "value": 0.3438,
+      "value": 0.625,
       "n": 32
     },
     "accuracy.tag.scope-decision": {
@@ -132,11 +132,11 @@
       "n": 18
     },
     "tierSafety": {
-      "value": 0.8901,
+      "value": 0.9133,
       "n": 473
     },
     "tierAccuracy": {
-      "value": 0.5966,
+      "value": 0.6,
       "n": 595
     },
     "accuracy.provenance.generated-from-parser": {
@@ -144,15 +144,15 @@
       "n": 243
     },
     "accuracy.provenance.hand-written": {
-      "value": 0.9532,
+      "value": 0.9766,
       "n": 171
     },
     "accuracy.provenance.adversarial": {
-      "value": 0.5912,
+      "value": 0.6409,
       "n": 181
     },
     "resolution.answerRate": {
-      "value": 0.7571,
+      "value": 0.7786,
       "n": 560
     },
     "resolution.confidentAnswerable": {
@@ -160,23 +160,23 @@
       "n": 560
     },
     "resolution.accuracy": {
-      "value": 0.3978,
+      "value": 0.4475,
       "n": 181
     },
     "resolution.field.source": {
-      "value": 0.7238,
+      "value": 0.7735,
       "n": 181
     },
     "resolution.field.target": {
-      "value": 0.5028,
+      "value": 0.5525,
       "n": 181
     },
     "resolution.set.adversarial": {
-      "value": 0.3978,
+      "value": 0.4475,
       "n": 181
     },
     "resolution.confidentCorrect": {
-      "value": 0.8478,
+      "value": 0.8627,
       "n": 181
     },
     "resolution.ambiguityRecall": {
@@ -186,28 +186,12 @@
   },
   "failingCases": [
     {
-      "id": 208,
-      "input": "EST London"
-    },
-    {
-      "id": 233,
-      "input": "London EST"
-    },
-    {
       "id": 261,
       "input": "Jan Tokyo"
     },
     {
       "id": 262,
       "input": "March London"
-    },
-    {
-      "id": 279,
-      "input": "3pm meeting time Berlin London"
-    },
-    {
-      "id": 290,
-      "input": "time zone difference London NYC"
     },
     {
       "id": 334,
@@ -430,40 +414,8 @@
       "input": "Tokyo on the 3rd at 9am"
     },
     {
-      "id": 499,
-      "input": "nyc london time"
-    },
-    {
-      "id": 500,
-      "input": "london tokyo time difference"
-    },
-    {
-      "id": 503,
-      "input": "berlin new york"
-    },
-    {
-      "id": 504,
-      "input": "tokyo nyc"
-    },
-    {
-      "id": 505,
-      "input": "est pst"
-    },
-    {
       "id": 506,
       "input": "world clock london"
-    },
-    {
-      "id": 507,
-      "input": "current time london berlin"
-    },
-    {
-      "id": 510,
-      "input": "convert est pst"
-    },
-    {
-      "id": 512,
-      "input": "paris berlin hour difference"
     },
     {
       "id": 515,
@@ -476,10 +428,6 @@
     {
       "id": 518,
       "input": "3pm nyc-london"
-    },
-    {
-      "id": 519,
-      "input": "timezone tokyo london converter"
     },
     {
       "id": 558,
