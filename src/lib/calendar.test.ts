@@ -37,7 +37,7 @@ describe('calendarWindow', () => {
     })
   })
 
-  it('honours a custom duration', () => {
+  it('honors a custom duration', () => {
     expect(calendarWindow(result, 30)?.end).toBe('20260831T193000Z')
   })
 

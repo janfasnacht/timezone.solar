@@ -152,7 +152,7 @@ export interface DotIndex {
  * is the layer's job rather than the browser's, because the dots are drawn a
  * few thousand to a path.
  *
- * A catchment is half the distance to the nearest neighbour, so two touching
+ * A catchment is half the distance to the nearest neighbor, so two touching
  * dots split the gap instead of one swallowing the other. Bucketed on a uniform
  * grid to stay O(n) at cityDensity 'all'.
  */

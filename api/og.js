@@ -10504,7 +10504,7 @@ var CITY_DATA = [
     lng: -8.54,
     aliases: [],
     wikidataId: null,
-    vibes: ["pilgrim-weary", "sacred", "granite-grey"]
+    vibes: ["pilgrim-weary", "sacred", "granite-gray"]
   },
   {
     slug: "valencia",
