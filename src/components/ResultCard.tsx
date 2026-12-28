@@ -25,7 +25,7 @@ export function ResultCard({ result, isUsingCurrentTime, matchType, onSwap }: Re
   const targetLabel = formatEntityLabel(target.entitySlug, target.city)
 
   const targetDate = useMemo(() => {
-    const dt = DateTime.fromISO(result.targetDateTime)
+    const dt = DateTime.fromISO(result.targetDateTime, { setZone: true })
     return dt.isValid ? dt.toFormat('EEE, MMM d') : null
   }, [result.targetDateTime])
 

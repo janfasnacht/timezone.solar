@@ -51,7 +51,7 @@ type CityWithVibes = CityEntity & { vibes: string[] }
 export interface GeneratedExample {
   text: string
   targetVibes: string[]
-  /** Every place named is one a reader recognises. Gates the opening examples. */
+  /** Every place named is one a reader recognizes. Gates the opening examples. */
   familiar: boolean
 }
 

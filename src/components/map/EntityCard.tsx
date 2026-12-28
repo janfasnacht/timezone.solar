@@ -26,7 +26,7 @@ interface EntityCardProps {
 }
 
 /**
- * The card on the map, at both sizes. It hangs from its dot, centred by
+ * The card on the map, at both sizes. It hangs from its dot, centered by
  * transform, so growing to `full` extends it rather than moving it. The gap is
  * padding on the wrapper, so there is no dead space between dot and card.
  */

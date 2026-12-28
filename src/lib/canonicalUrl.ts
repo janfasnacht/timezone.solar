@@ -1,4 +1,4 @@
-import type { ConversionResult, DateModifier, DayOfWeek } from '@/engine/types'
+import type { ConversionResult, DateModifier, DayOfWeek } from '../engine/types'
 
 export interface CanonicalQuery {
   fromIana: string

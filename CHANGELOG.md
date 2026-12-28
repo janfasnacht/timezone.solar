@@ -29,6 +29,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `United Kingdom` among them, found nothing
 - The map put `portland maine` in Oregon. It now picks the place in the zone the
   card shows
+- The About page credited city icons the site no longer ships
+- Swapping showed both times in the browser's own timezone. From Zurich, the
+  swap of `3pm nyc to tokyo` read 21:00 on both sides
+- The date on the card and the weekday in copied text were the browser's, a day
+  off when the other place had already passed midnight
+- A swapped conversion keeps its date, in the search box and in the link, and
+  names the day it is in the new starting place
+- The preview image of a link with a calendar date ignored the date
 
 ## [1.7.0] - 2026-09-06
 
@@ -126,7 +134,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   "Invalid DateTime" and "-NaNh from New York"
 - Escape closed a popover and cleared the query with it. A menu that closes on
   Escape now spends the key press
-- Hover states in dark mode did nothing: the muted colour was identical to the
+- Hover states in dark mode did nothing: the muted color was identical to the
   surface it sat on, so the city suggestions, the view switcher and the recent
   searches all highlighted invisibly
 - Hover cards were positioned against the wrong viewBox, so they drifted further
@@ -146,12 +154,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Share as a third view alongside Card and Map, with calendar export
 - Landing examples now teach the query language: nine shapes including dates,
   relative times, abbreviations and bare `A to B`, drawn mostly from a curated
-  list of recognisable cities and airports
+  list of recognizable cities and airports
 
 ### Changed
 
 - Chrome rebuilt on one vocabulary: a single popover surface, a single tooltip,
-  and one view switcher at the bottom centre on every screen size
+  and one view switcher at the bottom center on every screen size
 - Settings moved from the desktop sidebar into a quiet top-right cluster that
   states where you are and what time it is there
 - Landing is its own screen rather than the card view rendered empty

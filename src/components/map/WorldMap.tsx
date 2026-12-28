@@ -259,7 +259,7 @@ export function WorldMap({
   }, [frame])
 
   // The SVG is sized to the covered area rather than to the container, and
-  // centred with offsets. Rendering is identical at rest, but the element now
+  // centered with offsets. Rendering is identical at rest, but the element now
   // genuinely extends past the viewport, so panning reveals map instead of
   // sliding an already-clipped box off its own background.
   const cover = containerRect ? coverOf(containerRect.width, containerRect.height, frame) : null
@@ -584,7 +584,7 @@ export function WorldMap({
     const vpH = el.offsetHeight
     const cover = coverOf(vpW, vpH, frameRef.current)
     // transformOrigin is 0 0, so scaling alone drags content down and right.
-    // This is the translation that undoes that — the centre of the allowed range.
+    // This is the translation that undoes that — the center of the allowed range.
     const midX = ((1 - t.scale) * vpW) / 2
     const midY = ((1 - t.scale) * vpH) / 2
     const { w, h } = frameRef.current
@@ -621,7 +621,7 @@ export function WorldMap({
     }
 
     // The density pass waits for the map to hold still, unless the gesture has
-    // travelled past the overscan or has been running on stale picks too long.
+    // traveled past the overscan or has been running on stale picks too long.
     const el = containerRef.current
     const c = committedRef.current
     const driftX = el ? el.offsetWidth * COMMIT_DRIFT : Infinity

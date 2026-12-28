@@ -1409,7 +1409,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
     lng: -8.54,
     aliases: [],
     wikidataId: null,
-    vibes: ['pilgrim-weary', 'sacred', 'granite-grey'],
+    vibes: ['pilgrim-weary', 'sacred', 'granite-gray'],
   },
   {
     slug: 'valencia',

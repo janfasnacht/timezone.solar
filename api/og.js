@@ -10771,7 +10771,7 @@ var CITY_DATA = [
     lng: -8.54,
     aliases: [],
     wikidataId: null,
-    vibes: ["pilgrim-weary", "sacred", "granite-grey"]
+    vibes: ["pilgrim-weary", "sacred", "granite-gray"]
   },
   {
     slug: "valencia",
@@ -23219,12 +23219,7 @@ function convert(intent) {
   };
 }
 
-// api/_og.tsx
-var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
-var config = { runtime: "nodejs", maxDuration: 10 };
-var fraunces = readFileSync(join(process.cwd(), "api/fonts/Fraunces-SemiBold.woff"));
-var instrumentSans = readFileSync(join(process.cwd(), "api/fonts/InstrumentSans-Regular.woff"));
-var instrumentSansSB = readFileSync(join(process.cwd(), "api/fonts/InstrumentSans-SemiBold.woff"));
+// src/lib/canonicalUrl.ts
 var VALID_DAYS = {
   monday: "monday",
   tuesday: "tuesday",
@@ -23234,19 +23229,41 @@ var VALID_DAYS = {
   saturday: "saturday",
   sunday: "sunday"
 };
-function parseDateModifierParam(s2) {
+var VALID_ANCHORS = ["next", "this", "last"];
+function parseDateModifier(s2) {
   if (s2 === "tomorrow" || s2 === "yesterday" || s2 === "today") return s2;
+  const withYear = s2.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (withYear) {
+    return { type: "date", year: Number(withYear[1]), month: Number(withYear[2]), day: Number(withYear[3]) };
+  }
+  const noYear = s2.match(/^(\d{2})-(\d{2})$/);
+  if (noYear) {
+    return { type: "date", year: null, month: Number(noYear[1]), day: Number(noYear[2]) };
+  }
   const dashIdx = s2.indexOf("-");
   if (dashIdx > 0) {
     const anchor = s2.slice(0, dashIdx);
     const day = s2.slice(dashIdx + 1);
-    if (["next", "this", "last"].includes(anchor) && day in VALID_DAYS) {
-      return { type: "day-of-week", anchor, day: VALID_DAYS[day] };
+    if (VALID_ANCHORS.includes(anchor) && day in VALID_DAYS) {
+      return {
+        type: "day-of-week",
+        anchor,
+        day: VALID_DAYS[day]
+      };
     }
   }
-  if (s2 in VALID_DAYS) return { type: "day-of-week", anchor: "bare", day: VALID_DAYS[s2] };
+  if (s2 in VALID_DAYS) {
+    return { type: "day-of-week", anchor: "bare", day: VALID_DAYS[s2] };
+  }
   return null;
 }
+
+// api/_og.tsx
+var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
+var config = { runtime: "nodejs", maxDuration: 10 };
+var fraunces = readFileSync(join(process.cwd(), "api/fonts/Fraunces-SemiBold.woff"));
+var instrumentSans = readFileSync(join(process.cwd(), "api/fonts/InstrumentSans-Regular.woff"));
+var instrumentSansSB = readFileSync(join(process.cwd(), "api/fonts/InstrumentSans-SemiBold.woff"));
 function resolveFromIana(iana) {
   const city = iana.split("/").pop()?.replace(/_/g, " ") ?? iana;
   const resolved = resolveLocation(city);
@@ -23261,7 +23278,7 @@ function runCanonicalConversion(fromIana, toIana, t, d) {
   if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
   const source = resolveFromIana(fromIana);
   const target = resolveFromIana(toIana);
-  const dateModifier = d ? parseDateModifierParam(d) : null;
+  const dateModifier = d ? parseDateModifier(d) : null;
   const intent = {
     source,
     target,

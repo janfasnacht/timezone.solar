@@ -31,7 +31,7 @@ export function conversionText(result: ConversionResult, use24h: boolean): strin
   const sameDay = result.dayBoundary === 'same day'
   const day = (iso: string) => {
     if (sameDay) return ''
-    const dt = DateTime.fromISO(iso)
+    const dt = DateTime.fromISO(iso, { setZone: true })
     return dt.isValid ? ` ${dt.toFormat('ccc')}` : ''
   }
 
