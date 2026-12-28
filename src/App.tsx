@@ -290,8 +290,8 @@ function App() {
     : null
 
 
-  // Landing sits a little above centre. A phone is tall and narrow, so the same
-  // fraction that centres the stack on a desktop leaves it near the top here.
+  // Landing sits a little above center. A phone is tall and narrow, so the same
+  // fraction that centers the stack on a desktop leaves it near the top here.
   const chromePadTop = isActive
     ? (isMobile ? '0.75rem' : '1.25rem')
     : (isMobile ? '28vh' : '22vh')
@@ -411,7 +411,7 @@ function App() {
               </div>
             )}
 
-            {/* z-20 — chrome. One grid in both states, so the centre column that
+            {/* z-20 — chrome. One grid in both states, so the center column that
                 holds the input is the same 520px column the card sits in — that is
                 what keeps the search bar and the result optically aligned. */}
             <div
@@ -430,7 +430,7 @@ function App() {
                   <SunDialLogo onClick={handleGoHome} compact={isActive} />
                 </m.div>
 
-                {/* Always the centre column, always 520px — never resized, so
+                {/* Always the center column, always 520px — never resized, so
                     nothing inside it is ever scaled during the morph. */}
                 <div className={`col-start-2 ${isActive ? 'row-start-1' : 'row-start-2'}`}>
                   <QueryInput
@@ -463,7 +463,7 @@ function App() {
                       inputFocused ? 'pointer-events-none opacity-0' : 'opacity-100'
                     }`}
                   >
-                    {/* "or" is pinned to the centre column, so the map link holds
+                    {/* "or" is pinned to the center column, so the map link holds
                         still as the adjective changes length. */}
                     <div className="justify-self-end">
                       <CityVibe

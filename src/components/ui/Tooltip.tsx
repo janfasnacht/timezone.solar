@@ -28,7 +28,7 @@ const HOVER_QUERY = '(hover: hover) and (pointer: fine)'
  * A tooltip is a pointer affordance. Touch has no hover, so a tap both opens and
  * focuses the trigger, leaving the tip stuck until something else takes focus.
  * Rather than paper over that, don't render one where there is no pointer —
- * every control it names is either labelled or has an aria-label.
+ * every control it names is either labeled or has an aria-label.
  */
 function useHoverCapable() {
   return useSyncExternalStore(

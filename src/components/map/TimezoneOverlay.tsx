@@ -164,7 +164,7 @@ export function TimezoneOverlay({
 
   /**
    * The card view names the zone and its time; on the map the band has to. On
-   * the area-weighted centre, so the label lands on the mainland rather than
+   * the area-weighted center, so the label lands on the mainland rather than
    * halfway to whichever island shares the offset. Measured only when lit.
    */
   const litLabels = useMemo(

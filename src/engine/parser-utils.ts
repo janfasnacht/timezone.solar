@@ -42,8 +42,8 @@ export function parseTimeToken(value: string): TimeValueInternal | null {
 }
 
 /**
- * Join neighbouring LOCATION tokens into one multi-word name, but only when they
- * were neighbours in the input — noise removal closes gaps. Tokens with no index
+ * Join neighboring LOCATION tokens into one multi-word name, but only when they
+ * were neighbors in the input — noise removal closes gaps. Tokens with no index
  * count as adjacent.
  */
 export function mergeLocationTokens(tokens: Token[]): Token[] {

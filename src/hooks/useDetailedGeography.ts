@@ -70,11 +70,11 @@ export function useDetailedGeography(kind: DetailKind, enabled: boolean): GeoCol
 
   useEffect(() => {
     if (!enabled || cache[kind]) return
-    let cancelled = false
+    let canceled = false
     let cancelIdle: (() => void) | undefined
     load(kind)
       .then((geo) => {
-        if (cancelled) return
+        if (canceled) return
         cancelIdle = whenIdle(() => {
           cache[kind] = geo
           setData(geo)
@@ -82,7 +82,7 @@ export function useDetailedGeography(kind: DetailKind, enabled: boolean): GeoCol
       })
       .catch(() => {})
     return () => {
-      cancelled = true
+      canceled = true
       cancelIdle?.()
     }
   }, [kind, enabled])

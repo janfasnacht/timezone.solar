@@ -149,7 +149,7 @@ export function formatComparison(c: BaselineComparison): string {
   lines.push('')
   if (fixtureMoved) {
     lines.push(
-      'The fixture changed, so any score difference above may be an artefact of the new',
+      'The fixture changed, so any score difference above may be an artifact of the new',
       'ground truth rather than a parser change. Review the fixture diff on its own terms',
       'first, then run `npm run eval:baseline` and commit both diffs together.'
     )

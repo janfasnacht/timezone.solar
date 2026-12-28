@@ -9,7 +9,7 @@ import { writeFileSync, mkdirSync } from 'node:fs'
 import type { TestCase } from './eval-types.ts'
 
 /** Not a `TestCase` until a person fills the expectations in. */
-type UnlabelledCase = Omit<
+type UnlabeledCase = Omit<
   TestCase,
   'expectedSource' | 'expectedTarget' | 'expectedTime' | 'expectedDateModifier' | 'expectedTier'
 > & {
@@ -18,7 +18,7 @@ type UnlabelledCase = Omit<
   expectedTime: null
   expectedDateModifier: null
   expectedTier: null
-  labelled: false
+  labeled: false
 }
 
 const API_KEY = process.env.ANTHROPIC_API_KEY
@@ -180,7 +180,7 @@ async function generateQueries(): Promise<
   return all
 }
 
-// --- Stage 2: Shell out unlabelled cases ---
+// --- Stage 2: Shell out unlabeled cases ---
 
 /**
  * The model is asked for query strings and nothing else; expectations are left
@@ -189,7 +189,7 @@ async function generateQueries(): Promise<
  */
 function shellOutQueries(
   raw: Array<{ query: string; persona: string }>
-): UnlabelledCase[] {
+): UnlabeledCase[] {
   return raw.map((item, i) => ({
     id: i + 1,
     input: item.query,
@@ -199,17 +199,17 @@ function shellOutQueries(
     expectedDateModifier: null,
     expectedTier: null,
     difficultyTags: [],
-    notes: 'UNLABELLED — a person must fill in the expectation from the phrase',
+    notes: 'UNLABELED — a person must fill in the expectation from the phrase',
     set: 'realistic',
     persona: item.persona,
-    labelled: false,
+    labeled: false,
   }))
 }
 
 // --- Stage 3: Distribution audit ---
 
 /** Audits the queries, not the answers: the answers do not exist yet. */
-function printAudit(cases: UnlabelledCase[]): void {
+function printAudit(cases: UnlabeledCase[]): void {
   console.log('\n=== Distribution Audit ===\n')
 
   const personaCounts = new Map<string, number>()
@@ -258,10 +258,10 @@ async function main(): Promise<void> {
   const outDir = new URL('./_generated/', import.meta.url)
   mkdirSync(outDir, { recursive: true })
 
-  const outPath = new URL('./unlabelled-queries.json', outDir)
+  const outPath = new URL('./unlabeled-queries.json', outDir)
   writeFileSync(outPath, JSON.stringify(cases, null, 2))
 
-  console.log(`\nWrote ${cases.length} unlabelled queries to scripts/_generated/unlabelled-queries.json`)
+  console.log(`\nWrote ${cases.length} unlabeled queries to scripts/_generated/unlabeled-queries.json`)
   console.log('Every expectation is null. Label them from the phrase, not from what the parser does.')
 }
 

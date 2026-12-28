@@ -1,5 +1,5 @@
 /**
- * Cities recognisable enough that an example reads as a pattern rather than as
+ * Cities recognizable enough that an example reads as a pattern rather than as
  * two place names to decode.
  *
  * Curated rather than derived. The axis is "somewhere you would plausibly
@@ -36,7 +36,7 @@ export const FAMILIAR_CITY_SLUGS: ReadonlySet<string> = new Set([
 ])
 
 /**
- * Airport codes recognisable on sight. Exhaustive rather than weighted: a
+ * Airport codes recognizable on sight. Exhaustive rather than weighted: a
  * familiar city has dozens of minor fields, and an unknown three-letter code is
  * noise where an unknown city name is at least a word.
  *

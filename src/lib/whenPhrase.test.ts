@@ -26,7 +26,7 @@ describe('datePhrase — minimal sufficient specificity', () => {
   it('says nothing at all for today', () => {
     expect(datePhrase(at('2026-09-15T17:00'), now)).toBeNull()
   })
-  it('names the neighbouring days', () => {
+  it('names the neighboring days', () => {
     expect(datePhrase(at('2026-09-16T09:00'), now)).toBe('tomorrow')
     expect(datePhrase(at('2026-09-14T09:00'), now)).toBe('yesterday')
   })

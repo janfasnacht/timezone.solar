@@ -5,7 +5,7 @@ interface AboutPageProps {
   onRunQuery: (query: string) => void
 }
 
-/** Ordered simplest to hardest, so the range shows without being labelled. */
+/** Ordered simplest to hardest, so the range shows without being labeled. */
 const EXAMPLES = [
   'Tokyo',
   'JFK',
@@ -17,7 +17,7 @@ const EXAMPLES = [
 
 /**
  * Laid out on the landing screen's grid — same top offset, same 520px column,
- * same centred logo — so nothing moves when you arrive here from there.
+ * same centered logo — so nothing moves when you arrive here from there.
  */
 export function AboutPage({ onRunQuery }: AboutPageProps) {
   const runQuery = (query: string) => {
@@ -46,11 +46,7 @@ export function AboutPage({ onRunQuery }: AboutPageProps) {
       </div>
 
       <p className="mt-10 text-[0.7rem] leading-relaxed text-muted-foreground/60">
-        City icons by{' '}
-        <a href="https://svgcities.com/" target="_blank" rel="noopener noreferrer" className="text-accent/70 hover:text-accent">
-          Studio Partdirector
-        </a>
-        . The source is on{' '}
+        The source is on{' '}
         <a href="https://github.com/janfasnacht/timezone.solar" target="_blank" rel="noopener noreferrer" className="text-accent/70 hover:text-accent">
           GitHub
         </a>
