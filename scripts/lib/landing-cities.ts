@@ -1,0 +1,23 @@
+// Top ~20 global cities that drive the most timezone conversion searches
+export const TOP_CITIES = [
+  'new-york',
+  'london',
+  'tokyo',
+  'sydney',
+  'paris',
+  'berlin',
+  'los-angeles',
+  'chicago',
+  'toronto',
+  'dubai',
+  'singapore',
+  'hong-kong',
+  'mumbai',
+  'san-francisco',
+  'seattle',
+  'denver',
+  'sao-paulo',
+  'seoul',
+  'shanghai',
+  'bangkok',
+]
