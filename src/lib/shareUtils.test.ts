@@ -115,4 +115,14 @@ describe('conversionText', () => {
     } as unknown as ConversionResult
     expect(conversionText(overnight, false)).toBe('3:00 PM Mon New York → 4:00 AM Tue London')
   })
+
+  it('names the weekday it is there, not where the browser is', () => {
+    const toTokyo = {
+      ...result,
+      target: { ...result.target, city: 'Tokyo', formattedTime12: '4:00 AM' },
+      targetDateTime: '2026-09-01T04:00:00.000+09:00',
+      dayBoundary: 'tomorrow',
+    } as unknown as ConversionResult
+    expect(conversionText(toTokyo, false)).toBe('3:00 PM Mon New York → 4:00 AM Tue Tokyo')
+  })
 })

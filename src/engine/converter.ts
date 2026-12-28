@@ -70,9 +70,22 @@ function getDstNote(sourceDt: DateTime, targetDt: DateTime): string | null {
   return null
 }
 
+/**
+ * The date a swapped query has to name. A bare time reads as its next
+ * occurrence, so the date is left out only when the user named none and the
+ * bare time already lands on the same instant.
+ */
+function swappedDate(sourceDt: DateTime, original: ConversionIntent, bare: ConversionIntent): AbsoluteDate | null {
+  if (original.dateModifier === null) {
+    const landed = DateTime.fromISO(convert(bare).sourceDateTime)
+    if (landed.startOf('minute').toMillis() === sourceDt.startOf('minute').toMillis()) return null
+  }
+  return { type: 'date', year: sourceDt.year, month: sourceDt.month, day: sourceDt.day }
+}
+
 export function swapResult(original: ConversionResult): ConversionResult {
-  const sourceDt = DateTime.fromISO(original.targetDateTime)
-  const targetDt = DateTime.fromISO(original.sourceDateTime)
+  const sourceDt = DateTime.fromISO(original.targetDateTime, { zone: original.target.iana })
+  const targetDt = DateTime.fromISO(original.sourceDateTime, { zone: original.source.iana })
 
   if (!sourceDt.isValid || !targetDt.isValid) {
     return original
@@ -96,6 +109,7 @@ export function swapResult(original: ConversionResult): ConversionResult {
     time: { type: 'absolute', hour: sourceDt.hour, minute: sourceDt.minute },
     dateModifier: null,
   }
+  swappedIntent.dateModifier = swappedDate(sourceDt, original.intent, swappedIntent)
 
   return {
     intent: swappedIntent,
