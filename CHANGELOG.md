@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- When a name fits several cities, the card offers the others. Choosing one
+  writes its state or country into the search and keeps the rest as typed
+
 ### Changed
 
 - The city table is re-encoded and the cities under 100,000 people load
@@ -21,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A country answers with the time in its capital, under its own name: `Japan`
   reads Japan, not Tokyo. Where the country keeps several times the card says
   which one it is — "Brazil · Brasília time, one of 4"
+- A city that shares its name says which one it is, by state in the United
+  States: `portland` reads "Portland, Oregon", not "Portland, USA"
 
 ### Fixed
 

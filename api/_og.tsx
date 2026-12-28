@@ -146,7 +146,7 @@ function ResultCard({ result, use24h }: { result: ConversionResult; use24h: bool
             color: '#8a7f6f',
           }}
         >
-          {source.city}{source.country ? `, ${source.country}` : ''}
+          {source.city}{source.country ? `, ${source.region ?? source.country}` : ''}
         </span>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
           <span
@@ -191,7 +191,7 @@ function ResultCard({ result, use24h }: { result: ConversionResult; use24h: bool
             marginBottom: '8px',
           }}
         >
-          {target.city}{target.country ? `, ${target.country}` : ''}
+          {target.city}{target.country ? `, ${target.region ?? target.country}` : ''}
         </span>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
           <span

@@ -11,6 +11,7 @@ function buildTimezoneInfo(dt: DateTime, loc: LocationRef): TimezoneInfo {
     iana: loc.iana,
     city: loc.displayName,
     country: loc.country,
+    region: loc.region,
     isDST: dt.isInDST,
     offsetFromUTC: dt.toFormat('ZZ'),
     entitySlug: loc.entitySlug,

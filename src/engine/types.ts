@@ -26,6 +26,11 @@ export interface LocationRef {
   displayName: string
   kind: LocationKind
   country?: string
+  /**
+   * The state or country that tells this city from others of its name. Set only
+   * when the name is shared across zones, and only when `name region` finds it.
+   */
+  region?: string
   entitySlug?: string
   resolveMethod: 'entity' | 'alias' | 'state' | 'abbreviation' | 'utc-offset' | 'city-db' | 'qualified' | 'country' | 'fuzzy'
   interpretedAs?: string
@@ -91,6 +96,8 @@ export interface TimezoneInfo {
   iana: string
   city: string
   country?: string
+  /** Shown instead of the country when the city's name is shared. */
+  region?: string
   /** Set when `city` holds a country: where on the map its time is kept. */
   capital?: string
   /** Which of a country's several times this is. */

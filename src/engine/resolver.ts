@@ -111,12 +111,31 @@ function cityRowToLocationRef(entry: CityRow, resolveMethod: LocationRef['resolv
 }
 
 /** Same-named cities, largest first, and only one per zone: a second city in a zone already listed gives the same time. */
-function cityRowsToResolveResult(entries: CityRow[], resolveMethod: LocationRef['resolveMethod'], kind: LocationKind = 'city'): ResolveResult {
+function cityRowsToResolveResult(entries: CityRow[], resolveMethod: LocationRef['resolveMethod'], sameNamed = entries): ResolveResult {
+  const shared = sameNamed.some((e) => e.timezone !== sameNamed[0].timezone)
   const seen = new Set<string>()
   const [primary, ...alternatives] = entries
     .filter((e) => !seen.has(e.timezone) && seen.add(e.timezone))
-    .map((e) => cityRowToLocationRef(e, resolveMethod, kind))
+    .map((e) => ({
+      ...cityRowToLocationRef(e, resolveMethod),
+      ...(shared && { region: findRegion(e) }),
+    }))
   return { primary, alternatives }
+}
+
+/**
+ * What to write after a city's name to get this one. Americans say the state,
+ * everyone else is told apart by country first. Checked by looking it up: two
+ * Santa Marías in one country need the province, and some cannot be told apart.
+ */
+function findRegion(entry: CityRow): string | undefined {
+  const country = normalizeCountry(entry.country)
+  const candidates = country === 'USA' ? [entry.province, country] : [country, entry.province]
+  return candidates.find((region) => {
+    if (!region) return false
+    const found = matchQualified(normalize(`${entry.city} ${region}`))
+    return found !== null && found !== REFUSED && found.matched[0].timezone === entry.timezone
+  })
 }
 
 // --- UTC offsets ---
@@ -205,7 +224,7 @@ function isStrongQualifier(qualifier: string): boolean {
  */
 const REFUSED = Symbol('qualifier contradicted')
 
-function resolveQualified(normalizedKey: string): ResolveResult | typeof REFUSED | null {
+function matchQualified(normalizedKey: string): { matched: CityRow[]; sameNamed: CityRow[] } | typeof REFUSED | null {
   const words = normalizedKey.split(' ')
   if (words.length < 2) return null
 
@@ -218,7 +237,7 @@ function resolveQualified(normalizedKey: string): ResolveResult | typeof REFUSED
     if (!entries) continue
 
     const matched = entries.filter((e) => matchesQualifier(e, qualifier))
-    if (matched.length > 0) return cityRowsToResolveResult(matched, 'qualified')
+    if (matched.length > 0) return { matched, sameNamed: entries }
     if (isStrongQualifier(qualifier)) return REFUSED
   }
 
@@ -354,7 +373,9 @@ function lookupLocation(
   }
 
   // Layer 4.5: a trailing country, state or province narrowing the city above.
-  return resolveQualified(normalizedKey)
+  const qualified = matchQualified(normalizedKey)
+  if (qualified === null || qualified === REFUSED) return qualified
+  return cityRowsToResolveResult(qualified.matched, 'qualified', qualified.sameNamed)
 }
 
 /** `resolveLocation` without the fuzzy search: null unless the name is known. */

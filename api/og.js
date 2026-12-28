@@ -16372,10 +16372,23 @@ function cityRowToLocationRef(entry, resolveMethod, kind = "city") {
     resolveMethod
   };
 }
-function cityRowsToResolveResult(entries, resolveMethod, kind = "city") {
+function cityRowsToResolveResult(entries, resolveMethod, sameNamed = entries) {
+  const shared = sameNamed.some((e) => e.timezone !== sameNamed[0].timezone);
   const seen = /* @__PURE__ */ new Set();
-  const [primary, ...alternatives] = entries.filter((e) => !seen.has(e.timezone) && seen.add(e.timezone)).map((e) => cityRowToLocationRef(e, resolveMethod, kind));
+  const [primary, ...alternatives] = entries.filter((e) => !seen.has(e.timezone) && seen.add(e.timezone)).map((e) => ({
+    ...cityRowToLocationRef(e, resolveMethod),
+    ...shared && { region: findRegion(e) }
+  }));
   return { primary, alternatives };
+}
+function findRegion(entry) {
+  const country = normalizeCountry(entry.country);
+  const candidates = country === "USA" ? [entry.province, country] : [country, entry.province];
+  return candidates.find((region) => {
+    if (!region) return false;
+    const found = matchQualified(normalize(`${entry.city} ${region}`));
+    return found !== null && found !== REFUSED && found.matched[0].timezone === entry.timezone;
+  });
 }
 var UTC_OFFSET_RE = /^(?:utc|gmt)([+-])(\d{1,2})(?::?([0-5]\d))?$/;
 function parseUtcOffset(input) {
@@ -16426,7 +16439,7 @@ function isStrongQualifier(qualifier) {
   return qualifier.length > 3;
 }
 var REFUSED = /* @__PURE__ */ Symbol("qualifier contradicted");
-function resolveQualified(normalizedKey) {
+function matchQualified(normalizedKey) {
   const words = normalizedKey.split(" ");
   if (words.length < 2) return null;
   for (let take = 1; take <= MAX_QUALIFIER_WORDS && take < words.length; take++) {
@@ -16436,7 +16449,7 @@ function resolveQualified(normalizedKey) {
     const entries = lookupCities(words.slice(0, cut).join(" "));
     if (!entries) continue;
     const matched = entries.filter((e) => matchesQualifier(e, qualifier));
-    if (matched.length > 0) return cityRowsToResolveResult(matched, "qualified");
+    if (matched.length > 0) return { matched, sameNamed: entries };
     if (isStrongQualifier(qualifier)) return REFUSED;
   }
   return null;
@@ -16533,7 +16546,9 @@ function lookupLocation(normalized, normalizedKey, originalTrimmed) {
   if (cityEntries && cityEntries.length > 0) {
     return cityRowsToResolveResult(cityEntries, "city-db");
   }
-  return resolveQualified(normalizedKey);
+  const qualified = matchQualified(normalizedKey);
+  if (qualified === null || qualified === REFUSED) return qualified;
+  return cityRowsToResolveResult(qualified.matched, "qualified", qualified.sameNamed);
 }
 function resolveExactly(input) {
   const trimmed = input.trim();
@@ -23107,6 +23122,7 @@ function buildTimezoneInfo(dt, loc) {
     iana: loc.iana,
     city: loc.displayName,
     country: loc.country,
+    region: loc.region,
     isDST: dt.isInDST,
     offsetFromUTC: dt.toFormat("ZZ"),
     entitySlug: loc.entitySlug,
@@ -23431,7 +23447,7 @@ function ResultCard({ result, use24h }) {
               },
               children: [
                 source.city,
-                source.country ? `, ${source.country}` : ""
+                source.country ? `, ${source.region ?? source.country}` : ""
               ]
             }
           ),
@@ -23484,7 +23500,7 @@ function ResultCard({ result, use24h }) {
               },
               children: [
                 target.city,
-                target.country ? `, ${target.country}` : ""
+                target.country ? `, ${target.region ?? target.country}` : ""
               ]
             }
           ),

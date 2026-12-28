@@ -77,7 +77,9 @@ export function useConversion(): UseConversionReturn {
     const swapped = swapResult(result)
     setResult(swapped)
     setIsUsingCurrentTime(false)
-  }, [result])
+    setSourceAlternatives(targetAlternatives)
+    setTargetAlternatives(sourceAlternatives)
+  }, [result, sourceAlternatives, targetAlternatives])
 
   const clear = useCallback(() => {
     setResult(null)

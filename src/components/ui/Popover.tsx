@@ -1,7 +1,7 @@
 import { useRef, useEffect } from 'react'
 import { claimKey } from '@/lib/keyClaim'
 
-type Anchor = 'top-right' | 'bottom-left' | 'bottom-right'
+type Anchor = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
 
 interface PopoverProps {
   open: boolean
@@ -14,6 +14,7 @@ interface PopoverProps {
 }
 
 const ANCHOR_CLASS: Record<Anchor, string> = {
+  'top-left': 'top-[calc(100%+0.5rem)] left-0',
   'top-right': 'top-[calc(100%+0.5rem)] right-0',
   'bottom-left': 'bottom-[calc(100%+0.5rem)] left-0',
   'bottom-right': 'bottom-[calc(100%+0.5rem)] right-0',

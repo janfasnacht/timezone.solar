@@ -1,21 +1,25 @@
 import { useMemo } from 'react'
 import { ArrowUpDown } from 'lucide-react'
 import { DateTime } from 'luxon'
+import { PlaceLabel } from '@/components/PlaceLabel'
 import { useLiveClock } from '@/hooks/useLiveClock'
 import { usePreferences } from '@/hooks/usePreferences'
 import { getDstWarning } from '@/lib/dstWarning'
 import { formatEntityLabel } from '@/engine/entities'
-import type { ConversionResult } from '@/engine/types'
+import type { ConversionResult, LocationRef } from '@/engine/types'
 import type { MatchType } from '@/engine/confidence'
 
 interface ResultCardProps {
   result: ConversionResult
   isUsingCurrentTime: boolean
   matchType?: MatchType
+  sourceAlternatives: LocationRef[]
+  targetAlternatives: LocationRef[]
   onSwap: () => void
+  onChoosePlace: (side: 'source' | 'target', name: string) => void
 }
 
-export function ResultCard({ result, isUsingCurrentTime, matchType, onSwap }: ResultCardProps) {
+export function ResultCard({ result, isUsingCurrentTime, matchType, sourceAlternatives, targetAlternatives, onSwap, onChoosePlace }: ResultCardProps) {
   const { use24h } = usePreferences()
   const sourceClock = useLiveClock(result.source.iana, use24h)
   const targetClock = useLiveClock(result.target.iana, use24h)
@@ -53,18 +57,18 @@ export function ResultCard({ result, isUsingCurrentTime, matchType, onSwap }: Re
   const normalChip = 'rounded-[6px] border border-border bg-surface px-[0.6rem] py-[0.3rem] font-mono text-[0.75rem] text-muted-foreground'
 
   return (
-    <div className="relative w-full overflow-hidden rounded-2xl border border-border bg-surface">
+    <div className="relative w-full rounded-2xl border border-border bg-surface">
       {/* Top accent gradient line */}
-      <div className="absolute top-0 right-0 left-0 h-px bg-gradient-to-r from-surface via-accent-soft to-surface" />
+      <div className="absolute top-0 right-4 left-4 h-px bg-gradient-to-r from-surface via-accent-soft to-surface" />
 
       <div className="p-5 md:p-[2rem]">
         {/* Source row — two-column baseline */}
         <div className="flex items-baseline justify-between">
-          <div>
-            <div className="text-[0.85rem] text-muted-foreground">
-              {sourceLabel}{source.country ? `, ${source.country}` : ''}{source.capitalTimeNote ? ` · ${source.capitalTimeNote}` : ''}
-            </div>
-          </div>
+          <PlaceLabel
+            place={source}
+            alternatives={sourceAlternatives}
+            onChoose={(name) => onChoosePlace('source', name)}
+          />
           <div className="text-right">
             <span className="text-[1.1rem] md:text-[1.3rem] font-semibold">
               {sourceHeroTime}
@@ -91,8 +95,12 @@ export function ResultCard({ result, isUsingCurrentTime, matchType, onSwap }: Re
 
         {/* Target */}
         <div>
-          <div className="mb-1 text-[0.85rem] text-muted-foreground">
-            {targetLabel}{target.country ? `, ${target.country}` : ''}{target.capitalTimeNote ? ` · ${target.capitalTimeNote}` : ''}
+          <div className="mb-1">
+            <PlaceLabel
+              place={target}
+              alternatives={targetAlternatives}
+              onChoose={(name) => onChoosePlace('target', name)}
+            />
           </div>
           <div className="flex items-baseline gap-[0.6rem]">
             <span className="font-serif text-[2.25rem] sm:text-[2.75rem] md:text-[4rem] font-semibold leading-none tracking-[-0.03em] text-accent">
