@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parserAdapter } from '../src/engine/adapter'
+import { loadCityTail } from '../src/engine/city-table'
 import {
   loadFixture,
   runEvaluation,
@@ -18,6 +19,8 @@ import type { EvalBaseline } from '../src/engine/eval'
 const OUT = resolve(import.meta.dirname, '../src/engine/__fixtures__/parser-eval.baseline.json')
 
 pinEvalEnvironment()
+// The eval runs on the whole table, so a baseline from the head alone never matches.
+await loadCityTail()
 
 const cases = loadFixture()
 const scorecard = runEvaluation(parserAdapter, cases)

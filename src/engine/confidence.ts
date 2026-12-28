@@ -36,13 +36,8 @@ const METHOD_SCORES: Record<LocationRef['resolveMethod'], number> = {
 export function resolveConfidence(
   primary: LocationRef,
   alternatives: LocationRef[],
-  isEntity: boolean,
 ): number {
-  let score = METHOD_SCORES[primary.resolveMethod] ?? 0.5
-  if (isEntity) score = Math.min(1.0, score + 0.1)
-  const distinctIana = new Set(alternatives.map((a) => a.iana).filter((iana) => iana !== primary.iana))
-  score -= 0.05 * Math.min(distinctIana.size, 3)
-  return Math.max(0, score)
+  return METHOD_SCORES[primary.resolveMethod] - 0.05 * Math.min(alternatives.length, 3)
 }
 
 export function combinedConfidence(parseConf: number, resolveConf: number): number {
