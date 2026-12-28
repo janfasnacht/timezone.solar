@@ -2,6 +2,7 @@ import Fuse from 'fuse.js'
 import type { LocationRef, LocationKind, ResolveResult } from './types'
 import { CITY_ALIASES, US_STATE_TIMEZONES, SUBNATIONAL_ABBREVIATIONS } from './aliases'
 import { TZ_ABBREVIATIONS, TZ_ABBREVIATION_LABELS } from './constants'
+import { lookupCountry } from './countries'
 import { lookupEntity } from './entities'
 import { NOISE_WORDS } from './noise-words'
 import { normalize } from './normalize'
@@ -260,6 +261,16 @@ function resolveLocationUncached(
   normalizedKey: string,
   originalTrimmed: string,
 ): ResolveResult | null {
+  // Ahead of the cities: Armenia, Liberia and Mali are also towns elsewhere, and
+  // a country name must never reach the fuzzy search.
+  const country = lookupCountry(originalTrimmed)
+  if (country) {
+    return {
+      primary: { iana: country.iana, displayName: country.name, kind: 'country', resolveMethod: 'country' },
+      alternatives: [],
+    }
+  }
+
   // Layer 0: Entity lookup (curated cities and airports with stable identity).
   // For airports, displayName stays bare (e.g. "JFK"). The "JFK · New York"
   // composite is built at display time in `formatEntityLabel` so the raw IATA

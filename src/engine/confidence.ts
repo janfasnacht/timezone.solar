@@ -30,6 +30,7 @@ const METHOD_SCORES: Record<LocationRef['resolveMethod'], number> = {
   'city-db': 0.9,
   // Named outright by the user, not guessed between same-named cities.
   'qualified': 1.0,
+  'country': 1.0,
   'fuzzy': 0.7,
 }
 

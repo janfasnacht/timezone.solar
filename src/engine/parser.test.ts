@@ -541,4 +541,10 @@ describe('parser', () => {
       expect(parsed?.time).toEqual({ type: 'absolute', hour: 12, minute: 0 })
     })
   })
+
+  it('keeps a country whose name holds a connector in one piece', () => {
+    const { parsed } = parse('3pm Trinidad and Tobago to Isle of Man')
+    expect(parsed?.sourceLocation).toBe('Trinidad and Tobago')
+    expect(parsed?.targetLocation).toBe('Isle of Man')
+  })
 })

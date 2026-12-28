@@ -18,6 +18,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   file changes without the record changing, or if a generated artifact no
   longer regenerates from the input it names, and a weekly job reports when a
   pin has fallen behind upstream
+- A country answers with the time in its capital, under its own name: `Japan`
+  reads Japan, not Tokyo. Where the country keeps several times the card says
+  which one it is — "Brazil · Brasília time, one of 4"
+
+### Fixed
+
+- `Romania` answered with a city in Brazil, `Algeria` with one in Spain and
+  `Yemen` with one in China. About 150 more countries, `Ukraine`, `Iceland` and
+  `United Kingdom` among them, found nothing
+- The map put `portland maine` in Oregon. It now picks the place in the zone the
+  card shows
 
 ## [1.7.0] - 2026-09-06
 

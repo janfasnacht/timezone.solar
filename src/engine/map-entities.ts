@@ -162,18 +162,22 @@ export const ANCHOR_CITY_SLUGS: ReadonlySet<string> = new Set([
  * An entity by name for map rendering: curated entities first, then the same
  * population-ordered bucket the resolver answers from, so the dot on the map is
  * the city on the card. Used for a conversion's source and target, which are
- * drawn whatever the density pass decides.
+ * drawn whatever the density pass decides. The zone picks between places that
+ * share a name: San José is a capital and a city in California.
  */
-export function findEntityForMap(name: string): Entity | null {
+export function findEntityForMap(name: string, iana: string): Entity | null {
   const entity = lookupEntity(name)
-  if (entity) return entity
+  if (entity?.iana === iana) return entity
 
-  const results = lookupCities(normalize(name))
-  if (!results || results.length === 0) return null
-  const best = results[0]
+  const results = lookupCities(normalize(name)) ?? []
+  const inZone = results.find((row) => row.timezone === iana)
+  if (!inZone && entity) return entity
+  const best = inZone ?? results[0]
+  if (!best) return null
   return {
     kind: 'city',
-    slug: best.city.toLowerCase().replace(/\s+/g, '-'),
+    // Two Portlands in one conversion are two marks.
+    slug: best.city.toLowerCase().replace(/\s+/g, '-') + (entity || best !== results[0] ? `@${best.timezone}` : ''),
     displayName: best.city,
     country: best.country,
     countryCode: best.iso2,

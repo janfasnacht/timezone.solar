@@ -83,8 +83,10 @@ export default function MapView({
   const conversion: MapConversion | null = useMemo(() => {
     if (!result) return null
     return {
-      sourceCity: result.source.city,
-      targetCity: result.target.city,
+      sourceCity: result.source.capital ?? result.source.city,
+      targetCity: result.target.capital ?? result.target.city,
+      sourceIana: result.source.iana,
+      targetIana: result.target.iana,
       sourceTime: result.source[timeKey],
       targetTime: result.target[timeKey],
       offsetDifference: result.offsetDifference,

@@ -9,6 +9,7 @@ import {
 } from './parser-utils'
 import { classifyToken, type TokenTypeExtended } from './noise-words'
 import { CITY_ALIASES, US_STATE_TIMEZONES } from './aliases'
+import { COUNTRY_PHRASES } from './countries'
 import type { MatchType } from './confidence'
 
 export type { MatchType } from './confidence'
@@ -29,10 +30,11 @@ interface ExtendedToken {
 
 /**
  * Multi-word alias keys, longest first, matched ahead of classification so
- * `Eastern Time` survives it — `Time` on its own is a noise word. Derived from
+ * `Eastern Time` survives it — `Time` on its own is a noise word — and so does
+ * `Trinidad and Tobago`, whose `and` is a connector. Derived from
  * the alias tables, so a new phrase is only added there.
  */
-const ALIAS_PHRASES: string[][] = [...Object.keys(CITY_ALIASES), ...Object.keys(US_STATE_TIMEZONES)]
+const ALIAS_PHRASES: string[][] = [...Object.keys(CITY_ALIASES), ...Object.keys(US_STATE_TIMEZONES), ...COUNTRY_PHRASES]
   .filter((key) => key.includes(' '))
   .map((key) => key.split(' '))
   .sort((a, b) => b.length - a.length)

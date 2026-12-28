@@ -8,7 +8,7 @@ import {
   type Box,
 } from '@/engine/map-density'
 import { FAMILIAR_CITY_SLUGS } from '@/engine/familiar-cities'
-import { ANCHOR_CITY_SLUGS, MAP_CITY_SLUGS } from '@/engine/map-entities'
+import { ANCHOR_CITY_SLUGS, MAP_CITY_SLUGS, findEntityForMap } from '@/engine/map-entities'
 
 interface Pt {
   id: string
@@ -255,5 +255,13 @@ describe('indexDots', () => {
     ])
     expect(index.radii[0]).toBe(12)
     expect(index.nearest(25, 25, 1)).toBe(0)
+  })
+})
+
+describe('findEntityForMap', () => {
+  it('takes the place in the zone the conversion named', () => {
+    expect(findEntityForMap('San José', 'America/Costa_Rica')?.country).toBe('Costa Rica')
+    expect(findEntityForMap('Portland', 'America/Los_Angeles')?.lng).toBeLessThan(-120)
+    expect(findEntityForMap('Portland', 'America/New_York')?.lng).toBeGreaterThan(-80)
   })
 })

@@ -1,7 +1,9 @@
 import { DateTime } from 'luxon'
+import { capitalTimeNote, lookupCountry } from './countries'
 import type { TimezoneInfo, ConversionResult, ConversionIntent, LocationRef, DayOfWeekModifier, DayOfWeek, AbsoluteDate } from './types'
 
 function buildTimezoneInfo(dt: DateTime, loc: LocationRef): TimezoneInfo {
+  const country = loc.kind === 'country' ? lookupCountry(loc.displayName) : null
   return {
     formattedTime12: dt.toFormat('h:mm a'),
     formattedTime24: dt.toFormat('HH:mm'),
@@ -12,6 +14,10 @@ function buildTimezoneInfo(dt: DateTime, loc: LocationRef): TimezoneInfo {
     isDST: dt.isInDST,
     offsetFromUTC: dt.toFormat('ZZ'),
     entitySlug: loc.entitySlug,
+    ...(country && {
+      capital: country.capital,
+      capitalTimeNote: capitalTimeNote(country, dt) ?? undefined,
+    }),
   }
 }
 
