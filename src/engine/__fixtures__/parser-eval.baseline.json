@@ -1,47 +1,47 @@
 {
   "adapter": "v2-noise-tolerant",
   "fixture": {
-    "caseCount": 595,
-    "expectationsHash": "sha256:c3024c3e9b7c0631ba900f2db0c4f9824162989bbec371e73382a59df7c980da",
-    "resolutionHash": "sha256:af9987bd2f7beb13bcc38163233be852d86652cb40c852f7fc43da0dc433e1e7",
+    "caseCount": 639,
+    "expectationsHash": "sha256:f12faec8414e7cad3c0cb9c9dcd9b551fd5a76a81ec3280e6aeb8d3816a1822c",
+    "resolutionHash": "sha256:669af713286054fe62c4bc2424c91c5e5db5d83b30e0d124b7d8620510bb1f3f",
     "setCounts": {
       "realistic": 245,
-      "edge": 169,
+      "edge": 213,
       "adversarial": 181
     }
   },
   "metrics": {
     "accuracy.overall": {
-      "value": 0.884,
-      "n": 595
+      "value": 0.8858,
+      "n": 639
     },
     "accuracy.set.realistic": {
       "value": 1,
       "n": 245
     },
     "accuracy.set.edge": {
-      "value": 0.9763,
-      "n": 169
+      "value": 0.9624,
+      "n": 213
     },
     "accuracy.set.adversarial": {
       "value": 0.6409,
       "n": 181
     },
     "accuracy.field.source": {
-      "value": 0.9345,
-      "n": 595
+      "value": 0.939,
+      "n": 639
     },
     "accuracy.field.target": {
-      "value": 0.9244,
-      "n": 595
+      "value": 0.9233,
+      "n": 639
     },
     "accuracy.field.time": {
-      "value": 0.9748,
-      "n": 595
+      "value": 0.9765,
+      "n": 639
     },
     "accuracy.field.dateMod": {
-      "value": 0.9798,
-      "n": 595
+      "value": 0.9812,
+      "n": 639
     },
     "accuracy.tag.parse-failure": {
       "value": 1,
@@ -60,8 +60,8 @@
       "n": 45
     },
     "accuracy.tag.token-ambiguity": {
-      "value": 0.8333,
-      "n": 12
+      "value": 0.8571,
+      "n": 14
     },
     "accuracy.tag.completeness": {
       "value": 0.9412,
@@ -108,8 +108,8 @@
       "n": 44
     },
     "accuracy.tag.endonym": {
-      "value": 0.7419,
-      "n": 31
+      "value": 0.7857,
+      "n": 42
     },
     "accuracy.tag.search-box": {
       "value": 0.625,
@@ -131,57 +131,73 @@
       "value": 0.4444,
       "n": 18
     },
+    "accuracy.tag.small-place": {
+      "value": 1,
+      "n": 9
+    },
+    "accuracy.tag.namesake": {
+      "value": 0.8636,
+      "n": 22
+    },
     "tierSafety": {
-      "value": 0.9133,
-      "n": 473
+      "value": 0.9125,
+      "n": 514
     },
     "tierAccuracy": {
-      "value": 0.7882,
-      "n": 595
+      "value": 0.7887,
+      "n": 639
     },
     "accuracy.provenance.generated-from-parser": {
       "value": 1,
       "n": 243
     },
     "accuracy.provenance.hand-written": {
-      "value": 0.9766,
-      "n": 171
+      "value": 0.9628,
+      "n": 215
     },
     "accuracy.provenance.adversarial": {
       "value": 0.6409,
       "n": 181
     },
     "resolution.answerRate": {
-      "value": 0.8196,
-      "n": 560
+      "value": 0.8245,
+      "n": 604
     },
     "resolution.confidentAnswerable": {
       "value": 1,
-      "n": 560
+      "n": 604
     },
     "resolution.accuracy": {
-      "value": 0.558,
-      "n": 181
+      "value": 0.6079,
+      "n": 227
     },
     "resolution.field.source": {
-      "value": 0.7901,
-      "n": 181
+      "value": 0.8326,
+      "n": 227
     },
     "resolution.field.target": {
-      "value": 0.6575,
-      "n": 181
+      "value": 0.6872,
+      "n": 227
+    },
+    "resolution.set.realistic": {
+      "value": 1,
+      "n": 2
+    },
+    "resolution.set.edge": {
+      "value": 0.7955,
+      "n": 44
     },
     "resolution.set.adversarial": {
       "value": 0.558,
       "n": 181
     },
     "resolution.confidentCorrect": {
-      "value": 0.9341,
-      "n": 181
+      "value": 0.9286,
+      "n": 227
     },
     "resolution.ambiguityRecall": {
-      "value": 0.7778,
-      "n": 9
+      "value": 0.8182,
+      "n": 11
     }
   },
   "failingCases": [
@@ -460,6 +476,22 @@
     {
       "id": 598,
       "input": "Georgia the country"
+    },
+    {
+      "id": 607,
+      "input": "An Najaf"
+    },
+    {
+      "id": 631,
+      "input": "Warsaw IN"
+    },
+    {
+      "id": 632,
+      "input": "Belfast ME"
+    },
+    {
+      "id": 633,
+      "input": "Newcastle OK"
     }
   ]
 }

@@ -1104,7 +1104,10 @@
     "set": "realistic",
     "persona": "remote-worker",
     "split": "dev",
-    "provenance": "generated-from-parser"
+    "provenance": "generated-from-parser",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Berlin",
+    "expectedAmbiguous": false
   },
   {
     "id": 62,
@@ -3550,7 +3553,10 @@
     "set": "realistic",
     "persona": "tourist",
     "split": "eval",
-    "provenance": "generated-from-parser"
+    "provenance": "generated-from-parser",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Athens",
+    "expectedAmbiguous": true
   },
   {
     "id": 202,
@@ -11400,5 +11406,891 @@
     "provenance": "adversarial",
     "expectedSourceIana": null,
     "expectedTargetIana": "Asia/Tbilisi"
+  },
+  {
+    "id": 599,
+    "input": "Zürich",
+    "expectedSource": null,
+    "expectedTarget": "Zürich",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "endonym"
+    ],
+    "notes": "Local spelling.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Zurich"
+  },
+  {
+    "id": 600,
+    "input": "Mailand",
+    "expectedSource": null,
+    "expectedTarget": "Mailand",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "endonym"
+    ],
+    "notes": "Milan in German.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Rome"
+  },
+  {
+    "id": 601,
+    "input": "Bombay",
+    "expectedSource": null,
+    "expectedTarget": "Bombay",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "endonym"
+    ],
+    "notes": "Former name, still in use.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Asia/Kolkata"
+  },
+  {
+    "id": 602,
+    "input": "Saigon",
+    "expectedSource": null,
+    "expectedTarget": "Saigon",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "endonym"
+    ],
+    "notes": "Former name, still in use.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Asia/Ho_Chi_Minh"
+  },
+  {
+    "id": 603,
+    "input": "Peking",
+    "expectedSource": null,
+    "expectedTarget": "Peking",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "endonym"
+    ],
+    "notes": "Beijing in German and older English.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Asia/Shanghai"
+  },
+  {
+    "id": 604,
+    "input": "Breslau to Wien",
+    "expectedSource": "Breslau",
+    "expectedTarget": "Wien",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "endonym"
+    ],
+    "notes": "Wrocław by its German name, Vienna by its own.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "Europe/Warsaw",
+    "expectedTargetIana": "Europe/Vienna"
+  },
+  {
+    "id": 605,
+    "input": "Londres to Nueva York",
+    "expectedSource": "Londres",
+    "expectedTarget": "Nueva York",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "endonym"
+    ],
+    "notes": "Both in Spanish.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "Europe/London",
+    "expectedTargetIana": "America/New_York"
+  },
+  {
+    "id": 606,
+    "input": "El Giza",
+    "expectedSource": null,
+    "expectedTarget": "El Giza",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "endonym"
+    ],
+    "notes": "A transliteration of Giza, 4 million people. Known before the GeoNames import and lost with it.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Africa/Cairo"
+  },
+  {
+    "id": 607,
+    "input": "An Najaf",
+    "expectedSource": null,
+    "expectedTarget": "An Najaf",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "endonym"
+    ],
+    "notes": "Najaf with its article, which the parser drops as noise. The place is still found.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Asia/Baghdad"
+  },
+  {
+    "id": 608,
+    "input": "Puch'on",
+    "expectedSource": null,
+    "expectedTarget": "Puch'on",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "endonym"
+    ],
+    "notes": "Bucheon in the older romanization. Not Puchong in Malaysia.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Asia/Seoul"
+  },
+  {
+    "id": 609,
+    "input": "Ft Myers",
+    "expectedSource": null,
+    "expectedTarget": "Ft Myers",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "endonym"
+    ],
+    "notes": "Everyday short form of Fort Myers, Florida.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/New_York"
+  },
+  {
+    "id": 610,
+    "input": "Zermatt",
+    "expectedSource": null,
+    "expectedTarget": "Zermatt",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "small-place"
+    ],
+    "notes": "Village of 6,000.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Zurich"
+  },
+  {
+    "id": 611,
+    "input": "3pm Telluride to Reykjavik",
+    "expectedSource": "Telluride",
+    "expectedTarget": "Reykjavik",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 15,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "small-place"
+    ],
+    "notes": "Town of 2,600.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "America/Denver",
+    "expectedTargetIana": "Atlantic/Reykjavik"
+  },
+  {
+    "id": 612,
+    "input": "Aspen to Davos",
+    "expectedSource": "Aspen",
+    "expectedTarget": "Davos",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "small-place"
+    ],
+    "notes": "Two small and well-known mountain towns.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "America/Denver",
+    "expectedTargetIana": "Europe/Zurich"
+  },
+  {
+    "id": 613,
+    "input": "Hallstatt",
+    "expectedSource": null,
+    "expectedTarget": "Hallstatt",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "small-place"
+    ],
+    "notes": "Fewer than 1,000 people and known worldwide. Below the size the import takes.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Vienna"
+  },
+  {
+    "id": 614,
+    "input": "Positano",
+    "expectedSource": null,
+    "expectedTarget": "Positano",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "small-place"
+    ],
+    "notes": "Town of 4,000.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Rome"
+  },
+  {
+    "id": 615,
+    "input": "Tromsø",
+    "expectedSource": null,
+    "expectedTarget": "Tromsø",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "small-place"
+    ],
+    "notes": "A letter that does not decompose.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Oslo"
+  },
+  {
+    "id": 616,
+    "input": "Longyearbyen",
+    "expectedSource": null,
+    "expectedTarget": "Longyearbyen",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "small-place"
+    ],
+    "notes": "2,000 people, with a zone of its own.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Arctic/Longyearbyen"
+  },
+  {
+    "id": 617,
+    "input": "Marfa Texas",
+    "expectedSource": null,
+    "expectedTarget": "Marfa Texas",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "small-place"
+    ],
+    "notes": "Town of 1,800, with its state.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Chicago"
+  },
+  {
+    "id": 618,
+    "input": "Ushuaia to Hobart",
+    "expectedSource": "Ushuaia",
+    "expectedTarget": "Hobart",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "small-place"
+    ],
+    "notes": "Far south on both sides.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "America/Argentina/Ushuaia",
+    "expectedTargetIana": "Australia/Hobart"
+  },
+  {
+    "id": 619,
+    "input": "Paris Texas",
+    "expectedSource": null,
+    "expectedTarget": "Paris Texas",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "Small namesake with its state.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Chicago"
+  },
+  {
+    "id": 620,
+    "input": "Athens Michigan",
+    "expectedSource": null,
+    "expectedTarget": "Athens Michigan",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "Not Athens, Georgia, which keeps the same time.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Detroit"
+  },
+  {
+    "id": 621,
+    "input": "Richmond Indiana to London",
+    "expectedSource": "Richmond Indiana",
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "Not Richmond, Virginia, which keeps the same time.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "America/Indiana/Indianapolis",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 622,
+    "input": "Nashville Indiana",
+    "expectedSource": null,
+    "expectedTarget": "Nashville Indiana",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "Not the one in Tennessee.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Indiana/Indianapolis"
+  },
+  {
+    "id": 623,
+    "input": "Moscow Idaho",
+    "expectedSource": null,
+    "expectedTarget": "Moscow Idaho",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "The Idaho panhandle keeps Pacific time, unlike Boise.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Los_Angeles"
+  },
+  {
+    "id": 624,
+    "input": "El Paso Texas",
+    "expectedSource": null,
+    "expectedTarget": "El Paso Texas",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "The one large Texan city on Mountain time.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Denver"
+  },
+  {
+    "id": 625,
+    "input": "Pensacola Florida",
+    "expectedSource": null,
+    "expectedTarget": "Pensacola Florida",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "The Florida panhandle keeps Central time.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Chicago"
+  },
+  {
+    "id": 626,
+    "input": "Knoxville Tennessee",
+    "expectedSource": null,
+    "expectedTarget": "Knoxville Tennessee",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "East Tennessee keeps Eastern time.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/New_York"
+  },
+  {
+    "id": 627,
+    "input": "Rapid City South Dakota",
+    "expectedSource": null,
+    "expectedTarget": "Rapid City South Dakota",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "The west of the state keeps Mountain time.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Denver"
+  },
+  {
+    "id": 628,
+    "input": "London Ontario to London",
+    "expectedSource": "London Ontario",
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "Namesake on one side, the likeliest on the other.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "America/Toronto",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 629,
+    "input": "Dublin Ohio to Dublin",
+    "expectedSource": "Dublin Ohio",
+    "expectedTarget": "Dublin",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "Namesake on one side, the likeliest on the other.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "America/New_York",
+    "expectedTargetIana": "Europe/Dublin"
+  },
+  {
+    "id": 630,
+    "input": "Tokyo Ohio",
+    "expectedSource": null,
+    "expectedTarget": "Tokyo Ohio",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 3,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "No such place. Must not fall back to Tokyo.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": null
+  },
+  {
+    "id": 631,
+    "input": "Warsaw IN",
+    "expectedSource": null,
+    "expectedTarget": "Warsaw IN",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "`in` is a postal code here and a connector elsewhere.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Indiana/Indianapolis"
+  },
+  {
+    "id": 632,
+    "input": "Belfast ME",
+    "expectedSource": null,
+    "expectedTarget": "Belfast ME",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "`me` is a postal code here and a pronoun elsewhere.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/New_York"
+  },
+  {
+    "id": 633,
+    "input": "Newcastle OK",
+    "expectedSource": null,
+    "expectedTarget": "Newcastle OK",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "`ok` is a postal code here and small talk elsewhere.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Chicago"
+  },
+  {
+    "id": 634,
+    "input": "Salem IL",
+    "expectedSource": null,
+    "expectedTarget": "Salem IL",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "Illinois, not Israel: Jerusalem was once called Salem.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Chicago"
+  },
+  {
+    "id": 635,
+    "input": "Paris",
+    "expectedSource": null,
+    "expectedTarget": "Paris",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "Its largest namesake in another zone is 86 times smaller. No doubt.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Paris",
+    "expectedAmbiguous": false
+  },
+  {
+    "id": 636,
+    "input": "Naples",
+    "expectedSource": null,
+    "expectedTarget": "Naples",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "Naples, Florida is 41 times smaller. No doubt.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Rome",
+    "expectedAmbiguous": false
+  },
+  {
+    "id": 637,
+    "input": "Boston",
+    "expectedSource": null,
+    "expectedTarget": "Boston",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "Boston, England is 15 times smaller. No doubt, just.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/New_York",
+    "expectedAmbiguous": false
+  },
+  {
+    "id": 638,
+    "input": "Manchester",
+    "expectedSource": null,
+    "expectedTarget": "Manchester",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 2,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "Manchester, New Hampshire is five times smaller. In doubt.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/London",
+    "expectedAmbiguous": true
+  },
+  {
+    "id": 639,
+    "input": "Palmas",
+    "expectedSource": null,
+    "expectedTarget": "Palmas",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "Capital of Tocantins, Brazil. Las Palmas is not called Palmas.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Araguaina"
+  },
+  {
+    "id": 640,
+    "input": "Natal",
+    "expectedSource": null,
+    "expectedTarget": "Natal",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "Brazilian city of 800,000.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Fortaleza"
+  },
+  {
+    "id": 641,
+    "input": "home",
+    "expectedSource": null,
+    "expectedTarget": "home",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 3,
+    "difficultyTags": [
+      "token-ambiguity"
+    ],
+    "notes": "An everyday word, and a village somewhere.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": null
+  },
+  {
+    "id": 642,
+    "input": "Best Netherlands",
+    "expectedSource": null,
+    "expectedTarget": "Best Netherlands",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "token-ambiguity"
+    ],
+    "notes": "The village, once the country is said.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Amsterdam"
   }
 ]
