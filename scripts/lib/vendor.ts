@@ -4,11 +4,17 @@
  * regenerate byte-for-byte from those bytes.
  */
 
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { generateAirportData, OUTPUT_FILE as AIRPORT_OUTPUT } from './airport-data'
 import { generateCityData, OUTPUT_FILE as CITY_OUTPUT } from './city-table'
+import { generateCountryZones, OUTPUT_FILE as COUNTRY_OUTPUT } from './country-zones'
+import { wrongClocks } from './timezone-checks'
+import type { FindZones } from './timezone-source'
 
 export const ROOT = join(import.meta.dirname, '..', '..')
 export const MANIFEST_PATH = join(ROOT, 'vendor', 'manifest.json')
@@ -16,6 +22,7 @@ export const MANIFEST_PATH = join(ROOT, 'vendor', 'manifest.json')
 export type Source =
   | { kind: 'github'; repo: string; path: string; commit: string; commitDate: string }
   | { kind: 'npm'; package: string; version: string }
+  | { kind: 'iana'; path: string; release: string }
 
 export interface Dataset {
   id: string
@@ -88,6 +95,7 @@ function checkVendored(d: Dataset): string[] {
 const GENERATORS: Record<string, { file: string; generate: () => { text: string } }> = {
   'src/engine/airport-data.generated.ts': { file: AIRPORT_OUTPUT, generate: generateAirportData },
   'src/engine/city-data.generated.ts': { file: CITY_OUTPUT, generate: generateCityData },
+  'src/engine/country-zones.generated.ts': { file: COUNTRY_OUTPUT, generate: () => generateCountryZones() },
 }
 
 /** A generated artifact must be reproducible from the input it names. */
@@ -180,4 +188,50 @@ export async function describeUpstreamChange(
 
   // Unknown shape: reported rather than assumed harmless.
   return { differs: true, summary: 'no content comparison defined' }
+}
+
+async function fetchText(url: string): Promise<string> {
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`GET ${url} → ${res.status}`)
+  return res.text()
+}
+
+export interface NewRelease {
+  release: string
+  /** What the new release says differently about our places. */
+  affected: string[]
+}
+
+const TZDB = 'https://data.iana.org/time-zones'
+
+/** Null when the pinned timezone database is the current one. */
+async function newTimezoneRelease(source: Source & { kind: 'iana' }): Promise<NewRelease | null> {
+  const release = (await fetchText(`${TZDB}/tzdb/version`)).trim()
+  if (release === source.release) return null
+  const zoneTab = await fetchText(`${TZDB}/tzdb-${release}/${source.path}`)
+  const before = new Set(readFileSync(COUNTRY_OUTPUT, 'utf8').split('\n'))
+  const affected = generateCountryZones(zoneTab).text.split('\n').filter((line) => !before.has(line))
+  return { release, affected: affected.map((line) => line.trim()) }
+}
+
+/** Null when the pinned boundary map is the current one. */
+async function newBoundaryRelease(source: Source & { kind: 'npm' }): Promise<NewRelease | null> {
+  const latest = JSON.parse(await fetchText(`https://registry.npmjs.org/${source.package}/latest`)) as { version: string }
+  if (latest.version === source.version) return null
+  const dir = mkdtempSync(join(tmpdir(), 'boundaries-'))
+  try {
+    execFileSync('npm', ['install', '--prefix', dir, '--ignore-scripts', '--no-audit', `${source.package}@${latest.version}`], { stdio: 'ignore' })
+    const { find } = createRequire(join(dir, 'package.json'))(`${source.package}/all`) as { find: FindZones }
+    const before = new Set(wrongClocks())
+    return { release: latest.version, affected: wrongClocks(find).filter((line) => !before.has(line)) }
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+/** Null when up to date, undefined for a dataset nobody watches for releases. */
+export async function newRelease(d: Dataset): Promise<NewRelease | null | undefined> {
+  if (d.source.kind === 'iana') return newTimezoneRelease(d.source)
+  if (d.source.kind === 'npm' && d.source.package === 'geo-tz') return newBoundaryRelease(d.source)
+  return undefined
 }

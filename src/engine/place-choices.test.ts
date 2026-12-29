@@ -61,9 +61,8 @@ describe('place choices', () => {
     expect(menu('brazil')).toEqual(['* Brasília, Brazil', 'Manaus, Brazil', 'Rio Branco, Brazil'])
     expect(menu('mexico', JANUARY)).toHaveLength(4)
     expect(menu('mexico', JULY)).toHaveLength(3)
-    // Officially one time each.
-    expect(menu('china')).toEqual([])
-    expect(menu('ukraine')).toEqual([])
+    expect(menu('china')).toEqual(['* Beijing, China', 'Urumqi, China'])
+    expect(menu('japan')).toEqual([])
   })
 
   it('writes names that lead back to the place, through the parser too', () => {

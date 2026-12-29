@@ -43,8 +43,8 @@ jobs:
               fs.readFileSync('report.txt', 'utf8').trim(),
               '```',
               '',
-              'Refresh the vendored file, regenerate, then re-lock with',
-              '`npm run vendor:check -- --write` and update the commit in `vendor/manifest.json`.',
+              'Refresh the vendored file or package, regenerate, then re-lock with',
+              '`npm run vendor:check -- --write` and update the pin in `vendor/manifest.json`.',
             ].join('\n')
             const title = 'Vendored data is behind upstream'
             const open = await github.rest.issues.listForRepo({

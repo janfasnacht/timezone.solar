@@ -12,6 +12,7 @@ import {
   checkOffline,
   describeUpstreamChange,
   latestCommit,
+  newRelease,
   readManifest,
   writeRecordedHashes,
 } from './lib/vendor'
@@ -29,7 +30,18 @@ async function main() {
     const stale: string[] = []
     for (const d of manifest.datasets) {
       if (d.source.kind !== 'github') {
-        console.log(`${d.id}: npm ${d.source.version} — refresh with Dependabot or by hand`)
+        const pin = d.source.kind === 'iana' ? d.source.release : d.source.version
+        const news = await newRelease(d)
+        if (news === undefined) console.log(`${d.id}: npm ${pin} — refresh with Dependabot or by hand`)
+        else if (news === null) console.log(`${d.id}: up to date at ${pin}`)
+        else {
+          const line = [
+            `${d.id}: pinned ${pin}, upstream ${news.release} — ${news.affected.length} of our entries would change`,
+            ...news.affected.map((entry) => `  ${entry}`),
+          ].join('\n')
+          console.log(line)
+          if (news.affected.length > 0) stale.push(line)
+        }
         continue
       }
       const head = await latestCommit(d.source.repo, d.source.path)

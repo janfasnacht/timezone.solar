@@ -14,7 +14,7 @@
       "license": {
         "spdx": "ODbL-1.0",
         "url": "https://opendatacommons.org/licenses/odbl/1-0/",
-        "attribution": "\u00a9 OpenFlights.org"
+        "attribution": "© OpenFlights.org"
       },
       "vendored": {
         "path": "vendor/openflights-airports.dat",
@@ -60,6 +60,47 @@
       "vendored": null,
       "generates": [],
       "regenerate": "edit the exact version in package.json, then npm install"
+    },
+    {
+      "id": "tzdb",
+      "title": "IANA time zone database, zone.tab",
+      "source": {
+        "kind": "iana",
+        "path": "zone.tab",
+        "release": "2026f"
+      },
+      "license": {
+        "spdx": "LicenseRef-public-domain",
+        "url": "https://data.iana.org/time-zones/tzdb-2026f/LICENSE",
+        "attribution": "IANA time zone database, public domain"
+      },
+      "vendored": {
+        "path": "vendor/zone.tab",
+        "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+      },
+      "generates": [
+        "src/engine/country-zones.generated.ts"
+      ],
+      "regenerate": "npm run countries:generate"
+    },
+    {
+      "id": "geo-tz",
+      "title": "timezone-boundary-builder boundaries, through geo-tz",
+      "source": {
+        "kind": "npm",
+        "package": "geo-tz",
+        "version": "8.1.11"
+      },
+      "license": {
+        "spdx": "ODbL-1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "attribution": "© OpenStreetMap contributors, via timezone-boundary-builder; geo-tz itself is MIT"
+      },
+      "vendored": null,
+      "generates": [
+        "src/engine/country-zones.generated.ts"
+      ],
+      "regenerate": "npm run countries:generate"
     }
   ]
 }

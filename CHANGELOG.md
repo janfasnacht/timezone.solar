@@ -27,6 +27,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A country answers with the time in its capital, under its own name: `Japan`
   reads Japan, not Tokyo. Where the country keeps several times the card names
   the capital: "Brasília, Brazil"
+- The times a country keeps come from the IANA time zone database instead of a
+  list kept by hand. China now also offers Urumqi's time, and Ukraine that of Crimea
+- Every city and airport is checked against a map of timezone boundaries. CI
+  fails on a new disagreement, and a weekly job reports which places a new
+  timezone release would change
 - Places are written one way everywhere, with the country always last. A city
   that shares its name adds its state or province: "Portland, Oregon, USA".
   Airports follow suit, and each country has one spelling

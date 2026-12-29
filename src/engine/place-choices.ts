@@ -70,7 +70,7 @@ export function placeChoices(ref: LocationRef, at: DateTime): PlaceChoice[] {
   let choices: PlaceChoice[] = []
   if (ref.kind === 'country') {
     const country = lookupCountry(ref.displayName)
-    if (country?.zones) choices = timesOf(country, at)
+    if (country && country.zones.length > 1) choices = timesOf(country, at)
   } else if (ref.kind === 'city' && getEntityBySlug(ref.entitySlug ?? '')?.kind !== 'airport') {
     choices = sameNamed(ref)
   }
