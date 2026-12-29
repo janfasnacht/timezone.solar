@@ -21,8 +21,9 @@ import { usePreferences } from '@/hooks/usePreferences'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { createDebouncedCallback } from '@/lib/debounce'
-import type { ConversionResult } from '@/engine/types'
+import type { ConversionResult, LocationRef } from '@/engine/types'
 import { buildCanonicalParams } from '@/lib/canonicalUrl'
+import { replacePlace } from '@/lib/replacePlace'
 import { verifiedWhenPhrase } from '@/lib/whenPhrase'
 
 const MapView = lazy(() => import('@/components/MapView'))
@@ -45,6 +46,11 @@ function queryWords(result: ConversionResult) {
     from: result.intent.source.input ?? result.source.city,
     to: result.intent.target.input ?? result.target.city,
   }
+}
+
+/** A city's own name, unless it took more than that to say which one. */
+function placeName({ resolveMethod, input, displayName }: LocationRef) {
+  return resolveMethod === 'qualified' && input ? input : displayName
 }
 
 const layerVisible = { opacity: 1, scale: 1, visibility: 'visible' } as const
@@ -195,8 +201,8 @@ function App() {
 
   const handleSwap = useCallback(() => {
     if (!result) return
-    const from = result.target.city
-    const to = result.source.city
+    const from = placeName(result.intent.target)
+    const to = placeName(result.intent.source)
     const zone = result.target.iana
     const at = DateTime.fromISO(result.targetDateTime, { zone })
     if (!at.isValid) return
@@ -208,6 +214,13 @@ function App() {
     swapConversion()
     // URL update is handled by the result effect above
   }, [result, use24h, swapConversion])
+
+  const handleChoosePlace = useCallback((side: 'source' | 'target', name: string) => {
+    if (!result) return
+    const { input, displayName } = result.intent[side]
+    const query = replacePlace(currentInputValue, side, [input ?? '', displayName], name)
+    if (query) handleSubmit(query)
+  }, [result, currentInputValue, handleSubmit])
 
   /**
    * Rebuild the query with a different time. Nudging is an edit to the question,
@@ -359,6 +372,7 @@ function App() {
                     isUsingCurrentTime={isUsingCurrentTime}
                     matchType={matchType}
                     onSwap={handleSwap}
+                    onChoosePlace={handleChoosePlace}
                   />
                 </div>
               )}

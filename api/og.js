@@ -14035,6 +14035,16 @@ function lookupEntity(input) {
   if (byName3) return byName3;
   return null;
 }
+function formatEntityLabel(entitySlug, fallback) {
+  if (!entitySlug) return fallback;
+  const entity = entityBySlug.get(entitySlug);
+  if (!entity) return fallback;
+  if (entity.kind === "airport" && entity.parentCitySlug) {
+    const parent = entityBySlug.get(entity.parentCitySlug);
+    if (parent) return `${entity.displayName}, ${parent.displayName}`;
+  }
+  return entity.displayName;
+}
 
 // src/engine/parser-utils.ts
 var TIME_REGEX = /^(\d{1,2})([:.](\d{2}))?\s*(am|pm)?$/i;
@@ -14825,10 +14835,21 @@ function lookupCountry(input) {
   return byName2.get(normalize(input)) ?? null;
 }
 var COUNTRY_PHRASES = ROWS.flatMap(([name, , , aliases = []]) => [name, ...aliases]).map((phrase) => phrase.toLowerCase()).filter((phrase) => phrase.includes(" "));
-function capitalTimeNote(country, at) {
-  if (!country.zones) return null;
-  const times = new Set(country.zones.map((zone) => at.setZone(zone).offset)).size;
-  return times > 1 ? `${country.capital} time, one of ${times}` : null;
+var LABELS = {
+  "United States": "USA",
+  "United States of America": "USA",
+  "USA": "USA",
+  // The airport data's name for Brazzaville's; people mean Kinshasa's.
+  "Congo": "Republic of the Congo",
+  "Hong Kong S.A.R.": "Hong Kong",
+  "Macau S.A.R": "Macau",
+  "Vatican (Holy Sea)": "Vatican City"
+};
+function countryLabel(name) {
+  return LABELS[name] ?? lookupCountry(name)?.name ?? name;
+}
+function keepsSeveralTimes(country, at) {
+  return new Set(country.zones?.map((zone) => at.setZone(zone).offset)).size > 1;
 }
 
 // src/engine/parser.ts
@@ -16359,23 +16380,31 @@ function cacheSet(key, value) {
   }
   resolveCache.set(key, value);
 }
-function normalizeCountry(country) {
-  if (country === "United States of America" || country === "United States") return "USA";
-  return country;
+function capitalize(name) {
+  return name.length === 2 ? name.toUpperCase() : name.replace(/\b[a-z]/g, (c) => c.toUpperCase());
 }
 function cityRowToLocationRef(entry, resolveMethod, kind = "city") {
   return {
     iana: entry.timezone,
     displayName: entry.city,
     kind,
-    country: normalizeCountry(entry.country),
+    country: countryLabel(entry.country),
     resolveMethod
   };
 }
-function cityRowsToResolveResult(entries, resolveMethod, kind = "city") {
+function cityRowsToResolveResult(entries, resolveMethod, sameNamed = entries) {
+  const shared = sameNamed.some((e) => e.timezone !== sameNamed[0].timezone);
   const seen = /* @__PURE__ */ new Set();
-  const [primary, ...alternatives] = entries.filter((e) => !seen.has(e.timezone) && seen.add(e.timezone)).map((e) => cityRowToLocationRef(e, resolveMethod, kind));
+  const [primary, ...alternatives] = entries.filter((e) => !seen.has(e.timezone) && seen.add(e.timezone)).map((e) => ({
+    ...cityRowToLocationRef(e, resolveMethod),
+    ...shared && { region: regionOf(e) }
+  }));
   return { primary, alternatives };
+}
+function regionOf(entry) {
+  const capital = lookupCountry(entry.country)?.capital;
+  if (capital && normalize(capital) === normalize(entry.city)) return void 0;
+  return normalize(entry.province) === normalize(entry.city) ? void 0 : entry.province || void 0;
 }
 var UTC_OFFSET_RE = /^(?:utc|gmt)([+-])(\d{1,2})(?::?([0-5]\d))?$/;
 function parseUtcOffset(input) {
@@ -16426,7 +16455,7 @@ function isStrongQualifier(qualifier) {
   return qualifier.length > 3;
 }
 var REFUSED = /* @__PURE__ */ Symbol("qualifier contradicted");
-function resolveQualified(normalizedKey) {
+function matchQualified(normalizedKey) {
   const words = normalizedKey.split(" ");
   if (words.length < 2) return null;
   for (let take = 1; take <= MAX_QUALIFIER_WORDS && take < words.length; take++) {
@@ -16436,7 +16465,7 @@ function resolveQualified(normalizedKey) {
     const entries = lookupCities(words.slice(0, cut).join(" "));
     if (!entries) continue;
     const matched = entries.filter((e) => matchesQualifier(e, qualifier));
-    if (matched.length > 0) return cityRowsToResolveResult(matched, "qualified");
+    if (matched.length > 0) return { matched, sameNamed: entries };
     if (isStrongQualifier(qualifier)) return REFUSED;
   }
   return null;
@@ -16474,7 +16503,7 @@ function lookupLocation(normalized, normalizedKey, originalTrimmed) {
           iana: entity.iana,
           displayName: entity.displayName,
           kind: "city",
-          country: entity.country,
+          country: countryLabel(entity.country),
           resolveMethod: "entity",
           entitySlug: entity.slug
         },
@@ -16493,7 +16522,7 @@ function lookupLocation(normalized, normalizedKey, originalTrimmed) {
         iana: entity.iana,
         displayName: entity.displayName,
         kind: "city",
-        country: entity.country,
+        country: countryLabel(entity.country),
         resolveMethod: "entity",
         entitySlug: entity.slug
       },
@@ -16511,7 +16540,7 @@ function lookupLocation(normalized, normalizedKey, originalTrimmed) {
   const stateIana = US_STATE_TIMEZONES[normalized];
   if (stateIana) {
     return {
-      primary: { iana: stateIana, displayName: originalTrimmed, kind: "region", country: "USA", resolveMethod: "state" },
+      primary: { iana: stateIana, displayName: capitalize(normalized), kind: "region", country: "USA", resolveMethod: "state" },
       alternatives: []
     };
   }
@@ -16533,7 +16562,9 @@ function lookupLocation(normalized, normalizedKey, originalTrimmed) {
   if (cityEntries && cityEntries.length > 0) {
     return cityRowsToResolveResult(cityEntries, "city-db");
   }
-  return resolveQualified(normalizedKey);
+  const qualified = matchQualified(normalizedKey);
+  if (qualified === null || qualified === REFUSED) return qualified;
+  return cityRowsToResolveResult(qualified.matched, "qualified", qualified.sameNamed);
 }
 function resolveExactly(input) {
   const trimmed = input.trim();
@@ -23107,12 +23138,13 @@ function buildTimezoneInfo(dt, loc) {
     iana: loc.iana,
     city: loc.displayName,
     country: loc.country,
+    region: loc.region,
     isDST: dt.isInDST,
     offsetFromUTC: dt.toFormat("ZZ"),
     entitySlug: loc.entitySlug,
     ...country && {
       capital: country.capital,
-      capitalTimeNote: capitalTimeNote(country, dt) ?? void 0
+      severalTimes: keepsSeveralTimes(country, dt)
     }
   };
 }
@@ -23253,6 +23285,12 @@ function convert(intent) {
     anchoredToTomorrow,
     anchorNote
   };
+}
+
+// src/engine/place-label.ts
+function placeLabel(place) {
+  const parts = place.severalTimes ? [place.capital, countryLabel(place.city)] : [formatEntityLabel(place.entitySlug, place.city), place.region, place.country && countryLabel(place.country)];
+  return [...new Set(parts.filter(Boolean))].join(", ");
 }
 
 // src/lib/canonicalUrl.ts
@@ -23421,7 +23459,7 @@ function ResultCard({ result, use24h }) {
       },
       children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
             "span",
             {
               style: {
@@ -23429,10 +23467,7 @@ function ResultCard({ result, use24h }) {
                 fontSize: "26px",
                 color: "#8a7f6f"
               },
-              children: [
-                source.city,
-                source.country ? `, ${source.country}` : ""
-              ]
+              children: placeLabel(source)
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { display: "flex", alignItems: "baseline", gap: "8px" }, children: [
@@ -23473,7 +23508,7 @@ function ResultCard({ result, use24h }) {
           }
         ),
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { style: { display: "flex", flexDirection: "column" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
             "span",
             {
               style: {
@@ -23482,10 +23517,7 @@ function ResultCard({ result, use24h }) {
                 color: "#8a7f6f",
                 marginBottom: "8px"
               },
-              children: [
-                target.city,
-                target.country ? `, ${target.country}` : ""
-              ]
+              children: placeLabel(target)
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { display: "flex", alignItems: "baseline", gap: "12px" }, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(

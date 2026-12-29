@@ -1,4 +1,5 @@
 import { DateTime } from 'luxon'
+import { shortPlaceLabel } from '@/engine/place-label'
 import type { ConversionResult } from '@/engine/types'
 
 /** Default block length for an exported event, in minutes. */
@@ -26,7 +27,7 @@ export function calendarFilename(result: ConversionResult): string {
 export function calendarDescription(result: ConversionResult, use24h: boolean, url: string): string {
   const key = use24h ? 'formattedTime24' : 'formattedTime12'
   const { source, target } = result
-  return `${source.city} ${source[key]} ${source.abbreviation} = ${target.city} ${target[key]} ${target.abbreviation}\n\n${url}`
+  return `${shortPlaceLabel(source)} ${source[key]} ${source.abbreviation} = ${shortPlaceLabel(target)} ${target[key]} ${target.abbreviation}\n\n${url}`
 }
 
 /** RFC 5545 escaping: backslash, semicolon, comma, and newline. */

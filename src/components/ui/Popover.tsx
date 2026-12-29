@@ -1,32 +1,35 @@
 import { useRef, useEffect } from 'react'
 import { claimKey } from '@/lib/keyClaim'
 
-type Anchor = 'top-right' | 'bottom-left' | 'bottom-right'
+type Anchor = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
 
 interface PopoverProps {
   open: boolean
   onClose: () => void
   /** Which corner of the trigger the panel hangs from. */
   anchor?: Anchor
+  /** Room for `Victoria, British Columbia, Canada` on one line. */
+  wide?: boolean
   /** The trigger. Rendered inside the same positioning context as the panel. */
   trigger: React.ReactNode
   children: React.ReactNode
 }
 
 const ANCHOR_CLASS: Record<Anchor, string> = {
+  'top-left': 'top-[calc(100%+0.5rem)] left-0',
   'top-right': 'top-[calc(100%+0.5rem)] right-0',
   'bottom-left': 'bottom-[calc(100%+0.5rem)] left-0',
   'bottom-right': 'bottom-[calc(100%+0.5rem)] right-0',
 }
 
 /**
- * The one popover: every panel that opens on click is this surface, at this
- * width, on both breakpoints — anchored differently rather than restyled.
+ * The one popover: every panel that opens on click is this surface, on both
+ * breakpoints — anchored differently rather than restyled.
  *
  * Opens on click, closes on outside-click and Escape. Anything that names a
  * control rather than acting on it is a Tooltip.
  */
-export function Popover({ open, onClose, anchor = 'top-right', trigger, children }: PopoverProps) {
+export function Popover({ open, onClose, anchor = 'top-right', wide = false, trigger, children }: PopoverProps) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -54,7 +57,7 @@ export function Popover({ open, onClose, anchor = 'top-right', trigger, children
       {trigger}
       {open && (
         <div
-          className={`absolute z-50 w-[260px] rounded-xl border border-border bg-surface p-3 shadow-lg ${ANCHOR_CLASS[anchor]}`}
+          className={`absolute z-50 ${wide ? 'w-[310px]' : 'w-[260px]'} rounded-xl border border-border bg-surface p-3 shadow-lg ${ANCHOR_CLASS[anchor]}`}
         >
           {children}
         </div>

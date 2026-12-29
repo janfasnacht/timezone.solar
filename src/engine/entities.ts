@@ -4009,8 +4009,8 @@ export function getVibes(slug: string): string[] | null {
 
 /**
  * Display label for a TimezoneInfo / LocationRef referencing an entity.
- * Cities render as the bare display name. Airports render as "IATA · Parent City"
- * (e.g. "JFK · New York") so the result card carries geographic context for
+ * Cities render as the bare display name. Airports render as "IATA, Parent City"
+ * (e.g. "JFK, New York") so the result card carries geographic context for
  * 3-letter airport codes. Falls back to `fallback` if the slug is missing or
  * doesn't resolve.
  */
@@ -4020,7 +4020,7 @@ export function formatEntityLabel(entitySlug: string | undefined, fallback: stri
   if (!entity) return fallback
   if (entity.kind === 'airport' && entity.parentCitySlug) {
     const parent = entityBySlug.get(entity.parentCitySlug)
-    if (parent) return `${entity.displayName} · ${parent.displayName}`
+    if (parent) return `${entity.displayName}, ${parent.displayName}`
   }
   return entity.displayName
 }

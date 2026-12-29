@@ -1,4 +1,5 @@
-import { getEntityBySlug, type Entity } from '@/engine/entities'
+import type { Entity } from '@/engine/entities'
+import { placeLabel } from '@/engine/place-label'
 import { zoneClock } from '@/lib/zoneClock'
 import type { HomeCity } from '@/lib/preferences'
 import { CARD_GAP, CARD_MAX_HEIGHT, CARD_MAX_WIDTH, TOP_SAFE_PX } from './cardPlacement'
@@ -52,17 +53,12 @@ export function EntityCard({
 
   const isFull = size === 'full'
   const isAirport = entity.kind === 'airport'
-  const parentCity =
-    isAirport && entity.parentCitySlug
-      ? getEntityBySlug(entity.parentCitySlug)?.displayName ?? null
-      : null
 
   // An airport's code says neither where it is nor what it serves, so it names
   // its city too. Compact has room for the name and nothing else.
-  const home = isAirport && parentCity ? `${parentCity}, ${entity.country}` : entity.country
-  const title = !isFull
-    ? entity.displayName
-    : `${entity.displayName}${isAirport ? ' · ' : ', '}${home}`
+  const title = isFull
+    ? placeLabel({ city: entity.displayName, country: entity.country, entitySlug: entity.slug })
+    : entity.displayName
   const time = isFull ? clock.time : pinnedTime ?? clock.time
 
   // Both sizes flip on the tallest, so pointing at a card never moves it.

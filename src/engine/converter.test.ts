@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { Settings } from 'luxon'
+import { placeLabel } from './place-label'
 import { convert, swapResult } from './converter'
 import type { LocationRef, ConversionIntent, TimeRef } from './types'
 
@@ -365,19 +366,11 @@ describe('converter', () => {
   describe('countries with several times', () => {
     const country = (iana: string, displayName: string): LocationRef =>
       ({ iana, displayName, kind: 'country', resolveMethod: 'country' })
-    const noteFor = (ref: LocationRef) => convert(intent(NYC, ref)).target.capitalTimeNote
+    const labelFor = (ref: LocationRef) => placeLabel(convert(intent(NYC, ref)).target)
 
-    it('says whose time it is, out of how many', () => {
-      expect(noteFor(country('America/Sao_Paulo', 'Brazil'))).toBe('Brasília time, one of 4')
-      expect(noteFor(country('Asia/Tokyo', 'Japan'))).toBeUndefined()
-    })
-
-    it('counts the times that differ on the day', () => {
-      const australia = country('Australia/Sydney', 'Australia')
-      Settings.now = () => Date.UTC(2026, 0, 15)
-      expect(noteFor(australia)).toBe('Canberra time, one of 6')
-      Settings.now = () => Date.UTC(2026, 6, 15)
-      expect(noteFor(australia)).toBe('Canberra time, one of 5')
+    it('names the capital, whose time it is', () => {
+      expect(labelFor(country('America/Sao_Paulo', 'Brazil'))).toBe('Brasília, Brazil')
+      expect(labelFor(country('Asia/Tokyo', 'Japan'))).toBe('Japan')
     })
   })
 
