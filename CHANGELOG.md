@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- A link names the place, not only its timezone. `Portland, Maine` used to reopen
+  as New York; now a shared or reloaded link shows the same places, on the card,
+  in the search box and in the preview. Older links keep working
 - When a name could well mean several cities, or a country keeps several times,
   the card offers the others. Choosing one changes that name in the search and
   keeps the rest as typed. A city less than a tenth the size of the largest is

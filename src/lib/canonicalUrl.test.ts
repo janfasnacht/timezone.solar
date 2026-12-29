@@ -12,8 +12,8 @@ import type { ConversionResult } from '@/engine/types'
 function makeResult(overrides: Partial<ConversionResult> = {}): ConversionResult {
   return {
     intent: {
-      source: { iana: 'America/New_York', displayName: 'New York', kind: 'city', resolveMethod: 'city-db' },
-      target: { iana: 'Europe/London', displayName: 'London', kind: 'city', resolveMethod: 'city-db' },
+      source: { iana: 'America/New_York', displayName: 'New York', kind: 'city', resolveMethod: 'city-db', placeId: 5128581 },
+      target: { iana: 'Europe/London', displayName: 'London', kind: 'city', resolveMethod: 'city-db', placeId: 2643743 },
       time: { type: 'absolute', hour: 15, minute: 0 },
       dateModifier: null,
     },
@@ -86,8 +86,8 @@ describe('buildCanonicalParams', () => {
     const result = makeResult()
     const params = buildCanonicalParams(result)
     expect(params).not.toBeNull()
-    expect(params!.get('from')).toBe('America/New_York')
-    expect(params!.get('to')).toBe('Europe/London')
+    expect(params!.get('from')).toBe('new-york')
+    expect(params!.get('to')).toBe('london')
     expect(params!.get('t')).toBe('15:00')
     expect(params!.has('d')).toBe(false)
   })
@@ -109,8 +109,8 @@ describe('buildCanonicalParams', () => {
     })
     const params = buildCanonicalParams(result)
     expect(params).not.toBeNull()
-    expect(params!.get('from')).toBe('America/New_York')
-    expect(params!.get('to')).toBe('Europe/London')
+    expect(params!.get('from')).toBe('new-york')
+    expect(params!.get('to')).toBe('london')
     expect(params!.has('t')).toBe(false)
   })
 
@@ -135,8 +135,8 @@ describe('parseCanonicalParams', () => {
     const params = new URLSearchParams('from=America/New_York&to=Europe/London&t=15:00')
     const result = parseCanonicalParams(params)
     expect(result).toEqual({
-      fromIana: 'America/New_York',
-      toIana: 'Europe/London',
+      from: 'America/New_York',
+      to: 'Europe/London',
       hour: 15,
       minute: 0,
       dateModifier: null,
@@ -153,8 +153,8 @@ describe('parseCanonicalParams', () => {
     const params = new URLSearchParams('from=America/New_York&to=Europe/London')
     const result = parseCanonicalParams(params)
     expect(result).toEqual({
-      fromIana: 'America/New_York',
-      toIana: 'Europe/London',
+      from: 'America/New_York',
+      to: 'Europe/London',
       hour: null,
       minute: null,
       dateModifier: null,
@@ -184,8 +184,8 @@ describe('buildCanonicalUrl', () => {
   it('builds canonical URL for absolute time', () => {
     const result = makeResult()
     const url = buildCanonicalUrl(result, '3pm nyc to london')
-    expect(url).toContain('from=America%2FNew_York')
-    expect(url).toContain('to=Europe%2FLondon')
+    expect(url).toContain('from=new-york')
+    expect(url).toContain('to=london')
     expect(url).toContain('t=15%3A00')
     expect(url).not.toContain('q=')
   })
@@ -195,8 +195,8 @@ describe('buildCanonicalUrl', () => {
       intent: { ...makeResult().intent, time: { type: 'now' } },
     })
     const url = buildCanonicalUrl(result, 'london')
-    expect(url).toContain('from=America%2FNew_York')
-    expect(url).toContain('to=Europe%2FLondon')
+    expect(url).toContain('from=new-york')
+    expect(url).toContain('to=london')
     expect(url).not.toContain('t=')
     expect(url).not.toContain('q=')
   })
@@ -213,8 +213,8 @@ describe('formatCanonicalDisplay', () => {
     const result = makeResult()
     const display = formatCanonicalDisplay(result, '3pm nyc to london')
     expect(display).toContain('timezone.solar?')
-    expect(display).toContain('from=America')
-    expect(display).toContain('to=Europe')
+    expect(display).toContain('from=new-york')
+    expect(display).toContain('to=london')
     expect(display).toContain('t=15')
   })
 
@@ -224,8 +224,8 @@ describe('formatCanonicalDisplay', () => {
     })
     const display = formatCanonicalDisplay(result, 'london')
     expect(display).toContain('timezone.solar?')
-    expect(display).toContain('from=America')
-    expect(display).toContain('to=Europe')
+    expect(display).toContain('from=new-york')
+    expect(display).toContain('to=london')
     expect(display).not.toContain('q=')
   })
 })

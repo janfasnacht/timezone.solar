@@ -56,6 +56,7 @@ export const CLEARLY_LARGER = 10
 // --- Name index ---
 
 const byName = new Map<string, CityRow[]>()
+const byId = new Map<number, CityRow>()
 /** For each name, the places that have it other than as their own. */
 const translations = new Map<string, Map<CityRow, NameKind>>()
 const qualifiers = new Set<string>()
@@ -98,6 +99,7 @@ function add(blob: string): CityRow[] {
       pop: pop ? parseInt(pop, 36) * POP_UNIT : 0,
       district: district === '1',
     }
+    if (row.id && !byId.has(row.id)) byId.set(row.id, row)
     const names: [string, NameKind][] = [
       ...own.map((key) => [key, 'own'] as [string, NameKind]),
       ...(otherKeys ? otherKeys.split('|') : []).map((key): [string, NameKind] =>
@@ -129,6 +131,12 @@ export function getHeadCities(): readonly CityRow[] {
 export function lookupCities(normalizedKey: string): readonly CityRow[] | undefined {
   getHeadCities()
   return byName.get(normalizedKey)
+}
+
+/** The place with this GeoNames ID, if it has loaded. */
+export function lookupCityById(id: number): CityRow | undefined {
+  getHeadCities()
+  return byId.get(id)
 }
 
 /** Whether a place found by this name is itself called that, rather than in translation. */
@@ -206,6 +214,39 @@ export function loadNames(normalizedKeys: Iterable<string>): Promise<void> | nul
   }
   if (missing.size === 0) return null
   return Promise.all([...missing].map(loadPiece)).then(() => undefined)
+}
+
+const ID_INDEXES = 256
+
+/** The file that says which piece holds a place, for the IDs that share it. */
+export function idIndexName(id: number): string {
+  return `id-${id % ID_INDEXES}`
+}
+
+/** Whether a place is here under its own name, and so beside its namesakes. */
+function isLoaded(id: number): boolean {
+  const row = lookupCityById(id)
+  return row !== undefined && lookupCities(normalize(row.city))?.some((other) => other.id === id) === true
+}
+
+/**
+ * Fetches a place by its ID, or returns null when it is here. Pieces go by name,
+ * so the name it is thought to have is tried first; only when that has gone
+ * stale is the ID looked up.
+ */
+export function loadCityById(id: number, name: string): Promise<void> | null {
+  return isLoaded(id) ? null : fetchCityById(id, name)
+}
+
+async function fetchCityById(id: number, name: string): Promise<void> {
+  if (!lookupCityById(id)) await loadNames([name])
+  if (!lookupCityById(id)) {
+    const index = await read(idIndexName(id))
+    const line = index.split('\n').find((line) => line.startsWith(`${id.toString(36)} `))
+    if (line) await loadPiece(line.split(' ')[1])
+  }
+  const row = lookupCityById(id)
+  if (row) await loadNames([normalize(row.city)])
 }
 
 /** Whether a place found by this name could well be the one meant: really called that, and not `CLEARLY_LARGER` times smaller than the likeliest. */

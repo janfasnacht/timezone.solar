@@ -55,7 +55,7 @@ export function useUrlState() {
       setCanonicalQueryState(prev => {
         if (!prev && !newCanonical) return prev
         if (!prev || !newCanonical) return newCanonical
-        if (prev.fromIana === newCanonical.fromIana && prev.toIana === newCanonical.toIana &&
+        if (prev.from === newCanonical.from && prev.to === newCanonical.to &&
             prev.hour === newCanonical.hour && prev.minute === newCanonical.minute) return prev
         return newCanonical
       })

@@ -57,7 +57,7 @@ const layerHidden = { opacity: 0, scale: 0.98, transitionEnd: { visibility: 'hid
 
 function App() {
   const path = usePath()
-  const { result, error, isUsingCurrentTime, matchType, isLoading, runConversion, runCanonicalConversion, swapConversion, clear } = useConversion()
+  const { result, error, isUsingCurrentTime, matchType, isLoading, runConversion, runLink, swapConversion, clear } = useConversion()
   const { queries: recentQueries, addQuery, removeQuery } = useRecentQueries()
   const { query: urlQuery, canonicalQuery, setQuery: setUrlQuery, replaceQuery: replaceUrlQuery, replaceWithCanonical, view, setView } = useUrlState()
   const { use24h, homeCity } = usePreferences()
@@ -135,24 +135,17 @@ function App() {
 
   // Load from canonical URL params (?from=&to=&t=)
   useEffect(() => {
-    if (canonicalQuery) {
-      const { fromIana, toIana, hour, minute, dateModifier } = canonicalQuery
-      const converted = runCanonicalConversion(fromIana, toIana, hour, minute, dateModifier)
-      if (converted) {
-        const fromCity = fromIana.split('/').pop()?.replace(/_/g, ' ') ?? fromIana
-        const toCity = toIana.split('/').pop()?.replace(/_/g, ' ') ?? toIana
-        if (hour !== null && minute !== null) {
-          const timeStr = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`
-          const display = `${timeStr} ${fromCity} to ${toCity}`
-          setInputValue(display)
-          setCurrentInputValue(display)
-        } else {
-          const display = `${fromCity} to ${toCity}`
-          setInputValue(display)
-          setCurrentInputValue(display)
-        }
-      }
-    }
+    if (!canonicalQuery) return
+    const isNow = canonicalQuery.hour === null
+    runLink(canonicalQuery, (linked) => {
+      const { from, to } = queryWords(linked)
+      const zone = linked.source.iana
+      const at = DateTime.fromISO(linked.sourceDateTime, { zone })
+      const when = isNow ? '' : `${verifiedWhenPhrase(at, DateTime.now().setZone(zone), use24h, from, to, zone)} `
+      const display = `${when}${from} to ${to}`
+      setInputValue(display)
+      setCurrentInputValue(display)
+    })
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [canonicalQuery])
 

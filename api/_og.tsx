@@ -7,6 +7,7 @@ import { loadPlacesFor, readQuery } from '../src/engine/read-query'
 import { resolveLocation } from '../src/engine/resolver'
 import { setPieceReader } from '../src/engine/city-table'
 import { convert } from '../src/engine/converter'
+import { loadLinkParts, placeOfZone, resolveLinkPart } from '../src/engine/place-link'
 import { placeLabel } from '../src/engine/place-label'
 import { parseDateModifier } from '../src/lib/canonicalUrl'
 import type { ConversionResult, ConversionIntent } from '../src/engine/types'
@@ -33,22 +34,16 @@ setPieceReader(async (piece) => {
   return gunzipSync(pieces.file.subarray(pieces.start + offset, pieces.start + offset + length)).toString()
 })
 
-function resolveFromIana(iana: string) {
-  const city = iana.split('/').pop()?.replace(/_/g, ' ') ?? iana
-  const resolved = resolveLocation(city)
-  if (resolved && resolved.primary.iana === iana) return resolved.primary
-  return { iana, displayName: city, kind: 'city' as const, resolveMethod: 'alias' as const }
-}
-
-export function runCanonicalConversion(fromIana: string, toIana: string, t: string, d?: string): ConversionResult | null {
+export function runCanonicalConversion(from: string, to: string, t: string, d?: string): ConversionResult | null {
   const timeMatch = t.match(/^(\d{1,2}):(\d{2})$/)
   if (!timeMatch) return null
   const hour = parseInt(timeMatch[1], 10)
   const minute = parseInt(timeMatch[2], 10)
   if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return null
 
-  const source = resolveFromIana(fromIana)
-  const target = resolveFromIana(toIana)
+  const source = resolveLinkPart(from)
+  const target = resolveLinkPart(to)
+  if (!source || !target) return null
   const dateModifier = d ? parseDateModifier(d) : null
 
   const intent: ConversionIntent = {
@@ -70,14 +65,7 @@ export function runConversion(q: string, srcIana?: string): ConversionResult | n
   let source = parsed.sourceLocation ? resolveLocation(parsed.sourceLocation) : null
   // Fallback: use provided source IANA (from client), or UTC
   if (!source && srcIana) {
-    // Try to resolve city info from the IANA timezone
-    const city = srcIana.split('/').pop()?.replace(/_/g, ' ') ?? srcIana
-    const resolved = resolveLocation(city)
-    if (resolved && resolved.primary.iana === srcIana) {
-      source = resolved
-    } else {
-      source = { primary: { iana: srcIana, displayName: city, kind: 'city', resolveMethod: 'alias' as const }, alternatives: [] }
-    }
+    source = { primary: placeOfZone(srcIana), alternatives: [] }
   }
   if (!source) {
     source = { primary: { iana: 'UTC', displayName: 'UTC', kind: 'timezone', resolveMethod: 'abbreviation' as const }, alternatives: [] }
@@ -304,6 +292,7 @@ export default async function handler(req: any, res: any) {
 
   let result: ConversionResult | null = null
   if (from && to && t) {
+    await loadLinkParts([from, to])
     result = runCanonicalConversion(from, to, t, d)
   } else if (q) {
     // The card must name the place the page does.

@@ -3,7 +3,7 @@ import type { LocationRef, LocationKind, ResolveResult } from './types'
 import { CITY_ALIASES, US_STATE_TIMEZONES, SUBNATIONAL_ABBREVIATIONS } from './aliases'
 import { TZ_ABBREVIATIONS, TZ_ABBREVIATION_LABELS } from './constants'
 import { countryLabel, lookupCountry } from './countries'
-import { isAt, lookupEntity } from './entities'
+import { isAt, lookupEntity, type Entity } from './entities'
 import { isEverydayWord } from './noise-words'
 import { normalize } from './normalize'
 import {
@@ -11,6 +11,7 @@ import {
   getNameIndex,
   getQualifierVocabulary,
   lookupCities,
+  lookupCityById,
   getCityTableVersion,
   isContestedName,
   isOwnName,
@@ -132,6 +133,7 @@ function cityRowToLocationRef(entry: CityRow, resolveMethod: LocationRef['resolv
     displayName: entry.city,
     kind,
     country: countryLabel(entry.country),
+    ...(entry.id && { placeId: entry.id }),
     resolveMethod,
   }
 }
@@ -301,6 +303,43 @@ export function resolveLocation(input: string): ResolveResult | null {
   return result
 }
 
+/** A curated place, or for a name it shares, the largest place of that name. */
+export function resolveEntity(entity: Entity, normalizedKey?: string): ResolveResult {
+  const ownRef: LocationRef = {
+    iana: entity.iana,
+    displayName: entity.displayName,
+    kind: 'city',
+    country: countryLabel(entity.country),
+    resolveMethod: 'entity',
+    entitySlug: entity.slug,
+  }
+  const entityCityKey = normalize(entity.displayName)
+  const entries = entity.kind === 'city' ? lookupCities(entityCityKey) : undefined
+  // An airport, or a city GeoNames lacks.
+  if (!entries) return { primary: ownRef, alternatives: [] }
+
+  const isEntity = (row: CityRow) => isAt(entity, row)
+  // `nyc` can only be the one; `Granada` is the largest of that name.
+  const named = normalizedKey === entityCityKey
+  const ordered = named ? entries : [...entries.filter(isEntity), ...entries.filter((row) => !isEntity(row))]
+  const result = cityRowsToResolveResult(ordered, 'entity', entityCityKey)
+  if (isEntity(ordered[0])) {
+    result.primary.displayName = entity.displayName
+    result.primary.entitySlug = entity.slug
+  }
+  return result
+}
+
+/** The place with this GeoNames ID, if it has loaded. */
+export function resolvePlaceId(id: number): LocationRef | null {
+  const row = lookupCityById(id)
+  if (!row) return null
+  const key = normalize(row.city)
+  const sameNamed = lookupCities(key) ?? [row]
+  const listed = sameNamed.find((other) => other.id === id) ?? row
+  return cityRowsToResolveResult([listed], 'qualified', key, sameNamed).primary
+}
+
 /** Every layer that looks a name up rather than guessing at it. */
 function lookupLocation(
   normalized: string,
@@ -322,47 +361,7 @@ function lookupLocation(
   // composite is built at display time in `formatEntityLabel` so the raw IATA
   // remains round-trippable through the map's name-based lookups.
   const entity = lookupEntity(originalTrimmed)
-  if (entity) {
-    if (entity.kind === 'airport') {
-      return {
-        primary: {
-          iana: entity.iana,
-          displayName: entity.displayName,
-          kind: 'city',
-          country: countryLabel(entity.country),
-          resolveMethod: 'entity',
-          entitySlug: entity.slug,
-        },
-        alternatives: [],
-      }
-    }
-    const entityCityKey = normalize(entity.displayName)
-    const entries = lookupCities(entityCityKey)
-    if (entries && entries.length > 0) {
-      const isEntity = (row: CityRow) => isAt(entity, row)
-      // `nyc` can only be the one; `Granada` is the largest of that name.
-      const named = normalizedKey === entityCityKey
-      const ordered = named ? entries : [...entries.filter(isEntity), ...entries.filter((row) => !isEntity(row))]
-      const result = cityRowsToResolveResult(ordered, 'entity', entityCityKey)
-      if (isEntity(ordered[0])) {
-        result.primary.displayName = entity.displayName
-        result.primary.entitySlug = entity.slug
-      }
-      return result
-    }
-    // Fallback: use entity data directly if not in city-db
-    return {
-      primary: {
-        iana: entity.iana,
-        displayName: entity.displayName,
-        kind: 'city',
-        country: countryLabel(entity.country),
-        resolveMethod: 'entity',
-        entitySlug: entity.slug,
-      },
-      alternatives: [],
-    }
-  }
+  if (entity) return resolveEntity(entity, normalizedKey)
 
   // Layer 1: Custom aliases → resolve via normalized map
   const alias = CITY_ALIASES[normalized]
@@ -460,13 +459,15 @@ export function isNearly(input: string, name: string): boolean {
   return editDistance(key, normalize(name)) <= slipsAllowed(key) + 1
 }
 
+export type CitySuggestion = { id: number; city: string; country: string; iana: string }
+
 /** Search cities for autocomplete — returns up to `limit` matches with city, country, and IANA timezone */
-export function searchCities(input: string, limit = 6): { city: string; country: string; iana: string }[] {
+export function searchCities(input: string, limit = 6): CitySuggestion[] {
   const trimmed = input.trim()
   if (!trimmed) return []
 
   const normalizedKey = normalize(trimmed)
-  const results: { city: string; country: string; iana: string }[] = []
+  const results: CitySuggestion[] = []
   const seen = new Set<string>()
 
   // Check entity lookup first
@@ -478,7 +479,7 @@ export function searchCities(input: string, limit = 6): { city: string; country:
         const key = `${e.city}|${e.timezone}`
         if (!seen.has(key)) {
           seen.add(key)
-          results.push({ city: e.city, country: countryLabel(e.country), iana: e.timezone })
+          results.push({ id: e.id, city: e.city, country: countryLabel(e.country), iana: e.timezone })
         }
         if (results.length >= limit) return results
       }
@@ -494,7 +495,7 @@ export function searchCities(input: string, limit = 6): { city: string; country:
         const key = `${e.city}|${e.timezone}`
         if (!seen.has(key)) {
           seen.add(key)
-          results.push({ city: e.city, country: countryLabel(e.country), iana: e.timezone })
+          results.push({ id: e.id, city: e.city, country: countryLabel(e.country), iana: e.timezone })
         }
         if (results.length >= limit) return results
       }
@@ -508,7 +509,7 @@ export function searchCities(input: string, limit = 6): { city: string; country:
       const key = `${e.city}|${e.timezone}`
       if (!seen.has(key)) {
         seen.add(key)
-        results.push({ city: e.city, country: countryLabel(e.country), iana: e.timezone })
+        results.push({ id: e.id, city: e.city, country: countryLabel(e.country), iana: e.timezone })
       }
       if (results.length >= limit) return results
     }
@@ -522,7 +523,7 @@ export function searchCities(input: string, limit = 6): { city: string; country:
     const k = `${e.city}|${e.timezone}`
     if (!seen.has(k)) {
       seen.add(k)
-      results.push({ city: e.city, country: countryLabel(e.country), iana: e.timezone })
+      results.push({ id: e.id, city: e.city, country: countryLabel(e.country), iana: e.timezone })
     }
     if (results.length >= limit) return results
   }
@@ -536,7 +537,7 @@ export function searchCities(input: string, limit = 6): { city: string; country:
       const k = `${e.city}|${e.timezone}`
       if (!seen.has(k)) {
         seen.add(k)
-        results.push({ city: e.city, country: countryLabel(e.country), iana: e.timezone })
+        results.push({ id: e.id, city: e.city, country: countryLabel(e.country), iana: e.timezone })
       }
     }
   }

@@ -112,6 +112,17 @@ request, and tests read them from the generator (`src/test-setup.ts`).
 - Every place keeps its GeoNames ID.
 - Cache a derivation of the table against `getCityTableVersion()`.
 
+### Links
+
+`src/engine/place-link.ts` alone decides how `?from=` and `?to=` name a place. A
+curated city or an airport goes by its slug (`tokyo`), any other city by a name
+and its GeoNames ID (`portland-4975802`), the rest as typed (`brazil`,
+`utc+5:30`). Only the number counts; the name is for people, and the first guess
+at which piece to fetch. When it no longer leads there, `id-<n>.txt` says which
+piece has the ID. An ID that is gone falls back to the name. A part with a slash
+is a timezone name, as all links once were. We keep no IDs and no redirects of
+our own.
+
 ### Key Types (`src/engine/types.ts`)
 
 - `ParsedQuery` — parser output (sourceLocation, targetLocation, time, dateModifier, relativeMinutes)
@@ -123,7 +134,7 @@ request, and tests read them from the generator (`src/test-setup.ts`).
 
 - `useConversion` — orchestrates the full parser→resolver→converter pipeline, manages result/error/alternatives state
 - `usePreferences` — wraps `useSyncExternalStore` over `src/lib/preferences.ts` (localStorage-backed pub-sub store for theme, timeFormat, homeCity)
-- `useUrlState` — syncs query to URL params (`?q=...`) for sharing and browser navigation
+- `useUrlState` — syncs the query (`?q=...`) or the answer (`?from=&to=&t=&d=`) to the URL for sharing and browser navigation
 - `useLiveClock` — minute-aligned clock updates for live time display
 
 ### Aliases and Location Data

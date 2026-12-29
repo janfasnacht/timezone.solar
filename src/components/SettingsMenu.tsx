@@ -4,7 +4,7 @@ import { usePreferences } from '@/hooks/usePreferences'
 import { useLiveClock } from '@/hooks/useLiveClock'
 import { useMinuteTick } from '@/hooks/useMinuteTick'
 import { loadNames } from '@/engine/city-table'
-import { normalize, searchCities } from '@/engine/resolver'
+import { normalize, searchCities, type CitySuggestion } from '@/engine/resolver'
 import { Popover } from '@/components/ui/Popover'
 import { MenuDivider, Segmented } from '@/components/ui/MenuControls'
 import { navigate } from '@/lib/navigate'
@@ -31,7 +31,7 @@ function MoonIcon() {
 function CityField({ detected, dropUp }: { detected: string; dropUp: boolean }) {
   const { homeCity, setHomeCity } = usePreferences()
   const [draft, setDraft] = useState<string | null>(null)
-  const [suggestions, setSuggestions] = useState<{ city: string; country: string; iana: string }[]>([])
+  const [suggestions, setSuggestions] = useState<CitySuggestion[]>([])
   const blurTimeout = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   const draftRef = useRef('')
@@ -46,10 +46,10 @@ function CityField({ detected, dropUp }: { detected: string; dropUp: boolean }) 
 
   const value = draft ?? homeCity?.city ?? ''
 
-  const select = (s: { city: string; country: string; iana: string }) => {
+  const select = (s: CitySuggestion) => {
     clearTimeout(blurTimeout.current)
     draftRef.current = ''
-    setHomeCity({ city: s.city, iana: s.iana, country: s.country })
+    setHomeCity({ id: s.id, city: s.city, iana: s.iana, country: s.country })
     setDraft(null)
     setSuggestions([])
   }

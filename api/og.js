@@ -1772,7 +1772,7 @@ k	nj	1e7	6r	dm	31	2xa	b4	3c	3c	4g	f1	5b	3b	9s	1e0	39	30	ej	37	3x	fy	3f7	ej	4i	7k
 							1	1	1	1		1				1																					1	1	1	1	1	1	1																																																																							1	1		1	1																		1																						1	1	1	1	1										1								1									1																																	1													1	1				1																																																																																																																																						1	1																																																																																																																																																																																																							1																														1	1			1																																1			1										1					1						1						1												1																1	1		1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1																																								1						1		1																																																1												1										1	1	1																																																																																																																			1																																																																																																																																			1																																																	1											1																																																																											1																																																																	1																																																									1			1	1																																																																																																																																																																																												1																	1												1						1																																															1																																																																							1							1														1																																																									1		1	1				1	1		1	1	1	1	1	1	1																																												1	1	1	1	1	1		1	1																							1			1																							1										1					1	1	1	1	1	1	1	1		1																		1																																																																					1	1																	1	1		1																																																																										1																						1						1				1	1	1	1	1		1									1		1	1			1			1			1						1	1	1	1	1	1	1	1	1	1	1																																																					1												1																																																		1	1	1																																																																																						1															1	1																								1																																																																	1		1	1					1																																																			1	1	1		1	1	1	1																																																																																																																											1																																																								1												1					1																																																																																													1								1	1	1			1																																																																																																																																																																																					1																	1	1																																																																																																					1																										1																																																													1																																																1																																																					1																																																																																																										1			1																																		1							1	1	1	1	1																								1						1																																	1										1																																																															1																													1																																																																																																																					1					1	1										1		1	1	1						1	1	1	1	1																																												1																																																																																																											1					1																															1																																																															1																			1										1	1		1	1																1																																													1																																																																											1												1			1	1																																1																																																												1																																																																							1		1		1																																																																																																																																																																								1	1	1	1	1																																		1																																					1	1																																																																																																																											1			1																																																																																																																																																									1																		1																																																																													1																																								1	1	1	1	1	1																																																																																											1						1	1	1		1	1	1		1	1	1	1	1	1	1	1	1		1	1	1	1		1	1	1	1	1	1	1	1	1	1		1	1	1	1	1	1																	1																																																		1	1	1	1	1	1																																																					1																																																			1									1	1		1				1	1	1	1	1	1			1	1									1																1																																																																																													1																																																												1																																																																																																																																																																														1	1						1											1	1	1	1	1	1	1	1	1	1			1	1	1					1	1		1	1	1	1	1	1	1	1	1					1	1	1	1										1	1				1	1										1	1																																							1			1									1											1																					1					1																																								1			1																																																																																																		1											1																		1																													1	1				1	1	1	1	1	1	1	1							1			1	1		1	1										1																																													1																																																																																												1		1	1																																																																																																																																																			1									1		1																																																																																																							1			1														1			1		1																																	1																						1					`;
 var CONTESTED_NAMES = `aberdeen|adolfo lopez mateos|aksu|al bayda|al faw|al mahmudiyah|albany|alburquerque|alekseyevka|alfaro|altagracia|altamira|ama|amara|amasia|amersfoort|antigua|antioch|apia|arad|arlington|armavir|arrah|asaka|astoria|atenas|athlone|augusta|aurora|ayacucho|baki|bama|banjar|baraki|bari|barra|batang|beaumont|bedford|belize|bella vista|bellevue|benfica|bergen|berne|bishan|blagoveshchensk|bolton|boulder|bradford|braganca|brandon|brent|bridgeport|bridgetown|brighton|bristol|brownsville|bruges|brunswick|buenavista|buga|burbank|burdeos|burgos|burlington|butterworth|cachoeirinha|cambridge|candelaria|candia|carlsbad|carmen|carmona|carolina|carrollton|cartago|cary|cascavel|cassel|castello|castries|cee|ceiba|chalco|chandpur|charleston|chelmsford|cheltenham|chesterfield|chinatown|chinautla|chita|clarksville|clermont|clovis|co do|co gjo|cockburn town|colchester|colina|colonia|columbia|compostela|concepcion|concord|concordia|conquista|constantina|constanza|copacabana|cordova|coventry|creston|cypress|dakhla|delmas|denton|derna|des moines|dimitrovgrad|doncaster|dordrecht|douglas|dundee|dunedin|durham|ede|el monte|elgin|elmhurst|enfield|ensenada|enterprise|ermelo|esmeraldas|everett|fairfield|faridpur|fatehpur|fayetteville|feira|filadelfia|florence|florencia|fontana|fremont|fullerton|gainesville|gama|gao|gaya|geneva|genova|georgetown|gibraltar|ginebra|gloucester|gradec|grajau|granada|gravesend|grenada|grenade|guimaraes|gulu|halifax|halle|hamilton|hammamet|hampton|hangu|hanover|hartford|havre|heidelberg|heliopolis|henderson|hille|hobart|hull|iguatemi|ii|iii|ilam|independence|irvine|itabaiana|itu|jackson|jaen|jalalabad|jalalpur|jalapa|jamaica|jazan|kamensk|kani|kasama|kayes|kazo|kent|khanpur|kien an|kita|knox|komsomolsk|korba|kota batu|la concepcion|lafayette|lakeland|lakewood|lancaster|lansing|latina|laval|legazpi|lerchenfeld|lewisville|limerick|lincoln|logan|los banos|lucena|luxemburg|maba|mango|mansa|mansfield|mansourah|marigot|marino|marsella|matamoros|mbale|medina|mesquite|middelburg|midland|mila|milton|miraflores|miramar|mirzapur|moanda|mombaca|monticello|moreno|motherwell|mpanda|mustafabad|namanga|navegantes|nawabganj|nazare|neves|new haven|newark|newport|newton|niagara falls|nisa|nome|noord|norfolk|northampton|norwalk|norwich|nzega|oakville|ocana|oceanside|oka|oran|orange|orleans|oviedo|oxford|palmas|palmira|pamplona|paradise|parma|parral|pasadena|passy|peterborough|pishin|placencia|plaisance|plymouth|portland|portsmouth|posen|progreso|puerto cortes|puerto de la cruz|pushkino|qina|qurayyat|rafah|ramna|ranyah|rawson|reading|reichenberg|retiro|richmond|richmond hill|rio claro|rio grande|rioja|riz|rochester|roseau|roseville|rustaq|saidabad|saidpur|saint augustin|saint denis|saint helier|saint jean|saint johns|saint louis|saint peters|sakawa|salinas|salt|salto|san carlos|san cristobal|san felipe|san fernando|san ignacio|san juan|san juan bautista|san justo|san lorenzo|san lucas|san luis|san martin|san mateo|san miguel|san nicolas|san pablo|san pedro|san rafael|san sebastian|sanji|santa ana|santa clara|santa coloma|santa fe|santa isabel|santa lucia|santa luzia|santa maria|santa rita|santa rosa|santa teresa|santana|santo antonio|sao bernardo|sao felix|sao francisco|sao rafael|sao sebastiao|sao tome|sapucaia|sarandi|sebastopol|sengkang|seria|shikarpur|sinop|socorro|sorrento|soufriere|spring valley|springfield|springs|stamford|stockton|stoke|sucre|sudbury|susa|syracuse|taguatinga|taiping|taoyuan|thorn|tokai|toledo|tolosa|tori|trento|trindade|trinidad|tunas|tunes|uba|ulma|umarkot|universal city|valence|valenza|valladolid|valparaiso|venecia|veneza|venice|videm|vienne|vila|villa mercedes|viseu|wakefield|warren|waterloo|wau|wellington|westminster|wilmington|windsor|winston|woodlands|york|zamora|zelenodolsk|zion`;
 var PIECES = `10 11 12 13 14 15 16 17 18 19 1_ 1e 1r 20 23 25 28 2_ 2d 2e 30 31 3_ 3e 42 4_ 4e 52 5_ 5b 5e 6_ 6b 6e 7_ 7e 7l 7t 8_ 8b 8e 9_ 9e a1 a2 a_ aa ab ac ad ae af ag ah ai aj ak al_ ala alb alc ald ale alf alg alh ali alj alk all alm aln alo alp alq alr als alt alu alv alw alx aly alz am_ ama amb amd ame amf amg amh ami amj amk aml amm amn amo amp amq amr ams amt amu amv amw amy amz an_ ana anb anc and ane anf ang anh ani anj ank anl anm ann ano anp anq anr ans ant anu anv anw anx any anz ao ap aq ar_ ara arb arc ard are arf arg arh ari arj ark arl arm arn aro arp arq arr ars art aru arv arw arx ary arz as_ asa asb asc asd ase asf asg ash asi asj ask asl asm asn aso asp asq asr ass ast asu asv asw asy asz at au av aw ax ay az b_ ba_ baa bab bac bad bae baf bag bah bai baj bak bal bam ban_ bana banb banc band bane banf bang banh bani banj bank banl banm bann bano banp banq banr bans bant banu banw banx bany banz bao bap baq bar_ bara barb barc bard bare barf barg barh bari barj bark barl barm barn baro barp barq barr bars bart baru barv barw barx bary barz bas bat bau bav baw bax bay baz bb bc bd be_ bea beb bec bed bee bef beg beh bei bej bek bel bem ben beo bep beq ber bes bet beu bev bew bex bey bez bf bg bh bi_ bia bib bic bid bie bif big bih bii bij bik bil bim bin bio bip biq bir bis bit biu biv biw bix biy biz bj bk bl bm bn bo_ boa bob boc bod boe bof bog boh boi boj bok bol bom bon boo bop boq bor bos bot bou bov bow box boy boz bp bra brc brd bre brg bri brj brk brl brn bro brq brr brt bru brv brw bry brz bs bt bu_ bua bub buc bud bue buf bug buh bui buj buk bul bum bun buo bup buq bur bus but buu buv buw bux buy buz bv bw by bz c_ ca_ caa cab cac cad cae caf cag cah cai caj cak cal cam can cao cap caq car cas_ casa casb casc case casg cash casi cask casl casm casn caso casp cass cast casu casw cat cau cav caw cax cay caz cb cc cd ce_ cea ceb cec ced cee cef ceg ceh cei cej cek cel cem cen cep cer ces cet ceu cev cew cey cez cf ch_ cha_ chaa chab chac chad chae chaf chag chah chai chaj chak chal cham chan chao chap chaq char chas chat chau chav chaw chax chay chaz chd che_ chea cheb chec ched chee chef cheg cheh chei chej chek chel chem chen cheo chep cheq cher ches chet cheu chev chew chex chey chez chh chi_ chia chib chic chid chie chif chig chih chii chij chik chil chim chin chio chip chiq chir chis chit chiu chiv chiw chix chiy chiz chk chl chm cho chp chr cht chu chv chw chy chz ci_ cia cib cic cid cie cif cig cih cii cij cik cil cim cin cio cip cir cis cit ciu civ ciw cix ciy ciz cj ck cl cm cn co_ coa cob coc cod coe cof cog coh coi coj cok col com con coo cop coq cor cos cot cou cov cow cox coy coz cp cr cs ct cu cv cw cy cz d_ da_ daa dab dac dad dae daf dag dah dai daj dak dal dam dan dao dap daq dar das dat dau dav daw dax day daz db dc dd de_ dea deb dec ded dee def deg deh dei dej dek del dem den deo dep deq der des det deu dev dew dex dey dez dg dh di_ dia dib dic did die dif dig dih dii dij dik dil dim din dio dip dir dis dit diu div diw dix diy diz dj dk dl dm dn do_ doa dob doc dod doe dof dog doh doi doj dok dol dom don doo dop doq dor dos dot dou dov dow dox doy doz dr ds dt du_ dua dub duc dud due duf dug duh dui duj duk dul dum dun duo dup duq dur dus dut duu duv duw dux duy duz dv dw dy dz e_ ea eb ec ed ee ef eg eh ei ej ek el_a el_b el_c el_d el_e el_f el_g el_h el_i el_j el_k el_l el_m el_n el_o el_p el_q el_r el_s el_t el_u el_v el_w el_x el_y el_z ela elb elc eld ele elf elg elh eli elj elk ell elm eln elo elp elq elr els elt elu elv elw elx ely elz em en eo ep eq er es et eu ev ew ex ey ez f_ fa_ faa fab fac fad fae faf fag fah fai faj fak fal fam fan fao fap faq far fas fat fau fav faw fax fay faz fd fe ff fg fh fi fj fk fl fn fo_ foa fob foc fod foe fog foh foi foj fok fol fom fon foo fop for fos fot fou fov fow fox foy foz fra fre fri frj fro frq fru fry fs fu fw fy g_ ga_ gaa gab gac gad gae gaf gag gah gai gaj gak gal gam gan gao gap gar gas gat gau gav gaw gax gay gaz gb gc gd ge_ gea geb gec ged gee gef geg geh gei gej gek gel gem gen geo gep ger ges get geu gev gew gex gey gez gf gh gi gj gl gm gn go_ goa gob goc god goe gof gog goh goi goj gok gol gom gon goo gop gor gos got gou gov gow gox goy goz gra grc gre grg grh gri grj grk grl grn gro grr gru gry grz gs gt gu_ gua gub guc gud gue guf gug guh gui guj guk gul gum gun guo gup gur gus gut guu guv guw gux guy guz gv gw gy gz h_ ha_ haa hab hac had hae haf hag hah hai haj hak hal ham han hao hap haq har has hat hau hav haw hax hay haz he_ hea heb hec hed hee hef heg heh hei hej hek hel hem hen heo hep heq her hes het heu hev hew hex hey hez hf hi hj hk hl hm hn ho_ hoa hob hoc hod hoe hof hog hoh hoi hoj hok hol hom hon hoo hop hoq hor hos hot hou hov how hox hoy hoz hp hr hs ht hu_ hua hub huc hud hue huf hug huh hui huj huk hul hum hun huo hup huq hur hus hut huu huv huw hux huy huz hv hw hy i_ ia ib ic id ie if ig ih ii ij ik il im in io ip iq ir is it iu iv iw ix iy iz j_ ja_ jaa jab jac jad jae jaf jag jah jai jaj jak jal jam jan jao jap jaq jar jas jat jau jav jaw jax jay jaz jb jd je jh ji jj jl jm jn jo jp jr js jt ju jv jw jy jz k_ ka_ kaa kab kac kad kae kaf kag kah kai kaj kak kal kam kan kao kap kaq kar kas kat kau kav kaw kax kay kaz kb kc kd ke_ kea keb kec ked kee kef keg keh kei kej kek kel kem ken keo kep keq ker kes ket keu kev kew kex key kez kf kg kh_ kha khb khc khe khi khl khm khn kho khp khr khs khu khv khw khy khz ki_ kia kib kic kid kie kif kig kih kii kij kik kil kim kin kio kip kiq kir kis kit kiu kiv kiw kiy kiz kj kk kl km kn ko_ koa kob koc kod koe kof kog koh koi koj kok kol kom kon koo kop kor kos kot kou kov kow kox koy koz kp kr_ kra krb krc krd kre krh kri krj krk krm krn kro krr krs krt kru krv kry krz ks kt ku_ kua kub kuc kud kue kuf kug kuh kui kuj kuk kul kum kun kuo kup kuq kur kus kut kuu kuv kuw kuy kuz kv kw ky kz l_ la_a la_b la_c la_d la_e la_f la_g la_h la_i la_j la_k la_l la_m la_n la_o la_p la_q la_r la_s la_t la_u la_v la_w la_y la_z laa lab lac lad lae laf lag lah lai laj lak lal lam lan lao lap laq lar las lat lau lav law lax lay laz lb lc ld le_ lea leb lec led lee lef leg leh lei lej lek lel lem len leo lep leq ler les let leu lev lew lex ley lez lf lg lh li_ lia lib lic lid lie lif lig lih lii lij lik lil lim lin lio lip liq lir lis lit liu liv liw lix liy liz lj ll lm ln lo_ loa lob loc lod loe lof log loh loi loj lok lol lom lon loo lop loq lor los lot lou lov low lox loy loz lp lq ls lt lu_ lua lub luc lud lue luf lug luh lui luj luk lul lum lun luo lup luq lur lus lut luu luv luw lux luy luz lv lw ly lz m_ ma_ maa mab mac mad mae maf mag mah mai maj mak mal mam man_ mana manb manc mand mane manf mang manh mani manj mank manl manm mann mano manp manq manr mans mant manu manv manw manx many manz mao map maq mar_ mara marb marc mard mare marf marg marh mari marj mark marl marm marn maro marp marq marr mars mart maru marv marw marx mary marz mas mat mau mav maw max may maz mb mc md me_ mea meb mec med mee mef meg meh mei mej mek mel mem men meo mep meq mer mes met meu mev mew mex mey mez mg mh mi_ mia mib mic mid mie mif mig mih mii mij mik mil mim min mio mip miq mir mis mit miu miw mix miy miz mj mk ml mm mn mo_ moa mob moc mod moe mof mog moh moi moj mok mol mom mon_ mona monb monc mond mone monf mong monh moni monj monk monl monm monn mono monp monq monr mons mont monu monv monw mony monz moo mop moq mor mos mot mou mov mow mox moy moz mp mq mr ms mt mu_ mua mub muc mud mue muf mug muh mui muj muk mul mum mun muo mup muq mur mus mut muu muv muw mux muy muz mv mw mx my mz n_ na_ naa nab nac nad nae naf nag nah nai naj nak nal nam nan nao nap naq nar nas nat nau nav naw nax nay naz nb nc nd ne_ nea neb nec ned nee nef neg neh nei nej nek nel nem nen neo nep neq ner nes net neu nev new nex ney nez nf ng nh ni_ nia nib nic nid nie nif nig nih nii nij nik nil nim nin nio nip niq nir nis nit niu niv niw nix niy niz nj nk nl nm nn no2 no_ noa nob noc nod noe nof nog noh noi noj nok nol nom non noo nop noq nor nos not nou nov_ nova novb novc nove novg novh novi novj novk novl novm novo novr novs novu novx novy novz now noy noz np nq ns nt nu nw nx ny nz o_ oa ob oc od oe of og oh oi oj ok ol om on oo op oq or os ot ou ov ow ox oy oz p_ pa_ paa pab pac pad pae paf pag pah pai paj pak pal pam pan pao pap paq par pas pat pau pav paw pax pay paz pc pe_ pea peb pec ped pee pef peg peh pei pej pek pel pem pen peo pep peq per pes pet peu pev pew pey pez pf pg ph pi_ pia pib pic pid pie pig pih pii pij pik pil pim pin pio pip piq pir pis pit piu piv piw pix piy piz pj pk pl pm pn po_ poa pob poc pod poe pof pog poh poi poj pok pol pom pon poo pop poq por pos pot pou pov pow pox poy poz pp pr_ pra prc pre prg pri prj prn pro prr prs prt pru prv pry prz ps pt pu_ pua pub puc pud pue puf pug puh pui puj puk pul pum pun puo pup puq pur pus put puu puv pux puy puz pw px py pz q5 qa qb qc qd qe qh qi ql qn qo qq qr qs qt qu_ qua qub quc qud que quf qug quh qui quj quk qul qum qun quo qup quq qur qus qut quv quw qux quy quz qv qy qz r_ ra_ raa rab rac rad rae raf rag rah rai raj rak ral ram ran rao rap raq rar ras rat rau rav raw rax ray raz rb rd re_ rea reb rec red ree ref reg reh rei rej rek rel rem ren reo rep req rer res ret reu rev rew rex rey rez rh ri_ ria rib ric rid rie rif rig rih rii rij rik ril rim rin rio rip riq rir ris rit riu riv riw rix riy riz rj rk ro_ roa rob roc rod roe rof rog roh roi roj rok rol rom ron roo rop roq ror ros rot rou rov row rox roy roz rq rr rs rt ru rw ry rz s_ sa_ saa sab sac sad sae saf sag sah sai_ saia saib saic said saig saih saij saik sail saim sain_ saina saine saing sainj sains saint_a saint_b saint_c saint_d saint_e saint_f saint_g saint_h saint_i saint_j saint_k saint_l saint_m saint_n saint_o saint_p saint_q saint_r saint_s saint_t saint_u saint_v saint_w saint_x saint_y saint_z sainte saintf sainth saintr saints sainy saio saip saiq sair sais sait saiv saix saiy saiz saj sak sal sam san_7 san__ san_a san_b san_c san_d san_e san_f san_g san_h san_i san_j san_k san_l san_m san_n san_o san_p san_q san_r san_s san_t san_u san_v san_w san_x san_y san_z sana sanb sanc sand sane sanf sang sanh sani sanj sank sanl sanm sann sano sanp sanq sanr sans sant_ santa__ santa_a santa_b santa_c santa_d santa_e santa_f santa_g santa_h santa_i santa_j santa_k santa_l santa_m santa_n santa_o santa_p santa_q santa_r santa_s santa_t santa_u santa_v santa_y santaa santac santad santae santaf santag santai santak santal santam santan santap santaq santar santas santau santay santb sante santh santi santj santk santm santo santp santr sants santu santy sanu sanv sanw sanx sany sanz sao sap saq sar sas sat sau sav saw sax say saz sb sca sce sch sci scl sco scr scu scy sd se_ sea seb sec sed see sef seg seh sei sej sek sel sem sen seo sep seq ser ses set seu sev sew sex sey sez sf sg sh_ sha_ shaa shab shac shad shaf shag shah shai shaj shak shal sham shan shao shap shaq shar shas shat shau shav shaw shay shaz shc she shf shg shh shi shj shk shl shm shn sho shp shq shr sht shu shv shw shy si_ sia sib sic sid sie sif sig sih sii sij sik sil sim sin sio sip siq sir sis sit siu siv siw six siy siz sj sk sl sm sn so_ soa sob soc sod soe sof sog soh soi soj sok sol som son soo sop soq sor sos sot sou sov sow soy soz sp sq sr ss sta ste sti stj stl stn sto stq str sts stu stv sty stz su_ sua sub suc sud sue suf sug suh sui suj suk sul sum sun suo sup suq sur sus sut suu suv suw sux suy suz sv sw sx sy sz t_ ta_ taa tab tac tad tae taf tag tah tai taj tak tal tam tan tao tap taq tar tas tat tau tav taw tax tay taz tb tc te_ tea teb tec ted tee tef teg teh tei tej tek tel tem ten teo tep teq ter tes tet teu tev tew tex tey tez tf tha thb the thi thm thn tho thp thr thu thw thy ti_ tia tib tic tid tie tif tig tih tii tij tik til tim tin tio tip tiq tir tis tit tiu tiv tiw tix tiy tiz tj tk tl tm tn to_ toa tob toc tod toe tof tog toh toi toj tok tol tom ton too top toq tor tos tot tou tov tow tox toy toz tp tq tra trb tre trg trh tri trj trm trn tro trp trs trt tru try trz ts tt tu_ tua tub tuc tud tue tuf tug tuh tui tuj tuk tul tum tun tuo tup tuq tur tus tut tuu tuv tuw tux tuy tuz tv tw tx ty tz u_ ua ub uc ud ue uf ug uh ui uj uk ul um un uo up uq ur us ut uu uv uw ux uy uz v_ va_ vaa vab vac vad vae vaf vag vah vai vaj vak val vam van vao vap vaq var vas vat vau vav vaw vax vay vaz vc ve_ vea veb vec ved vee veg veh vei vej vek vel vem ven vep ver ves vet veu vev vex vey vez vi_ via vib vic vid vie vif vig vih vii vij vik vila vilb vilc vild vile vilg vilh vili vilj vilk villa_ villab villac villad villae villaf villag villah villai villaj villal villam villan villao villap villaq villar villas villat villau villav villaw villay villaz ville villi villm villn villo villu villy vilm viln vilo vilp vilq vils vilt vilu vilv vily vim vin vio vip viq vir vis vit viu viv vix viy viz vj vk vl vn vo vp vr vs vt vu vv vw vy vz w_ wa_ waa wab wac wad wae waf wag wah wai waj wak wal wam wan wao wap waq war was wat wau wav waw wax way waz wb wc wd we_ wea web wec wed wee wef weg weh wei wej wek wel wem wen weo wep wer wes wet wev wew wex wey wez wh wi_ wia wib wic wid wie wig wih wij wik wil wim win wio wip wir wis wit wiv wiw wix wiy wiz wj wl wn wo wr ws wu ww wy wz x_ xa xb xc xe xg xh xi xm xn xo xp xs xu xv xx xy y_ ya_ yaa yab yac yad yae yaf yag yah yai yaj yak yal yam yan yao yap yaq yar yas yat yau yav yaw yax yay yaz yb yc yd ye yf yg yh yi yl ym yn yo yp yr ys yt yu yv yw yx yy yz z_ za_ zaa zab zac zad zae zaf zag zah zai zaj zak zal zam zan zao zap zaq zar zas zat zau zav zaw zay zaz zb zd ze zf zg zh zi zj zl zm zn zo zr zs zu zv zw zy zz`;
-var PIECES_VERSION = "e64aec96b2";
+var PIECES_VERSION = "fb3031e933";
 
 // src/engine/normalize.ts
 var PLAIN = { \u00E6: "ae", \u0153: "oe", \u00F8: "o", \u00DF: "ss", \u0142: "l", \u0111: "d", \u00F0: "d", \u00FE: "th", \u0131: "i" };
@@ -1790,6 +1790,7 @@ function weigh(pop, kind, district) {
 }
 var CLEARLY_LARGER = 10;
 var byName = /* @__PURE__ */ new Map();
+var byId = /* @__PURE__ */ new Map();
 var translations = /* @__PURE__ */ new Map();
 var qualifiers = /* @__PURE__ */ new Set();
 function file(key, row, kind) {
@@ -1825,6 +1826,7 @@ function add(blob) {
       pop: pop ? parseInt(pop, 36) * POP_UNIT : 0,
       district: district === "1"
     };
+    if (row.id && !byId.has(row.id)) byId.set(row.id, row);
     const names2 = [
       ...own.map((key) => [key, "own"]),
       ...(otherKeys ? otherKeys.split("|") : []).map(
@@ -1851,6 +1853,10 @@ function getHeadCities() {
 function lookupCities(normalizedKey) {
   getHeadCities();
   return byName.get(normalizedKey);
+}
+function lookupCityById(id) {
+  getHeadCities();
+  return byId.get(id);
 }
 function isOwnName(normalizedKey, row) {
   return !translations.get(normalizedKey)?.has(row);
@@ -1901,6 +1907,27 @@ function loadNames(normalizedKeys) {
   }
   if (missing.size === 0) return null;
   return Promise.all([...missing].map(loadPiece)).then(() => void 0);
+}
+var ID_INDEXES = 256;
+function idIndexName(id) {
+  return `id-${id % ID_INDEXES}`;
+}
+function isLoaded(id) {
+  const row = lookupCityById(id);
+  return row !== void 0 && lookupCities(normalize(row.city))?.some((other) => other.id === id) === true;
+}
+function loadCityById(id, name) {
+  return isLoaded(id) ? null : fetchCityById(id, name);
+}
+async function fetchCityById(id, name) {
+  if (!lookupCityById(id)) await loadNames([name]);
+  if (!lookupCityById(id)) {
+    const index = await read(idIndexName(id));
+    const line = index.split("\n").find((line2) => line2.startsWith(`${id.toString(36)} `));
+    if (line) await loadPiece(line.split(" ")[1]);
+  }
+  const row = lookupCityById(id);
+  if (row) await loadNames([normalize(row.city)]);
 }
 function isLikely(normalizedKey, row) {
   const [first] = lookupCities(normalizedKey) ?? [];
@@ -6804,6 +6831,9 @@ function lookupEntity(input) {
 function isAt(entity, place) {
   return Math.abs(place.lat - entity.lat) < 0.5 && Math.abs(place.lng - entity.lng) < 0.7;
 }
+function getEntityBySlug(slug) {
+  return entityBySlug.get(slug) ?? null;
+}
 function formatEntityLabel(entitySlug, fallback) {
   if (!entitySlug) return fallback;
   const entity = entityBySlug.get(entitySlug);
@@ -8128,6 +8158,7 @@ function cityRowToLocationRef(entry, resolveMethod, kind = "city") {
     displayName: entry.city,
     kind,
     country: countryLabel(entry.country),
+    ...entry.id && { placeId: entry.id },
     resolveMethod
   };
 }
@@ -8227,6 +8258,36 @@ function resolveLocation(input) {
   cacheSet(normalizedKey, result);
   return result;
 }
+function resolveEntity(entity, normalizedKey) {
+  const ownRef = {
+    iana: entity.iana,
+    displayName: entity.displayName,
+    kind: "city",
+    country: countryLabel(entity.country),
+    resolveMethod: "entity",
+    entitySlug: entity.slug
+  };
+  const entityCityKey = normalize(entity.displayName);
+  const entries = entity.kind === "city" ? lookupCities(entityCityKey) : void 0;
+  if (!entries) return { primary: ownRef, alternatives: [] };
+  const isEntity = (row) => isAt(entity, row);
+  const named = normalizedKey === entityCityKey;
+  const ordered = named ? entries : [...entries.filter(isEntity), ...entries.filter((row) => !isEntity(row))];
+  const result = cityRowsToResolveResult(ordered, "entity", entityCityKey);
+  if (isEntity(ordered[0])) {
+    result.primary.displayName = entity.displayName;
+    result.primary.entitySlug = entity.slug;
+  }
+  return result;
+}
+function resolvePlaceId(id) {
+  const row = lookupCityById(id);
+  if (!row) return null;
+  const key = normalize(row.city);
+  const sameNamed = lookupCities(key) ?? [row];
+  const listed = sameNamed.find((other) => other.id === id) ?? row;
+  return cityRowsToResolveResult([listed], "qualified", key, sameNamed).primary;
+}
 function lookupLocation(normalized, normalizedKey, originalTrimmed) {
   const country = lookupCountry(originalTrimmed);
   if (country) {
@@ -8236,45 +8297,7 @@ function lookupLocation(normalized, normalizedKey, originalTrimmed) {
     };
   }
   const entity = lookupEntity(originalTrimmed);
-  if (entity) {
-    if (entity.kind === "airport") {
-      return {
-        primary: {
-          iana: entity.iana,
-          displayName: entity.displayName,
-          kind: "city",
-          country: countryLabel(entity.country),
-          resolveMethod: "entity",
-          entitySlug: entity.slug
-        },
-        alternatives: []
-      };
-    }
-    const entityCityKey = normalize(entity.displayName);
-    const entries = lookupCities(entityCityKey);
-    if (entries && entries.length > 0) {
-      const isEntity = (row) => isAt(entity, row);
-      const named = normalizedKey === entityCityKey;
-      const ordered = named ? entries : [...entries.filter(isEntity), ...entries.filter((row) => !isEntity(row))];
-      const result = cityRowsToResolveResult(ordered, "entity", entityCityKey);
-      if (isEntity(ordered[0])) {
-        result.primary.displayName = entity.displayName;
-        result.primary.entitySlug = entity.slug;
-      }
-      return result;
-    }
-    return {
-      primary: {
-        iana: entity.iana,
-        displayName: entity.displayName,
-        kind: "city",
-        country: countryLabel(entity.country),
-        resolveMethod: "entity",
-        entitySlug: entity.slug
-      },
-      alternatives: []
-    };
-  }
+  if (entity) return resolveEntity(entity, normalizedKey);
   const alias = CITY_ALIASES[normalized];
   if (alias) {
     const aliasKey = normalize(alias);
@@ -8352,6 +8375,12 @@ function namesWithWhere(name, row) {
   const country = countryLabel(row.country);
   const suffixes = country === "USA" ? [row.province, country] : [country, row.province];
   return suffixes.filter(Boolean).map((suffix) => `${name} ${suffix}`);
+}
+function wordsFor(row, name) {
+  const names = [name, ...namesWithWhere(name, row), ...namesWithWhere(row.city, row)];
+  const refs = names.map((words) => ({ words, ref: resolveExactly(words)?.primary }));
+  const found = refs.find(({ ref }) => ref?.placeId === row.id) ?? refs.find(({ ref }) => ref?.iana === row.timezone);
+  return found?.words ?? name;
 }
 function firstChoice(names, iana, currentIana) {
   for (const name of names) {
@@ -15105,6 +15134,42 @@ function convert(intent) {
   };
 }
 
+// src/engine/place-link.ts
+var PLACE_ID = /^(.*)-(\d+)$/;
+var unslug = (part) => part.replaceAll("-", " ").trim();
+function loadLinkParts(parts) {
+  const pending = parts.flatMap((part) => {
+    const [, name, id] = part.match(PLACE_ID) ?? [];
+    if (id) return loadCityById(Number(id), normalize(unslug(name))) ?? [];
+    if (part.includes("/") || resolveLinkPart(part)) return [];
+    return loadNames([normalize(unslug(part))]) ?? [];
+  });
+  return pending.length > 0 ? Promise.all(pending).then(() => void 0) : null;
+}
+function placeOfZone(iana) {
+  const name = (iana.split("/").pop() ?? iana).replaceAll("_", " ");
+  const place = resolveExactly(name)?.primary;
+  return place?.iana === iana ? place : { iana, displayName: name, kind: "city", resolveMethod: "alias" };
+}
+function withWords(ref) {
+  const row = ref.placeId && lookupCityById(ref.placeId);
+  return row ? { ...ref, input: wordsFor(row, ref.displayName) } : ref;
+}
+function resolveLinkPart(part) {
+  if (part.includes("/")) return IANAZone.isValidZone(part) ? placeOfZone(part) : null;
+  if (parseUtcOffset(part)) return parseUtcOffset(part);
+  const [, name, id] = part.match(PLACE_ID) ?? [];
+  const place = id ? resolvePlaceId(Number(id)) : null;
+  if (place) return withWords(place);
+  const words = unslug(name ?? part);
+  const typed = resolveExactly(words)?.primary;
+  const entity = getEntityBySlug(part.toLowerCase());
+  if (entity && (!typed || typed.kind === "city")) return withWords(resolveEntity(entity).primary);
+  if (typed) return typed;
+  const guess = resolveLocation(words)?.primary;
+  return guess ? { ...guess, input: words } : null;
+}
+
 // src/lib/canonicalUrl.ts
 var VALID_DAYS = {
   monday: "monday",
@@ -15160,20 +15225,15 @@ setPieceReader(async (piece) => {
   const [offset2, length] = pieces2.at[piece];
   return gunzipSync(pieces2.file.subarray(pieces2.start + offset2, pieces2.start + offset2 + length)).toString();
 });
-function resolveFromIana(iana) {
-  const city = iana.split("/").pop()?.replace(/_/g, " ") ?? iana;
-  const resolved = resolveLocation(city);
-  if (resolved && resolved.primary.iana === iana) return resolved.primary;
-  return { iana, displayName: city, kind: "city", resolveMethod: "alias" };
-}
-function runCanonicalConversion(fromIana, toIana, t, d) {
+function runCanonicalConversion(from, to, t, d) {
   const timeMatch = t.match(/^(\d{1,2}):(\d{2})$/);
   if (!timeMatch) return null;
   const hour = parseInt(timeMatch[1], 10);
   const minute = parseInt(timeMatch[2], 10);
   if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
-  const source = resolveFromIana(fromIana);
-  const target = resolveFromIana(toIana);
+  const source = resolveLinkPart(from);
+  const target = resolveLinkPart(to);
+  if (!source || !target) return null;
   const dateModifier = d ? parseDateModifier(d) : null;
   const intent = {
     source,
@@ -15190,13 +15250,7 @@ function runConversion(q, srcIana) {
   if (!target) return null;
   let source = parsed.sourceLocation ? resolveLocation(parsed.sourceLocation) : null;
   if (!source && srcIana) {
-    const city = srcIana.split("/").pop()?.replace(/_/g, " ") ?? srcIana;
-    const resolved = resolveLocation(city);
-    if (resolved && resolved.primary.iana === srcIana) {
-      source = resolved;
-    } else {
-      source = { primary: { iana: srcIana, displayName: city, kind: "city", resolveMethod: "alias" }, alternatives: [] };
-    }
+    source = { primary: placeOfZone(srcIana), alternatives: [] };
   }
   if (!source) {
     source = { primary: { iana: "UTC", displayName: "UTC", kind: "timezone", resolveMethod: "abbreviation" }, alternatives: [] };
@@ -15442,6 +15496,7 @@ async function handler(req, res) {
   const use24h = req.query?.fmt === "24h";
   let result = null;
   if (from && to && t) {
+    await loadLinkParts([from, to]);
     result = runCanonicalConversion(from, to, t, d);
   } else if (q) {
     await loadPlacesFor(q);

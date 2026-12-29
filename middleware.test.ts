@@ -162,6 +162,17 @@ describe('middleware — landing page paths', () => {
   })
 })
 
+describe('middleware — shared links', () => {
+  it.each([
+    ['from=portland-4975802&to=tokyo&t=15:00', 'Portland to Tokyo at 15:00'],
+    ['from=America/New_York&to=utc%2B5:30&t=15:00', 'New York to UTC+5:30 at 15:00'],
+    ['from=est&to=new-mexico', 'EST to New Mexico —'],
+  ])('%s is titled %s', async (params, title) => {
+    const res = middleware(makeRequest(`https://timezone.solar/?${params}`, 'Slackbot'))
+    expect(await res!.text()).toContain(`<title>${title}`)
+  })
+})
+
 describe('escapeHtml', () => {
   it('escapes &, <, >', () => {
     expect(escapeHtml('a & b < c > d')).toBe('a &amp; b &lt; c &gt; d')

@@ -31,8 +31,8 @@ function placesDevPlugin(): Plugin {
     name: 'places-dev',
     configureServer(server) {
       server.middlewares.use('/assets/places', async (req, res) => {
-        const { buildCityData } = await server.ssrLoadModule('./scripts/lib/city-table.ts')
-        const text = buildCityData().pieces.get(path.basename(req.url ?? '', '.txt'))
+        const { cityFiles } = await server.ssrLoadModule('./scripts/lib/city-table.ts')
+        const text = cityFiles().get(path.basename(req.url ?? '', '.txt'))
         res.statusCode = text === undefined ? 404 : 200
         res.setHeader('Content-Type', 'text/plain; charset=utf-8')
         res.end(text)

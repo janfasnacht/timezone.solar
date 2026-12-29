@@ -32,11 +32,13 @@ export interface LocationRef {
    */
   region?: string
   entitySlug?: string
+  /** A city's GeoNames ID, which a link carries. See place-link.ts. */
+  placeId?: number
   resolveMethod: 'entity' | 'alias' | 'state' | 'abbreviation' | 'utc-offset' | 'city-db' | 'qualified' | 'country' | 'fuzzy'
   interpretedAs?: string
   /**
-   * The words the user actually typed for this location ("nyc"). Absent when the
-   * query came from canonical URL params. Write-backs prefer this over
+   * The words the user actually typed for this location ("nyc"), or for a place
+   * a link gave by number, words that lead to it. Write-backs prefer this over
    * displayName so editing a query doesn't quietly rewrite the user's own words.
    */
   input?: string

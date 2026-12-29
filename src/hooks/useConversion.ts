@@ -1,12 +1,14 @@
 import { useState, useCallback, useRef } from 'react'
 import { loadPlacesFor, readQuery } from '@/engine/read-query'
 import type { MatchType } from '@/engine/confidence'
-import { resolveExactly, resolveLocation } from '@/engine/resolver'
+import { resolveExactly, resolveLocation, resolvePlaceId } from '@/engine/resolver'
 import { convert, swapResult } from '@/engine/converter'
 import { suggestPlace } from '@/engine/place-choices'
+import { loadLinkParts, placeOfZone, resolveLinkPart } from '@/engine/place-link'
+import type { CanonicalQuery } from '@/lib/canonicalUrl'
 import { replacePlace } from '@/lib/replacePlace'
 import { getSnapshot } from '@/lib/preferences'
-import type { ConversionResult, ConversionError, LocationRef, ConversionIntent, DateModifier } from '@/engine/types'
+import type { ConversionResult, ConversionError, LocationRef, ConversionIntent } from '@/engine/types'
 
 interface UseConversionReturn {
   result: ConversionResult | null
@@ -17,7 +19,8 @@ interface UseConversionReturn {
   /** A place the query names is still being fetched. */
   isLoading: boolean
   runConversion: (query: string) => void
-  runCanonicalConversion: (fromIana: string, toIana: string, hour: number | null, minute: number | null, dateModifier: DateModifier) => boolean
+  /** Opens a shared link. `onAnswer` gets the result unless it found no place. */
+  runLink: (link: CanonicalQuery, onAnswer: (result: ConversionResult) => void) => void
   swapConversion: () => void
   clear: () => void
 }
@@ -26,36 +29,16 @@ function getLocalTimezone(): LocationRef {
   // Check if user has a home city preference
   const { homeCity } = getSnapshot()
   if (homeCity) {
-    const resolved = resolveExactly(homeCity.city)
-    if (resolved && resolved.primary.iana === homeCity.iana) {
-      return resolved.primary
-    }
-    return { iana: homeCity.iana, displayName: homeCity.city, kind: 'city', country: homeCity.country, resolveMethod: 'alias' }
+    const place = homeCity.id ? resolvePlaceId(homeCity.id) : resolveExactly(homeCity.city)?.primary
+    if (place?.iana === homeCity.iana) return place
+    // Its piece may not have loaded, but a link needs only the number.
+    return { placeId: homeCity.id || undefined, iana: homeCity.iana, displayName: homeCity.city, kind: 'city', country: homeCity.country, resolveMethod: 'alias' }
   }
 
-  const iana = Intl.DateTimeFormat().resolvedOptions().timeZone
-  // Extract city name from IANA string: "America/New_York" → "New York"
-  const parts = iana.split('/')
-  const city = (parts[parts.length - 1] ?? iana).replace(/_/g, ' ')
-
-  // Try to resolve via city database for country info
-  const resolved = resolveExactly(city)
-  if (resolved && resolved.primary.iana === iana) {
-    return resolved.primary
-  }
-
-  return { iana, displayName: city, kind: 'city', resolveMethod: 'alias' }
+  return placeOfZone(Intl.DateTimeFormat().resolvedOptions().timeZone)
 }
 
-function resolveLocationFromIana(iana: string): LocationRef {
-  const parts = iana.split('/')
-  const city = (parts[parts.length - 1] ?? iana).replace(/_/g, ' ')
-  const resolved = resolveExactly(city)
-  if (resolved && resolved.primary.iana === iana) {
-    return resolved.primary
-  }
-  return { iana, displayName: city, kind: 'city', resolveMethod: 'alias' }
-}
+const NOT_FOUND_HINT = 'Try a city name, state, or timezone abbreviation'
 
 /** Offers a correction only when it can be written into the query. */
 function notFound(query: string, side: 'source' | 'target', name: string): ConversionError {
@@ -66,7 +49,7 @@ function notFound(query: string, side: 'source' | 'target', name: string): Conve
     message: `Couldn't find "${name}"`,
     ...(corrected
       ? { suggestion: { label: place.label, query: corrected } }
-      : { hint: 'Try a city name, state, or timezone abbreviation' }),
+      : { hint: NOT_FOUND_HINT }),
   }
 }
 
@@ -158,17 +141,17 @@ export function useConversion(): UseConversionReturn {
     setIsImplicitLocal(implicitLocal)
   }, [])
 
-  const runConversion = useCallback((query: string) => {
+  /** Answers now, or once the places it needs have arrived. */
+  const whenLoaded = useCallback((pending: Promise<void> | null, retry: string, respond: () => void) => {
     const run = startRun()
-    const pending = loadPlacesFor(query)
-    if (!pending) return answer(query)
+    if (!pending) return respond()
 
     setIsLoading(true)
     pending.then(
       () => {
         if (run !== latestRun.current) return
         setIsLoading(false)
-        answer(query)
+        respond()
       },
       () => {
         if (run !== latestRun.current) return
@@ -177,41 +160,40 @@ export function useConversion(): UseConversionReturn {
         setError({
           type: 'load',
           message: "Couldn't look that place up.",
-          hint: 'Check your connection, then press Enter to try again.',
+          hint: `Check your connection, then ${retry} to try again.`,
         })
       },
     )
-  }, [answer, clear, startRun])
+  }, [clear, startRun])
 
-  const runCanonicalConversion = useCallback((fromIana: string, toIana: string, hour: number | null, minute: number | null, dateModifier: DateModifier): boolean => {
-    startRun()
-    setError(null)
-    setResult(null)
-    setIsUsingCurrentTime(hour === null)
-    setIsImplicitLocal(false)
-    setMatchType('exact')
+  const runConversion = useCallback((query: string) => {
+    whenLoaded(loadPlacesFor(query), 'press Enter', () => answer(query))
+  }, [answer, whenLoaded])
 
-    const source = resolveLocationFromIana(fromIana)
-    const target = resolveLocationFromIana(toIana)
-
-    const intent: ConversionIntent = {
-      source,
-      target,
-      time: hour !== null && minute !== null
-        ? { type: 'absolute', hour, minute }
-        : { type: 'now' },
-      dateModifier,
-    }
-
-    try {
-      const conversionResult = convert(intent)
-      setResult(conversionResult)
-      return true
-    } catch {
-      setError({ type: 'conversion', message: 'Failed to convert between these timezones.' })
-      return false
-    }
-  }, [startRun])
+  const runLink = useCallback(({ from, to, hour, minute, dateModifier }: CanonicalQuery, onAnswer: (result: ConversionResult) => void) => {
+    whenLoaded(loadLinkParts([from, to]), 'reload the page', () => {
+      const source = resolveLinkPart(from)
+      const target = resolveLinkPart(to)
+      setResult(null)
+      setIsUsingCurrentTime(hour === null)
+      setIsImplicitLocal(false)
+      setMatchType('exact')
+      if (!source || !target) {
+        const [type, part] = source ? (['resolve-target', to] as const) : (['resolve-source', from] as const)
+        setError({ type, message: `Couldn't find "${part}"`, hint: NOT_FOUND_HINT })
+        return
+      }
+      setError(null)
+      const linked = convert({
+        source,
+        target,
+        time: hour !== null && minute !== null ? { type: 'absolute', hour, minute } : { type: 'now' },
+        dateModifier,
+      })
+      setResult(linked)
+      onAnswer(linked)
+    })
+  }, [whenLoaded])
 
   return {
     result,
@@ -221,7 +203,7 @@ export function useConversion(): UseConversionReturn {
     matchType,
     isLoading,
     runConversion,
-    runCanonicalConversion,
+    runLink,
     swapConversion,
     clear,
   }

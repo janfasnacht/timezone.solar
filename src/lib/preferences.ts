@@ -16,6 +16,8 @@ export function resolveSystemTimeFormat(): '12h' | '24h' {
   }
 }
 export interface HomeCity {
+  /** Its GeoNames ID. Absent from a choice saved before it was kept. */
+  id?: number
   city: string
   iana: string
   country?: string
