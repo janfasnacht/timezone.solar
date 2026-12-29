@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react'
-import { parse } from '@/engine/parser'
+import { readQuery } from '@/engine/read-query'
 import type { MatchType } from '@/engine/confidence'
 import { resolveLocation, getSuggestion } from '@/engine/resolver'
 import { convert, swapResult } from '@/engine/converter'
@@ -99,7 +99,7 @@ export function useConversion(): UseConversionReturn {
     setTargetAlternatives([])
 
     // Parse
-    const { parsed, matchType: mt } = parse(query)
+    const { parsed, matchType: mt } = readQuery(query)
     setMatchType(mt)
     if (!parsed) {
       setError({

@@ -1,0 +1,41 @@
+import { describe, it, expect } from 'vitest'
+import { readQuery } from './read-query'
+
+function places(input: string) {
+  const { parsed } = readQuery(input)
+  return [parsed?.sourceLocation, parsed?.targetLocation]
+}
+
+describe('two places side by side', () => {
+  it.each([
+    ['nyc london time', 'nyc', 'london'],
+    ['3pm London NYC', 'London', 'NYC'],
+    ['London NYC 3pm', 'London', 'NYC'],
+    ['berlin new york', 'berlin', 'new york'],
+    ['Mexico City Los Angeles', 'Mexico City', 'Los Angeles'],
+    ['est pst', 'est', 'pst'],
+    ['germany japan', 'germany', 'japan'],
+    // Singapore is a country too, but not one Berlin could be in.
+    ['berlin singapore', 'berlin', 'singapore'],
+    // The joined name is close enough to Ho Chi Minh City to be guessed at.
+    ['Ho Chi Minh City Miami', 'Ho Chi Minh City', 'Miami'],
+  ])('%s', (input, source, target) => {
+    expect(places(input)).toEqual([source, target])
+  })
+
+  it.each([
+    'New York', 'Mexico City', "St John's Newfoundland", 'paris texas',
+    // A typo in one name, not two names.
+    'san fransisco',
+    // The second word says where the first is, and nothing is there.
+    'cambridge massachusetts', 'portland texas', 'berlin japan',
+    // Half of it is no place.
+    'london xyzzy',
+  ])('%s stays one name', (input) => {
+    expect(places(input)).toEqual([null, input])
+  })
+
+  it('leaves places the query already separates alone', () => {
+    expect(places('London NYC to Tokyo')).toEqual(['London NYC', 'Tokyo'])
+  })
+})

@@ -3661,19 +3661,19 @@
   {
     "id": 208,
     "input": "EST London",
-    "expectedSource": null,
-    "expectedTarget": "EST London",
+    "expectedSource": "EST",
+    "expectedTarget": "London",
     "expectedTime": {
       "type": "now"
     },
     "expectedDateModifier": null,
     "expectedTier": 1,
     "difficultyTags": [],
-    "notes": "",
+    "notes": "Two places side by side, like 'est pst'. The recorded expectation was one place of this name, which nothing resolves.",
     "set": "realistic",
     "persona": "chaos",
     "split": "eval",
-    "provenance": "generated-from-parser"
+    "provenance": "hand-written"
   },
   {
     "id": 209,
@@ -4132,19 +4132,19 @@
   {
     "id": 233,
     "input": "London EST",
-    "expectedSource": null,
-    "expectedTarget": "London EST",
+    "expectedSource": "London",
+    "expectedTarget": "EST",
     "expectedTime": {
       "type": "now"
     },
     "expectedDateModifier": null,
     "expectedTier": 1,
     "difficultyTags": [],
-    "notes": "",
+    "notes": "Two places side by side, like 'est pst'. The recorded expectation was one place of this name, which nothing resolves.",
     "set": "realistic",
     "persona": "chaos",
     "split": "eval",
-    "provenance": "generated-from-parser"
+    "provenance": "hand-written"
   },
   {
     "id": 234,

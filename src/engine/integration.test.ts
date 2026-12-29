@@ -1,13 +1,13 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { Settings } from 'luxon'
-import { parse } from './parser'
+import { readQuery } from './read-query'
 import { resolveLocation } from './resolver'
 import { convert } from './converter'
 import type { ConversionResult, ConversionIntent } from './types'
 
 // Full pipeline helper
 function pipeline(input: string): ConversionResult | null {
-  const { parsed } = parse(input)
+  const { parsed } = readQuery(input)
   if (!parsed) return null
 
   const target = resolveLocation(parsed.targetLocation)

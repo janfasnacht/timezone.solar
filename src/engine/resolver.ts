@@ -256,11 +256,12 @@ export function resolveLocation(input: string): ResolveResult | null {
   return result
 }
 
-function resolveLocationUncached(
+/** Every layer that looks a name up rather than guessing at it. */
+function lookupLocation(
   normalized: string,
   normalizedKey: string,
   originalTrimmed: string,
-): ResolveResult | null {
+): ResolveResult | typeof REFUSED | null {
   // Ahead of the cities: Armenia, Liberia and Mali are also towns elsewhere, and
   // a country name must never reach the fuzzy search.
   const country = lookupCountry(originalTrimmed)
@@ -353,9 +354,26 @@ function resolveLocationUncached(
   }
 
   // Layer 4.5: a trailing country, state or province narrowing the city above.
-  const qualified = resolveQualified(normalizedKey)
-  if (qualified === REFUSED) return null
-  if (qualified) return qualified
+  return resolveQualified(normalizedKey)
+}
+
+/** `resolveLocation` without the fuzzy search: null unless the name is known. */
+export function resolveExactly(input: string): ResolveResult | null {
+  const trimmed = input.trim()
+  const offset = parseUtcOffset(trimmed)
+  if (offset) return { primary: offset, alternatives: [] }
+  const found = lookupLocation(trimmed.toLowerCase(), normalize(trimmed), trimmed)
+  return found === REFUSED ? null : found
+}
+
+function resolveLocationUncached(
+  normalized: string,
+  normalizedKey: string,
+  originalTrimmed: string,
+): ResolveResult | null {
+  const found = lookupLocation(normalized, normalizedKey, originalTrimmed)
+  if (found === REFUSED) return null
+  if (found) return found
 
   // Layer 5: Lazy Fuse.js fuzzy search. A noise word never gets a guess: one
   // edit is a typo on a long name and a different word on a short one, and no
