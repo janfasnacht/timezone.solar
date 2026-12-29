@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { DateTime, Settings } from 'luxon'
 import { placeLabel } from './place-label'
-import { convert, moveResult, swapResult } from './converter'
+import { convert, moveResult, refreshResult, replaceInResult, swapResult } from './converter'
 import type { LocationRef, ConversionIntent, TimeRef } from './types'
 
 // Helper to build a minimal LocationRef
@@ -154,6 +154,12 @@ describe('converter', () => {
       // 10:00 + 60m = 11:00 EST → 16:00 GMT
       expect(result.source.formattedTime24).toBe('11:00')
       expect(result.target.formattedTime24).toBe('16:00')
+    })
+
+    it('reads as many hours away as were asked for', () => {
+      let reading = DEFAULT_PIN + 20_000
+      Settings.now = () => reading++
+      expect(convert(intent(NYC, LONDON, { type: 'relative', minutes: 300 })).relativeTime).toBe('in 5 hours')
     })
 
     it('+120 min from now', () => {
@@ -401,6 +407,76 @@ describe('converter', () => {
       const now = moveResult(convert(intent(AT_TAJ, TOKYO, { type: 'absolute', hour: 15, minute: 0 }, 'tomorrow')), null)
       expect(now.intent).toEqual(intent(AT_TAJ, TOKYO))
       expect(now.source.formattedTime24).toBe('22:00')
+    })
+  })
+
+  // --- the hour that comes twice ---
+
+  describe('when the clocks go back', () => {
+    // New York repeats 01:00 on 2026-11-01: 05:00 and 06:00 UTC.
+    beforeEach(() => { Settings.now = () => Date.parse('2026-11-01T03:00:00Z') })
+    afterEach(() => { Settings.now = () => Date.now() })
+
+    const step = (from: string, hours: number, count: number) => {
+      let result = moveResult(convert(intent(NYC, LONDON)), DateTime.fromISO(from))
+      return Array.from({ length: count }, () => {
+        result = moveResult(result, DateTime.fromISO(result.sourceDateTime).plus({ hours }))
+        return `${result.source.formattedTime24} ${result.source.abbreviation} ${result.target.formattedTime24}`
+      })
+    }
+
+    it('steps through both, either way', () => {
+      expect(step('2026-11-01T04:00:00Z', 1, 3)).toEqual(['01:00 EDT 05:00', '01:00 EST 06:00', '02:00 EST 07:00'])
+      expect(step('2026-11-01T07:00:00Z', -1, 3)).toEqual(['01:00 EST 06:00', '01:00 EDT 05:00', '00:00 EDT 04:00'])
+    })
+
+    it('stays in the second one when a place changes on the other side', () => {
+      const second = moveResult(convert(intent(NYC, LONDON)), DateTime.fromISO('2026-11-01T06:00:00Z'))
+      expect(swapResult(swapResult(second)).target.formattedTime24).toBe('06:00')
+      expect(second.relativeTime).toBe('in 3 hours')
+      expect(replaceInResult(second, 'target', TOKYO).target.formattedTime24).toBe('15:00')
+    })
+  })
+
+  // --- refreshResult ---
+
+  describe('refreshResult', () => {
+    // 23:30 in London, 08:30 the next day in Tokyo.
+    const ASKED = Date.parse('2026-12-29T23:30:00Z')
+    // The clock moves between two readings of it, as it does in a browser.
+    const twoHoursLater = (time: TimeRef, dateModifier: ConversionIntent['dateModifier'] = null) => {
+      Settings.now = () => ASKED
+      const asked = convert(intent(LONDON, TOKYO, time, dateModifier))
+      let reading = ASKED + 2 * 3_600_000
+      Settings.now = () => reading++
+      return refreshResult(asked)
+    }
+
+    it('follows the clock where no time was asked for, past midnight too', () => {
+      const live = twoHoursLater({ type: 'now' })
+      expect(live.sourceDateTime).toContain('2026-12-30T01:30')
+      expect(live.dayBoundary).toBe('same day')
+      const tomorrow = twoHoursLater({ type: 'now' }, 'tomorrow')
+      expect(tomorrow.sourceDateTime).toContain('2026-12-31T01:30')
+      expect(tomorrow.relativeTime).toBeNull()
+    })
+
+    it('holds a time that was asked for, and counts down to it', () => {
+      const fixed = twoHoursLater({ type: 'relative', minutes: 300 })
+      expect(fixed.sourceDateTime).toContain('2026-12-30T04:30')
+      expect(fixed.relativeTime).toBe('in 3 hours')
+    })
+  })
+
+  // --- replaceInResult ---
+
+  describe('replaceInResult', () => {
+    it('keeps the other place, the time and the date', () => {
+      const asked = convert(intent(NYC, TOKYO, { type: 'absolute', hour: 15, minute: 0 }, 'tomorrow'))
+      const replaced = replaceInResult(asked, 'source', LA)
+      expect(replaced.intent).toEqual({ ...asked.intent, source: LA })
+      expect(replaced.sourceDateTime).toBe('2026-03-02T15:00:00.000-08:00')
+      expect(replaceInResult(asked, 'target', LONDON).sourceDateTime).toBe(asked.sourceDateTime)
     })
   })
 

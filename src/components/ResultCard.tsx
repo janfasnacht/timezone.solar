@@ -2,7 +2,6 @@ import { useMemo } from 'react'
 import { ArrowUpDown } from 'lucide-react'
 import { DateTime } from 'luxon'
 import { PlaceLabel } from '@/components/PlaceLabel'
-import { useLiveClock } from '@/hooks/useLiveClock'
 import { usePreferences } from '@/hooks/usePreferences'
 import { getDstWarning } from '@/lib/dstWarning'
 import { shortPlaceLabel } from '@/engine/place-label'
@@ -11,16 +10,13 @@ import type { MatchType } from '@/engine/confidence'
 
 interface ResultCardProps {
   result: ConversionResult
-  isUsingCurrentTime: boolean
   matchType?: MatchType
   onSwap: () => void
   onChoosePlace: (side: 'source' | 'target', name: string) => void
 }
 
-export function ResultCard({ result, isUsingCurrentTime, matchType, onSwap, onChoosePlace }: ResultCardProps) {
+export function ResultCard({ result, matchType, onSwap, onChoosePlace }: ResultCardProps) {
   const { use24h } = usePreferences()
-  const sourceClock = useLiveClock(result.source.iana, use24h)
-  const targetClock = useLiveClock(result.target.iana, use24h)
   const { source, target, offsetDifference, dayBoundary } = result
   const timeKey = use24h ? 'formattedTime24' : 'formattedTime12'
   const sourceLabel = shortPlaceLabel(source)
@@ -37,8 +33,7 @@ export function ResultCard({ result, isUsingCurrentTime, matchType, onSwap, onCh
     return getDstWarning(source.iana, target.iana, ref)
   }, [source.iana, target.iana, result.sourceDateTime])
 
-  const sourceHeroTime = isUsingCurrentTime ? sourceClock : source[timeKey]
-  const targetHeroTime = isUsingCurrentTime ? targetClock : target[timeKey]
+  const targetHeroTime = target[timeKey]
 
   // Split time and period (AM/PM) for the target hero display
   const targetTimeParts = useMemo(() => {
@@ -70,7 +65,7 @@ export function ResultCard({ result, isUsingCurrentTime, matchType, onSwap, onCh
           />
           <div className="text-right">
             <span className="text-[1.1rem] md:text-[1.3rem] font-semibold">
-              {sourceHeroTime}
+              {source[timeKey]}
             </span>
             <span className="ml-1 text-[0.7rem] font-mono font-normal text-muted-foreground">
               {source.abbreviation}
