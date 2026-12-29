@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest'
 import { DateTime } from 'luxon'
 import { getHeadCities, loadNames } from './city-table'
 import { loadPlacesFor } from './read-query'
-import { resolveLocation, getSuggestion } from './resolver'
+import { resolveLocation, suggestCity } from './resolver'
 import { convert } from './converter'
 
 describe('resolver', () => {
@@ -268,7 +268,7 @@ describe('resolver', () => {
     })
 
     it('offers the near miss as a suggestion instead', () => {
-      expect(getSuggestion('Reykjavikk')).toBe('Reykjavík')
+      expect(suggestCity('Reykjavikk')?.city).toBe('Reykjavík')
     })
   })
 
@@ -365,22 +365,23 @@ describe('resolver', () => {
     })
   })
 
-  // --- getSuggestion ---
+  // --- suggestCity ---
 
-  describe('getSuggestion', () => {
-    it('suggests a correction for a typo', () => {
-      const suggestion = getSuggestion('Londno')
-      expect(suggestion).toBe('London')
+  describe('suggestCity', () => {
+    it.each([
+      ['Londno', 'London'],
+      // Two slips, where a guess may take one.
+      ['chigaco', 'Chicago'],
+      ['Zirch', 'Zürich'],
+      // Not finished yet.
+      ['Toky', 'Tokyo'],
+      ['san fran', 'San Francisco'],
+    ])('%s: %s', (input, city) => {
+      expect(suggestCity(input)?.city).toBe(city)
     })
 
-    it('returns null for total garbage', () => {
-      const suggestion = getSuggestion('xyzzy123abc')
-      expect(suggestion).toBeNull()
-    })
-
-    it('suggests for partial match', () => {
-      const suggestion = getSuggestion('Toky')
-      expect(suggestion).toBe('Tokyo')
+    it.each(['xyzzy123abc', 'asdf', 'hello'])('has nothing for %s', (input) => {
+      expect(suggestCity(input)).toBeNull()
     })
   })
 

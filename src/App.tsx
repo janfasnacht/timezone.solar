@@ -453,7 +453,7 @@ function App() {
 
                 {error && (
                   <div className={`col-start-2 ${isActive ? 'row-start-2' : 'row-start-3'}`}>
-                    <ErrorDisplay error={error} onClear={handleClear} />
+                    <ErrorDisplay error={error} onRunQuery={handleSubmit} />
                   </div>
                 )}
 

@@ -66,16 +66,20 @@ const slipsAllowed = (key: string) => (key.length < 5 ? 0 : key.length < 8 ? 1 :
 
 let bigCityNames: { name: string; row: CityRow }[] | null = null
 
-/** The big city whose name takes the fewest slips to reach, the largest of equals. */
-function closestCity(key: string): CityRow | null {
-  // Both of a row's names, which can be unrelated.
+/** Largest first, under both of a row's names, which can be unrelated. */
+function getBigCityNames() {
   bigCityNames ??= getHeadCities()
     .filter((row) => row.pop >= 100_000)
     .sort((a, b) => b.pop - a.pop)
     .flatMap((row) => [...new Set([normalize(row.city), row.cityAscii])].map((name) => ({ name, row })))
+  return bigCityNames
+}
+
+/** The big city whose name takes the fewest slips to reach, the largest of equals. */
+function closestCity(key: string, allowed = slipsAllowed(key)): CityRow | null {
   let best: CityRow | null = null
-  let slips = slipsAllowed(key) + 1
-  for (const { name, row } of bigCityNames) {
+  let slips = allowed + 1
+  for (const { name, row } of getBigCityNames()) {
     if (Math.abs(name.length - key.length) >= slips) continue
     const distance = editDistance(key, name)
     if (distance < slips) {
@@ -440,14 +444,20 @@ function resolveLocationUncached(
   return null
 }
 
-/** Get fuzzy suggestion for a failed lookup */
-export function getSuggestion(input: string): string | null {
-  const fuse = getFuse()
-  const results = fuse.search(input.trim().toLowerCase())
-  if (results.length > 0 && results[0].score !== undefined && results[0].score < 0.5) {
-    return results[0].item.city
-  }
-  return null
+/**
+ * The big city to offer for a name nothing matched: one that starts this way, or
+ * the closest with a slip more than a guess may take, since here we only ask.
+ */
+export function suggestCity(input: string): CityRow | null {
+  const key = normalize(input)
+  if (key.length < 4 || isEverydayWord(key)) return null
+  return getBigCityNames().find(({ name }) => name.startsWith(key))?.row ?? closestCity(key, slipsAllowed(key) + 1)
+}
+
+/** Close enough to `name` that it could be a misspelling of it. */
+export function isNearly(input: string, name: string): boolean {
+  const key = normalize(input)
+  return editDistance(key, normalize(name)) <= slipsAllowed(key) + 1
 }
 
 /** Search cities for autocomplete — returns up to `limit` matches with city, country, and IANA timezone */

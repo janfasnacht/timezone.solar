@@ -8056,6 +8056,12 @@ function buildParsedQuery(extracted, relativeMinutes, dateModifier) {
   };
 }
 
+// src/engine/place-label.ts
+function placeLabel(place) {
+  const parts = place.severalTimes ? [place.capital, countryLabel(place.city)] : [formatEntityLabel(place.entitySlug, place.city), place.region, place.country && countryLabel(place.country)];
+  return [...new Set(parts.filter(Boolean))].join(", ");
+}
+
 // src/engine/resolver.ts
 function editDistance(a, b) {
   const m = a.length;
@@ -8075,11 +8081,14 @@ function editDistance(a, b) {
 }
 var slipsAllowed = (key) => key.length < 5 ? 0 : key.length < 8 ? 1 : 2;
 var bigCityNames = null;
-function closestCity(key) {
+function getBigCityNames() {
   bigCityNames ??= getHeadCities().filter((row) => row.pop >= 1e5).sort((a, b) => b.pop - a.pop).flatMap((row) => [.../* @__PURE__ */ new Set([normalize(row.city), row.cityAscii])].map((name) => ({ name, row })));
+  return bigCityNames;
+}
+function closestCity(key, allowed = slipsAllowed(key)) {
   let best = null;
-  let slips = slipsAllowed(key) + 1;
-  for (const { name, row } of bigCityNames) {
+  let slips = allowed + 1;
+  for (const { name, row } of getBigCityNames()) {
     if (Math.abs(name.length - key.length) >= slips) continue;
     const distance = editDistance(key, name);
     if (distance < slips) {
@@ -8323,27 +8332,96 @@ function resolveLocationUncached(normalized, normalizedKey, originalTrimmed) {
   if (closest) return { primary: cityRowToLocationRef(closest, "fuzzy"), alternatives: [] };
   return null;
 }
+function suggestCity(input) {
+  const key = normalize(input);
+  if (key.length < 4 || isEverydayWord(key)) return null;
+  return getBigCityNames().find(({ name }) => name.startsWith(key))?.row ?? closestCity(key, slipsAllowed(key) + 1);
+}
+function isNearly(input, name) {
+  const key = normalize(input);
+  return editDistance(key, normalize(name)) <= slipsAllowed(key) + 1;
+}
+
+// src/engine/place-choices.ts
+function choice(name, iana, currentIana) {
+  const ref = resolveExactly(name)?.primary;
+  if (ref?.iana !== iana) return null;
+  return { label: placeLabel({ ...ref, city: ref.displayName }), name, iana, current: iana === currentIana };
+}
+function namesWithWhere(name, row) {
+  const country = countryLabel(row.country);
+  const suffixes = country === "USA" ? [row.province, country] : [country, row.province];
+  return suffixes.filter(Boolean).map((suffix) => `${name} ${suffix}`);
+}
+function firstChoice(names, iana, currentIana) {
+  for (const name of names) {
+    const found = choice(name, iana, currentIana);
+    if (found) return found;
+  }
+  return null;
+}
+function suggestPlace(input) {
+  const row = suggestCity(input);
+  if (!row) return suggestWithWhere(input);
+  return firstChoice([row.city, ...namesWithWhere(row.city, row)], row.timezone, row.timezone);
+}
+function suggestWithWhere(input) {
+  const words = normalize(input).split(" ");
+  for (let cut = words.length - 1; cut > 0; cut--) {
+    const city = words.slice(0, cut).join(" ");
+    const where = words.slice(cut).join(" ");
+    const rows = lookupCities(city) ?? lookupCities(normalize(suggestCity(city)?.city ?? "")) ?? [];
+    for (const row of rows) {
+      const meant = [row.province, row.country].find((name) => name && isNearly(where, name));
+      const found = meant && choice(`${row.city} ${meant}`, row.timezone, row.timezone);
+      if (found) return found;
+    }
+  }
+  return null;
+}
 
 // src/engine/read-query.ts
-function areTwoPlaces(first, second) {
-  const source = resolveExactly(first)?.primary;
-  const target = resolveExactly(second)?.primary;
-  if (!source || !target) return false;
+function saysWhere(source, target, second) {
   const name = normalize(second);
   const alsoCity = normalize(lookupEntity(second)?.displayName ?? "") === name;
-  if (source.kind !== "city" || alsoCity) return true;
-  const saysWhere = target.kind === "country" || target.kind === "region" && getQualifierVocabulary().has(name);
-  return !saysWhere;
+  if (source.kind !== "city" || alsoCity) return false;
+  return target.kind === "country" || target.kind === "region" && getQualifierVocabulary().has(name);
+}
+function isWellKnown(ref) {
+  return ref.kind !== "city" || (lookupCities(normalize(ref.displayName))?.[0]?.pop ?? 0) >= 1e5;
+}
+function areBothWellKnown(first, second) {
+  const source = resolveExactly(first)?.primary;
+  const target = resolveExactly(second)?.primary;
+  return !!source && !!target && isWellKnown(source) && isWellKnown(target) && !saysWhere(source, target, second);
+}
+function areTwoPlaces(first, second) {
+  const source = resolveLocation(first)?.primary;
+  const target = resolveLocation(second)?.primary;
+  return !!source && !!target && !saysWhere(source, target, second);
+}
+function isPlaceAndNearMiss(first, second) {
+  const source = resolveLocation(first)?.primary;
+  const target = resolveLocation(second)?.primary;
+  if (source && !target) return isWellKnown(source) && suggestCity(second) !== null;
+  return !source && !!target && isWellKnown(target) && suggestCity(first) !== null;
 }
 function splitAdjacentPlaces(parsed) {
-  if (parsed.sourceLocation !== null || resolveExactly(parsed.targetLocation)) return parsed;
-  const words = parsed.targetLocation.split(" ");
-  for (let cut = 1; cut < words.length; cut++) {
-    const first = words.slice(0, cut).join(" ");
-    const second = words.slice(cut).join(" ");
-    if (areTwoPlaces(first, second)) return { ...parsed, sourceLocation: first, targetLocation: second };
-  }
-  return parsed;
+  const joined = parsed.targetLocation;
+  if (parsed.sourceLocation !== null || resolveExactly(joined)) return parsed;
+  const words = joined.split(" ");
+  const splitWhere = (test) => {
+    for (let cut = 1; cut < words.length; cut++) {
+      const first = words.slice(0, cut).join(" ");
+      const second = words.slice(cut).join(" ");
+      if (test(first, second)) return { ...parsed, sourceLocation: first, targetLocation: second };
+    }
+    return null;
+  };
+  const certain = splitWhere(areBothWellKnown);
+  if (certain) return certain;
+  if (words.length < 2 || resolveLocation(joined) || suggestPlace(joined)) return parsed;
+  return splitWhere(areTwoPlaces) ?? splitWhere(isPlaceAndNearMiss) ?? parsed;
 }
 function readQuery(input) {
   const result = parse(input);
@@ -15025,12 +15103,6 @@ function convert(intent) {
     anchoredToTomorrow,
     anchorNote
   };
-}
-
-// src/engine/place-label.ts
-function placeLabel(place) {
-  const parts = place.severalTimes ? [place.capital, countryLabel(place.city)] : [formatEntityLabel(place.entitySlug, place.city), place.region, place.country && countryLabel(place.country)];
-  return [...new Set(parts.filter(Boolean))].join(", ");
 }
 
 // src/lib/canonicalUrl.ts

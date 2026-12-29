@@ -19,6 +19,14 @@ describe('two places side by side', () => {
     ['berlin singapore', 'berlin', 'singapore'],
     // The joined name is close enough to Ho Chi Minh City to be guessed at.
     ['Ho Chi Minh City Miami', 'Ho Chi Minh City', 'Miami'],
+    ['San Fransisco Tokyo', 'San Fransisco', 'Tokyo'],
+    // A slip in either name, or in both.
+    ['London Zrich', 'London', 'Zrich'],
+    ['3pm Zrich London', 'Zrich', 'London'],
+    ['Sydeny Melborne', 'Sydeny', 'Melborne'],
+    // Too far off to guess at, but the error should name only this one.
+    ['London Zirch', 'London', 'Zirch'],
+    ['chigaco Tokyo', 'chigaco', 'Tokyo'],
   ])('%s', (input, source, target) => {
     expect(places(input)).toEqual([source, target])
   })
@@ -29,6 +37,8 @@ describe('two places side by side', () => {
     'san fransisco',
     // The second word says where the first is, and nothing is there.
     'cambridge massachusetts', 'portland texas', 'berlin japan',
+    // The same with a slip in either.
+    'cambridge massachusets', 'paris frnce', 'chicgo illinois', 'queens nw york',
     // Half of it is no place.
     'london xyzzy',
   ])('%s stays one name', (input) => {

@@ -12442,5 +12442,127 @@
     "provenance": "hand-written",
     "expectedSourceIana": null,
     "expectedTargetIana": "Asia/Pyongyang"
+  },
+  {
+    "id": 649,
+    "input": "London Zrich",
+    "expectedSource": "London",
+    "expectedTarget": "Zrich",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 2,
+    "difficultyTags": [
+      "typo"
+    ],
+    "notes": "Two places side by side, one letter missing in the second.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "Europe/London",
+    "expectedTargetIana": "Europe/Zurich"
+  },
+  {
+    "id": 650,
+    "input": "Sydeny Melborne",
+    "expectedSource": "Sydeny",
+    "expectedTarget": "Melborne",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 2,
+    "difficultyTags": [
+      "typo"
+    ],
+    "notes": "Two places side by side, a slip in each.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "Australia/Sydney",
+    "expectedTargetIana": "Australia/Melbourne"
+  },
+  {
+    "id": 651,
+    "input": "Barcelna Tokyo 3pm",
+    "expectedSource": "Barcelna",
+    "expectedTarget": "Tokyo",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 15,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 2,
+    "difficultyTags": [
+      "typo"
+    ],
+    "notes": "Two places side by side, one letter missing in the first.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "Europe/Madrid",
+    "expectedTargetIana": "Asia/Tokyo"
+  },
+  {
+    "id": 652,
+    "input": "London Zirch",
+    "expectedSource": "London",
+    "expectedTarget": "Zirch",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 2,
+    "difficultyTags": [
+      "typo"
+    ],
+    "notes": "Two slips from Zürich in five letters.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "Europe/London",
+    "expectedTargetIana": "Europe/Zurich"
+  },
+  {
+    "id": 653,
+    "input": "cambridge massachusets",
+    "expectedSource": null,
+    "expectedTarget": "cambridge massachusets",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 2,
+    "difficultyTags": [
+      "typo"
+    ],
+    "notes": "One place with its state misspelled. Not a second place.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/New_York"
+  },
+  {
+    "id": 654,
+    "input": "chicgo illinois",
+    "expectedSource": null,
+    "expectedTarget": "chicgo illinois",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 2,
+    "difficultyTags": [
+      "typo"
+    ],
+    "notes": "One place misspelled, with its state. Not a conversion from Chicago to Illinois.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Chicago"
   }
 ]
