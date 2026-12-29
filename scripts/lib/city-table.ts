@@ -14,7 +14,7 @@ import { gzipSync } from 'node:zlib'
 import { COUNTRY_ROWS } from '../../src/engine/countries'
 import { getAllEntities, isAt, type Entity } from '../../src/engine/entities'
 import { normalize } from '../../src/engine/normalize'
-import { CLEARLY_LARGER, pieceName, weigh, type NameKind } from '../../src/engine/city-table'
+import { CLEARLY_LARGER, idIndexName, pieceName, weigh, type NameKind } from '../../src/engine/city-table'
 import { geoPlaces, HEAD_MIN_POP, type GeoPlace } from './geonames'
 import { zoneRecords } from './timezone-source'
 
@@ -161,6 +161,8 @@ interface CityData {
   /** Names in the head that a smaller place in another zone has too, large enough to cast doubt. */
   contested: string[]
   pieces: Map<string, string>
+  /** For the places outside the head, which piece has each ID. */
+  idIndexes: Map<string, string>
 }
 
 let built: CityData | null = null
@@ -203,12 +205,24 @@ export function buildCityData(): CityData {
     return entry !== undefined && (entry.own.includes(key) || entry.other.includes(key))
   }
   const rest = [...byKey].flatMap(([key, rows]) => rows.filter((p) => !listed(p, key)).map((place) => ({ key, place })))
-  built = { head: [...head.values()], contested: contested.sort(), pieces: new Map() }
-  split(rest, 2, built.pieces)
+  const headIds = new Set([...head.keys()].map((p) => p.id))
+  built = { head: [...head.values()], contested: contested.sort(), pieces: new Map(), idIndexes: new Map() }
+  const pieceOfId = new Map<number, string>()
+  split(rest, 2, built.pieces, pieceOfId)
+  const outside = [...pieceOfId].filter(([id]) => !headIds.has(id)).sort(([a], [b]) => a - b)
+  for (const [name, entries] of group(outside, ([id]) => [idIndexName(id)])) {
+    built.idIndexes.set(name, entries.map(([id, piece]) => `${id.toString(36)} ${piece}`).join('\n'))
+  }
   return built
 }
 
-function split(names: { key: string; place: GeoPlace }[], letters: number, pieces: Map<string, string>): void {
+/** Every file a visitor may fetch, by its name. */
+export function cityFiles(): Map<string, string> {
+  const { pieces, idIndexes } = buildCityData()
+  return new Map([...pieces, ...idIndexes])
+}
+
+function split(names: { key: string; place: GeoPlace }[], letters: number, pieces: Map<string, string>, pieceOfId: Map<number, string>): void {
   for (const [piece, members] of group(names, ({ key }) => [pieceName(key, letters)])) {
     const entries = new Map<GeoPlace, Entry>()
     for (const { key, place } of members) {
@@ -219,8 +233,11 @@ function split(names: { key: string; place: GeoPlace }[], letters: number, piece
     const text = encode([...entries.values()])
     // Every name of a piece can be as short as its label, and then no letter is left to split by.
     const longer = members.some(({ key }) => key.length > letters)
-    if (longer && gzipSync(text).length > PIECE_LIMIT) split(members, letters + 1, pieces)
-    else pieces.set(piece, text)
+    if (longer && gzipSync(text).length > PIECE_LIMIT) split(members, letters + 1, pieces, pieceOfId)
+    else {
+      pieces.set(piece, text)
+      for (const place of entries.keys()) pieceOfId.set(place.id, piece)
+    }
   }
 }
 
@@ -231,7 +248,7 @@ function asTemplateLiteral(text: string): string {
 
 export function piecesVersion(): string {
   const hash = createHash('sha256')
-  for (const [piece, text] of buildCityData().pieces) hash.update(`${piece}\n${text}\n`)
+  for (const [piece, text] of cityFiles()) hash.update(`${piece}\n${text}\n`)
   return hash.digest('hex').slice(0, 10)
 }
 

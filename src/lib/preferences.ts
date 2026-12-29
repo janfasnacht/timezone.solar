@@ -16,6 +16,8 @@ export function resolveSystemTimeFormat(): '12h' | '24h' {
   }
 }
 export interface HomeCity {
+  /** Its GeoNames ID; 0 for a place only the timezone database names. */
+  id: number
   city: string
   iana: string
   country?: string
@@ -45,7 +47,7 @@ function load(): Preferences {
     return {
       theme: ['system', 'light', 'dark'].includes(parsed.theme) ? parsed.theme : DEFAULTS.theme,
       timeFormat: ['system', '12h', '24h'].includes(parsed.timeFormat) ? parsed.timeFormat : DEFAULTS.timeFormat,
-      homeCity: parsed.homeCity && parsed.homeCity.iana ? parsed.homeCity : DEFAULTS.homeCity,
+      homeCity: typeof parsed.homeCity?.id === 'number' ? parsed.homeCity : DEFAULTS.homeCity,
     }
   } catch {
     return { ...DEFAULTS }

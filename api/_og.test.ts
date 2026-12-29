@@ -43,36 +43,8 @@ describe('runConversion', () => {
     })
   })
 
-  describe('source fallback chain', () => {
-    it('uses explicit source from query (ignores srcIana)', () => {
-      const result = runConversion('3pm NYC to London', 'America/Chicago')
-      expect(result).not.toBeNull()
-      expect(result!.source.iana).toBe('America/New_York')
-    })
-
-    it('uses srcIana when query has no explicit source', () => {
-      const result = runConversion('3pm in London', 'America/Chicago')
-      expect(result).not.toBeNull()
-      expect(result!.source.iana).toBe('America/Chicago')
-    })
-
-    it('resolves city from IANA like America/Los_Angeles', () => {
-      const result = runConversion('3pm in London', 'America/Los_Angeles')
-      expect(result).not.toBeNull()
-      expect(result!.source.iana).toBe('America/Los_Angeles')
-    })
-
-    it('creates synthetic source for Etc/GMT zones', () => {
-      const result = runConversion('3pm in London', 'Etc/GMT+5')
-      expect(result).not.toBeNull()
-      expect(result!.source.iana).toBe('Etc/GMT+5')
-    })
-
-    it('falls back to UTC when no source and no srcIana', () => {
-      const result = runConversion('3pm in London')
-      expect(result).not.toBeNull()
-      expect(result!.source.iana).toBe('UTC')
-    })
+  it('starts from UTC when the query names no source', () => {
+    expect(runConversion('3pm in London')!.source.iana).toBe('UTC')
   })
 
   describe('passthrough', () => {
@@ -90,7 +62,7 @@ describe('runConversion', () => {
 
 describe('runCanonicalConversion', () => {
   it('draws the calendar date the link names', () => {
-    const result = runCanonicalConversion('Europe/London', 'America/New_York', '19:00', '2031-03-14')
+    const result = runCanonicalConversion('london', 'new-york', '19:00', '2031-03-14')
     expect(result!.sourceDateTime).toMatch(/^2031-03-14T19:00/)
   })
 })

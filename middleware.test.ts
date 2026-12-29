@@ -158,7 +158,18 @@ describe('middleware — landing page paths', () => {
   it('og:image uses IANA timezone params', async () => {
     const res = middleware(makeRequest('https://timezone.solar/new-york-to-london', 'Twitterbot'))
     const html = await res!.text()
-    expect(html).toContain('/api/og?from=America%2FNew_York&amp;to=Europe%2FLondon')
+    expect(html).toContain('/api/og?from=new-york&amp;to=london')
+  })
+})
+
+describe('middleware — shared links', () => {
+  it.each([
+    ['from=portland-4975802&to=tokyo&t=15:00', 'Portland to Tokyo at 15:00'],
+    ['from=America/New_York&to=utc%2B5:30&t=15:00', 'New York to UTC+5:30 at 15:00'],
+    ['from=est&to=new-mexico', 'EST to New Mexico —'],
+  ])('%s is titled %s', async (params, title) => {
+    const res = middleware(makeRequest(`https://timezone.solar/?${params}`, 'Slackbot'))
+    expect(await res!.text()).toContain(`<title>${title}`)
   })
 })
 

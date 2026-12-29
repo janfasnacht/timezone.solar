@@ -29,6 +29,14 @@ function namesWithWhere(name: string, row: CityRow): string[] {
   return suffixes.filter(Boolean).map((suffix) => `${name} ${suffix}`)
 }
 
+/** What to type to get this very place, or as close as words come. */
+export function wordsFor(row: CityRow, name: string): string {
+  const names = [name, ...namesWithWhere(name, row), ...namesWithWhere(row.city, row)]
+  const refs = names.map((words) => ({ words, ref: resolveExactly(words)?.primary }))
+  const found = refs.find(({ ref }) => ref?.placeId === row.id) ?? refs.find(({ ref }) => ref?.iana === row.timezone)
+  return found?.words ?? name
+}
+
 /** The first of these names that leads to the zone meant. */
 function firstChoice(names: string[], iana: string, currentIana: string): PlaceChoice | null {
   for (const name of names) {

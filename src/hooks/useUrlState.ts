@@ -13,9 +13,7 @@ function getCanonicalFromUrl(): CanonicalQuery | null {
 }
 
 function getViewFromUrl(): ViewMode {
-  const view = new URLSearchParams(window.location.search).get('view')
-  // `?view=share` was a third view. An old link opens on the card.
-  return view === 'map' ? view : 'card'
+  return new URLSearchParams(window.location.search).get('view') === 'map' ? 'map' : 'card'
 }
 
 function updateUrl(query: string, view: ViewMode, replace: boolean) {
@@ -55,7 +53,7 @@ export function useUrlState() {
       setCanonicalQueryState(prev => {
         if (!prev && !newCanonical) return prev
         if (!prev || !newCanonical) return newCanonical
-        if (prev.fromIana === newCanonical.fromIana && prev.toIana === newCanonical.toIana &&
+        if (prev.from === newCanonical.from && prev.to === newCanonical.to &&
             prev.hour === newCanonical.hour && prev.minute === newCanonical.minute) return prev
         return newCanonical
       })

@@ -1,4 +1,5 @@
 import { parseLandingPath } from './src/engine/landing-routes'
+import { TZ_ABBREVIATIONS } from './src/engine/constants'
 import { getEntityBySlug } from './src/engine/entities'
 
 const CRAWLERS = /Googlebot|Slackbot|Twitterbot|facebookexternalhit|LinkedInBot|WhatsApp|Discordbot|TelegramBot|Applebot/i
@@ -16,7 +17,7 @@ export default function middleware(request: Request) {
     const toEntity = getEntityBySlug(landing.toSlug)!
     const title = `${fromEntity.displayName} to ${toEntity.displayName} Time — timezone.solar`
     const description = `What time is it in ${toEntity.displayName} when it's 3pm in ${fromEntity.displayName}? Instant conversion with live world map and shareable cards. DST-aware.`
-    const ogImageUrl = `${url.origin}/api/og?from=${encodeURIComponent(fromEntity.iana)}&to=${encodeURIComponent(toEntity.iana)}`
+    const ogImageUrl = `${url.origin}/api/og?from=${landing.fromSlug}&to=${landing.toSlug}`
     const canonicalUrl = `${url.origin}/${landing.fromSlug}-to-${landing.toSlug}`
 
     const html = `<!DOCTYPE html>
@@ -55,13 +56,13 @@ export default function middleware(request: Request) {
     })
   }
 
-  // Support both canonical params and legacy ?q= form
+  // A query that no link can carry, such as `in 2 hours`, stays as typed in ?q=
   const from = url.searchParams.get('from')
   const to = url.searchParams.get('to')
   const t = url.searchParams.get('t')
   const q = url.searchParams.get('q')
 
-  const isCanonical = from && to && t
+  const isCanonical = from && to
 
   if (!isCanonical && !q) return
 
@@ -70,10 +71,10 @@ export default function middleware(request: Request) {
   let canonicalUrl: string
 
   if (isCanonical) {
-    const fromCity = from.split('/').pop()?.replace(/_/g, ' ') ?? from
-    const toCity = to.split('/').pop()?.replace(/_/g, ' ') ?? to
-    title = `${fromCity} to ${toCity} at ${t} — timezone.solar`
-    ogImageUrl = `${url.origin}/api/og?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&t=${encodeURIComponent(t)}`
+    title = `${readable(from)} to ${readable(to)}${t ? ` at ${t}` : ''} — timezone.solar`
+    ogImageUrl = `${url.origin}/api/og?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`
+    // Without a time the image shows none: it is cached, and would freeze the clock.
+    if (t) ogImageUrl += `&t=${encodeURIComponent(t)}`
     const d = url.searchParams.get('d')
     if (d) ogImageUrl += `&d=${encodeURIComponent(d)}`
     canonicalUrl = url.href
@@ -106,6 +107,17 @@ export default function middleware(request: Request) {
   return new Response(html, {
     headers: { 'Content-Type': 'text/html; charset=utf-8' },
   })
+}
+
+/**
+ * The place a link names, in words: `portland-4975802`, `new-york`,
+ * `America/New_York`. The city table is too large to carry here.
+ */
+function readable(part: string): string {
+  if (part.includes('/')) return (part.split('/').pop() ?? part).replaceAll('_', ' ')
+  if (part in TZ_ABBREVIATIONS || /^(utc|gmt)/i.test(part)) return part.toUpperCase()
+  const name = part.replace(/-\d+$/, '')
+  return getEntityBySlug(name)?.displayName ?? name.replaceAll('-', ' ').replace(/\b[a-z]/g, (c) => c.toUpperCase())
 }
 
 export function escapeHtml(s: string): string {

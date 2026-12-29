@@ -1,8 +1,10 @@
+import { linkPart } from '../engine/place-link'
 import type { ConversionResult, DateModifier, DayOfWeek } from '../engine/types'
 
 export interface CanonicalQuery {
-  fromIana: string
-  toIana: string
+  /** As in the link. `place-link.ts` reads them. */
+  from: string
+  to: string
   hour: number | null
   minute: number | null
   dateModifier: DateModifier
@@ -81,8 +83,8 @@ export function buildCanonicalParams(result: ConversionResult): URLSearchParams 
   if (result.intent.time.type === 'relative') return null
 
   const params = new URLSearchParams()
-  params.set('from', result.source.iana)
-  params.set('to', result.target.iana)
+  params.set('from', linkPart(result.intent.source))
+  params.set('to', linkPart(result.intent.target))
 
   if (result.intent.time.type === 'absolute') {
     params.set('t', `${String(result.intent.time.hour).padStart(2, '0')}:${String(result.intent.time.minute).padStart(2, '0')}`)
@@ -120,7 +122,7 @@ export function parseCanonicalParams(params: URLSearchParams): CanonicalQuery | 
   const d = params.get('d')
   const dateModifier = d ? parseDateModifier(d) : null
 
-  return { fromIana: from, toIana: to, hour, minute, dateModifier }
+  return { from, to, hour, minute, dateModifier }
 }
 
 /**
