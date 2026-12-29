@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest'
 import { DateTime } from 'luxon'
 import { getHeadCities, loadNames } from './city-table'
 import { loadPlacesFor } from './read-query'
-import { resolveLocation, suggestCity } from './resolver'
+import { resolveExactly, resolveLocation, suggestCity } from './resolver'
 import { convert } from './converter'
 
 describe('resolver', () => {
@@ -277,10 +277,31 @@ describe('resolver', () => {
   describe('city database', () => {
     it('finds a city under its own name, not only its transliteration', async () => {
       await loadNames(['troms'])
-      expect(resolveLocation('München')?.primary.iana).toBe('Europe/Berlin')
       expect(resolveLocation('Wien')?.primary.displayName).toBe('Vienna')
       expect(resolveLocation('Tromsø')?.primary.iana).toBe('Europe/Oslo')
     })
+  })
+
+  it.each([
+    ['München', 'Germany', 'Europe/Berlin'],
+    ['Köln', 'Germany', 'Europe/Berlin'],
+    ['Wien', 'Austria', 'Europe/Vienna'],
+    ['Praha', 'Czech Republic', 'Europe/Prague'],
+    ['Warszawa', 'Poland', 'Europe/Warsaw'],
+    ['Beograd', 'Serbia', 'Europe/Belgrade'],
+    ['Moskva', 'Russia', 'Europe/Moscow'],
+    ['Genève', 'Switzerland', 'Europe/Zurich'],
+    ['Bruxelles', 'Belgium', 'Europe/Brussels'],
+    ['Den Haag', 'Netherlands', 'Europe/Amsterdam'],
+    ['Roma', 'Italy', 'Europe/Rome'],
+    ['Firenze', 'Italy', 'Europe/Rome'],
+    ['Torino', 'Italy', 'Europe/Rome'],
+    ['Napoli', 'Italy', 'Europe/Rome'],
+    ['Sevilla', 'Spain', 'Europe/Madrid'],
+    ['Lisboa', 'Portugal', 'Europe/Lisbon'],
+  ])('knows %s by its local name, without guessing', async (name, country, iana) => {
+      await loadPlacesFor(name)
+    expect(resolveExactly(name)?.primary).toMatchObject({ country, iana })
   })
 
   // --- Countries ---
