@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { readQuery } from './read-query'
+import { loadPlacesFor, readQuery } from './read-query'
 
 function places(input: string) {
   const { parsed } = readQuery(input)
@@ -37,5 +37,24 @@ describe('two places side by side', () => {
 
   it('leaves places the query already separates alone', () => {
     expect(places('London NYC to Tokyo')).toEqual(['London NYC', 'Tokyo'])
+  })
+})
+
+describe('places the bundled table lacks', () => {
+  it.each([
+    ['3pm Zermatt to Banff', 'Zermatt', 'Banff'],
+    ['zermatt new york', 'zermatt', 'new york'],
+    ['london zermatt', 'london', 'zermatt'],
+    ['paris texas to tokyo', 'paris texas', 'tokyo'],
+    ['3pm Time, Norway to London', 'Time, Norway', 'London'],
+  ])('%s', async (input, source, target) => {
+    await loadPlacesFor(input)
+    expect(places(input)).toEqual([source, target])
+  })
+
+  it('asks for nothing when the bundled table has every name', () => {
+    expect(loadPlacesFor('3pm nyc to londres')).toBeNull()
+    expect(loadPlacesFor('brazil to est')).toBeNull()
+    expect(loadPlacesFor('what time is it')).toBeNull()
   })
 })

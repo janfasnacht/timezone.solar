@@ -136,7 +136,7 @@
       "n": 473
     },
     "tierAccuracy": {
-      "value": 0.6,
+      "value": 0.7882,
       "n": 595
     },
     "accuracy.provenance.generated-from-parser": {
@@ -152,7 +152,7 @@
       "n": 181
     },
     "resolution.answerRate": {
-      "value": 0.7786,
+      "value": 0.8196,
       "n": 560
     },
     "resolution.confidentAnswerable": {
@@ -160,27 +160,27 @@
       "n": 560
     },
     "resolution.accuracy": {
-      "value": 0.4475,
+      "value": 0.558,
       "n": 181
     },
     "resolution.field.source": {
-      "value": 0.7735,
+      "value": 0.7901,
       "n": 181
     },
     "resolution.field.target": {
-      "value": 0.5525,
+      "value": 0.6575,
       "n": 181
     },
     "resolution.set.adversarial": {
-      "value": 0.4475,
+      "value": 0.558,
       "n": 181
     },
     "resolution.confidentCorrect": {
-      "value": 0.8627,
+      "value": 0.9341,
       "n": 181
     },
     "resolution.ambiguityRecall": {
-      "value": 0.6667,
+      "value": 0.7778,
       "n": 9
     }
   },

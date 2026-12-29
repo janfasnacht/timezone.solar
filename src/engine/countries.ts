@@ -10,7 +10,8 @@ import { normalize } from './normalize'
  * `scripts/lib/country-zones.ts`. Capitals are spelled the way the city table
  * spells them, so the map finds the dot. A country that shares its name with its
  * capital or only city (Singapore, Luxembourg, Monaco) is left to the city
- * layers, and Georgia to the US states.
+ * layers, unless a larger town elsewhere has the name, as with San Marino.
+ * Georgia is left to the US states.
  */
 export interface Country {
   name: string
@@ -38,10 +39,12 @@ export const COUNTRY_ROWS: readonly CountryRow[] = [
   ['Honduras', 'Tegucigalpa', 'HN'],
   ['Nicaragua', 'Managua', 'NI'],
   ['Panama', 'Panama City', 'PA'],
+  ['Anguilla', 'The Valley', 'AI'],
   ['Antigua and Barbuda', 'Saint John’s', 'AG'],
   ['Aruba', 'Oranjestad', 'AW'],
   ['Bahamas', 'Nassau', 'BS', ['the bahamas']],
   ['Barbados', 'Bridgetown', 'BB'],
+  ['Bonaire', 'Kralendijk', 'BQ', ['bonaire, saint eustatius and saba']],
   ['British Virgin Islands', 'Road Town', 'VG'],
   ['Cayman Islands', 'George Town', 'KY'],
   ['Cuba', 'Havana', 'CU'],
@@ -53,10 +56,15 @@ export const COUNTRY_ROWS: readonly CountryRow[] = [
   ['Haiti', 'Port-au-Prince', 'HT'],
   ['Jamaica', 'Kingston', 'JM'],
   ['Martinique', 'Fort-de-France', 'MQ'],
+  ['Montserrat', 'Brades', 'MS'],
   ['Puerto Rico', 'San Juan', 'PR'],
+  ['Saint Barthélemy', 'Gustavia', 'BL', ['st barts', 'st barths']],
   ['Saint Kitts and Nevis', 'Basseterre', 'KN', ['st kitts and nevis']],
   ['Saint Lucia', 'Castries', 'LC', ['st lucia']],
+  ['Saint Martin', 'Marigot', 'MF', ['st martin']],
+  ['Saint Pierre and Miquelon', 'Saint-Pierre', 'PM', ['st pierre and miquelon']],
   ['Saint Vincent and the Grenadines', 'Kingstown', 'VC', ['st vincent and the grenadines']],
+  ['Sint Maarten', 'Philipsburg', 'SX', ['st maarten']],
   ['Trinidad and Tobago', 'Port-of-Spain', 'TT'],
   ['Turks and Caicos Islands', 'Cockburn Town', 'TC', ['turks and caicos']],
   ['US Virgin Islands', 'Charlotte Amalie', 'VI', ['united states virgin islands']],
@@ -103,7 +111,7 @@ export const COUNTRY_ROWS: readonly CountryRow[] = [
   ['Isle of Man', 'Douglas', 'IM'],
   ['Italy', 'Rome', 'IT'],
   ['Jersey', 'Saint Helier', 'JE'],
-  ['Kosovo', 'Pristina', null],
+  ['Kosovo', 'Pristina', 'XK'],
   ['Latvia', 'Riga', 'LV'],
   ['Liechtenstein', 'Vaduz', 'LI'],
   ['Lithuania', 'Vilnius', 'LT'],
@@ -117,11 +125,12 @@ export const COUNTRY_ROWS: readonly CountryRow[] = [
   ['Portugal', 'Lisbon', 'PT'],
   ['Romania', 'Bucharest', 'RO'],
   ['Russia', 'Moscow', 'RU'],
+  ['San Marino', 'San Marino', 'SM'],
   ['Serbia', 'Belgrade', 'RS'],
   ['Slovakia', 'Bratislava', 'SK'],
   ['Slovenia', 'Ljubljana', 'SI'],
   ['Spain', 'Madrid', 'ES'],
-  ['Svalbard', 'Longyearbyen', 'SJ'],
+  ['Svalbard', 'Longyearbyen', 'SJ', ['svalbard and jan mayen']],
   ['Sweden', 'Stockholm', 'SE'],
   ['Switzerland', 'Bern', 'CH'],
   ['Turkey', 'Ankara', 'TR', ['türkiye']],
@@ -171,6 +180,7 @@ export const COUNTRY_ROWS: readonly CountryRow[] = [
   ['Nigeria', 'Abuja', 'NG'],
   ['Réunion', 'Saint-Denis', 'RE'],
   ['Rwanda', 'Kigali', 'RW'],
+  ['Saint Helena', 'Jamestown', 'SH', ['st helena']],
   ['São Tomé and Príncipe', 'São Tomé', 'ST', ['sao tome and principe']],
   ['Senegal', 'Dakar', 'SN'],
   ['Seychelles', 'Victoria', 'SC'],
@@ -221,7 +231,7 @@ export const COUNTRY_ROWS: readonly CountryRow[] = [
   ['Northern Cyprus', 'Nicosia', null],
   ['Oman', 'Muscat', 'OM'],
   ['Pakistan', 'Islamabad', 'PK'],
-  ['Palestine', 'Ramallah', 'PS'],
+  ['Palestine', 'Ramallah', 'PS', ['palestinian territory']],
   ['Philippines', 'Manila', 'PH', ['the philippines']],
   ['Qatar', 'Doha', 'QA'],
   ['Saudi Arabia', 'Riyadh', 'SA'],
@@ -240,6 +250,8 @@ export const COUNTRY_ROWS: readonly CountryRow[] = [
   // --- Oceania ---
   ['American Samoa', 'Pago Pago', 'AS'],
   ['Australia', 'Canberra', 'AU'],
+  ['Christmas Island', 'Flying Fish Cove', 'CX'],
+  ['Cocos Islands', 'West Island', 'CC', ['cocos keeling islands']],
   ['Cook Islands', 'Avarua', 'CK'],
   ['Fiji', 'Suva', 'FJ'],
   ['French Polynesia', 'Papeete', 'PF'],
@@ -250,14 +262,19 @@ export const COUNTRY_ROWS: readonly CountryRow[] = [
   ['Nauru', 'Yaren', 'NR'],
   ['New Caledonia', 'Nouméa', 'NC'],
   ['New Zealand', 'Wellington', 'NZ', ['nz']],
-  ['Northern Mariana Islands', 'Capitol Hill', 'MP'],
-  ['Palau', 'Melekeok', 'PW'],
+  ['Niue', 'Alofi', 'NU'],
+  ['Norfolk Island', 'Kingston', 'NF'],
+  ['Northern Mariana Islands', 'Saipan', 'MP'],
+  ['Palau', 'Ngerulmud', 'PW'],
   ['Papua New Guinea', 'Port Moresby', 'PG'],
+  ['Pitcairn', 'Adamstown', 'PN', ['pitcairn islands']],
   ['Samoa', 'Apia', 'WS'],
   ['Solomon Islands', 'Honiara', 'SB'],
+  ['Tokelau', 'Atafu', 'TK'],
   ['Tonga', 'Nukuʻalofa', 'TO'],
   ['Tuvalu', 'Funafuti', 'TV'],
   ['Vanuatu', 'Port Vila', 'VU'],
+  ['Wallis and Futuna', 'Mata-Utu', 'WF'],
 ]
 
 const byName = new Map<string, Country>()

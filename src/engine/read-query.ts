@@ -1,5 +1,5 @@
 import type { ParsedQuery } from './types'
-import { getQualifierVocabulary } from './city-table'
+import { getQualifierVocabulary, loadNames } from './city-table'
 import { lookupEntity } from './entities'
 import { parse, type ParseResult } from './parser'
 import { normalize, resolveExactly } from './resolver'
@@ -45,4 +45,23 @@ function splitAdjacentPlaces(parsed: ParsedQuery): ParsedQuery {
 export function readQuery(input: string): ParseResult {
   const result = parse(input)
   return result.parsed ? { ...result, parsed: splitAdjacentPlaces(result.parsed) } : result
+}
+
+/** Every run of words, since any may be the place: `zermatt new york`. */
+function runsOf(location: string): string[] {
+  const words = normalize(location).split(' ')
+  return words.flatMap((_, from) => words.slice(from).map((_, i) => words.slice(from, from + i + 1).join(' ')))
+}
+
+/**
+ * Fetches the places a query names and the bundled table lacks. Null when it can
+ * be answered at once, which is so for any name the bundled table has.
+ */
+export function loadPlacesFor(input: string): Promise<void> | null {
+  const { parsed } = parse(input)
+  if (!parsed) return null
+  const names = [parsed.sourceLocation, parsed.targetLocation].flatMap((location) =>
+    !location || resolveExactly(location) ? [] : runsOf(location),
+  )
+  return loadNames(names)
 }

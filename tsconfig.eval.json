@@ -27,6 +27,7 @@
     "src/engine/eval",
     "src/engine/adapter.ts",
     "src/engine/parser-eval.eval.ts",
+    "src/test-setup.ts",
     "scripts/**/*.ts"
   ]
 }

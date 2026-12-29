@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
-import cityTimezones from 'city-timezones'
+import { geoPlaces } from '../../scripts/lib/geonames'
 import { AIRPORT_DATA } from './airport-data.generated'
 
 /**
@@ -8,18 +8,18 @@ import { AIRPORT_DATA } from './airport-data.generated'
  * the page's own copy carries no count at all, so it cannot go stale.
  */
 describe('documented coverage', () => {
-  const cities = (cityTimezones.cityMapping as unknown[]).length
+  const cities = geoPlaces().length
 
   function claimsIn(file: string, pattern: RegExp): number[] {
     const text = readFileSync(file, 'utf8')
     return [...text.matchAll(pattern)].map(([, n]) =>
-      n.includes('.') ? Number(n) * 1000 : Number(n.replace(/,/g, ''))
+      Number(n.replace(/,/g, ''))
     )
   }
 
   it.each([
-    ['README.md', /([\d,]+)\+? cities with fuzzy search/g],
-    ['AGENTS.md', /city-timezones \(([\d.]+)K cities\)/g],
+    ['README.md', /([\d,]+)\+? cities, towns and villages/g],
+    ['AGENTS.md', /GeoNames \(([\d,]+) places\)/g],
   ])('%s does not overstate the city count', (file, pattern) => {
     const claims = claimsIn(file, pattern)
     expect(claims.length, `no city count found in ${file}`).toBeGreaterThan(0)

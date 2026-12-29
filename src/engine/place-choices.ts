@@ -1,6 +1,6 @@
 import type { DateTime } from 'luxon'
-import { getAllCities, lookupCities, type CityRow } from './city-table'
-import { lookupCountry, type Country } from './countries'
+import { getHeadCities, isOwnName, isSharedName, loadNames, lookupCities, type CityRow } from './city-table'
+import { countryLabel, lookupCountry, type Country } from './countries'
 import { getEntityBySlug } from './entities'
 import { normalize } from './normalize'
 import { placeLabel } from './place-label'
@@ -22,17 +22,19 @@ function choice(name: string, iana: string, currentIana: string): PlaceChoice | 
   return { label: placeLabel({ ...ref, city: ref.displayName }), name, iana, current: iana === currentIana }
 }
 
-/** Every city of this name, largest first, one per zone. */
+/** The place itself and all others really called that, largest first, one per zone. */
 function sameNamed(ref: LocationRef): PlaceChoice[] {
   const zones = new Set<string>()
-  return (lookupCities(normalize(ref.displayName)) ?? []).flatMap((row) => {
-    if (zones.has(row.timezone)) return []
+  const { displayName } = ref
+  const key = normalize(displayName)
+  return (lookupCities(key) ?? []).flatMap((row) => {
+    if (zones.has(row.timezone) || !(isOwnName(key, row) || row.timezone === ref.iana)) return []
     zones.add(row.timezone)
     // Americans say the state; elsewhere the country usually settles it.
-    const country = row.country === 'United States of America' ? 'USA' : row.country
+    const country = countryLabel(row.country)
     const suffixes = country === 'USA' ? [row.province, country] : [country, row.province]
     for (const suffix of suffixes) {
-      const found = suffix && choice(`${row.city} ${suffix}`, row.timezone, ref.iana)
+      const found = suffix && choice(`${displayName} ${suffix}`, row.timezone, ref.iana)
       if (found) return [found]
     }
     return []
@@ -51,7 +53,7 @@ function timesOf(country: Country, at: DateTime): PlaceChoice[] {
   const label = placeLabel({ city: country.name, capital: country.capital, severalTimes: true })
   const choices: PlaceChoice[] = [{ label, name: country.name, iana: country.iana, current: true }]
   const offsets = new Set([offsetOf(country.iana)])
-  for (const row of getAllCities().filter(inCountry).sort((a, b) => b.pop - a.pop)) {
+  for (const row of getHeadCities().filter(inCountry).sort((a, b) => b.pop - a.pop)) {
     const offset = offsetOf(row.timezone)
     if (offsets.has(offset)) continue
     const found = choice(row.city, row.timezone, country.iana) ?? choice(`${row.city} ${row.province}`, row.timezone, country.iana)
@@ -60,6 +62,14 @@ function timesOf(country: Country, at: DateTime): PlaceChoice[] {
     choices.push(found)
   }
   return choices.sort((a, b) => offsetOf(b.iana) - offsetOf(a.iana))
+}
+
+const isCity = (ref: LocationRef) => ref.kind === 'city' && getEntityBySlug(ref.entitySlug ?? '')?.kind !== 'airport'
+
+/** Fetches the small places that share a city's name. Null when all are here. */
+export function loadPlaceChoices(ref: LocationRef): Promise<void> | null {
+  const key = normalize(ref.displayName)
+  return isCity(ref) && (isSharedName(key) || !lookupCities(key)) ? loadNames([key]) : null
 }
 
 /**
@@ -71,7 +81,7 @@ export function placeChoices(ref: LocationRef, at: DateTime): PlaceChoice[] {
   if (ref.kind === 'country') {
     const country = lookupCountry(ref.displayName)
     if (country && country.zones.length > 1) choices = timesOf(country, at)
-  } else if (ref.kind === 'city' && getEntityBySlug(ref.entitySlug ?? '')?.kind !== 'airport') {
+  } else if (isCity(ref)) {
     choices = sameNamed(ref)
   }
   return choices.length > 1 ? choices : []

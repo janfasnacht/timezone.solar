@@ -3,8 +3,8 @@ import type { LocationRef, LocationKind, ResolveResult } from './types'
 import { CITY_ALIASES, US_STATE_TIMEZONES, SUBNATIONAL_ABBREVIATIONS } from './aliases'
 import { TZ_ABBREVIATIONS, TZ_ABBREVIATION_LABELS } from './constants'
 import { countryLabel, lookupCountry } from './countries'
-import { lookupEntity } from './entities'
-import { NOISE_WORDS } from './noise-words'
+import { isAt, lookupEntity } from './entities'
+import { isEverydayWord } from './noise-words'
 import { normalize } from './normalize'
 import {
   getHeadCities,
@@ -12,6 +12,9 @@ import {
   getQualifierVocabulary,
   lookupCities,
   getCityTableVersion,
+  isContestedName,
+  isOwnName,
+  weightOf,
   type CityRow,
 } from './city-table'
 
@@ -21,10 +24,10 @@ export { normalize }
 
 let fuseInstance: Fuse<CityRow> | null = null
 
-/** Guessing across the tail would offer a village in place of the city meant. */
+/** Only big cities, and of two equally close the bigger: a village would hide the city meant. */
 function getFuse(): Fuse<CityRow> {
   if (!fuseInstance) {
-    fuseInstance = new Fuse(getHeadCities() as CityRow[], {
+    fuseInstance = new Fuse(getHeadCities().filter((row) => row.pop >= 100_000).sort((a, b) => b.pop - a.pop), {
       keys: ['city', 'cityAscii'],
       threshold: 0.3,
       includeScore: true,
@@ -70,7 +73,7 @@ const CACHE_MAX = 500
 const resolveCache = new Map<string, ResolveResult | null>()
 let cachedVersion = getCityTableVersion()
 
-/** A miss cached from the head alone is exactly what the tail would find. */
+/** A miss cached before a piece arrived is exactly what the piece would find. */
 function dropCacheIfTableGrew(): void {
   const version = getCityTableVersion()
   if (version === cachedVersion) return
@@ -110,15 +113,19 @@ function cityRowToLocationRef(entry: CityRow, resolveMethod: LocationRef['resolv
   }
 }
 
-/** Same-named cities, largest first, and only one per zone: a second city in a zone already listed gives the same time. */
-function cityRowsToResolveResult(entries: CityRow[], resolveMethod: LocationRef['resolveMethod'], sameNamed = entries): ResolveResult {
-  const shared = sameNamed.some((e) => e.timezone !== sameNamed[0].timezone)
+/**
+ * The likeliest place, and where that is in doubt the others really called that,
+ * one per zone: a second city in a zone already listed gives the same time. The
+ * region is told in doubt, and always for a place that is not the likeliest.
+ */
+function cityRowsToResolveResult(entries: readonly CityRow[], resolveMethod: LocationRef['resolveMethod'], key: string, sameNamed = entries): ResolveResult {
+  const inDoubt = isContestedName(key)
   const seen = new Set<string>()
   const [primary, ...alternatives] = entries
-    .filter((e) => !seen.has(e.timezone) && seen.add(e.timezone))
+    .filter((e, i) => (i === 0 || (inDoubt && isOwnName(key, e))) && !seen.has(e.timezone) && seen.add(e.timezone))
     .map((e) => ({
       ...cityRowToLocationRef(e, resolveMethod),
-      ...(shared && { region: regionOf(e) }),
+      ...((inDoubt || e.timezone !== sameNamed[0].timezone) && { region: regionOf(e) }),
     }))
   return { primary, alternatives }
 }
@@ -159,16 +166,15 @@ export function parseUtcOffset(input: string): LocationRef | null {
 // --- Qualifiers ---
 
 const COUNTRY_ALIASES: Record<string, string> = {
-  usa: 'united states of america',
-  us: 'united states of america',
-  america: 'united states of america',
+  usa: 'united states',
+  us: 'united states',
+  america: 'united states',
+  'united states of america': 'united states',
   uk: 'united kingdom',
   gb: 'united kingdom',
   britain: 'united kingdom',
   england: 'united kingdom',
   uae: 'united arab emirates',
-  'south korea': 'korea, south',
-  'north korea': 'korea, north',
 }
 
 /** `united arab emirates` is the longest we accept. */
@@ -216,7 +222,7 @@ function isStrongQualifier(qualifier: string): boolean {
  */
 const REFUSED = Symbol('qualifier contradicted')
 
-function matchQualified(normalizedKey: string): { matched: CityRow[]; sameNamed: CityRow[] } | typeof REFUSED | null {
+function matchQualified(normalizedKey: string): { matched: CityRow[]; sameNamed: readonly CityRow[]; key: string } | typeof REFUSED | null {
   const words = normalizedKey.split(' ')
   if (words.length < 2) return null
 
@@ -225,11 +231,12 @@ function matchQualified(normalizedKey: string): { matched: CityRow[]; sameNamed:
     const qualifier = words.slice(cut).join(' ')
     if (!looksLikeQualifier(qualifier)) continue
 
-    const entries = lookupCities(words.slice(0, cut).join(' '))
+    const key = words.slice(0, cut).join(' ')
+    const entries = lookupCities(key)
     if (!entries) continue
 
     const matched = entries.filter((e) => matchesQualifier(e, qualifier))
-    if (matched.length > 0) return { matched, sameNamed: entries }
+    if (matched.length > 0) return { matched, sameNamed: entries, key }
     if (isStrongQualifier(qualifier)) return REFUSED
   }
 
@@ -305,8 +312,15 @@ function lookupLocation(
     const entityCityKey = normalize(entity.displayName)
     const entries = lookupCities(entityCityKey)
     if (entries && entries.length > 0) {
-      const result = cityRowsToResolveResult(entries, 'entity')
-      result.primary.entitySlug = entity.slug
+      const isEntity = (row: CityRow) => isAt(entity, row)
+      // `nyc` can only be the one; `Granada` is the largest of that name.
+      const named = normalizedKey === entityCityKey
+      const ordered = named ? entries : [...entries.filter(isEntity), ...entries.filter((row) => !isEntity(row))]
+      const result = cityRowsToResolveResult(ordered, 'entity', entityCityKey)
+      if (isEntity(ordered[0])) {
+        result.primary.displayName = entity.displayName
+        result.primary.entitySlug = entity.slug
+      }
       return result
     }
     // Fallback: use entity data directly if not in city-db
@@ -329,7 +343,11 @@ function lookupLocation(
     const aliasKey = normalize(alias)
     const entries = lookupCities(aliasKey)
     if (entries && entries.length > 0) {
-      return cityRowsToResolveResult(entries, 'alias')
+      return cityRowsToResolveResult(entries, 'alias', aliasKey)
+    }
+    const qualified = matchQualified(aliasKey)
+    if (qualified && qualified !== REFUSED) {
+      return cityRowsToResolveResult(qualified.matched, 'alias', qualified.key, qualified.sameNamed)
     }
   }
 
@@ -360,14 +378,14 @@ function lookupLocation(
 
   // Layer 4: Normalized city map — O(1) lookup with disambiguation
   const cityEntries = lookupCities(normalizedKey)
-  if (cityEntries && cityEntries.length > 0) {
-    return cityRowsToResolveResult(cityEntries, 'city-db')
+  if (cityEntries && cityEntries.length > 0 && !(isEverydayWord(normalizedKey) && cityEntries[0].pop < 100_000)) {
+    return cityRowsToResolveResult(cityEntries, 'city-db', normalizedKey)
   }
 
   // Layer 4.5: a trailing country, state or province narrowing the city above.
   const qualified = matchQualified(normalizedKey)
   if (qualified === null || qualified === REFUSED) return qualified
-  return cityRowsToResolveResult(qualified.matched, 'qualified', qualified.sameNamed)
+  return cityRowsToResolveResult(qualified.matched, 'qualified', qualified.key, qualified.sameNamed)
 }
 
 /** `resolveLocation` without the fuzzy search: null unless the name is known. */
@@ -388,10 +406,10 @@ function resolveLocationUncached(
   if (found === REFUSED) return null
   if (found) return found
 
-  // Layer 5: Lazy Fuse.js fuzzy search. A noise word never gets a guess: one
+  // Layer 5: Lazy Fuse.js fuzzy search. An everyday word never gets a guess: one
   // edit is a typo on a long name and a different word on a short one, and no
   // distance rule tells `hello`/Bello from `Tokio`/Tokyo.
-  if (NOISE_WORDS.has(normalized)) return null
+  if (isEverydayWord(normalizedKey)) return null
 
   const fuse = getFuse()
   const fuzzyResults = fuse.search(normalized)
@@ -479,18 +497,17 @@ export function searchCities(input: string, limit = 6): { city: string; country:
     }
   }
 
-  // Prefix scan over normalized map
-  for (const [key, entries] of getNameIndex()) {
-    if (key.startsWith(normalizedKey) && key !== normalizedKey) {
-      for (const e of entries) {
-        const k = `${e.city}|${e.timezone}`
-        if (!seen.has(k)) {
-          seen.add(k)
-          results.push({ city: e.city, country: countryLabel(e.country), iana: e.timezone })
-        }
-        if (results.length >= limit) return results
-      }
+  // Everything that starts this way, the likeliest first
+  const longer = [...getNameIndex()].flatMap(([key, entries]) =>
+    key.startsWith(normalizedKey) && key !== normalizedKey ? entries.map((e) => ({ e, weight: weightOf(key, e) })) : [],
+  )
+  for (const { e } of longer.sort((a, b) => b.weight - a.weight)) {
+    const k = `${e.city}|${e.timezone}`
+    if (!seen.has(k)) {
+      seen.add(k)
+      results.push({ city: e.city, country: countryLabel(e.country), iana: e.timezone })
     }
+    if (results.length >= limit) return results
   }
 
   // Fuzzy fallback

@@ -1,4 +1,4 @@
-import { getAllCities, getCityTableVersion } from './city-table'
+import { getHeadCities } from './city-table'
 import { getAllEntities, type Entity } from './entities'
 import { FAMILIAR_AIRPORT_IATA, FAMILIAR_CITY_SLUGS } from './familiar-cities'
 import { ANCHOR_CITY_SLUGS, MAP_CITY_SLUGS } from './map-entities'
@@ -40,7 +40,7 @@ let popByName: Map<string, number> | null = null
 function populationOf(name: string): number {
   if (!popByName) {
     popByName = new Map()
-    for (const row of getAllCities()) {
+    for (const row of getHeadCities()) {
       const key = normalize(row.city)
       const existing = popByName.get(key)
       if (row.pop && (existing === undefined || row.pop > existing)) popByName.set(key, row.pop)
@@ -68,19 +68,16 @@ function rankOf(entity: Entity, cityNameBySlug: Map<string, string>): number {
 }
 
 let ranked: readonly RankedEntity[] | null = null
-let rankedVersion = -1
 
-/** Sorted once at module load; selection walks this order, so no render re-sorts 7K entries. */
+/** Sorted once; selection walks this order, so no render re-sorts 7K entries. */
 export function getRankedMapEntities(): readonly RankedEntity[] {
-  // The tail is most of what the map draws once you zoom in.
-  if (ranked && rankedVersion === getCityTableVersion()) return ranked
-  popByName = null
+  if (ranked) return ranked
   const curated = getAllEntities()
   const seen = new Set(curated.map((e) => e.slug))
   const cityNameBySlug = new Map(curated.map((e) => [e.slug, e.displayName]))
   const out: RankedEntity[] = curated.map((entity) => ({ entity, rank: rankOf(entity, cityNameBySlug) }))
 
-  for (const row of getAllCities()) {
+  for (const row of getHeadCities()) {
     const slug = row.city.toLowerCase().replace(/\s+/g, '-')
     if (seen.has(slug)) continue
     seen.add(slug)
@@ -104,7 +101,6 @@ export function getRankedMapEntities(): readonly RankedEntity[] {
 
   out.sort((a, b) => b.rank - a.rank)
   ranked = out
-  rankedVersion = getCityTableVersion()
   return ranked
 }
 

@@ -30,6 +30,10 @@ async function main() {
     const stale: string[] = []
     for (const d of manifest.datasets) {
       if (d.source.kind !== 'github') {
+        if (d.source.kind === 'download') {
+          console.log(`${d.id}: taken ${d.source.date}, published daily — refresh by hand, see vendor/README.md`)
+          continue
+        }
         const pin = d.source.kind === 'iana' ? d.source.release : d.source.version
         const news = await newRelease(d)
         if (news === undefined) console.log(`${d.id}: npm ${pin} — refresh with Dependabot or by hand`)

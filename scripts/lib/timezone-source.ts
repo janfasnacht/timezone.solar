@@ -16,14 +16,35 @@ export const zonesAt: FindZones = find
 
 export const ZONE_TAB = join(import.meta.dirname, '..', '..', 'vendor', 'zone.tab')
 
+interface ZoneRecord {
+  code: string
+  zone: string
+  /** Of the place the zone is named after. */
+  lat: number
+  lng: number
+  comment: string
+}
+
+/** `+513030-0000731`, degrees and minutes with or without seconds. */
+function parseCoordinate(text: string): number {
+  const digits = text.slice(1)
+  const degrees = digits.length % 2 === 0 ? 2 : 3
+  const [d, m, s] = [digits.slice(0, degrees), digits.slice(degrees, degrees + 2), digits.slice(degrees + 2)].map(Number)
+  return (text[0] === '-' ? -1 : 1) * (d + m / 60 + s / 3600)
+}
+
+export function zoneRecords(text: string = readFileSync(ZONE_TAB, 'utf8')): ZoneRecord[] {
+  return text.split('\n').filter((line) => line && !line.startsWith('#')).map((line) => {
+    const [code, position, zone, comment = ''] = line.split('\t')
+    const [lat, lng] = position.match(/[+-]\d+/g)!.map(parseCoordinate)
+    return { code, zone, lat, lng, comment }
+  })
+}
+
 /** ISO country code → its zones, in the order the database lists them. */
-export function zonesByCountry(text: string = readFileSync(ZONE_TAB, 'utf8')): Map<string, string[]> {
+export function zonesByCountry(text?: string): Map<string, string[]> {
   const zones = new Map<string, string[]>()
-  for (const line of text.split('\n')) {
-    if (!line || line.startsWith('#')) continue
-    const [code, , zone] = line.split('\t')
-    zones.set(code, [...(zones.get(code) ?? []), zone])
-  }
+  for (const { code, zone } of zoneRecords(text)) zones.set(code, [...(zones.get(code) ?? []), zone])
   return zones
 }
 

@@ -1,158 +1,242 @@
 /**
- * The city table and its name index. Format is written by
- * `scripts/lib/city-table.ts`: lookup tables for timezone, country and
- * province, then one tab-separated row per city.
+ * The places of GeoNames and their name index. `scripts/lib/city-table.ts`
+ * writes the format: lookup tables for zone, country and region, then a line
+ * per column, with a tab between places.
  *
- * The head is bundled, the tail is its own chunk. Before the tail arrives a
- * small city does not resolve — it never resolves wrongly. Cache a derivation
- * of this table against `getCityTableVersion`, not against a listener.
+ * The head is bundled. All other names lie in pieces by their first letters,
+ * fetched by `loadNames` when the head lacks a name. What the head answers for
+ * a name is final: a piece only ever adds smaller places of that name. Cache a
+ * derivation of this table against `getCityTableVersion`, not a listener.
  */
 
-import { CITY_HEAD } from './city-data.generated'
+import { CITY_HEAD, CONTESTED_NAMES, PIECES, PIECES_VERSION, SHARED_NAMES } from './city-data.generated'
 import { normalize } from './normalize'
 
 export interface CityRow {
+  /** Its GeoNames ID; 0 for a place only the timezone database names. */
+  id: number
   city: string
+  /** The name in plain letters, where GeoNames writes it differently. */
   cityAscii: string
   country: string
-  /** `''` where the dataset ships `-99`. */
   iso2: string
   iso3: string
+  /** State or province. */
   province: string
   timezone: string
   lat: number
   lng: number
   /** To the nearest thousand. */
   pop: number
+  /** Part of a larger city. */
+  district: boolean
 }
 
 const POP_UNIT = 1000
 const COORD_SCALE = 100
 
-function decode(blob: string): CityRow[] {
-  const lines = blob.split('\n')
-  const zones = lines[0].split('\t')
-  const countries = lines[1].split('\t').map((c) => c.split('|'))
-  const provinces = lines[2].split('\t')
+/** How a place comes by a name: its own, a usual translation, or an old or obscure one. */
+export type NameKind = 'own' | 'usual' | 'rare'
 
-  const rows: CityRow[] = new Array(lines.length - 3)
-  for (let i = 3; i < lines.length; i++) {
-    const f = lines[i].split('\t')
-    const [country, iso2, iso3] = countries[parseInt(f[2], 36)]
-    rows[i - 3] = {
-      city: f[0],
-      cityAscii: f[1] || f[0],
+const WEIGHT: Record<NameKind, number> = { own: 1, usual: 0.1, rare: 0.02 }
+
+/**
+ * How much a place counts among all that share a name. `Londres` is London and
+ * no village in Colombia, but `Venice` is not Dayton, which was once called
+ * that. The weights are the ones at which neither kind of mistake was left among
+ * cities of 100,000 people. Part of a larger city counts for half.
+ */
+export function weigh(pop: number, kind: NameKind, district: boolean): number {
+  return (pop * WEIGHT[kind]) / (district ? 2 : 1)
+}
+
+/** A namesake this many times smaller leaves no doubt which one is meant. */
+export const CLEARLY_LARGER = 10
+
+// --- Name index ---
+
+const byName = new Map<string, CityRow[]>()
+/** For each name, the places that have it other than as their own. */
+const translations = new Map<string, Map<CityRow, NameKind>>()
+const qualifiers = new Set<string>()
+
+function file(key: string, row: CityRow, kind: NameKind): void {
+  if (kind !== 'own') translations.set(key, (translations.get(key) ?? new Map()).set(row, kind))
+  const rows = byName.get(key)
+  if (!rows) byName.set(key, [row])
+  else rows.push(row)
+}
+
+/** The rank of a place among all found by this name. */
+export function weightOf(key: string, row: CityRow): number {
+  return weigh(row.pop, translations.get(key)?.get(row) ?? 'own', row.district)
+}
+
+function add(blob: string): CityRow[] {
+  const [zones, countryFields, regions, names, ...columns] = blob.split('\n').map((line) => line.split('\t'))
+  const countries = countryFields.map((c) => c.split('|'))
+
+  for (const text of [...countries.flat(), ...regions]) qualifiers.add(normalize(text))
+  qualifiers.delete('')
+
+  const touched = new Set<string>()
+  const rows = names.map((city, i) => {
+    const [ownKeys, otherKeys, countryIndex, region, zone, lat, lng, pop, id, district] = columns.map((column) => column[i])
+    const [country, iso2, iso3] = countries[parseInt(countryIndex, 36)]
+    const own = ownKeys === '' ? [normalize(city)] : ownKeys === '-' ? [] : ownKeys.split('|')
+    const row: CityRow = {
+      id: parseInt(id, 36),
+      city,
+      cityAscii: own.at(-1) ?? city,
       country,
       iso2,
       iso3,
-      province: provinces[parseInt(f[3], 36)],
-      timezone: zones[parseInt(f[4], 36)],
-      lat: (parseInt(f[5], 36) - 90 * COORD_SCALE) / COORD_SCALE,
-      lng: (parseInt(f[6], 36) - 180 * COORD_SCALE) / COORD_SCALE,
-      pop: f[7] ? parseInt(f[7], 36) * POP_UNIT : 0,
+      province: regions[parseInt(region, 36)],
+      timezone: zones[parseInt(zone, 36)],
+      lat: (parseInt(lat, 36) - 90 * COORD_SCALE) / COORD_SCALE,
+      lng: (parseInt(lng, 36) - 180 * COORD_SCALE) / COORD_SCALE,
+      pop: pop ? parseInt(pop, 36) * POP_UNIT : 0,
+      district: district === '1',
     }
+    const names: [string, NameKind][] = [
+      ...own.map((key) => [key, 'own'] as [string, NameKind]),
+      ...(otherKeys ? otherKeys.split('|') : []).map((key): [string, NameKind] =>
+        key[0] === '~' ? [key.slice(1), 'rare'] : [key, 'usual'],
+      ),
+    ]
+    for (const [key, kind] of names) {
+      file(key, row, kind)
+      touched.add(key)
+    }
+    return row
+  })
+  for (const key of touched) {
+    const bucket = byName.get(key)!
+    if (bucket.length > 1) bucket.sort((a, b) => weightOf(key, b) - weightOf(key, a) || a.id - b.id)
   }
   return rows
 }
 
 let head: CityRow[] | null = null
 
-/** Everyone at 100,000 people or more, bundled. Also the fuzzy pool. */
+/** The bundled places: every city of 100,000 people, and those we name ourselves. */
 export function getHeadCities(): readonly CityRow[] {
-  if (!head) head = decode(CITY_HEAD)
+  if (!head) head = add(CITY_HEAD)
   return head
 }
 
-/** The head, plus the tail once it has arrived. */
-export function getAllCities(): readonly CityRow[] {
-  return tail ? getHeadCities().concat(tail) : getHeadCities()
+/** The places known by this name so far, the likeliest first. */
+export function lookupCities(normalizedKey: string): readonly CityRow[] | undefined {
+  getHeadCities()
+  return byName.get(normalizedKey)
 }
 
-// --- The deferred tail ---
-
-let tail: CityRow[] | null = null
-let pending: Promise<void> | null = null
-const listeners = new Set<() => void>()
-
-export function isCityTailLoaded(): boolean {
-  return tail !== null
+/** Whether a place found by this name is itself called that, rather than in translation. */
+export function isOwnName(normalizedKey: string, row: CityRow): boolean {
+  return !translations.get(normalizedKey)?.has(row)
 }
 
+/** The index itself, for the prefix scan autocomplete does. */
+export function getNameIndex(): ReadonlyMap<string, readonly CityRow[]> {
+  getHeadCities()
+  return byName
+}
+
+// --- Pieces ---
+
+/** `la paz` → `la_`. Only letters, digits and spaces survive `normalize`. */
+export function pieceName(key: string, letters: number): string {
+  return key.slice(0, letters).padEnd(letters, '_').replaceAll(' ', '_')
+}
+
+let pieces: Set<string> | null = null
+
+/** The one file that holds a name, or null when no place starts that way. */
+function pieceOf(key: string): string | null {
+  pieces ??= new Set(PIECES.split(' '))
+  for (let letters = 2; letters <= key.length + 1; letters++) {
+    const piece = pieceName(key, letters)
+    if (pieces.has(piece)) return piece
+  }
+  return null
+}
+
+let read: (piece: string) => Promise<string> = async (piece) => {
+  const response = await fetch(`/assets/places/${PIECES_VERSION}/${piece}.txt`)
+  if (!response.ok) throw new Error(`Places ${piece}: ${response.status}`)
+  return response.text()
+}
+
+/** Where pieces come from outside a browser. */
+export function setPieceReader(reader: typeof read): void {
+  read = reader
+}
+
+const loaded = new Set<string>()
+const loading = new Map<string, Promise<void>>()
 let version = 0
 
-/** Bumped when the table grows; listener order makes this the safe check. */
+/** Bumped whenever the table grows. */
 export function getCityTableVersion(): number {
   return version
 }
 
-/** Idempotent; a second caller joins the first one's request. */
-export function loadCityTail(): Promise<void> {
-  if (tail) return Promise.resolve()
-  if (!pending) {
-    pending = import('./city-data-tail.generated').then((module) => {
-      tail = decode(module.CITY_TAIL)
-      byName = null
-      qualifiers = null
+function loadPiece(piece: string): Promise<void> {
+  const running = loading.get(piece)
+  if (running) return running
+  const started = read(piece)
+    .then((text) => {
+      getHeadCities()
+      add(text)
+      loaded.add(piece)
       version++
-      for (const listener of listeners) listener()
     })
+    // Also after a failure, so that the next try fetches again.
+    .finally(() => loading.delete(piece))
+  loading.set(piece, started)
+  return started
+}
+
+/** Null when there is nothing left to fetch for these names. */
+export function loadNames(normalizedKeys: Iterable<string>): Promise<void> | null {
+  const missing = new Set<string>()
+  for (const key of normalizedKeys) {
+    const piece = key && pieceOf(key)
+    if (piece && !loaded.has(piece)) missing.add(piece)
   }
-  return pending
+  if (missing.size === 0) return null
+  return Promise.all([...missing].map(loadPiece)).then(() => undefined)
 }
 
-/** Notifies once, when the tail lands. */
-export function subscribeCityTail(listener: () => void): () => void {
-  if (tail) return () => {}
-  listeners.add(listener)
-  return () => listeners.delete(listener)
+let shared: Set<string> | null = null
+
+/** Whether small places in other zones have this name too. */
+export function isSharedName(normalizedKey: string): boolean {
+  shared ??= new Set(SHARED_NAMES.split('|'))
+  return shared.has(normalizedKey)
 }
 
-// --- Name index ---
-
-let byName: Map<string, CityRow[]> | null = null
+let contested: Set<string> | null = null
 
 /**
- * Indexed under both of a row's names — 103 differ, and on the ascii spelling
- * alone the other is reachable only by a fuzzy guess. Buckets are ordered by
- * population.
+ * Whether the largest place of this name leaves doubt: another in a different
+ * zone is really called that and not `CLEARLY_LARGER` times smaller. The same
+ * before and after the smaller ones have loaded.
  */
-export function lookupCities(normalizedKey: string): CityRow[] | undefined {
-  if (!byName) {
-    byName = new Map()
-    for (const row of getAllCities()) {
-      for (const key of new Set([normalize(row.cityAscii), normalize(row.city)])) {
-        if (!key) continue
-        const existing = byName.get(key)
-        if (existing) existing.push(row)
-        else byName.set(key, [row])
-      }
-    }
-    for (const rows of byName.values()) rows.sort((a, b) => b.pop - a.pop)
-  }
-  return byName.get(normalizedKey)
+export function isContestedName(normalizedKey: string): boolean {
+  contested ??= new Set(CONTESTED_NAMES.split('|'))
+  if (contested.has(normalizedKey)) return true
+  const [first, ...others] = lookupCities(normalizedKey) ?? []
+  return others.some(
+    (row) =>
+      row.timezone !== first.timezone &&
+      isOwnName(normalizedKey, row) &&
+      weightOf(normalizedKey, row) * CLEARLY_LARGER >= weightOf(normalizedKey, first),
+  )
 }
 
-/** The index itself, for the prefix scan autocomplete does. */
-export function getNameIndex(): ReadonlyMap<string, CityRow[]> {
-  lookupCities('')
-  return byName!
-}
-
-// --- Qualifier vocabulary ---
-
-let qualifiers: Set<string> | null = null
-
-/** Every country, ISO code and province the dataset ships. */
+/** Every country, ISO code and region of the places loaded so far. */
 export function getQualifierVocabulary(): ReadonlySet<string> {
-  if (!qualifiers) {
-    qualifiers = new Set<string>()
-    for (const row of getAllCities()) {
-      qualifiers.add(normalize(row.country))
-      if (row.iso2) qualifiers.add(row.iso2.toLowerCase())
-      if (row.iso3) qualifiers.add(row.iso3.toLowerCase())
-      if (row.province) qualifiers.add(normalize(row.province))
-    }
-    qualifiers.delete('')
-  }
+  getHeadCities()
   return qualifiers
 }

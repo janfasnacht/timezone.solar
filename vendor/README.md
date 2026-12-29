@@ -35,11 +35,15 @@ Mongolia, the time zone database's own description of `Asia/Hovd` agrees with th
 map. GeoNames also puts Fernando de Noronha on mainland time. The map has errors
 of its own within a few kilometers of a border.
 
-The city and airport tables still carry the zones of `city-timezones` and
-OpenFlights. `known-differences.json` lists where those differ from the map, and
-which times of a country no city in our table has. `scripts/timezones.test.ts`
-fails on a difference that is not listed, and on a listed one that is gone. An
-entry records a disagreement; it never changes a zone.
+A city or airport takes the map's zone if `zone.tab` lists it for the country, and
+the first listed where the map records several in use, as in Xinjiang. Close to a
+border the map can land in the neighbor's zone; then the zone GeoNames files
+decides, if `zone.tab` lists it. Otherwise the map stands.
+
+`known-differences.json` lists where that differs from the map, where it differs
+from GeoNames, and which times of a country no place in GeoNames keeps.
+`scripts/timezones.test.ts` fails on a difference that is not listed, and on a
+listed one that is gone. An entry records a disagreement; it never changes a zone.
 
 ## Checks
 
@@ -102,6 +106,29 @@ npm run airports:generate
 npm run vendor:check -- --write
 ```
 
+## geonames-places.tsv.gz
+
+Source: [GeoNames](https://www.geonames.org) daily dump, taken 2026-12-29
+License: CC BY 4.0, credited on the About page
+
+GeoNames publishes no versions, so the pin is this file. It is a reduced extract:
+every place in `cities1000` with its region, population, zone and names in Latin
+script, after one line per country. `scripts/extract-geonames.ts` says which names.
+
+Generates `src/engine/city-data.generated.ts` via `npm run cities:generate`, and
+in every build the pieces that load on demand.
+
+To refresh, download the files `manifest.json` names, unpack them into one
+directory, and:
+
+```sh
+npm run geonames:extract -- <directory>
+npm run cities:generate && npm run countries:generate
+npm run vendor:check -- --write
+```
+
+Then set the new date in `manifest.json`.
+
 ## zone.tab
 
 Source: IANA time zone database, release 2026f. Public domain.
@@ -122,7 +149,7 @@ Then set the new release in `manifest.json`.
 
 ## npm-sourced data
 
-`city-timezones`, `world-atlas` and `geo-tz` are pinned to exact versions in
+`world-atlas` and `geo-tz` are pinned to exact versions in
 `package.json`. `geo-tz` is a development dependency: it runs when generating and
 testing, and never ships. `vendor:check` fails if either grows a range or if the installed
 version disagrees with the manifest; `src/engine/city-count.test.ts` separately

@@ -1,9 +1,9 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import { DateTime } from 'luxon'
 import { MenuAction } from '@/components/ui/MenuControls'
 import { Popover } from '@/components/ui/Popover'
-import { placeChoices } from '@/engine/place-choices'
+import { loadPlaceChoices, placeChoices } from '@/engine/place-choices'
 import { placeLabel } from '@/engine/place-label'
 import type { LocationRef, TimezoneInfo } from '@/engine/types'
 
@@ -23,7 +23,16 @@ export function PlaceLabel({ place, location, at, onChoose }: PlaceLabelProps) {
 
   const label = placeLabel(place)
   const moment = useMemo(() => DateTime.fromISO(at), [at])
-  const choices = useMemo(() => placeChoices(location, moment), [location, moment])
+  // Small places of the same name arrive after the answer, which they never change.
+  const [choices, setChoices] = useState(() => placeChoices(location, moment))
+  useEffect(() => {
+    let current = true
+    const show = () => { if (current) setChoices(placeChoices(location, moment)) }
+    show()
+    // Without them the menu offers fewer places, and the answer still stands.
+    loadPlaceChoices(location)?.then(show, () => {})
+    return () => { current = false }
+  }, [location, moment])
 
   if (choices.length === 0) return <div className="text-[0.85rem] text-muted-foreground">{label}</div>
 

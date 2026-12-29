@@ -1,4 +1,4 @@
-import { useMemo, useState, useRef, useCallback, useEffect, useSyncExternalStore } from 'react'
+import { useMemo, useState, useRef, useCallback, useEffect } from 'react'
 import { geoNaturalEarth1, geoPath, geoGraticule10, geoInterpolate } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { Topology, GeometryCollection } from 'topojson-specification'
@@ -16,7 +16,6 @@ import {
   type Box,
 } from '@/engine/map-density'
 import { normalize } from '@/engine/resolver'
-import { subscribeCityTail } from '@/engine/city-table'
 import type { Entity } from '@/engine/entities'
 import type { HomeCity } from '@/lib/preferences'
 import { type EntityRole } from './EntityDot'
@@ -158,12 +157,7 @@ export function WorldMap({
   const frameRef = useRef({ w: WIDTH, h: HEIGHT })
   const containerRef = useRef<HTMLDivElement>(null)
   const [hoveredEntity, setHoveredEntity] = useState<Entity | null>(null)
-  // Identity changes only when the deferred city tail lands.
-  const rankedEntities = useSyncExternalStore(
-    subscribeCityTail,
-    getRankedMapEntities,
-    getRankedMapEntities,
-  )
+  const rankedEntities = getRankedMapEntities()
   const [containerRect, setContainerRect] = useState<DOMRect | null>(null)
   const vpH = containerRect?.height ?? 0
 

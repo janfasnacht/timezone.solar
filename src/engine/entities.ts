@@ -3994,6 +3994,11 @@ export function lookupEntity(input: string): Entity | null {
   return null
 }
 
+/** Whether a place of the same name is this one: about 50 km either way. */
+export function isAt(entity: Entity, place: { lat: number; lng: number }): boolean {
+  return Math.abs(place.lat - entity.lat) < 0.5 && Math.abs(place.lng - entity.lng) < 0.7
+}
+
 export function getEntityBySlug(slug: string): Entity | null {
   return entityBySlug.get(slug) ?? null
 }

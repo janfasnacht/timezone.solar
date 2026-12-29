@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeAll } from 'vitest'
 import { DateTime } from 'luxon'
-import { getAllCities } from './city-table'
+import { getHeadCities, loadNames } from './city-table'
 import { resolveLocation, getSuggestion } from './resolver'
 import { convert } from './converter'
 
@@ -227,8 +227,8 @@ describe('resolver', () => {
       expect(result?.primary.resolveMethod).toBe('fuzzy')
     })
 
-    it('matches "Tokio" (typo) to Tokyo', () => {
-      const result = resolveLocation('Tokio')
+    it('matches "Tokyoo" (typo) to Tokyo', () => {
+      const result = resolveLocation('Tokyoo')
       expect(result?.primary.displayName).toBe('Tokyo')
       expect(result?.primary.resolveMethod).toBe('fuzzy')
     })
@@ -255,19 +255,22 @@ describe('resolver', () => {
       expect(resolveLocation('asdf')).toBeNull()
     })
 
+    it('takes the bigger city of two equally close', () => {
+      expect(resolveLocation('Londno')?.primary.iana).toBe('Europe/London')
+    })
+
     it('offers the near miss as a suggestion instead', () => {
-      expect(getSuggestion('Meroe')).toBe('Kemerovo')
+      expect(getSuggestion('Reykjavikk')).toBe('Reykjavík')
     })
   })
 
   // --- Both spellings of a row ---
 
   describe('city database', () => {
-    it('finds a city under its own name, not only its transliteration', () => {
-      // 115 rows disagree with their `city_ascii`; on that key alone the other
-      // spelling was reachable only by a fuzzy guess, and often a wrong one.
-      expect(resolveLocation('Kashgar')?.primary.iana).toBe('Asia/Kashgar')
-      expect(resolveLocation('Bensonville')?.primary.iana).toBe('Africa/Monrovia')
+    it('finds a city under its own name, not only its transliteration', async () => {
+      await loadNames(['troms'])
+      expect(resolveLocation('München')?.primary.iana).toBe('Europe/Berlin')
+      expect(resolveLocation('Wien')?.primary.displayName).toBe('Vienna')
       expect(resolveLocation('Tromsø')?.primary.iana).toBe('Europe/Oslo')
     })
   })
@@ -286,20 +289,18 @@ describe('resolver', () => {
     })
 
     it('never answers one with a place in another', () => {
-      // The dataset's own spellings nobody types.
-      const unspoken = ['Hong Kong S.A.R.', 'Macau S.A.R', 'Vatican (Holy Sea)', 'South Georgia and the Islands', 'Svalbard and Jan Mayen Islands']
       const clocks = (iana: string) =>
         [1, 4, 7, 10].map((month) => DateTime.utc(2026, month, 15).setZone(iana).offset).join()
 
       const clocksOf = new Map<string, Set<string>>()
-      for (const row of getAllCities()) {
+      for (const row of getHeadCities()) {
         const known = clocksOf.get(row.country) ?? new Set()
         clocksOf.set(row.country, known.add(clocks(row.timezone)))
       }
 
       const wrong = [...clocksOf].filter(([country, known]) => {
         const found = resolveLocation(country)?.primary
-        return !unspoken.includes(country) && !(found && known.has(clocks(found.iana)))
+        return !(found && known.has(clocks(found.iana)))
       })
       // Georgia is the state; it needs asking, not guessing.
       expect(wrong.map(([country]) => country)).toEqual(['Georgia'])
@@ -309,7 +310,8 @@ describe('resolver', () => {
   // --- Disambiguation ---
 
   describe('disambiguation', () => {
-    it('resolves Portland with primary (OR) and alternatives', () => {
+    it('resolves Portland with primary (OR) and alternatives', async () => {
+      await loadNames(['portland'])
       const result = resolveLocation('Portland')
       expect(result?.primary.displayName).toBe('Portland')
       expect(result?.primary.iana).toBe('America/Los_Angeles')
@@ -386,6 +388,8 @@ describe('resolver', () => {
 })
 
 describe('qualified place names', () => {
+  beforeAll(() => loadNames(['portland', 'springfield', 'vancouver', 'newcastle', 'toledo', 'cambridge']) ?? undefined)
+
   it('lets a state pick between same-named cities', () => {
     expect(resolveLocation('portland maine')?.primary.iana).toBe('America/New_York')
     expect(resolveLocation('portland oregon')?.primary.iana).toBe('America/Los_Angeles')
@@ -408,11 +412,8 @@ describe('qualified place names', () => {
   })
 
   it('refuses rather than answering with the city the qualifier ruled out', () => {
-    // Cambridge, Massachusetts is not in the dataset. Returning Cambridge, UK
-    // because it is the only Cambridge left is how `portland maine` used to
-    // answer Oregon.
-    expect(resolveLocation('cambridge massachusetts')).toBeNull()
-    expect(resolveLocation('portland texas')).toBeNull()
+    expect(resolveLocation('cambridge japan')).toBeNull()
+    expect(resolveLocation('portland hawaii')).toBeNull()
   })
 
   it('does not let a two-letter English word veto a city', () => {
@@ -435,12 +436,11 @@ describe('qualified place names', () => {
   })
 })
 
-describe('rows the dataset ships without a zone', () => {
-  it('does not answer with a null IANA', () => {
-    // 48 Antarctic research stations ship `timezone: null`. They used to resolve
-    // and hand `iana: null` to the converter.
-    for (const q of ['Vostok', 'McMurdo Station', 'Scott Base']) {
-      expect(resolveLocation(q)).toBeNull()
-    }
+describe('everyday words that are also villages', () => {
+  it('means the village only with the country said', async () => {
+    await loadNames(['best', 'time'])
+    expect(resolveLocation('best')).toBeNull()
+    expect(resolveLocation('best netherlands')?.primary.iana).toBe('Europe/Amsterdam')
+    expect(resolveLocation('time norway')?.primary.iana).toBe('Europe/Oslo')
   })
 })

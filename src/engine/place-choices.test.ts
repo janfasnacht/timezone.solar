@@ -1,9 +1,9 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeAll } from 'vitest'
 import { DateTime } from 'luxon'
-import { getAllCities, getNameIndex } from './city-table'
+import { getHeadCities, getNameIndex, loadNames } from './city-table'
 import { getAllEntities } from './entities'
 import { countryLabel } from './countries'
-import { placeChoices } from './place-choices'
+import { loadPlaceChoices, placeChoices } from './place-choices'
 import { placeLabel } from './place-label'
 import { readQuery } from './read-query'
 import { resolveLocation } from './resolver'
@@ -41,27 +41,38 @@ describe('place labels', () => {
       spellings.set(code, (spellings.get(code) ?? new Set()).add(countryLabel(name)))
     for (const entity of getAllEntities()) add(entity.countryCode, entity.country)
     const curated = new Set(spellings.keys())
-    for (const row of getAllCities()) if (curated.has(row.iso2)) add(row.iso2, row.country)
+    for (const row of getHeadCities()) if (curated.has(row.iso2)) add(row.iso2, row.country)
     expect([...spellings].filter(([, names]) => names.size > 1).map(([code, names]) => [code, ...names])).toEqual([])
   })
 })
 
 describe('place choices', () => {
+  beforeAll(() => loadNames(['portland', 'maine']) ?? undefined)
+
   it('offers the cities that share a name, whichever is chosen', () => {
-    expect(menu('portland')).toEqual([
-      '* Portland, Oregon, USA', 'Portland, Maine, USA', 'Portland, Victoria, Australia',
-    ])
-    expect(menu('portland maine')).toEqual([
-      'Portland, Oregon, USA', '* Portland, Maine, USA', 'Portland, Victoria, Australia',
-    ])
+    const others = [
+      'Portland, Texas, USA', 'Portland, England, United Kingdom',
+      'Portland, Victoria, Australia', 'Portland, New South Wales, Australia',
+    ]
+    expect(menu('portland')).toEqual(['* Portland, Oregon, USA', 'Portland, Maine, USA', ...others])
+    expect(menu('portland maine')).toEqual(['Portland, Oregon, USA', '* Portland, Maine, USA', ...others])
     expect(menu('tokyo')).toEqual([])
   })
 
+  it('fetches the small places of a shared name, and nothing for a name of its own', async () => {
+    const naples = resolveLocation('naples')!.primary
+    expect(menu('naples')).toEqual([])
+    await loadPlaceChoices(naples)
+    expect(menu('naples')).toContain('Naples, Florida, USA')
+    expect(loadPlaceChoices(resolveLocation('reykjavik')!.primary)).toBeNull()
+  })
+
   it("offers a country's other times, by the day", () => {
-    expect(menu('brazil')).toEqual(['* Brasília, Brazil', 'Manaus, Brazil', 'Rio Branco, Brazil'])
+    expect(menu('brazil')).toEqual(['Vila dos Remédios, Brazil', '* Brasília, Brazil', 'Manaus, Brazil', 'Rio Branco, Brazil'])
     expect(menu('mexico', JANUARY)).toHaveLength(4)
     expect(menu('mexico', JULY)).toHaveLength(3)
-    expect(menu('china')).toEqual(['* Beijing, China', 'Urumqi, China'])
+    // A time no place in GeoNames keeps is offered under the name of its zone.
+    expect(menu('australia', JULY)).toContain('Lord Howe, Australia')
     expect(menu('japan')).toEqual([])
   })
 

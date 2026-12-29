@@ -2,9 +2,10 @@
 import { ImageResponse } from '@vercel/og'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { readQuery } from '../src/engine/read-query'
+import { gunzipSync } from 'node:zlib'
+import { loadPlacesFor, readQuery } from '../src/engine/read-query'
 import { resolveLocation } from '../src/engine/resolver'
-import { loadCityTail } from '../src/engine/city-table'
+import { setPieceReader } from '../src/engine/city-table'
 import { convert } from '../src/engine/converter'
 import { placeLabel } from '../src/engine/place-label'
 import { parseDateModifier } from '../src/lib/canonicalUrl'
@@ -15,6 +16,22 @@ export const config = { runtime: 'nodejs', maxDuration: 10 }
 const fraunces = readFileSync(join(process.cwd(), 'api/fonts/Fraunces-SemiBold.woff'))
 const instrumentSans = readFileSync(join(process.cwd(), 'api/fonts/InstrumentSans-Regular.woff'))
 const instrumentSansSB = readFileSync(join(process.cwd(), 'api/fonts/InstrumentSans-SemiBold.woff'))
+
+/**
+ * Every piece of the city table in one file: a line of JSON that says where each
+ * one lies, then the pieces. Written by `scripts/write-pieces.ts`.
+ */
+let pieces: { file: Buffer; start: number; at: Record<string, [offset: number, length: number]> } | null = null
+
+setPieceReader(async (piece) => {
+  if (!pieces) {
+    const file = readFileSync(join(process.cwd(), 'api/places.bin'))
+    const start = file.indexOf('\n') + 1
+    pieces = { file, start, at: JSON.parse(file.subarray(0, start).toString()) }
+  }
+  const [offset, length] = pieces.at[piece]
+  return gunzipSync(pieces.file.subarray(pieces.start + offset, pieces.start + offset + length)).toString()
+})
 
 function resolveFromIana(iana: string) {
   const city = iana.split('/').pop()?.replace(/_/g, ' ') ?? iana
@@ -277,8 +294,6 @@ function ResultCard({ result, use24h }: { result: ConversionResult; use24h: bool
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export default async function handler(req: any, res: any) {
-  // No first paint to protect, and the card must name the city the page does.
-  await loadCityTail()
   const from = req.query?.from as string | undefined
   const to = req.query?.to as string | undefined
   const t = req.query?.t as string | undefined
@@ -291,6 +306,8 @@ export default async function handler(req: any, res: any) {
   if (from && to && t) {
     result = runCanonicalConversion(from, to, t, d)
   } else if (q) {
+    // The card must name the place the page does.
+    await loadPlacesFor(q)
     result = runConversion(q, src)
   }
 

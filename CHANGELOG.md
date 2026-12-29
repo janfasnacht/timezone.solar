@@ -13,12 +13,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   offers the others. Choosing one changes that name in the search and keeps the
   rest as typed
 
+- 172,000 cities, towns and villages from GeoNames, up from 7,300, under their
+  local and translated names too: `München`, `Londres`, `Zermatt`. Small places
+  load only when a search names one, so the first visit downloads about as much
+  as before
+- A country's menu offers a place for every time it keeps, such as Lord Howe
+  Island and Fernando de Noronha
+
 ### Changed
 
-- The city table is re-encoded and the cities under 100,000 people load
-  separately, taking 196 KB gzipped — 45% — off the JavaScript that has to
-  arrive before anything is on screen, and 1.8 MB off the social-image bundle.
-  Same 7,281 cities, same answers
 - Third-party data is pinned to a commit or an exact version, with its license
   and attribution recorded in `vendor/manifest.json`. CI fails if a vendored
   file changes without the record changing, or if a generated artifact no
@@ -29,7 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the capital: "Brasília, Brazil"
 - The times a country keeps come from the IANA time zone database instead of a
   list kept by hand. China now also offers Urumqi's time, and Ukraine that of Crimea
-- Every city and airport is checked against a map of timezone boundaries. CI
+- Every city and airport takes its timezone from a map of timezone boundaries,
+  which corrects dozens of cities, among them Lhasa and Ciudad Juárez. CI
   fails on a new disagreement, and a weekly job reports which places a new
   timezone release would change
 - Places are written one way everywhere, with the country always last. A city

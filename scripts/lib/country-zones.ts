@@ -3,47 +3,43 @@
  * `countries.ts`, the capital's first.
  *
  * The timezone database says which zones a country has, and where it lists
- * several the boundary map says which one the capital is in. A place without a
- * country code gets the zones the map gives the cities filed under it.
+ * several the boundary map says which one the capital is in. A place without
+ * a list there gets the zone the database describes with its name, as it does
+ * for Northern Cyprus, or else its capital's.
  */
 
 import { join } from 'node:path'
-import { COUNTRY_ROWS, countryLabel } from '../../src/engine/countries'
+import { COUNTRY_ROWS } from '../../src/engine/countries'
 import { normalize } from '../../src/engine/normalize'
-import { sourceRows } from './city-table'
-import { zonesAt, zonesByCountry } from './timezone-source'
+import { geoPlaces } from './geonames'
+import { zoneRecords, zonesAt, zonesByCountry } from './timezone-source'
 
 export const OUTPUT_FILE = join(import.meta.dirname, '..', '..', 'src', 'engine', 'country-zones.generated.ts')
 
-/** Largest first. */
-function citiesOf(country: string) {
-  return sourceRows()
-    .filter((r) => countryLabel(r.country) === countryLabel(country))
+function zoneOfCapital(country: string, capital: string, code: string | null): string {
+  const key = normalize(capital)
+  const [place] = geoPlaces()
+    .filter((p) => (!code || p.country.iso2 === code) && (p.ownKeys.includes(key) || p.otherKeys.includes(key)))
     .sort((a, b) => b.pop - a.pop)
-}
-
-function zoneOfCapital(country: string, capital: string): string {
-  const row = citiesOf(country).find((r) => [r.city, r.city_ascii].some((n) => normalize(n) === normalize(capital)))
-  if (!row) throw new Error(`${country}: the city table has no ${capital} to look up`)
-  const zones = zonesAt(row.lat, row.lng)
+  if (!place) throw new Error(`${country}: GeoNames has no ${capital} to look up`)
+  const zones = zonesAt(place.lat, place.lng)
   if (zones.length !== 1) throw new Error(`${country}: the map gives ${capital} ${zones.length} zones: ${zones}`)
   return zones[0]
 }
 
-function zonesOf(country: string, capital: string, code: string | null, byCode: Map<string, string[]>): string[] {
-  const zones = code
-    ? byCode.get(code)
-    : [...new Set(citiesOf(country).flatMap((r) => zonesAt(r.lat, r.lng)))]
-  if (!zones?.length) throw new Error(`${country}: neither source has a zone for it`)
-  if (!code || zones.length === 1) return zones
-  const main = zoneOfCapital(country, capital)
+function zonesOf(country: string, capital: string, code: string | null, zoneTab?: string): string[] {
+  const zones = code ? zonesByCountry(zoneTab).get(code) : undefined
+  if (!zones) {
+    return [zoneRecords(zoneTab).find((r) => r.comment === country)?.zone ?? zoneOfCapital(country, capital, code)]
+  }
+  if (zones.length === 1) return zones
+  const main = zoneOfCapital(country, capital, code)
   return [main, ...zones.filter((zone) => zone !== main)]
 }
 
 export function generateCountryZones(zoneTab?: string): { text: string } {
-  const byCode = zonesByCountry(zoneTab)
   const lines = COUNTRY_ROWS.map(([name, capital, code]) => {
-    return `  ${JSON.stringify(name)}: ${JSON.stringify(zonesOf(name, capital, code, byCode))},`
+    return `  ${JSON.stringify(name)}: ${JSON.stringify(zonesOf(name, capital, code, zoneTab))},`
   })
   return {
     text: [

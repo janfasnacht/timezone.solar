@@ -50,6 +50,18 @@ export function AboutPage({ onRunQuery }: AboutPageProps) {
         <a href="https://github.com/janfasnacht/timezone.solar" target="_blank" rel="noopener noreferrer" className="text-accent/70 hover:text-accent">
           GitHub
         </a>
+        . Places from{' '}
+        <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer" className="text-accent/70 hover:text-accent">
+          GeoNames
+        </a>{' '}
+        (
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="text-accent/70 hover:text-accent">
+          CC BY 4.0
+        </a>
+        ), timezone boundaries ©{' '}
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="text-accent/70 hover:text-accent">
+          OpenStreetMap contributors
+        </a>
         .
       </p>
     </div>
