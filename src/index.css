@@ -93,6 +93,18 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* One focus ring everywhere, in place of the browser's own blue. */
+@layer base {
+  /* Set at rest too, or a color transition fades the ring in from gray. */
+  * {
+    outline-color: var(--color-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
 /* Page glow effect — radial gradient behind logo area */
 .page-glow::before {
   content: '';

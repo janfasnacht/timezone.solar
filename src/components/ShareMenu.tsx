@@ -79,7 +79,7 @@ export function ShareMenu({ result, query, use24h }: ShareMenuProps) {
         </button>
       }
     >
-      <div className="flex flex-col">
+      <div className="-m-2 flex flex-col">
         <MenuAction
           icon={timeCopied ? <Check size={14} /> : <Copy size={14} />}
           label={

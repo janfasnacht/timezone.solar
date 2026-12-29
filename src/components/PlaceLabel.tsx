@@ -46,7 +46,7 @@ export function PlaceLabel({ place, location, at, onChoose }: PlaceLabelProps) {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className={`-my-2 flex cursor-pointer items-center gap-1 py-2 text-left text-[0.85rem] transition-colors ${
+          className={`-mx-2 -my-2 flex cursor-pointer items-center gap-1 rounded-md px-2 py-2 text-left text-[0.85rem] transition-colors ${
             open ? 'text-accent' : 'text-muted-foreground hover:text-foreground'
           }`}
           aria-label={`${label} — change`}
@@ -57,7 +57,7 @@ export function PlaceLabel({ place, location, at, onChoose }: PlaceLabelProps) {
         </button>
       }
     >
-      <div className="max-h-[13rem] overflow-y-auto">
+      <div className="-m-2 max-h-[13rem] overflow-y-auto">
         {choices.map((choice) => (
           <MenuAction
             key={choice.iana}
