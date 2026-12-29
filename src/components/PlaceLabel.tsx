@@ -34,43 +34,58 @@ export function PlaceLabel({ place, location, at, onChoose }: PlaceLabelProps) {
     return () => { current = false }
   }, [location, moment])
 
-  if (choices.length === 0) return <div className="text-[0.85rem] text-muted-foreground">{label}</div>
+  // The name was not known. It may be a slip, or a place we lack.
+  const guess = location.resolveMethod === 'fuzzy' && location.input && (
+    <div className="mt-0.5 text-[0.75rem] text-muted-foreground/80 italic">closest name to “{location.input}”</div>
+  )
+
+  if (choices.length === 0) {
+    return (
+      <div className="text-[0.85rem] text-muted-foreground">
+        {label}
+        {guess}
+      </div>
+    )
+  }
 
   return (
-    <Popover
-      open={open}
-      onClose={close}
-      anchor="top-left"
-      wide
-      trigger={
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className={`-mx-2 -my-2 flex cursor-pointer items-center gap-1 rounded-md px-2 py-2 text-left text-[0.85rem] transition-colors ${
-            open ? 'text-accent' : 'text-muted-foreground hover:text-foreground'
-          }`}
-          aria-label={`${label} — change`}
-          aria-expanded={open}
-        >
-          {label}
-          <ChevronDown size={13} className="shrink-0" aria-hidden />
-        </button>
-      }
-    >
-      <div className="-m-2 max-h-[13rem] overflow-y-auto">
-        {choices.map((choice) => (
-          <MenuAction
-            key={choice.iana}
-            icon={choice.current && <Check size={14} className="text-accent" aria-label="Current" />}
-            label={<span className="block leading-snug whitespace-normal">{choice.label}</span>}
-            hint={`UTC${moment.setZone(choice.iana).toFormat('Z')}`}
-            onClick={() => {
-              close()
-              if (!choice.current) onChoose(choice.name)
-            }}
-          />
-        ))}
-      </div>
-    </Popover>
+    <div>
+      <Popover
+        open={open}
+        onClose={close}
+        anchor="top-left"
+        wide
+        trigger={
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className={`-mx-2 -my-2 flex cursor-pointer items-center gap-1 rounded-md px-2 py-2 text-left text-[0.85rem] transition-colors ${
+              open ? 'text-accent' : 'text-muted-foreground hover:text-foreground'
+            }`}
+            aria-label={`${label} — change`}
+            aria-expanded={open}
+          >
+            {label}
+            <ChevronDown size={13} className="shrink-0" aria-hidden />
+          </button>
+        }
+      >
+        <div className="-m-2 max-h-[13rem] overflow-y-auto">
+          {choices.map((choice) => (
+            <MenuAction
+              key={choice.iana}
+              icon={choice.current && <Check size={14} className="text-accent" aria-label="Current" />}
+              label={<span className="block leading-snug whitespace-normal">{choice.label}</span>}
+              hint={`UTC${moment.setZone(choice.iana).toFormat('Z')}`}
+              onClick={() => {
+                close()
+                if (!choice.current) onChoose(choice.name)
+              }}
+            />
+          ))}
+        </div>
+      </Popover>
+      {guess}
+    </div>
   )
 }

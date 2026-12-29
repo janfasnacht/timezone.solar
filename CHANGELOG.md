@@ -54,6 +54,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Ft Myers`, `St Moritz`, `Tromso`
 - The map put `portland maine` in Oregon. It now picks the place in the zone the
   card shows
+- More misspelled cities are understood: `Sydeny`, `Mumabi`, `Mosocw`. When the app
+  picks the closest name to what was typed, the card now says so
 - Menu highlights cut into the text at their edges. Keyboard focus shows one ring
   in the site's own color, and a recent search opens from anywhere on its row
 - The About page credited city icons the site no longer ships

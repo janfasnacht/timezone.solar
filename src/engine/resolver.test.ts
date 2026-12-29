@@ -248,10 +248,17 @@ describe('resolver', () => {
       expect(resolveLocation('Tokoy')?.primary.iana).toBe('Asia/Tokyo')
       expect(resolveLocation('nyw york')?.primary.iana).toBe('America/New_York')
       expect(resolveLocation('San Fransisco')?.primary.iana).toBe('America/Los_Angeles')
+      expect(resolveLocation('Sydeny')?.primary.iana).toBe('Australia/Sydney')
+      expect(resolveLocation('Cincinatti')?.primary.iana).toBe('America/New_York')
+    })
+
+    it('leaves short words and second slips alone', () => {
+      // One slip from Oulu; two from Akure.
+      expect(resolveLocation('Zulu')).toBeNull()
+      expect(resolveLocation('Akureyi')).toBeNull()
     })
 
     it('refuses a match too far from what was typed', () => {
-      // Kemerovo scores better under Fuse than New York does for `nyw york`.
       expect(resolveLocation('Meroe')).toBeNull()
       expect(resolveLocation('asdf')).toBeNull()
     })

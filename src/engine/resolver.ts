@@ -58,14 +58,33 @@ function editDistance(a: string, b: string): number {
 }
 
 /**
- * The most of an input that may differ from the name it fuzzy-matches.
- *
- * Fuse's own score does not separate a typo from a coincidence — `nyw york` for
- * New York scores worse than `Meroe` for Kemerovo. Distance relative to what was
- * typed does: real typos land under a fifth, `Meroe` lands at four fifths. Past
- * this the match is offered as a suggestion rather than given as an answer.
+ * One slip from five letters, two from eight. Of misspelled big cities this finds
+ * nearly all with one slip and over half with two. In a shorter word a slip more
+ * often makes a city of something else: `Zulu` is one from Oulu.
  */
-const FUZZY_MAX_EDIT_RATIO = 0.3
+const slipsAllowed = (key: string) => (key.length < 5 ? 0 : key.length < 8 ? 1 : 2)
+
+let bigCityNames: { name: string; row: CityRow }[] | null = null
+
+/** The big city whose name takes the fewest slips to reach, the largest of equals. */
+function closestCity(key: string): CityRow | null {
+  // Both of a row's names, which can be unrelated.
+  bigCityNames ??= getHeadCities()
+    .filter((row) => row.pop >= 100_000)
+    .sort((a, b) => b.pop - a.pop)
+    .flatMap((row) => [...new Set([normalize(row.city), row.cityAscii])].map((name) => ({ name, row })))
+  let best: CityRow | null = null
+  let slips = slipsAllowed(key) + 1
+  for (const { name, row } of bigCityNames) {
+    if (Math.abs(name.length - key.length) >= slips) continue
+    const distance = editDistance(key, name)
+    if (distance < slips) {
+      best = row
+      slips = distance
+    }
+  }
+  return best
+}
 
 // --- Cache ---
 
@@ -410,29 +429,13 @@ function resolveLocationUncached(
   if (found === REFUSED) return null
   if (found) return found
 
-  // Layer 5: Lazy Fuse.js fuzzy search. An everyday word never gets a guess: one
+  // Layer 5: the closest name. An everyday word never gets a guess: one
   // edit is a typo on a long name and a different word on a short one, and no
   // distance rule tells `hello`/Bello from `Tokio`/Tokyo.
   if (isEverydayWord(normalizedKey)) return null
 
-  const fuse = getFuse()
-  const fuzzyResults = fuse.search(normalized)
-  if (fuzzyResults.length > 0 && fuzzyResults[0].score !== undefined && fuzzyResults[0].score < 0.3) {
-    const match = fuzzyResults[0].item
-    // Against both keys Fuse searched: a row's two names can be unrelated —
-    // Kashgar is filed under `city_ascii` "Kashi", Tucumán under "San Miguel
-    // de Tucuman" — and the match is only as far as the nearer of them.
-    const distance = Math.min(
-      editDistance(normalizedKey, normalize(match.city)),
-      editDistance(normalizedKey, normalize(match.cityAscii))
-    )
-    if (distance <= normalizedKey.length * FUZZY_MAX_EDIT_RATIO) {
-      return {
-        primary: cityRowToLocationRef(match, 'fuzzy'),
-        alternatives: [],
-      }
-    }
-  }
+  const closest = closestCity(normalizedKey)
+  if (closest) return { primary: cityRowToLocationRef(closest, 'fuzzy'), alternatives: [] }
 
   return null
 }
