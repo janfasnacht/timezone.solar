@@ -26,7 +26,7 @@ export function parseLandingPath(pathname: string): LandingRoute | null {
   if (segment.includes('/')) return null
 
   // Skip known non-landing routes
-  if (segment === 'about' || segment === 'map') return null
+  if (segment === 'about') return null
 
   // Find all "-to-" positions and try each split
   const separator = '-to-'

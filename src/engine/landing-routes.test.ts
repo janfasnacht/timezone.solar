@@ -34,10 +34,6 @@ describe('parseLandingPath', () => {
     expect(parseLandingPath('/about')).toBeNull()
   })
 
-  it('returns null for /map', () => {
-    expect(parseLandingPath('/map')).toBeNull()
-  })
-
   it('returns null for nested paths', () => {
     expect(parseLandingPath('/api/og')).toBeNull()
     expect(parseLandingPath('/assets/main.js')).toBeNull()

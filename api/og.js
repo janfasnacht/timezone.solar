@@ -15243,15 +15243,12 @@ function runCanonicalConversion(from, to, t, d) {
   };
   return convert(intent);
 }
-function runConversion(q, srcIana) {
+function runConversion(q) {
   const { parsed } = readQuery(q);
   if (!parsed) return null;
   const target = resolveLocation(parsed.targetLocation);
   if (!target) return null;
   let source = parsed.sourceLocation ? resolveLocation(parsed.sourceLocation) : null;
-  if (!source && srcIana) {
-    source = { primary: placeOfZone(srcIana), alternatives: [] };
-  }
   if (!source) {
     source = { primary: { iana: "UTC", displayName: "UTC", kind: "timezone", resolveMethod: "abbreviation" }, alternatives: [] };
   }
@@ -15317,9 +15314,8 @@ function BrandedCard() {
     }
   );
 }
-function ResultCard({ result, use24h }) {
+function ResultCard({ result }) {
   const { source, target, offsetDifference, dayBoundary } = result;
-  const timeKey = use24h ? "formattedTime24" : "formattedTime12";
   const isNotSameDay = dayBoundary !== "same day";
   return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
     "div",
@@ -15355,7 +15351,7 @@ function ResultCard({ result, use24h }) {
                   fontSize: "36px",
                   color: "#e8e0d4"
                 },
-                children: source[timeKey]
+                children: source.formattedTime12
               }
             ),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
@@ -15406,7 +15402,7 @@ function ResultCard({ result, use24h }) {
                 lineHeight: "1",
                 letterSpacing: "-0.03em"
               },
-              children: target[timeKey]
+              children: target.formattedTime12
             }
           ) }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
@@ -15492,17 +15488,15 @@ async function handler(req, res) {
   const t = req.query?.t;
   const d = req.query?.d;
   const q = req.query?.q ?? "";
-  const src = req.query?.src ?? void 0;
-  const use24h = req.query?.fmt === "24h";
   let result = null;
   if (from && to && t) {
     await loadLinkParts([from, to]);
     result = runCanonicalConversion(from, to, t, d);
   } else if (q) {
     await loadPlacesFor(q);
-    result = runConversion(q, src);
+    result = runConversion(q);
   }
-  const element = result ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ResultCard, { result, use24h }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandedCard, {});
+  const element = result ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ResultCard, { result }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandedCard, {});
   const imageResponse = new ImageResponse(element, {
     width: 1200,
     height: 630,

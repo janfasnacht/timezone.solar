@@ -158,7 +158,7 @@ describe('middleware — landing page paths', () => {
   it('og:image uses IANA timezone params', async () => {
     const res = middleware(makeRequest('https://timezone.solar/new-york-to-london', 'Twitterbot'))
     const html = await res!.text()
-    expect(html).toContain('/api/og?from=America%2FNew_York&amp;to=Europe%2FLondon')
+    expect(html).toContain('/api/og?from=new-york&amp;to=london')
   })
 })
 

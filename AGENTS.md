@@ -120,7 +120,7 @@ and its GeoNames ID (`portland-4975802`), the rest as typed (`brazil`,
 `utc+5:30`). Only the number counts; the name is for people, and the first guess
 at which piece to fetch. When it no longer leads there, `id-<n>.txt` says which
 piece has the ID. An ID that is gone falls back to the name. A part with a slash
-is a timezone name, as all links once were. We keep no IDs and no redirects of
+is a timezone name, for a browser in a zone we know no place for. We keep no IDs and no redirects of
 our own.
 
 ### Key Types (`src/engine/types.ts`)

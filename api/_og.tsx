@@ -7,7 +7,7 @@ import { loadPlacesFor, readQuery } from '../src/engine/read-query'
 import { resolveLocation } from '../src/engine/resolver'
 import { setPieceReader } from '../src/engine/city-table'
 import { convert } from '../src/engine/converter'
-import { loadLinkParts, placeOfZone, resolveLinkPart } from '../src/engine/place-link'
+import { loadLinkParts, resolveLinkPart } from '../src/engine/place-link'
 import { placeLabel } from '../src/engine/place-label'
 import { parseDateModifier } from '../src/lib/canonicalUrl'
 import type { ConversionResult, ConversionIntent } from '../src/engine/types'
@@ -55,7 +55,7 @@ export function runCanonicalConversion(from: string, to: string, t: string, d?: 
   return convert(intent)
 }
 
-export function runConversion(q: string, srcIana?: string): ConversionResult | null {
+export function runConversion(q: string): ConversionResult | null {
   const { parsed } = readQuery(q)
   if (!parsed) return null
 
@@ -63,10 +63,6 @@ export function runConversion(q: string, srcIana?: string): ConversionResult | n
   if (!target) return null
 
   let source = parsed.sourceLocation ? resolveLocation(parsed.sourceLocation) : null
-  // Fallback: use provided source IANA (from client), or UTC
-  if (!source && srcIana) {
-    source = { primary: placeOfZone(srcIana), alternatives: [] }
-  }
   if (!source) {
     source = { primary: { iana: 'UTC', displayName: 'UTC', kind: 'timezone', resolveMethod: 'abbreviation' as const }, alternatives: [] }
   }
@@ -126,9 +122,8 @@ function BrandedCard() {
   )
 }
 
-function ResultCard({ result, use24h }: { result: ConversionResult; use24h: boolean }) {
+function ResultCard({ result }: { result: ConversionResult }) {
   const { source, target, offsetDifference, dayBoundary } = result
-  const timeKey = use24h ? 'formattedTime24' : 'formattedTime12'
   const isNotSameDay = dayBoundary !== 'same day'
 
   return (
@@ -162,7 +157,7 @@ function ResultCard({ result, use24h }: { result: ConversionResult; use24h: bool
               color: '#e8e0d4',
             }}
           >
-            {source[timeKey]}
+            {source.formattedTime12}
           </span>
           <span
             style={{
@@ -209,7 +204,7 @@ function ResultCard({ result, use24h }: { result: ConversionResult; use24h: bool
               letterSpacing: '-0.03em',
             }}
           >
-            {target[timeKey]}
+            {target.formattedTime12}
           </span>
         </div>
         <span
@@ -287,8 +282,6 @@ export default async function handler(req: any, res: any) {
   const t = req.query?.t as string | undefined
   const d = req.query?.d as string | undefined
   const q = (req.query?.q as string) ?? ''
-  const src = (req.query?.src as string) ?? undefined
-  const use24h = req.query?.fmt === '24h'
 
   let result: ConversionResult | null = null
   if (from && to && t) {
@@ -297,10 +290,10 @@ export default async function handler(req: any, res: any) {
   } else if (q) {
     // The card must name the place the page does.
     await loadPlacesFor(q)
-    result = runConversion(q, src)
+    result = runConversion(q)
   }
 
-  const element = result ? <ResultCard result={result} use24h={use24h} /> : <BrandedCard />
+  const element = result ? <ResultCard result={result} /> : <BrandedCard />
 
   const imageResponse = new ImageResponse(element, {
     width: 1200,

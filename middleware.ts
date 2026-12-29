@@ -17,7 +17,7 @@ export default function middleware(request: Request) {
     const toEntity = getEntityBySlug(landing.toSlug)!
     const title = `${fromEntity.displayName} to ${toEntity.displayName} Time — timezone.solar`
     const description = `What time is it in ${toEntity.displayName} when it's 3pm in ${fromEntity.displayName}? Instant conversion with live world map and shareable cards. DST-aware.`
-    const ogImageUrl = `${url.origin}/api/og?from=${encodeURIComponent(fromEntity.iana)}&to=${encodeURIComponent(toEntity.iana)}`
+    const ogImageUrl = `${url.origin}/api/og?from=${landing.fromSlug}&to=${landing.toSlug}`
     const canonicalUrl = `${url.origin}/${landing.fromSlug}-to-${landing.toSlug}`
 
     const html = `<!DOCTYPE html>
@@ -56,7 +56,7 @@ export default function middleware(request: Request) {
     })
   }
 
-  // Support both canonical params and legacy ?q= form
+  // A query that no link can carry, such as `in 2 hours`, stays as typed in ?q=
   const from = url.searchParams.get('from')
   const to = url.searchParams.get('to')
   const t = url.searchParams.get('t')

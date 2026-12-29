@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef } from 'react'
 import { loadPlacesFor, readQuery } from '@/engine/read-query'
 import type { MatchType } from '@/engine/confidence'
-import { resolveExactly, resolveLocation, resolvePlaceId } from '@/engine/resolver'
+import { resolveLocation, resolvePlaceId } from '@/engine/resolver'
 import { convert, swapResult } from '@/engine/converter'
 import { suggestPlace } from '@/engine/place-choices'
 import { loadLinkParts, placeOfZone, resolveLinkPart } from '@/engine/place-link'
@@ -29,8 +29,8 @@ function getLocalTimezone(): LocationRef {
   // Check if user has a home city preference
   const { homeCity } = getSnapshot()
   if (homeCity) {
-    const place = homeCity.id ? resolvePlaceId(homeCity.id) : resolveExactly(homeCity.city)?.primary
-    if (place?.iana === homeCity.iana) return place
+    const place = resolvePlaceId(homeCity.id)
+    if (place) return place
     // Its piece may not have loaded, but a link needs only the number.
     return { placeId: homeCity.id || undefined, iana: homeCity.iana, displayName: homeCity.city, kind: 'city', country: homeCity.country, resolveMethod: 'alias' }
   }

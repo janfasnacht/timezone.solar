@@ -9,8 +9,8 @@ import type { LocationRef } from './types'
 /**
  * How a link names a place. A curated city or an airport goes by its slug,
  * `tokyo`; any other city by its GeoNames ID after a name for people to read,
- * `portland-4975802`; the rest as it would be typed, `brazil`, `utc+5:30`. A zone
- * no place is known for is written as itself, as every link once was.
+ * `portland-4975802`; the rest as it would be typed, `brazil`, `utc+5:30`. A
+ * browser can report a zone we know no place for, and that is written as itself.
  */
 
 const PLACE_ID = /^(.*)-(\d+)$/

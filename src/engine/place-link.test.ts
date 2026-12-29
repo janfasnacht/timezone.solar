@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { loadPlacesFor } from './read-query'
 import { placeLabel } from './place-label'
-import { linkPart, loadLinkParts, resolveLinkPart } from './place-link'
+import { linkPart, loadLinkParts, placeOfZone, resolveLinkPart } from './place-link'
 import { resolveLocation } from './resolver'
 import type { LocationRef } from './types'
 
@@ -59,9 +59,10 @@ describe('opening a link', () => {
     }
   })
 
-  it('still reads the timezone names older links carry', async () => {
-    expect(label((await open('America/New_York'))!)).toBe('New York, USA')
-    expect((await open('America/Indiana/Knox'))?.iana).toBe('America/Indiana/Knox')
+  it('reads a timezone name, for a browser in a zone we know no place for', async () => {
+    const zone = 'America/Indiana/Vincennes'
+    expect(linkPart(placeOfZone(zone))).toBe(zone)
+    expect((await open(zone))?.iana).toBe(zone)
   })
 
   it.each(['America/Nowhere', 'xyzzyq', 'xyzzyq-999999999'])('knows no place for %s', async (part) => {
