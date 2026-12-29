@@ -41,17 +41,12 @@ function usePath() {
 
 const loadMotionFeatures = () => import('@/lib/motionFeatures').then(mod => mod.default)
 
-/** The words the user typed, so editing a time doesn't rewrite "nyc" as "New York". */
+/** The words the user typed, so a swap or another time doesn't rewrite "nyc" as "New York". */
 function queryWords(result: ConversionResult) {
   return {
     from: result.intent.source.input ?? result.source.city,
     to: result.intent.target.input ?? result.target.city,
   }
-}
-
-/** A city's own name, unless it took more than that to say which one. */
-function placeName({ resolveMethod, input, displayName }: LocationRef) {
-  return resolveMethod === 'qualified' && input ? input : displayName
 }
 
 const layerVisible = { opacity: 1, scale: 1, visibility: 'visible' } as const
@@ -190,8 +185,7 @@ function App() {
   const handleSwap = useCallback(() => {
     if (!result) return
     const swapped = swapResult(refreshResult(result))
-    const from = placeName(swapped.intent.source)
-    const to = placeName(swapped.intent.target)
+    const { from, to } = queryWords(swapped)
     const zone = swapped.source.iana
     const at = DateTime.fromISO(swapped.sourceDateTime, { zone })
     if (!at.isValid) return

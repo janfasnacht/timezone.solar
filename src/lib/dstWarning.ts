@@ -1,22 +1,38 @@
 import { DateTime } from 'luxon'
 
+/** The first minute after the difference between two zones moves, somewhere between two moments. */
+function changeBetween(before: DateTime, after: DateTime, difference: (at: DateTime) => number): DateTime {
+  const old = difference(before)
+  let same = 0
+  let changed = Math.ceil(after.diff(before, 'minutes').minutes)
+  while (changed - same > 1) {
+    const middle = Math.floor((same + changed) / 2)
+    if (difference(before.plus({ minutes: middle })) === old) same = middle
+    else changed = middle
+  }
+  return before.plus({ minutes: changed })
+}
+
 export function getDstWarning(
   sourceIana: string,
   targetIana: string,
   referenceDate: DateTime,
 ): string | null {
-  const currentOffset = referenceDate.setZone(targetIana).offset - referenceDate.setZone(sourceIana).offset
+  const difference = (at: DateTime) => at.setZone(targetIana).offset - at.setZone(sourceIana).offset
+  const currentOffset = difference(referenceDate)
 
   for (let day = 1; day <= 14; day++) {
     const future = referenceDate.plus({ days: day })
-    const futureOffset = future.setZone(targetIana).offset - future.setZone(sourceIana).offset
+    const futureOffset = difference(future)
 
     if (futureOffset !== currentOffset) {
       // Determine which zone changed
       const sourceChanged = future.setZone(sourceIana).offset !== referenceDate.setZone(sourceIana).offset
       const targetChanged = future.setZone(targetIana).offset !== referenceDate.setZone(targetIana).offset
 
-      const dateStr = future.toFormat('MMMM d')
+      // The day it is where the clocks change, not where the browser is.
+      const change = changeBetween(referenceDate.plus({ days: day - 1 }), future, difference)
+      const dateStr = change.setZone(sourceChanged ? sourceIana : targetIana).toFormat('MMMM d')
       const newDiffMinutes = futureOffset
       const sign = newDiffMinutes >= 0 ? '+' : '-'
       const absDiff = Math.abs(newDiffMinutes)

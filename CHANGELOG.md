@@ -80,6 +80,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   moment of the search while the clocks moved on. All of it now keeps up
 - "1 hour later" got stuck when the clocks go back, at the hour that comes twice
 - `in 5 hours` read "in 4 hours" on the card
+- The notice about a coming clock change could name the day after it
+- Swapping keeps the names as typed: `nyc to london` becomes `london to nyc`
 - The About page credited city icons the site no longer ships
 - Swapping showed both times in the browser's own timezone. From Zurich, the
   swap of `3pm nyc to tokyo` read 21:00 on both sides
