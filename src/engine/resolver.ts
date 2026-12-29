@@ -2,7 +2,7 @@ import Fuse from 'fuse.js'
 import type { LocationRef, LocationKind, ResolveResult } from './types'
 import { CITY_ALIASES, US_STATE_TIMEZONES, SUBNATIONAL_ABBREVIATIONS } from './aliases'
 import { TZ_ABBREVIATIONS, TZ_ABBREVIATION_LABELS } from './constants'
-import { lookupCountry } from './countries'
+import { countryLabel, lookupCountry } from './countries'
 import { lookupEntity } from './entities'
 import { NOISE_WORDS } from './noise-words'
 import { normalize } from './normalize'
@@ -95,9 +95,9 @@ function cacheSet(key: string, value: ResolveResult | null): void {
 
 // --- Helpers ---
 
-function normalizeCountry(country: string): string {
-  if (country === 'United States of America' || country === 'United States') return 'USA'
-  return country
+/** `new mexico` as it is written; `ca` as an abbreviation. */
+function capitalize(name: string): string {
+  return name.length === 2 ? name.toUpperCase() : name.replace(/\b[a-z]/g, (c) => c.toUpperCase())
 }
 
 function cityRowToLocationRef(entry: CityRow, resolveMethod: LocationRef['resolveMethod'], kind: LocationKind = 'city'): LocationRef {
@@ -105,7 +105,7 @@ function cityRowToLocationRef(entry: CityRow, resolveMethod: LocationRef['resolv
     iana: entry.timezone,
     displayName: entry.city,
     kind,
-    country: normalizeCountry(entry.country),
+    country: countryLabel(entry.country),
     resolveMethod,
   }
 }
@@ -118,24 +118,16 @@ function cityRowsToResolveResult(entries: CityRow[], resolveMethod: LocationRef[
     .filter((e) => !seen.has(e.timezone) && seen.add(e.timezone))
     .map((e) => ({
       ...cityRowToLocationRef(e, resolveMethod),
-      ...(shared && { region: findRegion(e) }),
+      ...(shared && { region: regionOf(e) }),
     }))
   return { primary, alternatives }
 }
 
-/**
- * What to write after a city's name to get this one. Americans say the state,
- * everyone else is told apart by country first. Checked by looking it up: two
- * Santa Marías in one country need the province, and some cannot be told apart.
- */
-function findRegion(entry: CityRow): string | undefined {
-  const country = normalizeCountry(entry.country)
-  const candidates = country === 'USA' ? [entry.province, country] : [country, entry.province]
-  return candidates.find((region) => {
-    if (!region) return false
-    const found = matchQualified(normalize(`${entry.city} ${region}`))
-    return found !== null && found !== REFUSED && found.matched[0].timezone === entry.timezone
-  })
+/** London needs no Westminster, and Dublin no Dublin. */
+function regionOf(entry: CityRow): string | undefined {
+  const capital = lookupCountry(entry.country)?.capital
+  if (capital && normalize(capital) === normalize(entry.city)) return undefined
+  return normalize(entry.province) === normalize(entry.city) ? undefined : entry.province || undefined
 }
 
 // --- UTC offsets ---
@@ -292,7 +284,7 @@ function lookupLocation(
   }
 
   // Layer 0: Entity lookup (curated cities and airports with stable identity).
-  // For airports, displayName stays bare (e.g. "JFK"). The "JFK · New York"
+  // For airports, displayName stays bare (e.g. "JFK"). The "JFK, New York"
   // composite is built at display time in `formatEntityLabel` so the raw IATA
   // remains round-trippable through the map's name-based lookups.
   const entity = lookupEntity(originalTrimmed)
@@ -303,7 +295,7 @@ function lookupLocation(
           iana: entity.iana,
           displayName: entity.displayName,
           kind: 'city',
-          country: entity.country,
+          country: countryLabel(entity.country),
           resolveMethod: 'entity',
           entitySlug: entity.slug,
         },
@@ -323,7 +315,7 @@ function lookupLocation(
         iana: entity.iana,
         displayName: entity.displayName,
         kind: 'city',
-        country: entity.country,
+        country: countryLabel(entity.country),
         resolveMethod: 'entity',
         entitySlug: entity.slug,
       },
@@ -345,7 +337,7 @@ function lookupLocation(
   const stateIana = US_STATE_TIMEZONES[normalized]
   if (stateIana) {
     return {
-      primary: { iana: stateIana, displayName: originalTrimmed, kind: 'region', country: 'USA', resolveMethod: 'state' },
+      primary: { iana: stateIana, displayName: capitalize(normalized), kind: 'region', country: 'USA', resolveMethod: 'state' },
       alternatives: [],
     }
   }
@@ -451,7 +443,7 @@ export function searchCities(input: string, limit = 6): { city: string; country:
         const key = `${e.city}|${e.timezone}`
         if (!seen.has(key)) {
           seen.add(key)
-          results.push({ city: e.city, country: e.country, iana: e.timezone })
+          results.push({ city: e.city, country: countryLabel(e.country), iana: e.timezone })
         }
         if (results.length >= limit) return results
       }
@@ -467,7 +459,7 @@ export function searchCities(input: string, limit = 6): { city: string; country:
         const key = `${e.city}|${e.timezone}`
         if (!seen.has(key)) {
           seen.add(key)
-          results.push({ city: e.city, country: e.country, iana: e.timezone })
+          results.push({ city: e.city, country: countryLabel(e.country), iana: e.timezone })
         }
         if (results.length >= limit) return results
       }
@@ -481,7 +473,7 @@ export function searchCities(input: string, limit = 6): { city: string; country:
       const key = `${e.city}|${e.timezone}`
       if (!seen.has(key)) {
         seen.add(key)
-        results.push({ city: e.city, country: e.country, iana: e.timezone })
+        results.push({ city: e.city, country: countryLabel(e.country), iana: e.timezone })
       }
       if (results.length >= limit) return results
     }
@@ -494,7 +486,7 @@ export function searchCities(input: string, limit = 6): { city: string; country:
         const k = `${e.city}|${e.timezone}`
         if (!seen.has(k)) {
           seen.add(k)
-          results.push({ city: e.city, country: e.country, iana: e.timezone })
+          results.push({ city: e.city, country: countryLabel(e.country), iana: e.timezone })
         }
         if (results.length >= limit) return results
       }
@@ -510,7 +502,7 @@ export function searchCities(input: string, limit = 6): { city: string; country:
       const k = `${e.city}|${e.timezone}`
       if (!seen.has(k)) {
         seen.add(k)
-        results.push({ city: e.city, country: e.country, iana: e.timezone })
+        results.push({ city: e.city, country: countryLabel(e.country), iana: e.timezone })
       }
     }
   }

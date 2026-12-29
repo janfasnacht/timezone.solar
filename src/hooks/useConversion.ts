@@ -20,8 +20,6 @@ interface UseConversionReturn {
   isUsingCurrentTime: boolean
   isImplicitLocal: boolean
   matchType: MatchType
-  sourceAlternatives: LocationRef[]
-  targetAlternatives: LocationRef[]
   runConversion: (query: string) => ConversionOutcome
   runCanonicalConversion: (fromIana: string, toIana: string, hour: number | null, minute: number | null, dateModifier: DateModifier) => ConversionOutcome
   swapConversion: () => void
@@ -69,17 +67,13 @@ export function useConversion(): UseConversionReturn {
   const [isUsingCurrentTime, setIsUsingCurrentTime] = useState(false)
   const [isImplicitLocal, setIsImplicitLocal] = useState(false)
   const [matchType, setMatchType] = useState<MatchType>('none')
-  const [sourceAlternatives, setSourceAlternatives] = useState<LocationRef[]>([])
-  const [targetAlternatives, setTargetAlternatives] = useState<LocationRef[]>([])
 
   const swapConversion = useCallback(() => {
     if (!result) return
     const swapped = swapResult(result)
     setResult(swapped)
     setIsUsingCurrentTime(false)
-    setSourceAlternatives(targetAlternatives)
-    setTargetAlternatives(sourceAlternatives)
-  }, [result, sourceAlternatives, targetAlternatives])
+  }, [result])
 
   const clear = useCallback(() => {
     setResult(null)
@@ -87,8 +81,6 @@ export function useConversion(): UseConversionReturn {
     setIsUsingCurrentTime(false)
     setIsImplicitLocal(false)
     setMatchType('none')
-    setSourceAlternatives([])
-    setTargetAlternatives([])
   }, [])
 
   const runConversion = useCallback((query: string): ConversionOutcome => {
@@ -97,8 +89,6 @@ export function useConversion(): UseConversionReturn {
     setIsUsingCurrentTime(false)
     setIsImplicitLocal(false)
     setMatchType('none')
-    setSourceAlternatives([])
-    setTargetAlternatives([])
 
     // Parse
     const { parsed, matchType: mt } = readQuery(query)
@@ -113,7 +103,6 @@ export function useConversion(): UseConversionReturn {
 
     // Resolve source
     let source: LocationRef
-    let srcAlternatives: LocationRef[] = []
     const implicitLocal = parsed.sourceLocation === null
 
     if (parsed.sourceLocation === null) {
@@ -131,7 +120,6 @@ export function useConversion(): UseConversionReturn {
         return { source_iana: null, target_iana: null, source_method: null, target_method: null, error_type: 'resolve-source' }
       }
       source = sourceResult.primary
-      srcAlternatives = sourceResult.alternatives
     }
 
     // Resolve target
@@ -146,7 +134,6 @@ export function useConversion(): UseConversionReturn {
       return { source_iana: source.iana, target_iana: null, source_method: source.resolveMethod, target_method: null, error_type: 'resolve-target' }
     }
     const target = targetResult.primary
-    const tgtAlternatives = targetResult.alternatives
 
     // Build intent and convert
     const intent: ConversionIntent = {
@@ -159,8 +146,6 @@ export function useConversion(): UseConversionReturn {
     setResult(conversionResult)
     setIsUsingCurrentTime(parsed.time.type === 'now')
     setIsImplicitLocal(implicitLocal)
-    setSourceAlternatives(srcAlternatives)
-    setTargetAlternatives(tgtAlternatives)
 
     return { source_iana: source.iana, target_iana: target.iana, source_method: source.resolveMethod, target_method: target.resolveMethod, error_type: null }
   }, [])
@@ -171,8 +156,6 @@ export function useConversion(): UseConversionReturn {
     setIsUsingCurrentTime(hour === null)
     setIsImplicitLocal(false)
     setMatchType('exact')
-    setSourceAlternatives([])
-    setTargetAlternatives([])
 
     const source = resolveLocationFromIana(fromIana)
     const target = resolveLocationFromIana(toIana)
@@ -202,8 +185,6 @@ export function useConversion(): UseConversionReturn {
     isUsingCurrentTime,
     isImplicitLocal,
     matchType,
-    sourceAlternatives,
-    targetAlternatives,
     runConversion,
     runCanonicalConversion,
     swapConversion,

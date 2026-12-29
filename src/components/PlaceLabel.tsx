@@ -1,26 +1,29 @@
-import { useCallback, useState } from 'react'
-import { ChevronDown, MapPin } from 'lucide-react'
-import { MenuAction, MENU_SECTION } from '@/components/ui/MenuControls'
+import { useCallback, useMemo, useState } from 'react'
+import { Check, ChevronDown } from 'lucide-react'
+import { DateTime } from 'luxon'
+import { MenuAction } from '@/components/ui/MenuControls'
 import { Popover } from '@/components/ui/Popover'
-import { formatEntityLabel } from '@/engine/entities'
+import { placeChoices } from '@/engine/place-choices'
+import { placeLabel } from '@/engine/place-label'
 import type { LocationRef, TimezoneInfo } from '@/engine/types'
 
 interface PlaceLabelProps {
   place: TimezoneInfo
-  /** Other cities of this name, in other zones. */
-  alternatives: LocationRef[]
-  /** Called with the name that finds the chosen city, such as `Portland Maine`. */
+  location: LocationRef
+  /** The converted moment: a country's clocks part and meet with daylight saving. */
+  at: string
+  /** Called with the name that finds the chosen place, such as `Portland Maine`. */
   onChoose: (name: string) => void
 }
 
-/** Which place this is — and, when the name fits several, a way to the others. */
-export function PlaceLabel({ place, alternatives, onChoose }: PlaceLabelProps) {
+/** Which place this is — and, when it could have been another, a way there. */
+export function PlaceLabel({ place, location, at, onChoose }: PlaceLabelProps) {
   const [open, setOpen] = useState(false)
   const close = useCallback(() => setOpen(false), [])
 
-  const where = place.region ?? place.country
-  const label = `${formatEntityLabel(place.entitySlug, place.city)}${where ? `, ${where}` : ''}${place.capitalTimeNote ? ` · ${place.capitalTimeNote}` : ''}`
-  const choices = alternatives.filter((ref) => ref.region)
+  const label = placeLabel(place)
+  const moment = useMemo(() => DateTime.fromISO(at), [at])
+  const choices = useMemo(() => placeChoices(location, moment), [location, moment])
 
   if (choices.length === 0) return <div className="text-[0.85rem] text-muted-foreground">{label}</div>
 
@@ -29,6 +32,7 @@ export function PlaceLabel({ place, alternatives, onChoose }: PlaceLabelProps) {
       open={open}
       onClose={close}
       anchor="top-left"
+      wide
       trigger={
         <button
           type="button"
@@ -36,7 +40,7 @@ export function PlaceLabel({ place, alternatives, onChoose }: PlaceLabelProps) {
           className={`-my-2 flex cursor-pointer items-center gap-1 py-2 text-left text-[0.85rem] transition-colors ${
             open ? 'text-accent' : 'text-muted-foreground hover:text-foreground'
           }`}
-          aria-label={`${label} — choose another ${place.city}`}
+          aria-label={`${label} — change`}
           aria-expanded={open}
         >
           {label}
@@ -44,17 +48,16 @@ export function PlaceLabel({ place, alternatives, onChoose }: PlaceLabelProps) {
         </button>
       }
     >
-      <div className={MENU_SECTION}>Another {place.city}?</div>
-      <div className="mt-1 max-h-[13rem] overflow-y-auto">
-        {choices.map((ref) => (
+      <div className="max-h-[13rem] overflow-y-auto">
+        {choices.map((choice) => (
           <MenuAction
-            key={ref.iana}
-            icon={<MapPin size={14} />}
-            label={`${ref.displayName}, ${ref.region}`}
-            hint={ref.region === ref.country ? undefined : ref.country}
+            key={choice.iana}
+            icon={choice.current && <Check size={14} className="text-accent" aria-label="Current" />}
+            label={<span className="block leading-snug whitespace-normal">{choice.label}</span>}
+            hint={`UTC${moment.setZone(choice.iana).toFormat('Z')}`}
             onClick={() => {
               close()
-              onChoose(`${ref.displayName} ${ref.region}`)
+              if (!choice.current) onChoose(choice.name)
             }}
           />
         ))}

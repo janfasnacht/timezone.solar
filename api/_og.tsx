@@ -6,6 +6,7 @@ import { readQuery } from '../src/engine/read-query'
 import { resolveLocation } from '../src/engine/resolver'
 import { loadCityTail } from '../src/engine/city-table'
 import { convert } from '../src/engine/converter'
+import { placeLabel } from '../src/engine/place-label'
 import { parseDateModifier } from '../src/lib/canonicalUrl'
 import type { ConversionResult, ConversionIntent } from '../src/engine/types'
 
@@ -146,7 +147,7 @@ function ResultCard({ result, use24h }: { result: ConversionResult; use24h: bool
             color: '#8a7f6f',
           }}
         >
-          {source.city}{source.country ? `, ${source.region ?? source.country}` : ''}
+          {placeLabel(source)}
         </span>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
           <span
@@ -191,7 +192,7 @@ function ResultCard({ result, use24h }: { result: ConversionResult; use24h: bool
             marginBottom: '8px',
           }}
         >
-          {target.city}{target.country ? `, ${target.region ?? target.country}` : ''}
+          {placeLabel(target)}
         </span>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
           <span

@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { DateTime } from 'luxon'
-import { getAllCities, getNameIndex } from './city-table'
-import { parse } from './parser'
+import { getAllCities } from './city-table'
 import { resolveLocation, getSuggestion } from './resolver'
 import { convert } from './converter'
 
@@ -433,42 +432,6 @@ describe('qualified place names', () => {
     expect(resolveLocation('salt lake city')?.primary.iana).toBe('America/Denver')
     expect(resolveLocation('kansas city')?.primary.iana).toBe('America/Chicago')
     expect(resolveLocation('new york')?.primary.iana).toBe('America/New_York')
-  })
-})
-
-describe('cities that share a name', () => {
-  const labels = (name: string) => {
-    const { primary, alternatives } = resolveLocation(name)!
-    return [primary, ...alternatives].map((ref) => `${ref.displayName}, ${ref.region}`)
-  }
-
-  it('says which one each is', () => {
-    expect(labels('portland')).toEqual(['Portland, Oregon', 'Portland, Maine', 'Portland, Australia'])
-    expect(labels('springfield')).toEqual(['Springfield, Massachusetts', 'Springfield, Missouri', 'Springfield, Oregon'])
-    expect(labels('victoria')).toEqual([
-      'Victoria, Canada', 'Victoria, Texas', 'Victoria, Seychelles', 'Victoria, Argentina', 'Victoria, Chile',
-    ])
-  })
-
-  it('still says so once one is chosen, and not where there is no other', () => {
-    expect(resolveLocation('portland maine')?.primary.region).toBe('Maine')
-    expect(resolveLocation('tokyo')?.primary.region).toBeUndefined()
-  })
-
-  it('only offers names that lead back to the city, through the parser too', () => {
-    let offered = 0
-    const astray: string[] = []
-    for (const key of getNameIndex().keys()) {
-      for (const ref of resolveLocation(key)?.alternatives ?? []) {
-        if (!ref.region) continue
-        offered++
-        const name = `${ref.displayName} ${ref.region}`
-        const typed = parse(`3pm ${name} to Tokyo`).parsed?.sourceLocation
-        if (!typed || resolveLocation(typed)?.primary.iana !== ref.iana) astray.push(name)
-      }
-    }
-    expect(astray).toEqual([])
-    expect(offered).toBeGreaterThan(200)
   })
 })
 

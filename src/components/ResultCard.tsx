@@ -5,28 +5,26 @@ import { PlaceLabel } from '@/components/PlaceLabel'
 import { useLiveClock } from '@/hooks/useLiveClock'
 import { usePreferences } from '@/hooks/usePreferences'
 import { getDstWarning } from '@/lib/dstWarning'
-import { formatEntityLabel } from '@/engine/entities'
-import type { ConversionResult, LocationRef } from '@/engine/types'
+import { shortPlaceLabel } from '@/engine/place-label'
+import type { ConversionResult } from '@/engine/types'
 import type { MatchType } from '@/engine/confidence'
 
 interface ResultCardProps {
   result: ConversionResult
   isUsingCurrentTime: boolean
   matchType?: MatchType
-  sourceAlternatives: LocationRef[]
-  targetAlternatives: LocationRef[]
   onSwap: () => void
   onChoosePlace: (side: 'source' | 'target', name: string) => void
 }
 
-export function ResultCard({ result, isUsingCurrentTime, matchType, sourceAlternatives, targetAlternatives, onSwap, onChoosePlace }: ResultCardProps) {
+export function ResultCard({ result, isUsingCurrentTime, matchType, onSwap, onChoosePlace }: ResultCardProps) {
   const { use24h } = usePreferences()
   const sourceClock = useLiveClock(result.source.iana, use24h)
   const targetClock = useLiveClock(result.target.iana, use24h)
   const { source, target, offsetDifference, dayBoundary } = result
   const timeKey = use24h ? 'formattedTime24' : 'formattedTime12'
-  const sourceLabel = formatEntityLabel(source.entitySlug, source.city)
-  const targetLabel = formatEntityLabel(target.entitySlug, target.city)
+  const sourceLabel = shortPlaceLabel(source)
+  const targetLabel = shortPlaceLabel(target)
 
   const targetDate = useMemo(() => {
     const dt = DateTime.fromISO(result.targetDateTime, { setZone: true })
@@ -66,7 +64,8 @@ export function ResultCard({ result, isUsingCurrentTime, matchType, sourceAltern
         <div className="flex items-baseline justify-between">
           <PlaceLabel
             place={source}
-            alternatives={sourceAlternatives}
+            location={result.intent.source}
+            at={result.sourceDateTime}
             onChoose={(name) => onChoosePlace('source', name)}
           />
           <div className="text-right">
@@ -98,7 +97,8 @@ export function ResultCard({ result, isUsingCurrentTime, matchType, sourceAltern
           <div className="mb-1">
             <PlaceLabel
               place={target}
-              alternatives={targetAlternatives}
+              location={result.intent.target}
+              at={result.targetDateTime}
               onChoose={(name) => onChoosePlace('target', name)}
             />
           </div>

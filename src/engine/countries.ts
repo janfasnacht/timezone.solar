@@ -294,13 +294,24 @@ export const COUNTRY_PHRASES: readonly string[] = ROWS.flatMap(([name, , , alias
   .map((phrase) => phrase.toLowerCase())
   .filter((phrase) => phrase.includes(' '))
 
-/**
- * `Brasília time, one of 4`: which of a country's times this is. Counted on the
- * day itself, since zones part and meet with daylight saving. Null where the
- * country keeps one time.
- */
-export function capitalTimeNote(country: Country, at: DateTime): string | null {
-  if (!country.zones) return null
-  const times = new Set(country.zones.map((zone) => at.setZone(zone).offset)).size
-  return times > 1 ? `${country.capital} time, one of ${times}` : null
+/** The spellings the datasets use that `lookupCountry` does not settle. */
+const LABELS: Record<string, string> = {
+  'United States': 'USA',
+  'United States of America': 'USA',
+  'USA': 'USA',
+  // The airport data's name for Brazzaville's; people mean Kinshasa's.
+  'Congo': 'Republic of the Congo',
+  'Hong Kong S.A.R.': 'Hong Kong',
+  'Macau S.A.R': 'Macau',
+  'Vatican (Holy Sea)': 'Vatican City',
+}
+
+/** One spelling per country, whichever dataset the name came from. */
+export function countryLabel(name: string): string {
+  return LABELS[name] ?? lookupCountry(name)?.name ?? name
+}
+
+/** On the day itself, since zones part and meet with daylight saving. */
+export function keepsSeveralTimes(country: Country, at: DateTime): boolean {
+  return new Set(country.zones?.map((zone) => at.setZone(zone).offset)).size > 1
 }

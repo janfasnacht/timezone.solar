@@ -1,5 +1,5 @@
 import { DateTime } from 'luxon'
-import { capitalTimeNote, lookupCountry } from './countries'
+import { keepsSeveralTimes, lookupCountry } from './countries'
 import type { TimezoneInfo, ConversionResult, ConversionIntent, LocationRef, DayOfWeekModifier, DayOfWeek, AbsoluteDate } from './types'
 
 function buildTimezoneInfo(dt: DateTime, loc: LocationRef): TimezoneInfo {
@@ -17,7 +17,7 @@ function buildTimezoneInfo(dt: DateTime, loc: LocationRef): TimezoneInfo {
     entitySlug: loc.entitySlug,
     ...(country && {
       capital: country.capital,
-      capitalTimeNote: capitalTimeNote(country, dt) ?? undefined,
+      severalTimes: keepsSeveralTimes(country, dt),
     }),
   }
 }

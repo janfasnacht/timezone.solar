@@ -9,8 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- When a name fits several cities, the card offers the others. Choosing one
-  writes its state or country into the search and keeps the rest as typed
+- When a name fits several cities, or a country keeps several times, the card
+  offers the others. Choosing one changes that name in the search and keeps the
+  rest as typed
 
 ### Changed
 
@@ -24,10 +25,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   longer regenerates from the input it names, and a weekly job reports when a
   pin has fallen behind upstream
 - A country answers with the time in its capital, under its own name: `Japan`
-  reads Japan, not Tokyo. Where the country keeps several times the card says
-  which one it is — "Brazil · Brasília time, one of 4"
-- A city that shares its name says which one it is, by state in the United
-  States: `portland` reads "Portland, Oregon", not "Portland, USA"
+  reads Japan, not Tokyo. Where the country keeps several times the card names
+  the capital: "Brasília, Brazil"
+- Places are written one way everywhere, with the country always last. A city
+  that shares its name adds its state or province: "Portland, Oregon, USA".
+  Airports follow suit, and each country has one spelling
 
 ### Fixed
 

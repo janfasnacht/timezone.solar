@@ -58,7 +58,7 @@ const layerHidden = { opacity: 0, scale: 0.98, transitionEnd: { visibility: 'hid
 
 function App() {
   const path = usePath()
-  const { result, error, isUsingCurrentTime, matchType, sourceAlternatives, targetAlternatives, runConversion, runCanonicalConversion, swapConversion, clear } = useConversion()
+  const { result, error, isUsingCurrentTime, matchType, runConversion, runCanonicalConversion, swapConversion, clear } = useConversion()
   const { queries: recentQueries, addQuery, removeQuery } = useRecentQueries()
   const { query: urlQuery, canonicalQuery, setQuery: setUrlQuery, replaceQuery: replaceUrlQuery, replaceWithCanonical, view, setView } = useUrlState()
   const { use24h, homeCity } = usePreferences()
@@ -371,8 +371,6 @@ function App() {
                     result={result}
                     isUsingCurrentTime={isUsingCurrentTime}
                     matchType={matchType}
-                    sourceAlternatives={sourceAlternatives}
-                    targetAlternatives={targetAlternatives}
                     onSwap={handleSwap}
                     onChoosePlace={handleChoosePlace}
                   />

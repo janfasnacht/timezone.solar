@@ -248,10 +248,10 @@ describe('entities', () => {
       }
     })
 
-    it('formatEntityLabel composes "IATA · Parent City" for airports', () => {
+    it('formatEntityLabel composes "IATA, Parent City" for airports', () => {
       const jfk = getEntityBySlug('jfk')
       expect(jfk?.kind).toBe('airport')
-      expect(formatEntityLabel(jfk!.slug, 'fallback')).toBe('JFK · New York')
+      expect(formatEntityLabel(jfk!.slug, 'fallback')).toBe('JFK, New York')
     })
 
     it('formatEntityLabel returns bare display name for cities', () => {
