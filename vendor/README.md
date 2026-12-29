@@ -16,6 +16,33 @@ data rather than code — has an entry in `manifest.json` carrying:
   from the URL it came from.
 - **Its generated artifacts**, and the command that rebuilds them.
 
+## Where a zone comes from
+
+We do not decide what time a place keeps. Two sources do, and their zones are
+taken unchanged:
+
+- **For a point on the map:** the boundaries of
+  [timezone-boundary-builder](https://github.com/evansiroky/timezone-boundary-builder),
+  read through `geo-tz`.
+- **For a country:** the IANA time zone database, `zone.tab`. Its successor
+  `zone1970.tab` merges countries, and would answer Norway with `Europe/Berlin`.
+
+If a source is wrong, report it there and take the fix with its next release.
+
+The boundary map was chosen over the zones GeoNames lists for its places. They
+disagree on 119 of 172,632 places (2026-12-29). In the largest group, 41 places in
+Mongolia, the time zone database's own description of `Asia/Hovd` agrees with the
+map. GeoNames also puts Fernando de Noronha on mainland time. The map has errors
+of its own within a few kilometers of a border.
+
+The city and airport tables still carry the zones of `city-timezones` and
+OpenFlights. `known-differences.json` lists where those differ from the map, and
+which times of a country no city in our table has. `scripts/timezones.test.ts`
+fails on a difference that is not listed, and on a listed one that is gone. An
+entry records a disagreement; it never changes a zone.
+
+## Checks
+
 Two checks keep the record honest:
 
 ```sh
@@ -32,7 +59,8 @@ divergence.
 `vendor:upstream` runs weekly from `.github/workflows/vendor-upstream.yml`. It
 compares each pin against upstream's current head and opens an issue only when
 regenerating would actually change what ships. A commit that leaves the output
-identical is not news.
+identical is not news. For the time zone database and the boundary map it compares
+releases, and names the countries and places whose zone the new one changes.
 
 To refresh a dataset: update the file, regenerate, then
 `npm run vendor:check -- --write` and set the new commit in `manifest.json`.
@@ -74,9 +102,28 @@ npm run airports:generate
 npm run vendor:check -- --write
 ```
 
+## zone.tab
+
+Source: IANA time zone database, release 2026f. Public domain.
+
+Generates `src/engine/country-zones.generated.ts` via `npm run countries:generate`,
+together with the boundary map, which says which of a country's zones its capital
+is in.
+
+To refresh:
+
+```sh
+curl -fsSL -o vendor/zone.tab https://data.iana.org/time-zones/tzdb-<release>/zone.tab
+npm run countries:generate
+npm run vendor:check -- --write
+```
+
+Then set the new release in `manifest.json`.
+
 ## npm-sourced data
 
-`city-timezones` and `world-atlas` are pinned to exact versions in
-`package.json`. `vendor:check` fails if either grows a range or if the installed
+`city-timezones`, `world-atlas` and `geo-tz` are pinned to exact versions in
+`package.json`. `geo-tz` is a development dependency: it runs when generating and
+testing, and never ships. `vendor:check` fails if either grows a range or if the installed
 version disagrees with the manifest; `src/engine/city-count.test.ts` separately
 guards the city count the docs claim.
