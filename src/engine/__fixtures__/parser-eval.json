@@ -11560,7 +11560,7 @@
     "difficultyTags": [
       "endonym"
     ],
-    "notes": "A transliteration of Giza, 4 million people. Known before the GeoNames import and lost with it.",
+    "notes": "A transliteration of Giza, filed by GeoNames with a hyphen.",
     "set": "edge",
     "split": "dev",
     "provenance": "hand-written",
@@ -12292,5 +12292,125 @@
     "provenance": "hand-written",
     "expectedSourceIana": null,
     "expectedTargetIana": "Europe/Amsterdam"
+  },
+  {
+    "id": 643,
+    "input": "Rostov on Don",
+    "expectedSource": null,
+    "expectedTarget": "Rostov on Don",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "spelling"
+    ],
+    "notes": "Officially hyphenated, a million people.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Moscow"
+  },
+  {
+    "id": 644,
+    "input": "Winston Salem",
+    "expectedSource": null,
+    "expectedTarget": "Winston Salem",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "spelling"
+    ],
+    "notes": "Officially hyphenated.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/New_York"
+  },
+  {
+    "id": 645,
+    "input": "St. Moritz",
+    "expectedSource": null,
+    "expectedTarget": "St. Moritz",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "spelling"
+    ],
+    "notes": "Abbreviated, with its period.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Zurich"
+  },
+  {
+    "id": 646,
+    "input": "Mt Vernon Illinois",
+    "expectedSource": null,
+    "expectedTarget": "Mt Vernon Illinois",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "spelling"
+    ],
+    "notes": "Mount abbreviated, and one of many of the name.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Chicago"
+  },
+  {
+    "id": 647,
+    "input": "Stoke",
+    "expectedSource": null,
+    "expectedTarget": "Stoke",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "namesake"
+    ],
+    "notes": "What people call Stoke-on-Trent. Not the suburb in New Zealand.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 648,
+    "input": "Kimchaek",
+    "expectedSource": null,
+    "expectedTarget": "Kimchaek",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "spelling"
+    ],
+    "notes": "A North Korean city GeoNames writes otherwise or lacks. Not Kimhae in South Korea.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Asia/Pyongyang"
   }
 ]

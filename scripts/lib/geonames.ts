@@ -82,15 +82,16 @@ export function geoPlaces(): GeoPlace[] {
     const isBare = (name: string) => !saysWhere.some((where) => where !== ' ' && normalize(name) === normalize(ascii) + where)
     const place = { lat: Number(lat), lng: Number(lng), geonamesZone }
     const ownKeys = keysOf([name, ascii])
-    // `Sudbury` is Greater Sudbury's own name too, only shorter.
+    // `Sudbury` is Greater Sudbury's own name too, only shorter. A rare one counts
+    // as a translation: `Stoke` is Stoke-on-Trent, but `Palmas` is not Las Palmas.
     const isPart = (key: string) => ownKeys.some((own) => ` ${own} `.includes(` ${key} `))
     const [usual, unusual] = [others, rare].map((list) => keysOf(list.split('|').filter(isBare)))
     places.push({
       ...place,
       id: Number(id),
       name,
-      ownKeys: [...ownKeys, ...[...usual, ...unusual].filter(isPart)],
-      otherKeys: usual.filter((key) => !isPart(key)),
+      ownKeys: [...ownKeys, ...usual.filter(isPart)],
+      otherKeys: [...usual.filter((key) => !isPart(key)), ...unusual.filter(isPart)],
       rareKeys: unusual.filter((key) => !isPart(key)),
       country: countries.get(iso2)!,
       region,

@@ -50,6 +50,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `United Kingdom` among them, found nothing
 - A US state after a city means that state, not its timezone: `athens michigan`
   no longer answers with Athens, Georgia
+- A name is found however it is written: `Rostov on Don` or `Rostov-on-Don`,
+  `Ft Myers`, `St Moritz`, `Tromso`
 - The map put `portland maine` in Oregon. It now picks the place in the zone the
   card shows
 - The About page credited city icons the site no longer ships

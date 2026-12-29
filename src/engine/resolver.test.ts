@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest'
 import { DateTime } from 'luxon'
 import { getHeadCities, loadNames } from './city-table'
+import { loadPlacesFor } from './read-query'
 import { resolveLocation, getSuggestion } from './resolver'
 import { convert } from './converter'
 
@@ -441,6 +442,29 @@ describe('qualified place names', () => {
     expect(resolveLocation('salt lake city')?.primary.iana).toBe('America/Denver')
     expect(resolveLocation('kansas city')?.primary.iana).toBe('America/Chicago')
     expect(resolveLocation('new york')?.primary.iana).toBe('America/New_York')
+  })
+})
+
+describe('one name written several ways', () => {
+  it.each([
+    [['Rostov-on-Don', 'Rostov on Don'], 'Europe/Moscow'],
+    [['Fort Myers', 'Ft. Myers', 'ft myers'], 'America/New_York'],
+    [['Sault Ste. Marie Michigan', 'sault sainte marie michigan'], 'America/Detroit'],
+    [['Tromsø', 'tromso'], 'Europe/Oslo'],
+    [['El-Giza', 'el giza', 'Giza'], 'Africa/Cairo'],
+    // The last word is not a short form: Montana, not Mount.
+    [['Billings MT', 'billings montana'], 'America/Denver'],
+  ])('%s', async (written, iana) => {
+    for (const name of written) {
+      await loadPlacesFor(name)
+      expect(resolveLocation(name)?.primary.iana, name).toBe(iana)
+    }
+  })
+
+  it('takes a rare short form for less than a name in full', async () => {
+    await loadNames(['palmas', 'stoke'])
+    expect(resolveLocation('palmas')?.primary.country).toBe('Brazil')
+    expect(resolveLocation('stoke')?.primary.country).toBe('United Kingdom')
   })
 })
 

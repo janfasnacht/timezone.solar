@@ -1,47 +1,47 @@
 {
   "adapter": "v2-noise-tolerant",
   "fixture": {
-    "caseCount": 639,
-    "expectationsHash": "sha256:f12faec8414e7cad3c0cb9c9dcd9b551fd5a76a81ec3280e6aeb8d3816a1822c",
-    "resolutionHash": "sha256:669af713286054fe62c4bc2424c91c5e5db5d83b30e0d124b7d8620510bb1f3f",
+    "caseCount": 645,
+    "expectationsHash": "sha256:62d69a1d6bf2a7601c6bf1480c0fdb95607e90b88e4bf8c2723621e5b3ed522a",
+    "resolutionHash": "sha256:37c67693263bbcf3786bd61e8031dec8ae44e69dd13786d2c1cc0f2a31f8a75f",
     "setCounts": {
       "realistic": 245,
-      "edge": 213,
+      "edge": 219,
       "adversarial": 181
     }
   },
   "metrics": {
     "accuracy.overall": {
-      "value": 0.8858,
-      "n": 639
+      "value": 0.8868,
+      "n": 645
     },
     "accuracy.set.realistic": {
       "value": 1,
       "n": 245
     },
     "accuracy.set.edge": {
-      "value": 0.9624,
-      "n": 213
+      "value": 0.9635,
+      "n": 219
     },
     "accuracy.set.adversarial": {
       "value": 0.6409,
       "n": 181
     },
     "accuracy.field.source": {
-      "value": 0.939,
-      "n": 639
+      "value": 0.9395,
+      "n": 645
     },
     "accuracy.field.target": {
-      "value": 0.9233,
-      "n": 639
+      "value": 0.924,
+      "n": 645
     },
     "accuracy.field.time": {
-      "value": 0.9765,
-      "n": 639
+      "value": 0.9767,
+      "n": 645
     },
     "accuracy.field.dateMod": {
-      "value": 0.9812,
-      "n": 639
+      "value": 0.9814,
+      "n": 645
     },
     "accuracy.tag.parse-failure": {
       "value": 1,
@@ -136,64 +136,68 @@
       "n": 9
     },
     "accuracy.tag.namesake": {
-      "value": 0.8636,
-      "n": 22
+      "value": 0.8696,
+      "n": 23
+    },
+    "accuracy.tag.spelling": {
+      "value": 1,
+      "n": 5
     },
     "tierSafety": {
-      "value": 0.9125,
-      "n": 514
+      "value": 0.9135,
+      "n": 520
     },
     "tierAccuracy": {
-      "value": 0.7887,
-      "n": 639
+      "value": 0.7953,
+      "n": 645
     },
     "accuracy.provenance.generated-from-parser": {
       "value": 1,
       "n": 243
     },
     "accuracy.provenance.hand-written": {
-      "value": 0.9628,
-      "n": 215
+      "value": 0.9638,
+      "n": 221
     },
     "accuracy.provenance.adversarial": {
       "value": 0.6409,
       "n": 181
     },
     "resolution.answerRate": {
-      "value": 0.8245,
-      "n": 604
+      "value": 0.8295,
+      "n": 610
     },
     "resolution.confidentAnswerable": {
       "value": 1,
-      "n": 604
+      "n": 610
     },
     "resolution.accuracy": {
-      "value": 0.6079,
-      "n": 227
+      "value": 0.6266,
+      "n": 233
     },
     "resolution.field.source": {
-      "value": 0.8326,
-      "n": 227
+      "value": 0.8369,
+      "n": 233
     },
     "resolution.field.target": {
-      "value": 0.6872,
-      "n": 227
+      "value": 0.7039,
+      "n": 233
     },
     "resolution.set.realistic": {
       "value": 1,
       "n": 2
     },
     "resolution.set.edge": {
-      "value": 0.7955,
-      "n": 44
+      "value": 0.86,
+      "n": 50
     },
     "resolution.set.adversarial": {
       "value": 0.558,
       "n": 181
     },
     "resolution.confidentCorrect": {
-      "value": 0.9286,
-      "n": 227
+      "value": 0.9259,
+      "n": 233
     },
     "resolution.ambiguityRecall": {
       "value": 0.8182,
