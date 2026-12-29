@@ -21,8 +21,8 @@ const STEP_BUTTON = `${ICON_BUTTON} text-muted-foreground hover:text-foreground`
 /**
  * The moment, and a way to move it by an hour.
  *
- * Nudging edits the query rather than holding separate state, so the search bar
- * and the URL stay a complete description of what is shown. Naming a moment is
+ * Nudging moves the answer and rewrites the search bar and the URL to match, so
+ * they stay a complete description of what is shown. Naming a moment is
  * the search bar's job — the parser takes `next friday`, `14 march`, ISO — which
  * is why there is no picker here.
  */

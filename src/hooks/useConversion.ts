@@ -1,16 +1,18 @@
-import { useState, useCallback, useRef } from 'react'
+import { useState, useCallback, useMemo, useRef } from 'react'
 import { loadPlacesFor, readQuery } from '@/engine/read-query'
 import type { MatchType } from '@/engine/confidence'
 import { resolveLocation, resolvePlaceId } from '@/engine/resolver'
-import { convert, swapResult } from '@/engine/converter'
+import { convert, refreshResult } from '@/engine/converter'
 import { suggestPlace } from '@/engine/place-choices'
 import { loadLinkParts, placeOfZone, resolveLinkPart } from '@/engine/place-link'
 import type { CanonicalQuery } from '@/lib/canonicalUrl'
 import { replacePlace } from '@/lib/replacePlace'
+import { useMinuteTick } from '@/hooks/useMinuteTick'
 import { getSnapshot } from '@/lib/preferences'
 import type { ConversionResult, ConversionError, LocationRef, ConversionIntent } from '@/engine/types'
 
 interface UseConversionReturn {
+  /** Kept current by the minute. */
   result: ConversionResult | null
   error: ConversionError | null
   isUsingCurrentTime: boolean
@@ -21,7 +23,8 @@ interface UseConversionReturn {
   runConversion: (query: string) => void
   /** Opens a shared link. `onAnswer` gets the result unless it found no place. */
   runLink: (link: CanonicalQuery, onAnswer: (result: ConversionResult) => void) => void
-  swapConversion: () => void
+  /** Shows an answer made from the last one, without reading a query. */
+  showResult: (result: ConversionResult) => void
   clear: () => void
 }
 
@@ -54,9 +57,12 @@ function notFound(query: string, side: 'source' | 'target', name: string): Conve
 }
 
 export function useConversion(): UseConversionReturn {
-  const [result, setResult] = useState<ConversionResult | null>(null)
+  const [answered, setAnswered] = useState<ConversionResult | null>(null)
+  // The page may stay open for hours, so what is shown follows the clock.
+  const minute = useMinuteTick()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const result = useMemo(() => answered && refreshResult(answered), [answered, minute])
   const [error, setError] = useState<ConversionError | null>(null)
-  const [isUsingCurrentTime, setIsUsingCurrentTime] = useState(false)
   const [isImplicitLocal, setIsImplicitLocal] = useState(false)
   const [matchType, setMatchType] = useState<MatchType>('none')
 
@@ -68,27 +74,22 @@ export function useConversion(): UseConversionReturn {
     return ++latestRun.current
   }, [])
 
-  const swapConversion = useCallback(() => {
-    if (!result) return
+  const showResult = useCallback((next: ConversionResult) => {
     startRun()
-    const swapped = swapResult(result)
-    setResult(swapped)
-    setIsUsingCurrentTime(false)
-  }, [result, startRun])
+    setAnswered(next)
+  }, [startRun])
 
   const clear = useCallback(() => {
     startRun()
-    setResult(null)
+    setAnswered(null)
     setError(null)
-    setIsUsingCurrentTime(false)
     setIsImplicitLocal(false)
     setMatchType('none')
   }, [startRun])
 
   const answer = useCallback((query: string) => {
     setError(null)
-    setResult(null)
-    setIsUsingCurrentTime(false)
+    setAnswered(null)
     setIsImplicitLocal(false)
     setMatchType('none')
 
@@ -136,8 +137,7 @@ export function useConversion(): UseConversionReturn {
       dateModifier: parsed.dateModifier,
     }
     const conversionResult = convert(intent)
-    setResult(conversionResult)
-    setIsUsingCurrentTime(parsed.time.type === 'now')
+    setAnswered(conversionResult)
     setIsImplicitLocal(implicitLocal)
   }, [])
 
@@ -174,8 +174,7 @@ export function useConversion(): UseConversionReturn {
     whenLoaded(loadLinkParts([from, to]), 'reload the page', () => {
       const source = resolveLinkPart(from)
       const target = resolveLinkPart(to)
-      setResult(null)
-      setIsUsingCurrentTime(hour === null)
+      setAnswered(null)
       setIsImplicitLocal(false)
       setMatchType('exact')
       if (!source || !target) {
@@ -190,7 +189,7 @@ export function useConversion(): UseConversionReturn {
         time: hour !== null && minute !== null ? { type: 'absolute', hour, minute } : { type: 'now' },
         dateModifier,
       })
-      setResult(linked)
+      setAnswered(linked)
       onAnswer(linked)
     })
   }, [whenLoaded])
@@ -198,13 +197,13 @@ export function useConversion(): UseConversionReturn {
   return {
     result,
     error,
-    isUsingCurrentTime,
+    isUsingCurrentTime: result?.intent.time.type === 'now',
     isImplicitLocal,
     matchType,
     isLoading,
     runConversion,
     runLink,
-    swapConversion,
+    showResult,
     clear,
   }
 }

@@ -11,6 +11,8 @@ import { AboutPage } from '@/components/AboutPage'
 import { SunDialLogo } from '@/components/SunDialLogo'
 import { ViewToggle } from '@/components/ViewToggle'
 import { TimeControl } from '@/components/TimeControl'
+import { moveResult, refreshResult, replaceInResult, swapResult } from '@/engine/converter'
+import { resolveExactly } from '@/engine/resolver'
 import { useConversion } from '@/hooks/useConversion'
 import { useRecentQueries } from '@/hooks/useRecentQueries'
 import { useUrlState } from '@/hooks/useUrlState'
@@ -57,7 +59,7 @@ const layerHidden = { opacity: 0, scale: 0.98, transitionEnd: { visibility: 'hid
 
 function App() {
   const path = usePath()
-  const { result, error, isUsingCurrentTime, matchType, isLoading, runConversion, runLink, swapConversion, clear } = useConversion()
+  const { result, error, isUsingCurrentTime, matchType, isLoading, runConversion, runLink, showResult, clear } = useConversion()
   const { queries: recentQueries, addQuery, removeQuery } = useRecentQueries()
   const { query: urlQuery, canonicalQuery, setQuery: setUrlQuery, replaceQuery: replaceUrlQuery, replaceWithCanonical, view, setView } = useUrlState()
   const { use24h, homeCity } = usePreferences()
@@ -67,6 +69,8 @@ function App() {
   const inputRef = useRef<HTMLInputElement>(null)
   const liveQueryRef = useRef('')
   const shouldCanonicalizeRef = useRef(false)
+  // A query put in the URL whose answer is already on the card.
+  const answeredQueryRef = useRef<string | null>(null)
   const isMobile = useMediaQuery('(max-width: 767px)')
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [inputFocused, setInputFocused] = useState(false)
@@ -122,7 +126,9 @@ function App() {
   const isActive = Boolean(result || error || view === 'map')
 
   useEffect(() => {
-    if (urlQuery) {
+    const answered = answeredQueryRef.current
+    answeredQueryRef.current = null
+    if (urlQuery && urlQuery !== answered) {
       setInputValue(urlQuery)
       setCurrentInputValue(urlQuery)
       liveQueryRef.current = urlQuery
@@ -149,7 +155,7 @@ function App() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [canonicalQuery])
 
-  // After a submitted/swapped conversion, replace URL with canonical form if possible
+  // After a submitted, swapped or moved conversion, replace URL with canonical form if possible
   useEffect(() => {
     if (!result || !shouldCanonicalizeRef.current) return
     shouldCanonicalizeRef.current = false
@@ -183,64 +189,65 @@ function App() {
 
   const handleSwap = useCallback(() => {
     if (!result) return
-    const from = placeName(result.intent.target)
-    const to = placeName(result.intent.source)
-    const zone = result.target.iana
-    const at = DateTime.fromISO(result.targetDateTime, { zone })
+    const swapped = swapResult(refreshResult(result))
+    const from = placeName(swapped.intent.source)
+    const to = placeName(swapped.intent.target)
+    const zone = swapped.source.iana
+    const at = DateTime.fromISO(swapped.sourceDateTime, { zone })
     if (!at.isValid) return
     const when = verifiedWhenPhrase(at, DateTime.now().setZone(zone), use24h, from, to, zone)
     const display = `${when} ${from} to ${to}`
     setInputValue(display)
     setCurrentInputValue(display)
     shouldCanonicalizeRef.current = true
-    swapConversion()
+    showResult(swapped)
     // URL update is handled by the result effect above
-  }, [result, use24h, swapConversion])
+  }, [result, use24h, showResult])
 
+  /** Changes one place. The other is kept, not read back from the search bar. */
   const handleChoosePlace = useCallback((side: 'source' | 'target', name: string) => {
     if (!result) return
-    const { input, displayName } = result.intent[side]
-    const query = replacePlace(currentInputValue, side, [input ?? '', displayName], name)
-    if (query) handleSubmit(query)
-  }, [result, currentInputValue, handleSubmit])
-
-  /**
-   * Rebuild the query with a different time. Nudging is an edit to the question,
-   * not a lens over the answer — so it goes through the same pipeline as typing,
-   * and the search bar and URL stay a complete description of what is shown.
-   */
-  const applyTime = useCallback((time: string | null) => {
-    if (!result) return
-    const { from, to } = queryWords(result)
-    const query = time ? `${time} ${from} to ${to}` : `${from} to ${to}`
+    const place = resolveExactly(name)?.primary
+    const { source, target } = result.intent
+    const written = ({ input, displayName }: LocationRef) => [input ?? '', displayName]
+    const query = replacePlace(currentInputValue, side, written(result.intent[side]), name)
+      // The home city is a source nobody typed, so it goes in front of the target.
+      ?? (side === 'source' && !source.input
+        ? replacePlace(currentInputValue, 'target', written(target), `${name} to ${queryWords(result).to}`)
+        : null)
+    if (!place || !query) return
+    answeredQueryRef.current = query
+    setUrlQuery(query)
     setInputValue(query)
     setCurrentInputValue(query)
     shouldCanonicalizeRef.current = true
-    // Replace rather than push: a run of nudges shouldn't flood history.
-    replaceUrlQuery(query)
-    runConversion(query)
-  }, [result, replaceUrlQuery, runConversion])
+    showResult(replaceInResult(refreshResult(result), side, { ...place, input: name }))
+    addQuery(query)
+  }, [result, currentInputValue, setUrlQuery, showResult, addQuery])
+
+  /**
+   * Shows another moment, or now. The search bar is rewritten to match, but the
+   * places are kept rather than read back from it: not every name survives that.
+   */
+  const moveTo = useCallback((to: DateTime | null) => {
+    if (!result) return
+    const { from, to: target } = queryWords(result)
+    const zone = result.source.iana
+    const when = to ? `${verifiedWhenPhrase(to, DateTime.now().setZone(zone), use24h, from, target, zone)} ` : ''
+    const display = `${when}${from} to ${target}`
+    setInputValue(display)
+    setCurrentInputValue(display)
+    shouldCanonicalizeRef.current = true
+    showResult(moveResult(result, to))
+    // URL update is handled by the result effect above, without a history entry.
+  }, [result, use24h, showResult])
 
   const nudgeTime = useCallback((deltaMinutes: number) => {
     if (!result) return
-    const next = DateTime.fromISO(result.sourceDateTime)
-      .setZone(result.source.iana)
-      .plus({ minutes: deltaMinutes })
-    if (!next.isValid) return
-    // Re-parsed before it is written, so a nudge back past now says "today"
-    // rather than quietly meaning tomorrow.
-    const { from, to } = queryWords(result)
-    applyTime(
-      verifiedWhenPhrase(
-        next,
-        DateTime.now().setZone(result.source.iana),
-        use24h,
-        from,
-        to,
-        result.source.iana,
-      ),
-    )
-  }, [result, use24h, applyTime])
+    const shown = DateTime.fromISO(refreshResult(result).sourceDateTime, { zone: result.source.iana })
+    const next = shown.plus({ minutes: deltaMinutes })
+    if (next.isValid) moveTo(next)
+  }, [result, moveTo])
 
   const handleValueChange = useCallback((value: string) => {
     setCurrentInputValue(value)
@@ -275,14 +282,7 @@ function App() {
     ? { duration: 0 }
     : { duration: 0.25, ease: [0.22, 1, 0.36, 1] as const }
 
-  // The instant the picker should open on, in the source zone. When the query
-  // named no time the answer is tracking the clock, so the picker must open on
-  // the live now — not on the instant the conversion happened to run.
-  const anchorDateTime = result
-    ? isUsingCurrentTime
-      ? DateTime.now().setZone(result.source.iana)
-      : DateTime.fromISO(result.sourceDateTime).setZone(result.source.iana)
-    : null
+  const anchorDateTime = result && DateTime.fromISO(result.sourceDateTime, { zone: result.source.iana })
 
 
   // Landing sits a little above center. A phone is tall and narrow, so the same
@@ -351,7 +351,6 @@ function App() {
                 <div className="mx-auto w-full max-w-[520px]">
                   <ResultCard
                     result={result}
-                    isUsingCurrentTime={isUsingCurrentTime}
                     matchType={matchType}
                     onSwap={handleSwap}
                     onChoosePlace={handleChoosePlace}
@@ -400,7 +399,7 @@ function App() {
                 <TimeControl
                   isLive={isUsingCurrentTime}
                   onNudge={nudgeTime}
-                  onReset={() => applyTime(null)}
+                  onReset={() => moveTo(null)}
                   anchor={anchorDateTime}
                   use24h={use24h}
                 />

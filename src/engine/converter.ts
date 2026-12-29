@@ -77,75 +77,81 @@ function getDstNote(sourceDt: DateTime, targetDt: DateTime): string | null {
   return null
 }
 
-/**
- * The date a swapped query has to name. A bare time reads as its next
- * occurrence, so the date is left out only when the user named none and the
- * bare time already lands on the same instant.
- */
-function swappedDate(sourceDt: DateTime, original: ConversionIntent, bare: ConversionIntent): AbsoluteDate | null {
-  if (original.dateModifier === null) {
-    const landed = DateTime.fromISO(convert(bare).sourceDateTime)
-    if (landed.startOf('minute').toMillis() === sourceDt.startOf('minute').toMillis()) return null
-  }
-  return { type: 'date', year: sourceDt.year, month: sourceDt.month, day: sourceDt.day }
+/** Between the clock times on show, so `in 5 hours` is not a second short of it. */
+function relativeToNow(dt: DateTime): string | null {
+  const now = DateTime.now().startOf('minute')
+  const moment = dt.startOf('minute')
+  const minutes = Math.abs(moment.diff(now, 'minutes').minutes)
+  return minutes >= 1 && minutes < 24 * 60 ? moment.toRelative({ base: now }) : null
 }
 
-export function swapResult(original: ConversionResult): ConversionResult {
-  const sourceDt = DateTime.fromISO(original.targetDateTime, { zone: original.target.iana })
-  const targetDt = DateTime.fromISO(original.sourceDateTime, { zone: original.source.iana })
-
-  if (!sourceDt.isValid || !targetDt.isValid) {
-    return original
-  }
-
-  const offsetDiff = formatOffsetDifference(sourceDt.offset, targetDt.offset)
-  const dayBoundary = getDayBoundary(sourceDt, targetDt)
-  const dstNote = getDstNote(sourceDt, targetDt)
-
-  const now = DateTime.now()
-  let relativeTime: string | null = null
-  const diffFromNow = targetDt.diff(now, 'minutes').minutes
-  if (Math.abs(diffFromNow) >= 1 && Math.abs(diffFromNow) < 24 * 60) {
-    relativeTime = targetDt.toRelative() ?? null
-  }
-
-  // Build swapped intent: swap source/target, preserve the known time
-  const swappedIntent: ConversionIntent = {
-    source: original.intent.target,
-    target: original.intent.source,
-    time: { type: 'absolute', hour: sourceDt.hour, minute: sourceDt.minute },
-    dateModifier: null,
-  }
-  swappedIntent.dateModifier = swappedDate(sourceDt, original.intent, swappedIntent)
-
+/**
+ * The answer for this very instant. An intent holds only a clock time, which
+ * comes twice when the clocks go back.
+ */
+function resultAt(intent: ConversionIntent, sourceDt: DateTime): ConversionResult {
+  const targetDt = sourceDt.setZone(intent.target.iana)
   return {
-    intent: swappedIntent,
-    source: {
-      ...original.target,
-      // Recalculate from the swapped perspective
-      formattedTime12: sourceDt.toFormat('h:mm a'),
-      formattedTime24: sourceDt.toFormat('HH:mm'),
-      abbreviation: sourceDt.toFormat('ZZZZ'),
-      isDST: sourceDt.isInDST,
-      offsetFromUTC: sourceDt.toFormat('ZZ'),
-    },
-    target: {
-      ...original.source,
-      formattedTime12: targetDt.toFormat('h:mm a'),
-      formattedTime24: targetDt.toFormat('HH:mm'),
-      abbreviation: targetDt.toFormat('ZZZZ'),
-      isDST: targetDt.isInDST,
-      offsetFromUTC: targetDt.toFormat('ZZ'),
-    },
-    offsetDifference: offsetDiff,
-    dayBoundary,
-    dstNote,
-    relativeTime,
+    intent,
+    source: buildTimezoneInfo(sourceDt, intent.source),
+    target: buildTimezoneInfo(targetDt, intent.target),
+    offsetDifference: formatOffsetDifference(sourceDt.offset, targetDt.offset),
+    dayBoundary: getDayBoundary(sourceDt, targetDt),
+    dstNote: getDstNote(sourceDt, targetDt),
+    relativeTime: relativeToNow(sourceDt),
     sourceDateTime: sourceDt.toISO() ?? '',
     targetDateTime: targetDt.toISO() ?? '',
     anchoredToTomorrow: false,
     anchorNote: null,
   }
+}
+
+/**
+ * The question that has `sourceDt` for its moment. A bare time reads as its next
+ * occurrence, so the date is left out only when the user named none and the
+ * bare time already lands on the same instant.
+ */
+function intentAt(sourceDt: DateTime, source: LocationRef, target: LocationRef, dateWasNamed: boolean): ConversionIntent {
+  const bare: ConversionIntent = {
+    source,
+    target,
+    time: { type: 'absolute', hour: sourceDt.hour, minute: sourceDt.minute },
+    dateModifier: null,
+  }
+  if (!dateWasNamed) {
+    const landed = DateTime.fromISO(convert(bare).sourceDateTime)
+    if (landed.startOf('minute').toMillis() === sourceDt.startOf('minute').toMillis()) return bare
+  }
+  return { ...bare, dateModifier: { type: 'date', year: sourceDt.year, month: sourceDt.month, day: sourceDt.day } }
+}
+
+function sourceMoment({ sourceDateTime, source }: ConversionResult): DateTime {
+  return DateTime.fromISO(sourceDateTime, { zone: source.iana })
+}
+
+/** The same two places at another moment, or now. Their names are not read again. */
+export function moveResult({ intent, source }: ConversionResult, to: DateTime | null): ConversionResult {
+  if (!to) return convert({ ...intent, time: { type: 'now' }, dateModifier: null })
+  const moment = to.setZone(source.iana)
+  return resultAt(intentAt(moment, intent.source, intent.target, intent.dateModifier !== null), moment)
+}
+
+/** The same moment, asked from the other side. */
+export function swapResult({ intent, target, targetDateTime }: ConversionResult): ConversionResult {
+  const moment = DateTime.fromISO(targetDateTime, { zone: target.iana })
+  return resultAt(intentAt(moment, intent.target, intent.source, intent.dateModifier !== null), moment)
+}
+
+/** Another place on one side. A new source gives the time asked for a new meaning; a new target does not. */
+export function replaceInResult(result: ConversionResult, side: 'source' | 'target', place: LocationRef): ConversionResult {
+  const intent = { ...result.intent, [side]: place }
+  return side === 'source' ? convert(intent) : resultAt(intent, sourceMoment(result))
+}
+
+/** The answer as it reads now: without a time it follows the clock, with one only `in 2 hours` counts down. */
+export function refreshResult(result: ConversionResult): ConversionResult {
+  if (result.intent.time.type === 'now') return convert(result.intent)
+  return { ...result, relativeTime: relativeToNow(sourceMoment(result)) }
 }
 
 const WEEKDAY_MAP: Record<DayOfWeek, number> = {
@@ -172,7 +178,7 @@ function dayOfWeekOffset(mod: DayOfWeekModifier, currentWeekday: number): number
 }
 
 export function convert(intent: ConversionIntent): ConversionResult {
-  const { source, target, time, dateModifier } = intent
+  const { source, time, dateModifier } = intent
   const now = DateTime.now()
 
   let anchoredToTomorrow = false
@@ -238,36 +244,5 @@ export function convert(intent: ConversionIntent): ConversionResult {
     }
   }
 
-  // Convert to target timezone
-  const targetDt = sourceDt.setZone(target.iana)
-
-  // Calculate offset difference
-  const offsetDiff = formatOffsetDifference(sourceDt.offset, targetDt.offset)
-
-  // Day boundary
-  const dayBoundary = getDayBoundary(sourceDt, targetDt)
-
-  // DST note
-  const dstNote = getDstNote(sourceDt, targetDt)
-
-  // Relative time from now
-  let relativeTime: string | null = null
-  const diffFromNow = targetDt.diff(now, 'minutes').minutes
-  if (Math.abs(diffFromNow) >= 1 && Math.abs(diffFromNow) < 24 * 60) {
-    relativeTime = targetDt.toRelative() ?? null
-  }
-
-  return {
-    intent,
-    source: buildTimezoneInfo(sourceDt, source),
-    target: buildTimezoneInfo(targetDt, target),
-    offsetDifference: offsetDiff,
-    dayBoundary,
-    dstNote,
-    relativeTime,
-    sourceDateTime: sourceDt.toISO() ?? '',
-    targetDateTime: targetDt.toISO() ?? '',
-    anchoredToTomorrow,
-    anchorNote,
-  }
+  return { ...resultAt(intent, sourceDt), anchoredToTomorrow, anchorNote }
 }

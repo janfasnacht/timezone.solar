@@ -15035,6 +15035,28 @@ function getDstNote(sourceDt, targetDt) {
   if (targetInDst) return "DST active in target location";
   return null;
 }
+function relativeToNow(dt) {
+  const now2 = DateTime.now().startOf("minute");
+  const moment = dt.startOf("minute");
+  const minutes = Math.abs(moment.diff(now2, "minutes").minutes);
+  return minutes >= 1 && minutes < 24 * 60 ? moment.toRelative({ base: now2 }) : null;
+}
+function resultAt(intent, sourceDt) {
+  const targetDt = sourceDt.setZone(intent.target.iana);
+  return {
+    intent,
+    source: buildTimezoneInfo(sourceDt, intent.source),
+    target: buildTimezoneInfo(targetDt, intent.target),
+    offsetDifference: formatOffsetDifference(sourceDt.offset, targetDt.offset),
+    dayBoundary: getDayBoundary(sourceDt, targetDt),
+    dstNote: getDstNote(sourceDt, targetDt),
+    relativeTime: relativeToNow(sourceDt),
+    sourceDateTime: sourceDt.toISO() ?? "",
+    targetDateTime: targetDt.toISO() ?? "",
+    anchoredToTomorrow: false,
+    anchorNote: null
+  };
+}
 var WEEKDAY_MAP = {
   monday: 1,
   tuesday: 2,
@@ -15058,7 +15080,7 @@ function dayOfWeekOffset(mod, currentWeekday) {
   }
 }
 function convert(intent) {
-  const { source, target, time, dateModifier } = intent;
+  const { source, time, dateModifier } = intent;
   const now2 = DateTime.now();
   let anchoredToTomorrow = false;
   let anchorNote = null;
@@ -15110,28 +15132,7 @@ function convert(intent) {
       sourceDt = applyAbsoluteDate(sourceDt, dateModifier);
     }
   }
-  const targetDt = sourceDt.setZone(target.iana);
-  const offsetDiff = formatOffsetDifference(sourceDt.offset, targetDt.offset);
-  const dayBoundary = getDayBoundary(sourceDt, targetDt);
-  const dstNote = getDstNote(sourceDt, targetDt);
-  let relativeTime = null;
-  const diffFromNow = targetDt.diff(now2, "minutes").minutes;
-  if (Math.abs(diffFromNow) >= 1 && Math.abs(diffFromNow) < 24 * 60) {
-    relativeTime = targetDt.toRelative() ?? null;
-  }
-  return {
-    intent,
-    source: buildTimezoneInfo(sourceDt, source),
-    target: buildTimezoneInfo(targetDt, target),
-    offsetDifference: offsetDiff,
-    dayBoundary,
-    dstNote,
-    relativeTime,
-    sourceDateTime: sourceDt.toISO() ?? "",
-    targetDateTime: targetDt.toISO() ?? "",
-    anchoredToTomorrow,
-    anchorNote
-  };
+  return { ...resultAt(intent, sourceDt), anchoredToTomorrow, anchorNote };
 }
 
 // src/engine/place-link.ts
