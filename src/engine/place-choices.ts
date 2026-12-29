@@ -4,7 +4,7 @@ import { countryLabel, lookupCountry, type Country } from './countries'
 import { getEntityBySlug } from './entities'
 import { normalize } from './normalize'
 import { placeLabel } from './place-label'
-import { resolveExactly } from './resolver'
+import { isNearly, resolveExactly, suggestCity } from './resolver'
 import type { LocationRef } from './types'
 
 export interface PlaceChoice {
@@ -22,6 +22,22 @@ function choice(name: string, iana: string, currentIana: string): PlaceChoice | 
   return { label: placeLabel({ ...ref, city: ref.displayName }), name, iana, current: iana === currentIana }
 }
 
+/** Americans say the state; elsewhere the country usually settles it. */
+function namesWithWhere(name: string, row: CityRow): string[] {
+  const country = countryLabel(row.country)
+  const suffixes = country === 'USA' ? [row.province, country] : [country, row.province]
+  return suffixes.filter(Boolean).map((suffix) => `${name} ${suffix}`)
+}
+
+/** The first of these names that leads to the zone meant. */
+function firstChoice(names: string[], iana: string, currentIana: string): PlaceChoice | null {
+  for (const name of names) {
+    const found = choice(name, iana, currentIana)
+    if (found) return found
+  }
+  return null
+}
+
 /**
  * The place itself and the others that could well be meant, largest first, one
  * per zone. A far smaller one is left to whoever writes where it is.
@@ -36,15 +52,35 @@ function sameNamed(ref: LocationRef): PlaceChoice[] {
     // Two in one zone: the card names this one, so the menu must too.
     if (sameZone && ref.region && row.province !== ref.region) return []
     zones.add(row.timezone)
-    // Americans say the state; elsewhere the country usually settles it.
-    const country = countryLabel(row.country)
-    const suffixes = country === 'USA' ? [row.province, country] : [country, row.province]
-    for (const suffix of suffixes) {
-      const found = suffix && choice(`${displayName} ${suffix}`, row.timezone, ref.iana)
-      if (found) return [found]
-    }
-    return []
+    const found = firstChoice(namesWithWhere(displayName, row), row.timezone, ref.iana)
+    return found ? [found] : []
   })
+}
+
+/**
+ * The city to offer for a name nothing matched. Its bare name can belong to a
+ * larger one, so it is written in whichever way leads to the city offered.
+ */
+export function suggestPlace(input: string): PlaceChoice | null {
+  const row = suggestCity(input)
+  if (!row) return suggestWithWhere(input)
+  return firstChoice([row.city, ...namesWithWhere(row.city, row)], row.timezone, row.timezone)
+}
+
+/** `chicgo illinois`, `cambridge massachusets`: a slip in the city, in where it is, or both. */
+function suggestWithWhere(input: string): PlaceChoice | null {
+  const words = normalize(input).split(' ')
+  for (let cut = words.length - 1; cut > 0; cut--) {
+    const city = words.slice(0, cut).join(' ')
+    const where = words.slice(cut).join(' ')
+    const rows = lookupCities(city) ?? lookupCities(normalize(suggestCity(city)?.city ?? '')) ?? []
+    for (const row of rows) {
+      const meant = [row.province, row.country].find((name) => name && isNearly(where, name))
+      const found = meant && choice(`${row.city} ${meant}`, row.timezone, row.timezone)
+      if (found) return found
+    }
+  }
+  return null
 }
 
 /** The capital, then the largest city on each of the country's other clocks. */

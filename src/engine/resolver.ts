@@ -58,14 +58,37 @@ function editDistance(a: string, b: string): number {
 }
 
 /**
- * The most of an input that may differ from the name it fuzzy-matches.
- *
- * Fuse's own score does not separate a typo from a coincidence — `nyw york` for
- * New York scores worse than `Meroe` for Kemerovo. Distance relative to what was
- * typed does: real typos land under a fifth, `Meroe` lands at four fifths. Past
- * this the match is offered as a suggestion rather than given as an answer.
+ * One slip from five letters, two from eight. Of misspelled big cities this finds
+ * nearly all with one slip and over half with two. In a shorter word a slip more
+ * often makes a city of something else: `Zulu` is one from Oulu.
  */
-const FUZZY_MAX_EDIT_RATIO = 0.3
+const slipsAllowed = (key: string) => (key.length < 5 ? 0 : key.length < 8 ? 1 : 2)
+
+let bigCityNames: { name: string; row: CityRow }[] | null = null
+
+/** Largest first, under both of a row's names, which can be unrelated. */
+function getBigCityNames() {
+  bigCityNames ??= getHeadCities()
+    .filter((row) => row.pop >= 100_000)
+    .sort((a, b) => b.pop - a.pop)
+    .flatMap((row) => [...new Set([normalize(row.city), row.cityAscii])].map((name) => ({ name, row })))
+  return bigCityNames
+}
+
+/** The big city whose name takes the fewest slips to reach, the largest of equals. */
+function closestCity(key: string, allowed = slipsAllowed(key)): CityRow | null {
+  let best: CityRow | null = null
+  let slips = allowed + 1
+  for (const { name, row } of getBigCityNames()) {
+    if (Math.abs(name.length - key.length) >= slips) continue
+    const distance = editDistance(key, name)
+    if (distance < slips) {
+      best = row
+      slips = distance
+    }
+  }
+  return best
+}
 
 // --- Cache ---
 
@@ -410,41 +433,31 @@ function resolveLocationUncached(
   if (found === REFUSED) return null
   if (found) return found
 
-  // Layer 5: Lazy Fuse.js fuzzy search. An everyday word never gets a guess: one
+  // Layer 5: the closest name. An everyday word never gets a guess: one
   // edit is a typo on a long name and a different word on a short one, and no
   // distance rule tells `hello`/Bello from `Tokio`/Tokyo.
   if (isEverydayWord(normalizedKey)) return null
 
-  const fuse = getFuse()
-  const fuzzyResults = fuse.search(normalized)
-  if (fuzzyResults.length > 0 && fuzzyResults[0].score !== undefined && fuzzyResults[0].score < 0.3) {
-    const match = fuzzyResults[0].item
-    // Against both keys Fuse searched: a row's two names can be unrelated —
-    // Kashgar is filed under `city_ascii` "Kashi", Tucumán under "San Miguel
-    // de Tucuman" — and the match is only as far as the nearer of them.
-    const distance = Math.min(
-      editDistance(normalizedKey, normalize(match.city)),
-      editDistance(normalizedKey, normalize(match.cityAscii))
-    )
-    if (distance <= normalizedKey.length * FUZZY_MAX_EDIT_RATIO) {
-      return {
-        primary: cityRowToLocationRef(match, 'fuzzy'),
-        alternatives: [],
-      }
-    }
-  }
+  const closest = closestCity(normalizedKey)
+  if (closest) return { primary: cityRowToLocationRef(closest, 'fuzzy'), alternatives: [] }
 
   return null
 }
 
-/** Get fuzzy suggestion for a failed lookup */
-export function getSuggestion(input: string): string | null {
-  const fuse = getFuse()
-  const results = fuse.search(input.trim().toLowerCase())
-  if (results.length > 0 && results[0].score !== undefined && results[0].score < 0.5) {
-    return results[0].item.city
-  }
-  return null
+/**
+ * The big city to offer for a name nothing matched: one that starts this way, or
+ * the closest with a slip more than a guess may take, since here we only ask.
+ */
+export function suggestCity(input: string): CityRow | null {
+  const key = normalize(input)
+  if (key.length < 4 || isEverydayWord(key)) return null
+  return getBigCityNames().find(({ name }) => name.startsWith(key))?.row ?? closestCity(key, slipsAllowed(key) + 1)
+}
+
+/** Close enough to `name` that it could be a misspelling of it. */
+export function isNearly(input: string, name: string): boolean {
+  const key = normalize(input)
+  return editDistance(key, normalize(name)) <= slipsAllowed(key) + 1
 }
 
 /** Search cities for autocomplete — returns up to `limit` matches with city, country, and IANA timezone */

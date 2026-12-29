@@ -135,5 +135,8 @@ export interface ConversionResult {
 export interface ConversionError {
   type: 'parse' | 'resolve-source' | 'resolve-target' | 'conversion' | 'load'
   message: string
-  suggestion?: string
+  /** The place probably meant, and the whole query with it written in. */
+  suggestion?: { label: string; query: string }
+  /** What to try when there is no place to suggest. */
+  hint?: string
 }

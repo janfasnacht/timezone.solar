@@ -5494,7 +5494,9 @@
     "set": "edge",
     "id": 308,
     "provenance": "hand-written",
-    "split": "dev"
+    "split": "dev",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/London"
   },
   {
     "input": "Zuric",
@@ -5512,7 +5514,9 @@
     "set": "edge",
     "id": 309,
     "provenance": "hand-written",
-    "split": "dev"
+    "split": "dev",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Zurich"
   },
   {
     "input": "Tokyp",
@@ -5530,7 +5534,9 @@
     "set": "edge",
     "id": 310,
     "provenance": "hand-written",
-    "split": "dev"
+    "split": "dev",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Asia/Tokyo"
   },
   {
     "input": "Sydeny",
@@ -5548,7 +5554,9 @@
     "set": "edge",
     "id": 311,
     "provenance": "hand-written",
-    "split": "dev"
+    "split": "dev",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Australia/Sydney"
   },
   {
     "input": "Berln",
@@ -5566,7 +5574,9 @@
     "set": "edge",
     "id": 312,
     "provenance": "hand-written",
-    "split": "dev"
+    "split": "dev",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Berlin"
   },
   {
     "input": "Singaproe",
@@ -5584,7 +5594,9 @@
     "set": "edge",
     "id": 313,
     "provenance": "hand-written",
-    "split": "dev"
+    "split": "dev",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Asia/Singapore"
   },
   {
     "input": "Melborne",
@@ -5602,7 +5614,9 @@
     "set": "edge",
     "id": 314,
     "provenance": "hand-written",
-    "split": "dev"
+    "split": "dev",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Australia/Melbourne"
   },
   {
     "input": "Bangkoc",
@@ -5620,7 +5634,9 @@
     "set": "edge",
     "id": 315,
     "provenance": "hand-written",
-    "split": "dev"
+    "split": "dev",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Asia/Bangkok"
   },
   {
     "input": "Mumabi",
@@ -5638,7 +5654,9 @@
     "set": "edge",
     "id": 316,
     "provenance": "hand-written",
-    "split": "dev"
+    "split": "dev",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Asia/Kolkata"
   },
   {
     "input": "Mosocw",
@@ -5656,7 +5674,9 @@
     "set": "edge",
     "id": 317,
     "provenance": "hand-written",
-    "split": "dev"
+    "split": "dev",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Europe/Moscow"
   },
   {
     "input": "Beuons Aires",
@@ -5674,7 +5694,9 @@
     "set": "edge",
     "id": 318,
     "provenance": "hand-written",
-    "split": "dev"
+    "split": "dev",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Argentina/Buenos_Aires"
   },
   {
     "input": "Tornoto",
@@ -5692,7 +5714,9 @@
     "set": "edge",
     "id": 319,
     "provenance": "hand-written",
-    "split": "dev"
+    "split": "dev",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Toronto"
   },
   {
     "input": "Londno to Tokyp",
@@ -5710,7 +5734,9 @@
     "set": "edge",
     "id": 320,
     "provenance": "hand-written",
-    "split": "dev"
+    "split": "dev",
+    "expectedSourceIana": "Europe/London",
+    "expectedTargetIana": "Asia/Tokyo"
   },
   {
     "input": "3pm Sydeny to Melborne",
@@ -5730,7 +5756,9 @@
     "set": "edge",
     "id": 321,
     "provenance": "hand-written",
-    "split": "dev"
+    "split": "dev",
+    "expectedSourceIana": "Australia/Sydney",
+    "expectedTargetIana": "Australia/Melbourne"
   },
   {
     "input": "Delhii",
@@ -5748,7 +5776,9 @@
     "set": "edge",
     "id": 322,
     "provenance": "hand-written",
-    "split": "dev"
+    "split": "dev",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "Asia/Kolkata"
   },
   {
     "input": "3pm EST to London",
@@ -12412,5 +12442,127 @@
     "provenance": "hand-written",
     "expectedSourceIana": null,
     "expectedTargetIana": "Asia/Pyongyang"
+  },
+  {
+    "id": 649,
+    "input": "London Zrich",
+    "expectedSource": "London",
+    "expectedTarget": "Zrich",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 2,
+    "difficultyTags": [
+      "typo"
+    ],
+    "notes": "Two places side by side, one letter missing in the second.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "Europe/London",
+    "expectedTargetIana": "Europe/Zurich"
+  },
+  {
+    "id": 650,
+    "input": "Sydeny Melborne",
+    "expectedSource": "Sydeny",
+    "expectedTarget": "Melborne",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 2,
+    "difficultyTags": [
+      "typo"
+    ],
+    "notes": "Two places side by side, a slip in each.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "Australia/Sydney",
+    "expectedTargetIana": "Australia/Melbourne"
+  },
+  {
+    "id": 651,
+    "input": "Barcelna Tokyo 3pm",
+    "expectedSource": "Barcelna",
+    "expectedTarget": "Tokyo",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 15,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 2,
+    "difficultyTags": [
+      "typo"
+    ],
+    "notes": "Two places side by side, one letter missing in the first.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "Europe/Madrid",
+    "expectedTargetIana": "Asia/Tokyo"
+  },
+  {
+    "id": 652,
+    "input": "London Zirch",
+    "expectedSource": "London",
+    "expectedTarget": "Zirch",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 2,
+    "difficultyTags": [
+      "typo"
+    ],
+    "notes": "Two slips from Zürich in five letters.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "Europe/London",
+    "expectedTargetIana": "Europe/Zurich"
+  },
+  {
+    "id": 653,
+    "input": "cambridge massachusets",
+    "expectedSource": null,
+    "expectedTarget": "cambridge massachusets",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 2,
+    "difficultyTags": [
+      "typo"
+    ],
+    "notes": "One place with its state misspelled. Not a second place.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/New_York"
+  },
+  {
+    "id": 654,
+    "input": "chicgo illinois",
+    "expectedSource": null,
+    "expectedTarget": "chicgo illinois",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 2,
+    "difficultyTags": [
+      "typo"
+    ],
+    "notes": "One place misspelled, with its state. Not a conversion from Chicago to Illinois.",
+    "set": "edge",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": null,
+    "expectedTargetIana": "America/Chicago"
   }
 ]

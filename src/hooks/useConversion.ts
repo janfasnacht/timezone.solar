@@ -1,8 +1,10 @@
 import { useState, useCallback, useRef } from 'react'
 import { loadPlacesFor, readQuery } from '@/engine/read-query'
 import type { MatchType } from '@/engine/confidence'
-import { resolveExactly, resolveLocation, getSuggestion } from '@/engine/resolver'
+import { resolveExactly, resolveLocation } from '@/engine/resolver'
 import { convert, swapResult } from '@/engine/converter'
+import { suggestPlace } from '@/engine/place-choices'
+import { replacePlace } from '@/lib/replacePlace'
 import { getSnapshot } from '@/lib/preferences'
 import type { ConversionResult, ConversionError, LocationRef, ConversionIntent, DateModifier } from '@/engine/types'
 
@@ -55,6 +57,19 @@ function resolveLocationFromIana(iana: string): LocationRef {
   return { iana, displayName: city, kind: 'city', resolveMethod: 'alias' }
 }
 
+/** Offers a correction only when it can be written into the query. */
+function notFound(query: string, side: 'source' | 'target', name: string): ConversionError {
+  const place = suggestPlace(name)
+  const corrected = place && replacePlace(query, side, [name], place.name)
+  return {
+    type: `resolve-${side}`,
+    message: `Couldn't find "${name}"`,
+    ...(corrected
+      ? { suggestion: { label: place.label, query: corrected } }
+      : { hint: 'Try a city name, state, or timezone abbreviation' }),
+  }
+}
+
 export function useConversion(): UseConversionReturn {
   const [result, setResult] = useState<ConversionResult | null>(null)
   const [error, setError] = useState<ConversionError | null>(null)
@@ -101,6 +116,7 @@ export function useConversion(): UseConversionReturn {
       setError({
         type: 'parse',
         message: "I didn't understand that query.",
+        hint: 'Try something like "3pm London to Tokyo"',
       })
       return
     }
@@ -115,12 +131,7 @@ export function useConversion(): UseConversionReturn {
     } else {
       const sourceResult = resolveLocation(parsed.sourceLocation)
       if (!sourceResult) {
-        const suggestion = getSuggestion(parsed.sourceLocation)
-        setError({
-          type: 'resolve-source',
-          message: `Couldn't find "${parsed.sourceLocation}"`,
-          suggestion: suggestion ? `Did you mean ${suggestion}?` : 'Try a city name, state, or timezone abbreviation',
-        })
+        setError(notFound(query, 'source', parsed.sourceLocation))
         return
       }
       source = sourceResult.primary
@@ -129,12 +140,7 @@ export function useConversion(): UseConversionReturn {
     // Resolve target
     const targetResult = resolveLocation(parsed.targetLocation)
     if (!targetResult) {
-      const suggestion = getSuggestion(parsed.targetLocation)
-      setError({
-        type: 'resolve-target',
-        message: `Couldn't find "${parsed.targetLocation}"`,
-        suggestion: suggestion ? `Did you mean ${suggestion}?` : 'Try a city name, state, or timezone abbreviation',
-      })
+      setError(notFound(query, 'target', parsed.targetLocation))
       return
     }
     const target = targetResult.primary
@@ -171,7 +177,7 @@ export function useConversion(): UseConversionReturn {
         setError({
           type: 'load',
           message: "Couldn't look that place up.",
-          suggestion: 'Check your connection, then press Enter to try again.',
+          hint: 'Check your connection, then press Enter to try again.',
         })
       },
     )

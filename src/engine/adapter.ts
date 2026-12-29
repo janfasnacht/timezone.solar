@@ -30,11 +30,13 @@ export const parserAdapter: ParserAdapter = {
     )
     const ambiguous = [source, target].some((r) => r !== null && r.alternatives.length > 0)
 
+    const guessed = [source, target].some((r) => r?.primary.resolveMethod === 'fuzzy')
+
     const combined = combinedConfidence(parseConf, resolveConf)
 
     return {
       parsed,
-      tier: assignTier(combined, ambiguous),
+      tier: assignTier(combined, ambiguous || guessed),
       confidence: combined,
       resolution: {
         sourceIana: source?.primary.iana ?? null,

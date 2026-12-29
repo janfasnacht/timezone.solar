@@ -47,10 +47,10 @@ export function combinedConfidence(parseConf: number, resolveConf: number): numb
 
 export function assignTier(
   confidence: number,
-  hasAlternatives: boolean,
+  inDoubt: boolean,
 ): 1 | 2 | 3 {
-  if (hasAlternatives && confidence >= 0.75) {
-    return 2 // cap at Tier 2 when ambiguous
+  if (inDoubt && confidence >= 0.75) {
+    return 2 // cap at Tier 2 when ambiguous or guessed
   }
   if (confidence >= 0.75) return 1
   if (confidence >= 0.3) return 2

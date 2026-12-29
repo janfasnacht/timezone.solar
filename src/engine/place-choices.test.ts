@@ -3,9 +3,9 @@ import { DateTime } from 'luxon'
 import { getHeadCities, getNameIndex, loadNames } from './city-table'
 import { getAllEntities } from './entities'
 import { countryLabel } from './countries'
-import { loadPlaceChoices, placeChoices } from './place-choices'
+import { loadPlaceChoices, placeChoices, suggestPlace } from './place-choices'
 import { placeLabel } from './place-label'
-import { readQuery } from './read-query'
+import { loadPlacesFor, readQuery } from './read-query'
 import { resolveLocation } from './resolver'
 
 const JANUARY = DateTime.fromISO('2026-01-15T12:00:00Z')
@@ -93,5 +93,28 @@ describe('place choices', () => {
     }
     expect(astray).toEqual([])
     expect(offered).toBeGreaterThan(300)
+  })
+})
+
+describe('the place to suggest for a name not found', () => {
+  it.each([
+    ['chigaco', 'Chicago, USA'],
+    ['Zirch', 'Zurich, Switzerland'],
+    ['chicgo illinois', 'Chicago, USA'],
+    ['cambridge massachusets', 'Cambridge, Massachusetts, USA'],
+    ['paris frnce', 'Paris, France'],
+  ])('%s: %s', async (input, expected) => {
+    await loadPlacesFor(input)
+    expect(suggestPlace(input)?.label).toBe(expected)
+  })
+
+  it('suggests nothing for a city that is not where the query says', () => {
+    expect(suggestPlace('berlin japan')).toBeNull()
+  })
+
+  it('writes a name that leads to the city offered, not a larger namesake', () => {
+    // Bare `Birmingham` is the English one.
+    const place = suggestPlace('birmingam alabama')!
+    expect(resolveLocation(place.name)?.primary.iana).toBe('America/Chicago')
   })
 })
