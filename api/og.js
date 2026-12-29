@@ -1900,14 +1900,16 @@ function loadNames(normalizedKeys) {
   if (missing.size === 0) return null;
   return Promise.all([...missing].map(loadPiece)).then(() => void 0);
 }
+function isLikely(normalizedKey, row) {
+  const [first] = lookupCities(normalizedKey) ?? [];
+  return row === first || isOwnName(normalizedKey, row) && weightOf(normalizedKey, row) * CLEARLY_LARGER >= weightOf(normalizedKey, first);
+}
 var contested = null;
 function isContestedName(normalizedKey) {
   contested ??= new Set(CONTESTED_NAMES.split("|"));
   if (contested.has(normalizedKey)) return true;
   const [first, ...others] = lookupCities(normalizedKey) ?? [];
-  return others.some(
-    (row) => row.timezone !== first.timezone && isOwnName(normalizedKey, row) && weightOf(normalizedKey, row) * CLEARLY_LARGER >= weightOf(normalizedKey, first)
-  );
+  return others.some((row) => row.timezone !== first.timezone && isLikely(normalizedKey, row));
 }
 function getQualifierVocabulary() {
   getHeadCities();
@@ -9438,7 +9440,7 @@ function cityRowsToResolveResult(entries, resolveMethod, key, sameNamed = entrie
   const seen = /* @__PURE__ */ new Set();
   const [primary, ...alternatives] = entries.filter((e, i) => (i === 0 || inDoubt && isOwnName(key, e)) && !seen.has(e.timezone) && seen.add(e.timezone)).map((e) => ({
     ...cityRowToLocationRef(e, resolveMethod),
-    ...(inDoubt || e.timezone !== sameNamed[0].timezone) && { region: regionOf(e) }
+    ...(inDoubt || e !== sameNamed[0]) && { region: regionOf(e) }
   }));
   return { primary, alternatives };
 }
@@ -9471,9 +9473,10 @@ var COUNTRY_ALIASES = {
   uae: "united arab emirates"
 };
 var MAX_QUALIFIER_WORDS = 3;
+var STATE_NAMES = new Set(Object.values(SUBNATIONAL_ABBREVIATIONS));
 function matchesQualifier(entry, qualifier) {
-  const stateIana = US_STATE_TIMEZONES[qualifier];
-  if (stateIana && entry.timezone === stateIana) return true;
+  const isState = STATE_NAMES.has(qualifier) || qualifier in SUBNATIONAL_ABBREVIATIONS;
+  if (!isState && entry.timezone === US_STATE_TIMEZONES[qualifier]) return true;
   const province = SUBNATIONAL_ABBREVIATIONS[qualifier];
   if (province && normalize(entry.province) === province) return true;
   const country = entry.country.toLowerCase();

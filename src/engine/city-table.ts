@@ -9,7 +9,7 @@
  * derivation of this table against `getCityTableVersion`, not a listener.
  */
 
-import { CITY_HEAD, CONTESTED_NAMES, PIECES, PIECES_VERSION, SHARED_NAMES } from './city-data.generated'
+import { CITY_HEAD, CONTESTED_NAMES, PIECES, PIECES_VERSION } from './city-data.generated'
 import { normalize } from './normalize'
 
 export interface CityRow {
@@ -208,31 +208,23 @@ export function loadNames(normalizedKeys: Iterable<string>): Promise<void> | nul
   return Promise.all([...missing].map(loadPiece)).then(() => undefined)
 }
 
-let shared: Set<string> | null = null
-
-/** Whether small places in other zones have this name too. */
-export function isSharedName(normalizedKey: string): boolean {
-  shared ??= new Set(SHARED_NAMES.split('|'))
-  return shared.has(normalizedKey)
+/** Whether a place found by this name could well be the one meant: really called that, and not `CLEARLY_LARGER` times smaller than the likeliest. */
+export function isLikely(normalizedKey: string, row: CityRow): boolean {
+  const [first] = lookupCities(normalizedKey) ?? []
+  return row === first || (isOwnName(normalizedKey, row) && weightOf(normalizedKey, row) * CLEARLY_LARGER >= weightOf(normalizedKey, first))
 }
 
 let contested: Set<string> | null = null
 
 /**
  * Whether the largest place of this name leaves doubt: another in a different
- * zone is really called that and not `CLEARLY_LARGER` times smaller. The same
- * before and after the smaller ones have loaded.
+ * zone is likely too. The same before and after the smaller ones have loaded.
  */
 export function isContestedName(normalizedKey: string): boolean {
   contested ??= new Set(CONTESTED_NAMES.split('|'))
   if (contested.has(normalizedKey)) return true
   const [first, ...others] = lookupCities(normalizedKey) ?? []
-  return others.some(
-    (row) =>
-      row.timezone !== first.timezone &&
-      isOwnName(normalizedKey, row) &&
-      weightOf(normalizedKey, row) * CLEARLY_LARGER >= weightOf(normalizedKey, first),
-  )
+  return others.some((row) => row.timezone !== first.timezone && isLikely(normalizedKey, row))
 }
 
 /** Every country, ISO code and region of the places loaded so far. */

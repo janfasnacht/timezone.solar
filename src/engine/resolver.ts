@@ -125,7 +125,7 @@ function cityRowsToResolveResult(entries: readonly CityRow[], resolveMethod: Loc
     .filter((e, i) => (i === 0 || (inDoubt && isOwnName(key, e))) && !seen.has(e.timezone) && seen.add(e.timezone))
     .map((e) => ({
       ...cityRowToLocationRef(e, resolveMethod),
-      ...((inDoubt || e.timezone !== sameNamed[0].timezone) && { region: regionOf(e) }),
+      ...((inDoubt || e !== sameNamed[0]) && { region: regionOf(e) }),
     }))
   return { primary, alternatives }
 }
@@ -180,9 +180,13 @@ const COUNTRY_ALIASES: Record<string, string> = {
 /** `united arab emirates` is the longest we accept. */
 const MAX_QUALIFIER_WORDS = 3
 
+const STATE_NAMES = new Set(Object.values(SUBNATIONAL_ABBREVIATIONS))
+
 function matchesQualifier(entry: CityRow, qualifier: string): boolean {
-  const stateIana = US_STATE_TIMEZONES[qualifier]
-  if (stateIana && entry.timezone === stateIana) return true
+  // `east coast` is only a zone. A state is a place: Athens, Georgia keeps the
+  // same time as Michigan and is not in it.
+  const isState = STATE_NAMES.has(qualifier) || qualifier in SUBNATIONAL_ABBREVIATIONS
+  if (!isState && entry.timezone === US_STATE_TIMEZONES[qualifier]) return true
 
   const province = SUBNATIONAL_ABBREVIATIONS[qualifier]
   if (province && normalize(entry.province) === province) return true

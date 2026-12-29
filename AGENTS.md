@@ -104,6 +104,8 @@ request, and tests read them from the generator (`src/test-setup.ts`).
   would beat it is in the head too, so a piece never changes an answer.
 - Places sharing a name rank by population. A translation counts for a tenth of a
   city's own name and an old or obscure one for a fiftieth (`weigh`).
+- One tenth is also the line for doubt (`CLEARLY_LARGER`): a smaller namesake is
+  neither an alternative nor in the menu, and is found by its state or country.
 - Every place keeps its GeoNames ID.
 - Cache a derivation of the table against `getCityTableVersion()`.
 

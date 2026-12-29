@@ -396,6 +396,14 @@ describe('qualified place names', () => {
     expect(resolveLocation('springfield illinois')?.primary.iana).toBe('America/Chicago')
   })
 
+  it('takes a state for the place it is, not for its zone', async () => {
+    await loadNames(['athens', 'columbus'])
+    // Athens, Georgia is larger and keeps the same time as Michigan.
+    expect(resolveLocation('athens michigan')?.primary.region).toBe('Michigan')
+    expect(resolveLocation('columbus georgia')?.primary.region).toBe('Georgia')
+    expect(resolveLocation('portland east coast')?.primary.region).toBe('Maine')
+  })
+
   it('accepts postal abbreviations', () => {
     expect(resolveLocation('portland me')?.primary.iana).toBe('America/New_York')
     expect(resolveLocation('portland or')?.primary.iana).toBe('America/Los_Angeles')

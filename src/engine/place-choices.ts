@@ -1,5 +1,5 @@
 import type { DateTime } from 'luxon'
-import { getHeadCities, isOwnName, isSharedName, loadNames, lookupCities, type CityRow } from './city-table'
+import { getHeadCities, isContestedName, isLikely, loadNames, lookupCities, type CityRow } from './city-table'
 import { countryLabel, lookupCountry, type Country } from './countries'
 import { getEntityBySlug } from './entities'
 import { normalize } from './normalize'
@@ -22,13 +22,19 @@ function choice(name: string, iana: string, currentIana: string): PlaceChoice | 
   return { label: placeLabel({ ...ref, city: ref.displayName }), name, iana, current: iana === currentIana }
 }
 
-/** The place itself and all others really called that, largest first, one per zone. */
+/**
+ * The place itself and the others that could well be meant, largest first, one
+ * per zone. A far smaller one is left to whoever writes where it is.
+ */
 function sameNamed(ref: LocationRef): PlaceChoice[] {
   const zones = new Set<string>()
   const { displayName } = ref
   const key = normalize(displayName)
   return (lookupCities(key) ?? []).flatMap((row) => {
-    if (zones.has(row.timezone) || !(isOwnName(key, row) || row.timezone === ref.iana)) return []
+    const sameZone = row.timezone === ref.iana
+    if (zones.has(row.timezone) || !(sameZone || isLikely(key, row))) return []
+    // Two in one zone: the card names this one, so the menu must too.
+    if (sameZone && ref.region && row.province !== ref.region) return []
     zones.add(row.timezone)
     // Americans say the state; elsewhere the country usually settles it.
     const country = countryLabel(row.country)
@@ -66,10 +72,10 @@ function timesOf(country: Country, at: DateTime): PlaceChoice[] {
 
 const isCity = (ref: LocationRef) => ref.kind === 'city' && getEntityBySlug(ref.entitySlug ?? '')?.kind !== 'airport'
 
-/** Fetches the small places that share a city's name. Null when all are here. */
+/** Fetches the smaller places a city could be mistaken for. Null when all are here. */
 export function loadPlaceChoices(ref: LocationRef): Promise<void> | null {
   const key = normalize(ref.displayName)
-  return isCity(ref) && (isSharedName(key) || !lookupCities(key)) ? loadNames([key]) : null
+  return isCity(ref) && (isContestedName(key) || !lookupCities(key)) ? loadNames([key]) : null
 }
 
 /**

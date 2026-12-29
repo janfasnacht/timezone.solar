@@ -49,22 +49,25 @@ describe('place labels', () => {
 describe('place choices', () => {
   beforeAll(() => loadNames(['portland', 'maine']) ?? undefined)
 
-  it('offers the cities that share a name, whichever is chosen', () => {
-    const others = [
-      'Portland, Texas, USA', 'Portland, England, United Kingdom',
-      'Portland, Victoria, Australia', 'Portland, New South Wales, Australia',
-    ]
-    expect(menu('portland')).toEqual(['* Portland, Oregon, USA', 'Portland, Maine, USA', ...others])
-    expect(menu('portland maine')).toEqual(['Portland, Oregon, USA', '* Portland, Maine, USA', ...others])
+  it('offers the cities a name could well mean, whichever is chosen', () => {
+    expect(menu('portland')).toEqual(['* Portland, Oregon, USA', 'Portland, Maine, USA'])
+    expect(menu('portland maine')).toEqual(['Portland, Oregon, USA', '* Portland, Maine, USA'])
     expect(menu('tokyo')).toEqual([])
   })
 
-  it('fetches the small places of a shared name, and nothing for a name of its own', async () => {
-    const naples = resolveLocation('naples')!.primary
-    expect(menu('naples')).toEqual([])
-    await loadPlaceChoices(naples)
-    expect(menu('naples')).toContain('Naples, Florida, USA')
-    expect(loadPlaceChoices(resolveLocation('reykjavik')!.primary)).toBeNull()
+  it('leaves out a far smaller one until it is chosen itself', async () => {
+    await loadNames(['paris', 'paris texas'])
+    expect(menu('paris')).toEqual([])
+    expect(menu('paris texas')).toEqual(['Paris, France', '* Paris, Texas, USA'])
+    // Two in one zone: the menu names the one on the card.
+    expect(menu('paris illinois')).toEqual(['Paris, France', '* Paris, Illinois, USA'])
+  })
+
+  it('fetches a smaller place only where it casts doubt', async () => {
+    const cambridge = resolveLocation('cambridge')!.primary
+    await loadPlaceChoices(cambridge)
+    expect(menu('cambridge')).toContain('Cambridge, Waikato Region, New Zealand')
+    expect(loadPlaceChoices(resolveLocation('naples')!.primary)).toBeNull()
   })
 
   it("offers a country's other times, by the day", () => {

@@ -9,9 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- When a name fits several cities, or a country keeps several times, the card
-  offers the others. Choosing one changes that name in the search and keeps the
-  rest as typed
+- When a name could well mean several cities, or a country keeps several times,
+  the card offers the others. Choosing one changes that name in the search and
+  keeps the rest as typed. A city less than a tenth the size of the largest is
+  not offered, but its name with the state or country finds it: `paris texas`
 
 - 172,000 cities, towns and villages from GeoNames, up from 7,300, under their
   local and translated names too: `München`, `Londres`, `Zermatt`. Small places
@@ -47,6 +48,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Romania` answered with a city in Brazil, `Algeria` with one in Spain and
   `Yemen` with one in China. About 150 more countries, `Ukraine`, `Iceland` and
   `United Kingdom` among them, found nothing
+- A US state after a city means that state, not its timezone: `athens michigan`
+  no longer answers with Athens, Georgia
 - The map put `portland maine` in Oregon. It now picks the place in the zone the
   card shows
 - The About page credited city icons the site no longer ships
