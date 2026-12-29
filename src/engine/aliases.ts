@@ -1,6 +1,13 @@
-/** City/region aliases -> canonical city names for resolver lookup
- *  Migrated to Entity.aliases in entities.ts — kept as empty export for compatibility */
-export const CITY_ALIASES: Record<string, string> = {}
+/**
+ * Names whose usual meaning is not the largest place GeoNames has for them.
+ * Other city aliases live with their entity in entities.ts.
+ */
+export const CITY_ALIASES: Record<string, string> = {
+  // GeoNames counts central Hong Kong as a Victoria, and a suburb of Ottawa as
+  // the largest Orléans.
+  victoria: 'victoria british columbia',
+  orleans: 'orleans france',
+}
 
 /** US states -> IANA timezone (for the primary/most populous city) */
 export const US_STATE_TIMEZONES: Record<string, string> = {

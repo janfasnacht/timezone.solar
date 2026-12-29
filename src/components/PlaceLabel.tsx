@@ -1,9 +1,9 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import { DateTime } from 'luxon'
 import { MenuAction } from '@/components/ui/MenuControls'
 import { Popover } from '@/components/ui/Popover'
-import { placeChoices } from '@/engine/place-choices'
+import { loadPlaceChoices, placeChoices } from '@/engine/place-choices'
 import { placeLabel } from '@/engine/place-label'
 import type { LocationRef, TimezoneInfo } from '@/engine/types'
 
@@ -23,7 +23,16 @@ export function PlaceLabel({ place, location, at, onChoose }: PlaceLabelProps) {
 
   const label = placeLabel(place)
   const moment = useMemo(() => DateTime.fromISO(at), [at])
-  const choices = useMemo(() => placeChoices(location, moment), [location, moment])
+  // Small places of the same name arrive after the answer, which they never change.
+  const [choices, setChoices] = useState(() => placeChoices(location, moment))
+  useEffect(() => {
+    let current = true
+    const show = () => { if (current) setChoices(placeChoices(location, moment)) }
+    show()
+    // Without them the menu offers fewer places, and the answer still stands.
+    loadPlaceChoices(location)?.then(show, () => {})
+    return () => { current = false }
+  }, [location, moment])
 
   if (choices.length === 0) return <div className="text-[0.85rem] text-muted-foreground">{label}</div>
 
@@ -37,7 +46,7 @@ export function PlaceLabel({ place, location, at, onChoose }: PlaceLabelProps) {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className={`-my-2 flex cursor-pointer items-center gap-1 py-2 text-left text-[0.85rem] transition-colors ${
+          className={`-mx-2 -my-2 flex cursor-pointer items-center gap-1 rounded-md px-2 py-2 text-left text-[0.85rem] transition-colors ${
             open ? 'text-accent' : 'text-muted-foreground hover:text-foreground'
           }`}
           aria-label={`${label} — change`}
@@ -48,7 +57,7 @@ export function PlaceLabel({ place, location, at, onChoose }: PlaceLabelProps) {
         </button>
       }
     >
-      <div className="max-h-[13rem] overflow-y-auto">
+      <div className="-m-2 max-h-[13rem] overflow-y-auto">
         {choices.map((choice) => (
           <MenuAction
             key={choice.iana}

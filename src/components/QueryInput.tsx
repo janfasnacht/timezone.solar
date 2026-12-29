@@ -181,7 +181,7 @@ export function QueryInput({
       <button
         type="button"
         onClick={handleSubmitClick}
-        className={`absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-2.5 text-muted-foreground transition-all duration-200 hover:bg-accent hover:text-accent-foreground ${
+        className={`absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-2.5 text-muted-foreground transition-all duration-200 hover:bg-accent hover:text-accent-foreground ${
           isFocused && value.trim() ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         aria-label="Convert"

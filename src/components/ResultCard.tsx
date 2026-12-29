@@ -83,7 +83,7 @@ export function ResultCard({ result, isUsingCurrentTime, matchType, onSwap, onCh
           <div className="h-px flex-1 bg-gradient-to-r from-surface via-border to-surface" />
           <button
             onClick={onSwap}
-            className="-m-2 flex h-10 w-10 items-center justify-center text-muted-foreground transition-colors hover:text-accent"
+            className="-m-2 flex h-10 w-10 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-accent"
             aria-label="Swap source and target"
             title={`Swap — show ${targetLabel} time in ${sourceLabel}`}
           >

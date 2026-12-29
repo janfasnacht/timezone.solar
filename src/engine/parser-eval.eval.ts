@@ -11,6 +11,7 @@ import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, it, expect } from 'vitest'
 import { parserAdapter } from './adapter'
+import { loadPlacesFor } from './read-query'
 import type { EvalBaseline } from '@/engine/eval'
 import {
   loadFixture,
@@ -31,6 +32,8 @@ const BASELINE_PATH = resolve(
 pinEvalEnvironment()
 
 const cases = loadFixture()
+// As the app does before it answers.
+await Promise.all(cases.map((c) => loadPlacesFor(c.input)))
 const scorecard = runEvaluation(parserAdapter, cases)
 const current = buildBaseline(scorecard, cases)
 

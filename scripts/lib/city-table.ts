@@ -1,92 +1,79 @@
 /**
- * Re-encodes `city-timezones` into the form the app ships: positional records
- * with timezone, country and province lifted into lookup tables. 241 KB gzipped
- * becomes 119 KB for the same rows.
+ * Encodes the places of GeoNames into what the app loads. The head is bundled:
+ * every city of 100,000 people or more, and the smaller places an answer may
+ * need before anything else has loaded. All others lie in pieces by the first
+ * letters of a name, and a visitor fetches one only for a name the head lacks.
  *
- * Two blobs come out, split on population. Decoder: `src/engine/city-table.ts`.
- * Output must stay a pure function of the pinned package — `vendor.test.ts`
- * regenerates and compares.
+ * Decoder: `src/engine/city-table.ts`. Output must stay a pure function of the
+ * pinned sources; `vendor.test.ts` regenerates the head and compares.
  */
 
-import cityTimezones from 'city-timezones'
+import { createHash } from 'node:crypto'
 import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
+import { COUNTRY_ROWS } from '../../src/engine/countries'
+import { getAllEntities, isAt, type Entity } from '../../src/engine/entities'
+import { normalize } from '../../src/engine/normalize'
+import { CLEARLY_LARGER, pieceName, weigh, type NameKind } from '../../src/engine/city-table'
+import { geoPlaces, HEAD_MIN_POP, type GeoPlace } from './geonames'
+import { zoneRecords } from './timezone-source'
 
-const ENGINE = join(import.meta.dirname, '..', '..', 'src', 'engine')
+export const OUTPUT_FILE = join(import.meta.dirname, '..', '..', 'src', 'engine', 'city-data.generated.ts')
 
-export const OUTPUT_FILE = join(ENGINE, 'city-data.generated.ts')
-
-/** Its own module, so the bundler gives the tail its own chunk. */
-export const TAIL_OUTPUT_FILE = join(ENGINE, 'city-data-tail.generated.ts')
-
-/** Rows at or above this population are bundled; the rest load on demand. */
-export const HEAD_MIN_POP = 100_000
-
-/** Split on the decoded value, so the head matches what the decoder reports. */
-function decodedPop(r: RawRow): number {
-  return r.pop ? Math.round(r.pop / POP_UNIT) * POP_UNIT : 0
-}
-
-/** Population is carried in thousands, which is finer than anything reads it. */
 const POP_UNIT = 1000
-
-/** Coordinates are carried as hundredths of a degree — about 1.1 km. */
+/** Hundredths of a degree, about 1.1 km. */
 const COORD_SCALE = 100
+/** A piece larger than this, compressed, is split by one more letter. */
+const PIECE_LIMIT = 20_000
 
-const FIELD = '\t'
-const ROW = '\n'
+const COUNTRY_NAMES = new Map(COUNTRY_ROWS.flatMap(([name, , code]) => (code ? [[code, name] as const] : [])))
 
-interface RawRow {
-  city: string
-  city_ascii: string
-  lat: number
-  lng: number
-  pop: number
-  country: string
-  iso2: string | number
-  iso3: string
-  province: string
-  timezone: string
+/** Which names of a place a file lists. */
+interface Entry {
+  place: GeoPlace
+  own: string[]
+  other: string[]
 }
 
-/** A row with no zone would resolve to `iana: null`. */
-export function sourceRows(): RawRow[] {
-  return (cityTimezones.cityMapping as unknown as RawRow[]).filter(
-    (r) => typeof r.timezone === 'string' && r.timezone.length > 0,
-  )
-}
+/** `~` marks a rare one. */
+const mark = (p: GeoPlace, key: string) => (kindOf(p, key) === 'rare' ? `~${key}` : key)
+const usualEntry = (place: GeoPlace): Entry => ({ place, own: place.ownKeys, other: place.otherKeys })
+const thousands = (p: GeoPlace) => Math.round(p.pop / POP_UNIT)
+const kindOf = (p: GeoPlace, key: string): NameKind =>
+  p.ownKeys.includes(key) ? 'own' : p.otherKeys.includes(key) ? 'usual' : 'rare'
+const score = (p: GeoPlace, key: string) => weigh(thousands(p) * POP_UNIT, kindOf(p, key), p.district)
 
-function encode(rows: RawRow[]): string {
-  const zones = index(rows.map((r) => r.timezone))
-  // iso2 and iso3 travel with the country name except across France's overseas
-  // departments, so the three share one entry.
-  const countries = index(rows.map((r) => `${r.country}|${isoTwo(r)}|${r.iso3}`))
-  const provinces = index(rows.map((r) => r.province))
-
-  const lines = rows.map((r) =>
-    [
-      r.city,
-      // 103 rows spell the two names differently; the rest cost an empty field.
-      r.city_ascii === r.city ? '' : r.city_ascii,
-      base36(countries.get(`${r.country}|${isoTwo(r)}|${r.iso3}`)!),
-      base36(provinces.get(r.province)!),
-      base36(zones.get(r.timezone)!),
-      base36(Math.round(r.lat * COORD_SCALE) + 90 * COORD_SCALE),
-      base36(Math.round(r.lng * COORD_SCALE) + 180 * COORD_SCALE),
-      r.pop ? base36(Math.round(r.pop / POP_UNIT)) : '',
-    ].join(FIELD),
-  )
-
+/** Column by column, and by region: like stands beside like and compresses. */
+function encode(entries: Entry[], moreRegions: string[] = []): string {
+  const order = ({ place }: Entry) => `${place.country.iso2}\t${place.region}\t${String(place.id).padStart(9, '0')}\t${place.name}`
+  const rows = entries.map((r) => [order(r), r] as const).sort(([a], [b]) => (a < b ? -1 : 1)).map(([, r]) => r)
+  const zones = index(rows.map((r) => r.place.zone))
+  const countries = index(rows.map((r) => countryField(r.place)))
+  const regions = index([...rows.map((r) => r.place.region), ...moreRegions])
+  const columns: ((r: Entry) => string | number)[] = [
+    (r) => r.place.name,
+    // Empty for the usual case, that its name is its one own key.
+    (r) => (r.own.join('|') === normalize(r.place.name) ? '' : r.own.join('|') || '-'),
+    (r) => r.other.map((key) => mark(r.place, key)).join('|'),
+    (r) => countries.get(countryField(r.place))!,
+    (r) => regions.get(r.place.region)!,
+    (r) => zones.get(r.place.zone)!,
+    (r) => Math.round(r.place.lat * COORD_SCALE) + 90 * COORD_SCALE,
+    (r) => Math.round(r.place.lng * COORD_SCALE) + 180 * COORD_SCALE,
+    (r) => thousands(r.place) || '',
+    (r) => r.place.id,
+    (r) => (r.place.district ? 1 : ''),
+  ]
   return [
-    [...zones.keys()].join(FIELD),
-    [...countries.keys()].join(FIELD),
-    [...provinces.keys()].join(FIELD),
-    lines.join(ROW),
-  ].join(ROW)
+    ...[zones, countries, regions].map((table) => [...table.keys()]),
+    ...columns.map((cell) => rows.map((r) => cell(r).toString(36))),
+  ].map((line) => line.join('\t')).join('\n')
 }
 
-/** 8 rows carry `-99` where an ISO code belongs. */
-function isoTwo(r: RawRow): string {
-  return typeof r.iso2 === 'string' ? r.iso2 : ''
+const placeOfZone = (zone: string) => zone.split('/').pop()!.replaceAll('_', ' ')
+
+function countryField({ country }: GeoPlace): string {
+  return [COUNTRY_NAMES.get(country.iso2) ?? country.name.trim(), country.iso2, country.iso3].join('|')
 }
 
 function index(values: string[]): Map<string, number> {
@@ -95,54 +82,185 @@ function index(values: string[]): Map<string, number> {
   return map
 }
 
-function base36(n: number): string {
-  return n.toString(36)
+/** The largest place in each zone of a country that has several, for its menu. */
+function largestPerZone(places: GeoPlace[]): GeoPlace[] {
+  const byCountry = new Map<string, Map<string, GeoPlace>>()
+  for (const p of places) {
+    const zones = byCountry.get(p.country.iso2) ?? new Map<string, GeoPlace>()
+    byCountry.set(p.country.iso2, zones)
+    const best = zones.get(p.zone)
+    if (!best || p.pop > best.pop) zones.set(p.zone, p)
+  }
+  return [...byCountry.values()].filter((zones) => zones.size > 1).flatMap((zones) => [...zones.values()])
 }
 
 /**
- * A template literal holds the blob verbatim; quoting would escape a byte per
- * delimiter across 58,000 fields. Nine city names carry a backtick.
+ * For a zone no place in GeoNames is in, the place the timezone database names
+ * it after, such as `Australia/Lord_Howe`. Not where GeoNames has that place in
+ * another zone: the map records two in use in Urumqi, and it can answer once.
  */
-function asTemplateLiteral(blob: string): string {
-  return '`' + blob.replace(/[\\`]/g, '\\$&').replace(/\$\{/g, '\\${') + '`'
+function placesOnlyInZones(places: GeoPlace[]): GeoPlace[] {
+  const covered = new Set(places.map((p) => p.zone))
+  const known = new Set(places.flatMap((p) => p.ownKeys.map((key) => p.country.iso2 + key)))
+  const countries = new Map(places.map((p) => [p.country.iso2, p.country]))
+  return zoneRecords().flatMap(({ code, zone, lat, lng }) => {
+    const country = countries.get(code)
+    const name = placeOfZone(zone)
+    if (!country || !COUNTRY_NAMES.has(code) || covered.has(zone) || known.has(code + normalize(name))) return []
+    return [{
+      id: 0, name, ownKeys: [normalize(name)], otherKeys: [], rareKeys: [], country, region: '',
+      lat, lng, pop: 0, district: false, zone, geonamesZone: zone,
+    }]
+  })
 }
 
-export interface CityDataResult {
-  text: string
-  tailText: string
-  headRows: number
-  tailRows: number
+/** What we call a curated city is its own name, however GeoNames spells it: Odessa, not Odesa. */
+function withOurNames(places: GeoPlace[]): GeoPlace[] {
+  const cities = new Map<string, Entity[]>()
+  for (const e of getAllEntities()) {
+    if (e.kind === 'city') cities.set(normalize(e.displayName), [...(cities.get(normalize(e.displayName)) ?? []), e])
+  }
+  return places.map((p) => {
+    const ours = (key: string) => cities.get(key)?.some((e) => isAt(e, p)) === true
+    const names = [...p.otherKeys, ...p.rareKeys].filter(ours)
+    if (names.length === 0) return p
+    const others = (keys: string[]) => keys.filter((key) => !names.includes(key))
+    return { ...p, ownKeys: [...p.ownKeys, ...names], otherKeys: others(p.otherKeys), rareKeys: others(p.rareKeys) }
+  })
 }
 
-function header(rows: number): string[] {
+/** The places we name ourselves: curated cities, capitals, and those a zone is named after. */
+function namedByUs(byKey: Map<string, GeoPlace[]>): GeoPlace[] {
+  const largest = (name: string, accept: (p: GeoPlace) => boolean) =>
+    (byKey.get(normalize(name)) ?? []).filter(accept).sort((a, b) => b.pop - a.pop)[0]
   return [
-    '// AUTO-GENERATED by scripts/generate-city-data.ts. Do not edit by hand.',
-    `// Source: city-timezones, pinned in vendor/manifest.json. ${rows} rows in all.`,
-    '// Encoding: scripts/lib/city-table.ts. Decoder: src/engine/city-table.ts.',
-    '// To regenerate: npm run cities:generate',
-    '',
+    ...getAllEntities().flatMap((e) =>
+      e.kind === 'city'
+        ? (largest(e.displayName, (p) => isAt(e, p)) ?? [])
+        : [],
+    ),
+    ...COUNTRY_ROWS.flatMap(([, capital, code]) => largest(capital, (p) => !code || p.country.iso2 === code) ?? []),
+    ...zoneRecords().flatMap(({ zone }) => largest(placeOfZone(zone), (p) => p.zone === zone) ?? []),
   ]
 }
 
-export function generateCityData(): CityDataResult {
-  const rows = sourceRows()
-  const head = rows.filter((r) => decodedPop(r) >= HEAD_MIN_POP)
-  const tail = rows.filter((r) => decodedPop(r) < HEAD_MIN_POP)
-  const floor = HEAD_MIN_POP.toLocaleString('en-US')
+function group<T>(items: Iterable<T>, keysOf: (item: T) => Iterable<string>): Map<string, T[]> {
+  const map = new Map<string, T[]>()
+  for (const item of items) {
+    for (const key of keysOf(item)) {
+      const list = map.get(key)
+      if (list) list.push(item)
+      else map.set(key, [item])
+    }
+  }
+  return map
+}
 
-  const text = [
-    ...header(rows.length),
-    `/** ${head.length} cities of ${floor} people or more, bundled. */`,
-    `export const CITY_HEAD = ${asTemplateLiteral(encode(head))}`,
-    '',
-  ].join('\n')
+interface CityData {
+  head: Entry[]
+  /** Names in the head that a smaller place in another zone has too, large enough to cast doubt. */
+  contested: string[]
+  pieces: Map<string, string>
+}
 
-  const tailText = [
-    ...header(rows.length),
-    `/** The ${tail.length} cities under ${floor} people. Imported on demand. */`,
-    `export const CITY_TAIL = ${asTemplateLiteral(encode(tail))}`,
-    '',
-  ].join('\n')
+let built: CityData | null = null
 
-  return { text, tailText, headRows: head.length, tailRows: tail.length }
+export function buildCityData(): CityData {
+  if (built) return built
+  const places = withOurNames(geoPlaces())
+  const allKeys = (p: GeoPlace) => [...p.ownKeys, ...p.otherKeys, ...p.rareKeys]
+  const byKey = group(places, allKeys)
+
+  const head = new Map<GeoPlace, Entry>()
+  for (const p of [
+    ...places.filter((p) => thousands(p) * POP_UNIT >= HEAD_MIN_POP),
+    ...largestPerZone(places),
+    ...placesOnlyInZones(places),
+    ...namedByUs(byKey),
+  ]) head.set(p, usualEntry(p))
+
+  // What the head answers for a name must be final, so whoever would beat its
+  // answer joins it under that name.
+  const headByKey = group(head.keys(), (p) => [...p.ownKeys, ...p.otherKeys])
+  const contested: string[] = []
+  for (const [key, inHead] of headByKey) {
+    const scoreHere = (p: GeoPlace) => score(p, key)
+    const best = Math.max(...inHead.map(scoreHere))
+    const absent = (byKey.get(key) ?? []).filter((p) => !inHead.includes(p))
+    for (const p of absent.filter((p) => scoreHere(p) >= best && scoreHere(p) > 0)) {
+      const entry = head.get(p) ?? { place: p, own: [], other: [] }
+      const own = p.ownKeys.includes(key)
+      head.set(p, own ? { ...entry, own: [...entry.own, key] } : { ...entry, other: [...entry.other, key] })
+      inHead.push(p)
+    }
+    const [first] = [...inHead].sort((a, b) => scoreHere(b) - scoreHere(a))
+    const namesakes = absent.filter((p) => !inHead.includes(p) && p.ownKeys.includes(key))
+    if (namesakes.some((p) => p.zone !== first.zone && scoreHere(p) * CLEARLY_LARGER >= scoreHere(first))) contested.push(key)
+  }
+
+  const listed = (p: GeoPlace, key: string) => {
+    const entry = head.get(p)
+    return entry !== undefined && (entry.own.includes(key) || entry.other.includes(key))
+  }
+  const rest = [...byKey].flatMap(([key, rows]) => rows.filter((p) => !listed(p, key)).map((place) => ({ key, place })))
+  built = { head: [...head.values()], contested: contested.sort(), pieces: new Map() }
+  split(rest, 2, built.pieces)
+  return built
+}
+
+function split(names: { key: string; place: GeoPlace }[], letters: number, pieces: Map<string, string>): void {
+  for (const [piece, members] of group(names, ({ key }) => [pieceName(key, letters)])) {
+    const entries = new Map<GeoPlace, Entry>()
+    for (const { key, place } of members) {
+      const entry = entries.get(place) ?? { place, own: [], other: [] }
+      entries.set(place, entry)
+      ;(place.ownKeys.includes(key) ? entry.own : entry.other).push(key)
+    }
+    const text = encode([...entries.values()])
+    // Every name of a piece can be as short as its label, and then no letter is left to split by.
+    const longer = members.some(({ key }) => key.length > letters)
+    if (longer && gzipSync(text).length > PIECE_LIMIT) split(members, letters + 1, pieces)
+    else pieces.set(piece, text)
+  }
+}
+
+/** A template literal holds the text verbatim, delimiters and all. */
+function asTemplateLiteral(text: string): string {
+  return '`' + text.replace(/[\\`]/g, '\\$&').replace(/\$\{/g, '\\${') + '`'
+}
+
+export function piecesVersion(): string {
+  const hash = createHash('sha256')
+  for (const [piece, text] of buildCityData().pieces) hash.update(`${piece}\n${text}\n`)
+  return hash.digest('hex').slice(0, 10)
+}
+
+/** All of them, so that `portland maine` reads as one place before Maine has loaded. */
+function statesOfTheUs(): string[] {
+  return [...new Set(geoPlaces().filter((p) => p.country.iso2 === 'US').map((p) => p.region))].sort()
+}
+
+export function generateCityData(): { text: string } {
+  const { head, contested, pieces } = buildCityData()
+  return {
+    text: [
+      '// AUTO-GENERATED by scripts/generate-city-data.ts. Do not edit by hand.',
+      '// Source: GeoNames and the geo-tz boundary map, pinned in vendor/manifest.json.',
+      '// Encoding: scripts/lib/city-table.ts. Decoder: src/engine/city-table.ts.',
+      '// To regenerate: npm run cities:generate',
+      '',
+      `/** ${head.length} places, bundled. */`,
+      `export const CITY_HEAD = ${asTemplateLiteral(encode(head, statesOfTheUs()))}`,
+      '',
+      '/** Names above that a smaller place in another zone has too, large enough to cast doubt. */',
+      `export const CONTESTED_NAMES = ${asTemplateLiteral(contested.join('|'))}`,
+      '',
+      `/** The ${pieces.size} files that hold every other name, by its first letters. */`,
+      `export const PIECES = ${asTemplateLiteral([...pieces.keys()].sort().join(' '))}`,
+      '',
+      '/** Changes with their content, so they can be cached for good. */',
+      `export const PIECES_VERSION = '${piecesVersion()}'`,
+      '',
+    ].join('\n'),
+  }
 }

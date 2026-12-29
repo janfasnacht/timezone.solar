@@ -99,7 +99,8 @@ export function Switch({
 /**
  * A row that acts when pressed rather than holding a setting. `hint` is the one
  * detail worth knowing first — a file extension, a copied confirmation. Renders
- * as a link when `href` is given, so it stays middle-clickable.
+ * as a link when `href` is given, so it stays middle-clickable. Its fill reaches
+ * past the text, so a list of these takes `-m-2` to line up with other rows.
  */
 export function MenuAction({
   icon,
@@ -131,7 +132,7 @@ export function MenuAction({
   )
 
   const className =
-    'group flex min-h-8 w-full cursor-pointer items-center gap-2.5 rounded-md py-1 text-left transition-colors hover:bg-muted disabled:cursor-default disabled:opacity-40'
+    'group flex min-h-8 w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1 text-left transition-colors hover:bg-muted focus-visible:-outline-offset-2 disabled:cursor-default disabled:opacity-40'
 
   if (href) {
     return (

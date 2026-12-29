@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
-import cityTimezones from 'city-timezones'
+import { getNameIndex, isOwnName } from './city-table'
 import { parse } from './parser'
 import { NOISE_WORDS } from './noise-words'
-import { normalize, resolveLocation } from './resolver'
+import { resolveLocation } from './resolver'
 
 /**
  * What the app must refuse to answer. Asserted against whatever city dataset
@@ -70,15 +70,11 @@ describe('query precision', () => {
 
   /** A stop-list is only safe while nothing on it is somewhere people go. */
   it('no noise word names a city of 100,000 or more', () => {
-    const big = new Map<string, string>()
-    for (const row of cityTimezones.cityMapping as unknown as { city: string; city_ascii: string; pop: number }[]) {
-      if (row.pop < 100_000) continue
-      for (const name of [row.city, row.city_ascii]) {
-        const key = normalize(name)
-        if (key) big.set(key, `${row.city} (pop ${row.pop})`)
-      }
-    }
-    const shadowed = [...NOISE_WORDS].filter((word) => big.has(word)).map((word) => `${word} -> ${big.get(word)}`)
+    const shadowed = [...NOISE_WORDS].flatMap((word) =>
+      (getNameIndex().get(word) ?? [])
+        .filter((row) => row.pop >= 100_000 && !row.district && isOwnName(word, row))
+        .map((row) => `${word} -> ${row.city} (${row.pop})`),
+    )
     expect(shadowed).toEqual([])
   })
 

@@ -5,15 +5,8 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __esm = (fn, res) => function __init() {
-  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
-};
 var __commonJS = (cb, mod) => function __require() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
-};
-var __export = (target, all) => {
-  for (var name in all)
-    __defProp(target, name, { get: all[name], enumerable: true });
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
@@ -31,4418 +24,6 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
   mod
 ));
-
-// src/engine/city-data-tail.generated.ts
-var city_data_tail_generated_exports = {};
-__export(city_data_tail_generated_exports, {
-  CITY_TAIL: () => CITY_TAIL
-});
-var CITY_TAIL;
-var init_city_data_tail_generated = __esm({
-  "src/engine/city-data-tail.generated.ts"() {
-    CITY_TAIL = `Asia/Kabul	Europe/Mariehamn	Europe/Tirane	Africa/Algiers	Pacific/Pago_Pago	Europe/Andorra	Africa/Luanda	America/Antigua	America/Argentina/Rio_Gallegos	America/Argentina/Catamarca	America/Argentina/Mendoza	America/Argentina/Salta	America/Argentina/Buenos_Aires	America/Argentina/Cordoba	America/Argentina/Jujuy	America/Argentina/La_Rioja	America/Argentina/Tucuman	America/Asuncion	America/Argentina/San_Juan	America/Argentina/San_Luis	America/Argentina/Ushuaia	Asia/Yerevan	America/Aruba	Australia/Sydney	Australia/Brisbane	Australia/Darwin	Australia/Perth	Australia/Melbourne	Australia/Adelaide	Australia/Hobart	Australia/Broken_Hill	Europe/Vienna	Europe/Berlin	Asia/Baku	Europe/Minsk	Europe/Brussels	America/Belize	Africa/Porto-Novo	Atlantic/Bermuda	Asia/Thimphu	America/La_Paz	America/Lima	America/Rio_Branco	Europe/Sarajevo	Africa/Gaborone	America/Fortaleza	America/Belem	America/Porto_Velho	America/Campo_Grande	America/Sao_Paulo	America/Cuiaba	America/Maceio	America/Bahia	America/Recife	America/Manaus	America/Santarem	America/Araguaina	America/Boa_Vista	America/Eirunepe	Europe/Sofia	Africa/Ouagadougou	Africa/Bujumbura	Asia/Phnom_Penh	Africa/Douala	America/Winnipeg	America/Regina	America/Edmonton	America/Creston	America/Vancouver	America/Iqaluit	America/Yellowknife	America/Toronto	America/Montreal	America/Blanc-Sablon	America/Halifax	America/St_Johns	America/Goose_Bay	America/Dawson_Creek	America/Coral_Harbour	America/Rankin_Inlet	America/Whitehorse	America/Nipigon	America/Atikokan	America/Moncton	America/Pangnirtung	America/Fort_Nelson	America/Cambridge_Bay	America/Inuvik	America/Dawson	America/Glace_Bay	America/Resolute	America/Thunder_Bay	Atlantic/Cape_Verde	America/Cayman	Africa/Bangui	Africa/Ndjamena	America/Santiago	Asia/Urumqi	Asia/Shanghai	Asia/Harbin	Asia/Chongqing	Asia/Kashgar	America/Bogota	Indian/Comoro	Africa/Brazzaville	Africa/Lubumbashi	Africa/Kinshasa	Pacific/Rarotonga	America/Costa_Rica	Europe/Zagreb	America/Havana	Asia/Nicosia	Europe/Prague	Europe/Copenhagen	Africa/Djibouti	America/Dominica	America/Santo_Domingo	America/Guayaquil	Pacific/Galapagos	Africa/Cairo	America/El_Salvador	Africa/Malabo	Africa/Asmara	Europe/Tallinn	Africa/Addis_Ababa	Atlantic/Stanley	Atlantic/Faroe	Pacific/Pohnpei	Pacific/Fiji	Europe/Helsinki	Europe/Paris	America/Cayenne	America/Guadeloupe	Indian/Reunion	Indian/Mayotte	Pacific/Tahiti	Africa/Libreville	Asia/Tbilisi	Africa/Accra	Europe/Athens	America/Godthab	America/Danmarkshavn	America/Thule	America/Grenada	Pacific/Guam	America/Guatemala	Africa/Conakry	Africa/Bissau	America/Guyana	America/Port-au-Prince	America/Tegucigalpa	Europe/Budapest	Atlantic/Reykjavik	Asia/Kolkata	Asia/Jakarta	Asia/Jayapura	Asia/Makassar	Asia/Pontianak	Asia/Tehran	Asia/Baghdad	Europe/Dublin	Europe/Isle_of_Man	Asia/Jerusalem	Europe/Rome	Africa/Abidjan	America/Jamaica	Asia/Tokyo	Asia/Amman	Asia/Qyzylorda	Asia/Atyrau	Asia/Almaty	Asia/Aqtobe	Asia/Oral	Asia/Aqtau	Africa/Nairobi	Pacific/Tarawa	Europe/Belgrade	Asia/Kuwait	Asia/Bishkek	Asia/Vientiane	Europe/Riga	Asia/Beirut	Africa/Maseru	Africa/Monrovia	Africa/Tripoli	Europe/Vaduz	Europe/Luxembourg	Europe/Skopje	Indian/Antananarivo	Africa/Blantyre	Asia/Kuala_Lumpur	Asia/Kuching	Africa/Bamako	Pacific/Majuro	Africa/Nouakchott	America/Tijuana	America/Mazatlan	America/Monterrey	America/Ojinaga	America/Hermosillo	America/Mexico_City	America/Merida	America/Matamoros	America/Chihuahua	America/Cancun	Europe/Chisinau	Asia/Ulaanbaatar	Asia/Hovd	Asia/Choibalsan	Africa/Casablanca	Africa/El_Aaiun	Africa/Maputo	Africa/Lusaka	Asia/Rangoon	Africa/Windhoek	Asia/Kathmandu	Europe/Amsterdam	Pacific/Noumea	Pacific/Auckland	America/Managua	Africa/Niamey	Africa/Lagos	Asia/Pyongyang	Asia/Famagusta	Pacific/Saipan	Europe/Oslo	Asia/Muscat	Asia/Karachi	Pacific/Palau	Asia/Hebron	America/Panama	Pacific/Port_Moresby	Pacific/Bougainville	Asia/Manila	Europe/Warsaw	Europe/Lisbon	Atlantic/Azores	America/Puerto_Rico	Europe/Bucharest	Europe/Moscow	Asia/Irkutsk	Asia/Anadyr	Asia/Srednekolymsk	Europe/Kaliningrad	Europe/Volgograd	Asia/Yekaterinburg	Europe/Kirov	Europe/Samara	Asia/Novokuznetsk	Asia/Krasnoyarsk	Asia/Novosibirsk	Asia/Chita	Asia/Vladivostok	Asia/Yakutsk	Asia/Magadan	Asia/Sakhalin	Asia/Kamchatka	Asia/Tomsk	Europe/Saratov	Asia/Omsk	Asia/Barnaul	Asia/Khandyga	Europe/Astrakhan	Asia/Ust-Nera	Africa/Kigali	America/St_Kitts	America/St_Lucia	America/St_Vincent	Pacific/Apia	Europe/San_Marino	Africa/Sao_Tome	Asia/Riyadh	Africa/Dakar	Indian/Mahe	Africa/Freetown	Europe/Bratislava	Pacific/Guadalcanal	Africa/Mogadishu	Africa/Johannesburg	Atlantic/South_Georgia	Asia/Seoul	Africa/Juba	Europe/Madrid	Atlantic/Canary	Africa/Ceuta	Asia/Colombo	Africa/Khartoum	America/Paramaribo	Arctic/Longyearbyen	Africa/Mbabane	Europe/Stockholm	Europe/Zurich	Asia/Damascus	Asia/Taipei	Asia/Dushanbe	Africa/Dar_es_Salaam	Asia/Bangkok	America/Nassau	Africa/Banjul	Africa/Lome	Pacific/Tongatapu	Africa/Tunis	Europe/Istanbul	Asia/Ashgabat	America/Grand_Turk	Pacific/Funafuti	Africa/Kampala	Europe/Kyiv	Europe/Zaporozhye	Europe/Simferopol	Asia/Dubai	Europe/London	America/Chicago	America/Denver	America/Boise	America/Los_Angeles	America/Phoenix	America/New_York	America/Indiana/Indianapolis	America/Kentucky/Louisville	America/Detroit	America/Menominee	America/Anchorage	America/Sitka	America/Nome	Pacific/Honolulu	America/Juneau	America/Adak	America/Yakutat	America/St_Thomas	America/Montevideo	Asia/Samarkand	Asia/Tashkent	Pacific/Efate	America/Caracas	Asia/Ho_Chi_Minh	Asia/Aden	Africa/Harare
-Afghanistan|AF|AFG	Aland|AX|ALD	Albania|AL|ALB	Algeria|DZ|DZA	American Samoa|AS|ASM	Andorra|AD|AND	Angola|AO|AGO	Antigua and Barbuda|AG|ATG	Argentina|AR|ARG	Armenia|AM|ARM	Aruba|AW|ABW	Australia|AU|AUS	Austria|AT|AUT	Azerbaijan|AZ|AZE	Belarus|BY|BLR	Belgium|BE|BEL	Belize|BZ|BLZ	Benin|BJ|BEN	Bermuda|BM|BMU	Bhutan|BT|BTN	Bolivia|BO|BOL	Bosnia and Herzegovina|BA|BIH	Botswana|BW|BWA	Brazil|BR|BRA	Bulgaria|BG|BGR	Burkina Faso|BF|BFA	Burundi|BI|BDI	Cambodia|KH|KHM	Cameroon|CM|CMR	Canada|CA|CAN	Cape Verde|CV|CPV	Cayman Islands|KY|CYM	Central African Republic|CF|CAF	Chad|TD|TCD	Chile|CL|CHL	China|CN|CHN	Colombia|CO|COL	Comoros|KM|COM	Congo (Brazzaville)|CG|COG	Congo (Kinshasa)|CD|COD	Cook Islands|CK|COK	Costa Rica|CR|CRI	Croatia|HR|HRV	Cuba|CU|CUB	Cyprus|CY|CYP	Czech Republic|CZ|CZE	Denmark|DK|DNK	Djibouti|DJ|DJI	Dominica|DM|DMA	Dominican Republic|DO|DOM	Ecuador|EC|ECU	Egypt|EG|EGY	El Salvador|SV|SLV	Equatorial Guinea|GQ|GNQ	Eritrea|ER|ERI	Estonia|EE|EST	Ethiopia|ET|ETH	Falkland Islands|FK|FLK	Faroe Islands|FO|FRO	Federated States of Micronesia|FM|FSM	Fiji|FJ|FJI	Finland|FI|FIN	France|FR|FRA	France|GF|FRA	France|GP|FRA	France|RE|FRA	France|YT|FRA	French Polynesia|PF|PYF	Gabon|GA|GAB	Georgia|GE|GEO	Germany|DE|DEU	Ghana|GH|GHA	Greece|GR|GRC	Greenland|GL|GRL	Grenada|GD|GRD	Guam|GU|GUM	Guatemala|GT|GTM	Guinea|GN|GIN	Guinea Bissau|GW|GNB	Guyana|GY|GUY	Haiti|HT|HTI	Honduras|HN|HND	Hungary|HU|HUN	Iceland|IS|ISL	India|IN|IND	Indonesia|ID|IDN	Iran|IR|IRN	Iraq|IQ|IRQ	Ireland|IE|IRL	Isle of Man|IM|IMN	Israel|IL|ISR	Italy|IT|ITA	Ivory Coast|CI|CIV	Jamaica|JM|JAM	Japan|JP|JPN	Jordan|JO|JOR	Kazakhstan|KZ|KAZ	Kenya|KE|KEN	Kiribati|KI|KIR	Kosovo||KOS	Kuwait|KW|KWT	Kyrgyzstan|KG|KGZ	Laos|LA|LAO	Latvia|LV|LVA	Lebanon|LB|LBN	Lesotho|LS|LSO	Liberia|LR|LBR	Libya|LY|LBY	Liechtenstein|LI|LIE	Luxembourg|LU|LUX	Macedonia|MK|MKD	Madagascar|MG|MDG	Malawi|MW|MWI	Malaysia|MY|MYS	Mali|ML|MLI	Marshall Islands|MH|MHL	Mauritania|MR|MRT	Mexico|MX|MEX	Moldova|MD|MDA	Monaco|MC|MCO	Mongolia|MN|MNG	Morocco|MA|MAR	Mozambique|MZ|MOZ	Myanmar|MM|MMR	Namibia|NA|NAM	Nepal|NP|NPL	Netherlands|NL|NLD	New Caledonia|NC|NCL	New Zealand|NZ|NZL	Nicaragua|NI|NIC	Niger|NE|NER	Nigeria|NG|NGA	North Korea|KP|PRK	Northern Cyprus||CYN	Northern Mariana Islands|MP|MNP	Norway|NO|NOR	Oman|OM|OMN	Pakistan|PK|PAK	Palau|PW|PLW	Palestine|PS|PSE	Panama|PA|PAN	Papua New Guinea|PG|PNG	Paraguay|PY|PRY	Peru|PE|PER	Philippines|PH|PHL	Poland|PL|POL	Portugal|PT|PRT	Puerto Rico|PR|PRI	Romania|RO|ROU	Russia|RU|RUS	Rwanda|RW|RWA	Saint Kitts and Nevis|KN|KNA	Saint Lucia|LC|LCA	Saint Vincent and the Grenadines|VC|VCT	Samoa|WS|WSM	San Marino|SM|SMR	Sao Tome and Principe|ST|STP	Saudi Arabia|SA|SAU	Senegal|SN|SEN	Serbia|RS|SRB	Seychelles|SC|SYC	Sierra Leone|SL|SLE	Slovakia|SK|SVK	Solomon Islands|SB|SLB	Somalia|SO|SOM	Somaliland||SOL	South Africa|ZA|ZAF	South Georgia and the Islands|GS|SGS	South Korea|KR|KOR	South Sudan|SS|SSD	Spain|ES|ESP	Sri Lanka|LK|LKA	Sudan|SD|SDN	Suriname|SR|SUR	Svalbard and Jan Mayen Islands|SJ|SJM	Swaziland|SZ|SWZ	Sweden|SE|SWE	Switzerland|CH|CHE	Syria|SY|SYR	Taiwan|TW|TWN	Tajikistan|TJ|TJK	Tanzania|TZ|TZA	Thailand|TH|THA	The Bahamas|BS|BHS	The Gambia|GM|GMB	Togo|TG|TGO	Tonga|TO|TON	Tunisia|TN|TUN	Turkey|TR|TUR	Turkmenistan|TM|TKM	Turks and Caicos Islands|TC|TCA	Tuvalu|TV|TUV	Uganda|UG|UGA	Ukraine|UA|UKR	United Arab Emirates|AE|ARE	United Kingdom|GB|GBR	United States of America|US|USA	United States Virgin Islands|VI|VIR	Uruguay|UY|URY	Uzbekistan|UZ|UZB	Vanuatu|VU|VUT	Vatican (Holy Sea)|VA|VAT	Venezuela|VE|VEN	Vietnam|VN|VNM	Western Sahara|EH|SAH	Yemen|YE|YEM	Zambia|ZM|ZMB	Zimbabwe|ZW|ZWE
-Badghis	Ghor	Nimroz	Uruzgan	Paktika	Kunar	Takhar	Kapisa	Laghman	Logar	Samangan	Wardak	Hirat	Jawzjan	Baghlan	Faryab	Zabul	Badakhshan	Parwan	Paktya	Bamyan	Farah	Finstr\xF6m	Durr\xEBs	Fier	Shkod\xEBr	Kuk\xEBs	Vlor\xEB	Kor\xE7\xEB	Berat	Elbasan	Gjirokast\xEBr	Dib\xEBr	Lezh\xEB	Adrar	B\xE9char	Na\xE2ma	Illizi	Tamanghasset	El Bayadh	Ouargla	Tindouf	Gharda\xEFa		Cuando Cubango	Lunda Norte	Lunda Sul	Bengo	Cuanza Norte	Cuanza Sul	U\xEDge	Zaire	Cabinda	Bi\xE9	Benguela	Cunene	Hu\xEDla	Moxico	Namibe	Santa Cruz	Chubut	Mendoza	Neuqu\xE9n	Ciudad de Buenos Aires	R\xEDo Negro	C\xF3rdoba	Catamarca	Jujuy	La Rioja	Salta	Tucum\xE1n	Chaco	Formosa	Corrientes	Entre R\xEDos	Santa Fe	Misiones	San Juan	La Pampa	San Luis	Santiago del Estero	Tierra del Fuego	Aragatsotn	Tavush	Ararat	Gegharkunik	Vayots Dzor	Lori	New South Wales	Queensland	Northern Territory	Western Australia	Australian Capital Territory	South Australia	Victoria	Tasmania	Vorarlberg	Burgenland	Nieder\xF6sterreich	K\xE4rnten	Ober\xF6sterreich	Gadabay	Goranboy	Tovuz	Qabala	Oguz	Yevlax	?li Bayramli	G\xF6y\xE7ay	Astara	S?ki	Xocali	Z?ngilan	Nax\xE7ivan	Vitsyebsk	Minsk	Hrodna	Hainaut	Limburg	Arlon	Namur	Cayo	Corozal	Stann Creek	Belize	Orange Walk	Toledo	Mono	Alibori	Atlantique	Zou	Atakora	Thimphu	Punakha	Wangdi Phodrang	Cochabamba	Chuquisaca	El Beni	La Paz	Potos\xED	Tarija	Oruro	Pando	Serbian Republic	Kgatleng	Ghanzi	Kgalagadi	North-West	Central	South-East	Southern	Kweneng	Maranh\xE3o	Par\xE1	Rond\xF4nia	Mato Grosso do Sul	Minas Gerais	Mato Grosso	Rio Grande do Sul	Paran\xE1	Santa Catarina	Cear\xE1	Piau\xED	Alagoas	Bahia	Rio de Janeiro	Rio Grande do Norte	Goi\xE1s	S\xE3o Paulo	Pernambuco	Amazonas	Tocantins	Esp\xEDrito Santo	Para\xEDba	Sergipe	Roraima	Amap\xE1	Acre	Lovech	Montana	Razgrad	Sliven	Pernik	Vratsa	Shumen	Haskovo	Veliko Tarnovo	Kyustendil	Dobrich	Gourma	K\xE9n\xE9dougou	Banwa	Kossi	Mou Houn	Oudalan	Soum	Sourou	Baz\xE9ga	Oubritenga	Passor\xE9	Sangui\xE9	Sissili	Ziro	Namentenga	Ganzourgou	Kouritenga	Nahouri	Zoundw\xE9ogo	Bougouriba	Poni	Gnagna	S\xE9no	Yagha	Tapoa	Boulkiemd\xE9	Yatenga	Sanmatenga	Boulgou	Komo\xE9	Cankuzo	Karuzi	Rutana	Ruyigi	Bubanza	Kayanza	Makamba	Ngozi	Kirundo	Muramvya	Bururi	Muyinga	K\xE2mp\xF3ng Sp\u0153	K\xE2mp\xF3ng Thum	Prey V\xEAng	Preah Vih\xE9ar	St\u0153ng Tr\xEAng	Kr\xE2ch\xE9h	M\xF4nd\xF3l Kiri	R\xF4t\xE2n\xF4kiri	Svay Rieng	B\xE2nt\xE9ay M\xE9anchey	Ka\xF4h Kong	Pouthisat	K\xE2mp\xF3ng Cham	K\xE2mp\xF3ng Chhnang	K\xE2mp\xF4t	Tak\xEAv	Siemr\xE9ab	Sud-Ouest	Ouest	Sud	Nord-Ouest	Centre	Est	Adamaoua	Nord	Manitoba	Saskatchewan	Alberta	British Columbia	Nunavut	Northwest Territories	Ontario	Qu\xE9bec	Nova Scotia	Newfoundland and Labrador	Yukon	New Brunswick	Prince Edward Island	Basse-Kotto	Lobaye	Mamb\xE9r\xE9-Kad\xE9\xEF	Ouham-Pend\xE9	Nana-Gr\xE9bizi	Haut-Mbomou	Mbomou	Sangha-Mba\xE9r\xE9	K\xE9mo	Ouham	Vakaga	Haute-Kotto	Bangui	Nana-Mamb\xE9r\xE9	Ouaka	Bamingui-Bangoran	Tandjil\xE9	Bet	Lac	Batha	Gu\xE9ra	Logone Oriental	Mayo-Kebbi Est	Kanem	Wadi Fira	Salamat	Magallanes y Ant\xE1rtica Chilena	Tarapac\xE1	Antofagasta	Atacama	Coquimbo	Valpara\xEDso	La Araucan\xEDa	Los R\xEDos	B\xEDo-B\xEDo	Libertador General Bernardo O'Higgins	Los Lagos	Maule	Ais\xE9n del General Carlos Ib\xE1\xF1ez del Campo	Xizang	Hubei	Hunan	Jilin	Nei Mongol	Heilongjiang	Gansu	Guangxi	Chongqing	Fujian	Xinjiang Uygur	Shanxi	Sichuan	Yunnan	Hebei	Henan	Liaoning	Shandong	Jiangxi	Casanare	Antioquia	Huila	Nari\xF1o	Putumayo	Atl\xE1ntico	Bol\xEDvar	Meta	Boyac\xE1	Santander	Tolima	Caquet\xE1	Cauca	Choc\xF3	Magdalena	Sucre	Arauca	Norte de Santander	Guain\xEDa	Vichada	Vaup\xE9s	Bouenza	Pool	Cuvette-Ouest	Likouala	Sangha	Cuvette	L\xE9koumou	Niari	Plateaux	Nord-Kivu	\xC9quateur	Orientale	Bandundu	Kasa\xEF-Occidental	Bas-Congo	Sud-Kivu	Maniema	Kasa\xEF-Oriental	Katanga	Heredia	Puntarenas	Guanacaste	Lim\xF3n	Alajuela	\u0160ibensko-Kninska	Karlovacka	Brodsko-Posavska	Dubrovacko-Neretvanska	Zadarska	Istarska	Osjecko-Baranjska	Santiago de Cuba	La Habana	Villa Clara	Isla de la Juventud	Ciego de \xC1vila	Camag\xFCey	Holgu\xEDn	Matanzas	Larnaca	Paphos	Libereck\xFD	Kr\xE1lov\xE9hradeck\xFD	Jihocesk\xFD	Moravskoslezsk\xFD	Kraj Vysocina	Syddanmark	Hovedstaden	Sja\xE6lland	Midtjylland	Nordjylland	Dikhil	Tadjourah	Ali Sabieh	Obock	Saint George	Santiago Rodr\xEDguez	Valverde	S\xE1nchez Ram\xEDrez	Dajab\xF3n	Espaillat	Hermanas	Independencia	Elias Pina	Pedernales	Azua	Monse\xF1or Nouel	Peravia	Hato Mayor	Monte Plata	Mar\xEDa Trinidad S\xE1nchez	Saman\xE1	El Seybo	Bahoruco	Monte Cristi	Barahona	La Altagracia	Pastaza	Carchi	El Oro	Gal\xE1pagos	Bolivar	Ca\xF1ar	Guayas	Chimborazo	Pichincha	Esmeraldas	Loja	Zamora Chinchipe	Cotopaxi	Los Rios	Manabi	Morona Santiago	Tungurahua	Matruh	Al Minya	Al Wadi at Jadid	Qina	Al Bahr al Ahmar	Janub Sina'	Ahuachap\xE1n	Cuscatl\xE1n	La Uni\xF3n	Moraz\xE1n	San Vicente	Usulut\xE1n	Chalatenango	Caba\xF1as	Centro Sur	Bioko Sur	Litoral	Wele-Nz\xE1s	Gash Barka	L\xE4\xE4ne	Viljandi	Ida-Viru	Tartu	P\xE4rnu	Addis Ababa	Amhara	Tigray	Southern Nations, Nationalities and Peoples	Benshangul-Gumaz	Somali	Eysturoyar	Western	Tavastia Proper	Southern Finland	Southern Savonia	Satakunta	Lapland	Central Finland	Eastern Finland	South Karelia	Eastern Uusimaa	Western Finland	P\xE4ij\xE4nne Tavastia	North Karelia	Rh\xF4ne-Alpes	Guinaa	Bretagne	Poitou-Charentes	Aquitaine	Midi-Pyr\xE9n\xE9es	Nord-Pas-de-Calais	Basse-Normandie	Corse	Languedoc-Roussillon	Auvergne	Bourgogne	Haute-Normandie	\xCEle-de-France	Limousin	Champagne-Ardenne	Guadeloupe	La R\xE9union	Moyotte	Wouleu-Ntem	Nyanga	Ogoou\xE9-Ivindo	Moyen-Ogoou\xE9	Ngouni\xE9	Ogoou\xE9-Maritime	Haut-Ogoou\xE9	Ogoou\xE9-Lolo	Shida Kartli	Samegrelo-Zemo Svaneti	Abkhazia	Mecklenburg-Vorpommern	Niedersachsen	Bayern	Hessen	Schleswig-Holstein	Brandenburg	Brong Ahafo	Northern	Upper East	Upper West	Eastern	Volta	Stere\xE1 Ell\xE1da	Kentriki Makedonia	Anatoliki Makedonia kai Thraki	Thessalia	Kriti	Ionioi Nisoi	Peloponnisos	Dytiki Ellada	Ipeiros	Voreio Aigaio	Notio Aigaio	Qaasuitsup Kommunia	Kommuneqarfik Sermersooq	Kommune Kujalleq	Qeqqata Kommunia	Nationalparken	Baja Verapaz	Retalhuleu	San Marcos	Chimaltenango	Sacatep\xE9quez	Solol\xE1	Totonicap\xE1n	Santa Rosa	Chiquimula	Jalapa	Zacapa	Quich\xE9	Pet\xE9n	Alta Verapaz	Izabal	Jutiapa	Huehuetenango	Escuintla	Suchitep\xE9quez	Labe	Kankan	Mamou	Boke	Kindia	Nzerekore	Faranah	Cacheu	Oio	Quinara	Gab\xFA	Tombali	Bolama	Bafat\xE1	Mahaica-Berbice	Upper Takutu-Upper Essequibo	Upper Demerara-Berbice	Pomeroon-Supenaam	Cuyuni-Mazaruni	Barima-Waini	Essequibo Islands-West Demerara	Grand'Anse	Nord-Est	Sud-Est	Yoro	Intibuc\xE1	Santa B\xE1rbara	Lempira	Ocotepeque	El Para\xEDso	Islas de la Bah\xEDa	Valle	Cop\xE1n	Col\xF3n	Gracias a Dios	Olancho	Comayagua	Choluteca	Veszpr\xE9m	Zala	Kom\xE1rom-Esztergom	Tolna	N\xF3gr\xE1d	B\xE9k\xE9s	Heves	Vas	Somogy	Pest	J\xE1sz-Nagykun-Szolnok	Vesturland	Austur-H\xE9ra\xF0	Akrahreppur	Biskupstungnahreppur	Sveitarf\xE9lagi\xF0 Hornafj\xF6r\xF0ur	Vestfir\xF0ir	Akureyri	Su\xF0urnes	Goa	Jammu and Kashmir	Dadra and Nagar Haveli	Assam	Sikkim	Andhra Pradesh	Lakshadweep	Nagaland	Bihar	Tamil Nadu	Arunachal Pradesh	Sumatera Utara	Maluku Utara	Sumatera Barat	Maluku	Nusa Tenggara Barat	Sulawesi Tenggara	Sulawesi Tengah	Papua	Sumatera Selatan	Bali	Jawa Timur	Nusa Tenggara Timur	Sulawesi Selatan	Kepulauan Riau	Jambi	Kalimantan Tengah	Lampung	Irian Jaya Barat	Bangka-Belitung	Kohgiluyeh and Buyer Ahmad	East Azarbaijan	Khuzestan	Kermanshah	Kordestan	South Khorasan	Razavi Khorasan	Sistan and Baluchestan	Kerman	Diyala	Babil	Sala ad-Din	Al-Anbar	Roscommon	Monaghan	Clare	Kilkenny	Kerry	Donegal	Louth	Galway	Sligo	Limerick	HaMerkaz	Basilicata	Molise	Valle d'Aosta	Calabria	Sicily	Piemonte	Sardegna	Toscana	Campania	Apulia	Abruzzo	Lazio	Marche	Trentino-Alto Adige	Bafing	Marahou\xE9	Lacs	Sud-Como\xE9	Savanes	Dengu\xE9l\xE9	Worodougou	Bas-Sassandra	Zanzan	Agn\xE9by	N'zi-Como\xE9	Lagunes	Moyen-Cavally	Moyen-Comoe	Hanover	Manchester	Saint Elizabeth	Trelawny	Westmoreland	Portland	Saint Ann	Saint Mary	Saint Andrew	Saint Thomas	Clarendon	Kagoshima	Kyoto	Yamagata	Mafraq	Tafilah	Ma\`an	Aqaba	Karak	Qostanay	Atyrau	Aqmola	Qaraghandy	Pavlodar	East Kazakhstan	Almaty	South Kazakhstan	Qyzylorda	Aqt\xF6be	West Kazakhstan	North Kazakhstan	Mangghystau	Zhambyl	Rift Valley	North-Eastern	Coast	Nyanza	\xD0akovica	Al Ahmadi	Bishkek	Ysyk-K\xF6l	Naryn	Jalal-Abad	Talas	Bokeo	Louang Namtha	Champasak	Saravan	Houaphan	Ph\xF4ngsali	Attapu	Xaignabouri	Xiangkhoang	Louangphrabang	Khammouan	Savannakh\xE9t	Latgale	Ventspils	Jelgava	Liepaja	Mount Lebanon	An Nabatiyah	Berea	Mohale's Hoek	Quthing	Leribe	Mokhotlong	Mafeteng	GrandKru	Lofa	Montserrado	Margibi	Nimba	River Cess	Maryland	Bong	GrandGedeh	Sinoe	Grand Bassa	Grand Cape Mount	Ghadamis	Al Jufrah	Murzuq	Sabha	Mizdah	Bani Walid	Al Jabal al Akhdar	Ajdabiya	Benghazi	Surt	Al Butnan	Ash Shati'	Ghat	Al Kufrah	Diekirch	Grevenmacher	Luxembourg	Tetovo	Bitola	Antsiranana	Fianarantsoa	Mahajanga	Toamasina	Toliary	Mzimba	Machinga	Dedza	Mchinji	Ntcheu	Chiradzulu	Nsanje	Mwanza	Mulanje	Chitipa	Nkhata Bay	Nkhotakota	Mangochi	Salima	Zomba	Perlis	Pahang	Perak	Trengganu	Sabah	Selangor	Timbuktu	Kidal	Gao	Bamako	Kayes	Sikasso	S\xE9gou	Mopti	Tiris Zemmour	Brakna	Inchiri	Trarza	Guidimaka	Hodh ech Chargui	Tagant	Assaba	Dakhlet Nouadhibou	Hodh el Gharbi	Baja California	Baja California Sur	Coahuila	Chihuahua	Durango	Sinaloa	Sonora	Zacatecas	Nuevo Le\xF3n	San Luis Potos\xED	Tamaulipas	Jalisco	Michoac\xE1n	Nayarit	Oaxaca	Puebla	Tabasco	Guerrero	Veracruz	Chiapas	Yucat\xE1n	Colima	Campeche	Guanajuato	Quintana Roo	Transnistria	Cahul	Selenge	T\xF6v	Arhangay	Bayan-\xD6lgiy	Dornogovi	Dzavhan	Hentiy	Bayanhongor	Govi-Altay	H\xF6vsg\xF6l	Uvs	Bulgan	Dundgovi	\xD6v\xF6rhangay	S\xFChbaatar	\xD6mn\xF6govi	Hovd	Dornod	Orhon	Gharb - Chrarda - B\xE9ni Hssen	Souss - Massa - Dra\xE2	La\xE2youne - Boujdour - Sakia El Hamra	Guelmim - Es-Semara	Oued el Dahab	Tete	Manica	Cabo Delgado	Nassa	Nampula	Gaza	Sofala	Zambezia	Inhambane	Kayah	Kayin	Chin	Sagaing	Yangon	Mon	Rakhine	Ayeyarwady	Magway	Shan	Bago	Erongo	Otjozondjupa	Omaheke	Karas	Hardap	Kunene	Ohangwena	Kavango	Caprivi	Oshana	Oshikoto	Rapti	Dhawalagiri	Karnali	Lumbini	Mahakali	Achham	Janakpur	Narayani	Sagarmatha	Mechi	Banke	Drenthe	Zeeland	West Coast	Manawatu-Wanganui	Auckland	Bay of Plenty	Canterbury	Taranaki	Otago	Gisborne	Nelson	Northland	Southland	Marlborough	Madriz	Nueva Segovia	Nicaragua	Carazo	Jinotega	Boaco	Chontales	Granada	Atl\xE1ntico Norte	Atl\xE1ntico Sur	Zinder	Dosso	Niamey	Tahoua	Diffa	Agadez	Jigawa	Oyo	Borno	Akwa Ibom	Imo	Benue	Taraba	Niger	Anambra	Bauchi	Gombe	Kogi	Nassarawa	Yobe	Kebbi	Adamawa	P'yongan-namdo	Hwanghae-namdo	Kangwon-do	Chagang-do	Ryanggang	Hwanghae-bukto	Hamgyong-bukto	P'yongan-bukto	Aust-Agder	Hordaland	Sogn og Fjordane	Hedmark	Vestfold	Troms	Oppland	Nord-Tr\xF8ndelag	M\xF8re og Romsdal	Rogaland	Buskerud	\xC3stfold	Nordland	Telemark	Finnmark	Vest-Agder	Ad Dakhliyah	Ash Sharqiyah	Dhofar	F.A.T.A.	Khyber-Pakhtunkhwa	Baluchistan	Punjab	Kuna Yala	Cocl\xE9	Herrera	Dari\xE9n	Bocas del Toro	Los Santos	Veraguas	Panama	Chiriqu\xED	Enga	Sandaun	Chimbu	Gulf	North Solomons	Manus	West New Britain	Southern Highlands	Milne Bay	East Sepik	Madang	New Ireland	Eastern Highlands	Western Highlands	East New Britain	Boquer\xF3n	Cordillera	Presidente Hayes	San Pedro	Asunci\xF3n	Paraguar\xED	Alto Paran\xE1	Caaguaz\xFA	Caazap\xE1	Canindey\xFA	Itap\xFAa	Alto Paraguay	Concepci\xF3n	\xD1eembuc\xFA	Amambay	Guair\xE1	Lambayeque	Arequipa	Cusco	Callao	Ancash	Hu\xE1nuco	La Libertad	San Mart\xEDn	Loreto	Ayacucho	Lima	Jun\xEDn	Piura	Apur\xEDmac	Cajamarca	Ica	Madre de Dios	Moquegua	Huancavelica	Negros Occidental	Misamis Occidental	Davao del Norte	Dinagat Islands	Misamis Oriental	Ilocos Sur	Capiz	Samar	Kuyavian-Pomeranian	Warmian-Masurian	Aveiro	Leiria	Viana do Castelo	Beja	\xC9vora	Portalegre	Santar\xE9m	Bragan\xE7a	Castelo Branco	Guarda	Viseu	Vila Real	Azores	Faro	Coimbra	Gorj	Olt	Teleorman	D\xE2mbovita	Giurgiu	Ialomita	Alba	Bistrita-Nasaud	Hunedoara	Salaj	Covasna	Harghita	Vaslui	Constanta	Suceava	Vrancea	Calarasi	Caras-Severin	Ingush	Ust-Orda Buryat	North Ossetia	Stavropol'	Chukchi Autonomous Okrug	Koryak	Kaliningrad	Murmansk	Leningrad	Bryansk	Ivanovo	Nizhegorod	Tver'	Yaroslavl'	Moskovsskaya	Rostov	Tula	Volgograd	Belgorod	Krasnodar	Mordovia	Tambov	Voronezh	Bashkortostan	Chelyabinsk	Komi	Kirov	Sverdlovsk	Orenburg	Samara	Tatarstan	Kemerovo	Khakass	Novosibirsk	Krasnoyarsk	Chita	Primor'ye	Sakha (Yakutia)	Yevrey	Khabarovsk	Maga Buryatdan	Sakhalin	Perm'	Kamchatka	Tomsk	Novgorod	Smolensk	Karelia	Kostroma	Vologda	Kaluga	Kursk	Lipetsk	Orel	Penza	Ryazan'	Kurgan	Nenets	Yamal-Nenets	Udmurt	Chuvash	Saratov	Khanty-Mansiy	Omsk	Tyumen'	Altay	Dagestan	Evenk	Irkutsk	Taymyr	Buryat	Aga Buryat	Amur	Komi-Permyak	Pskov	Arkhangel'sk	Gorno-Altay	Tuva	Astrakhan'	Al Jawf	\`Asir	Ar Riyad	Al Hudud ash Shamaliyah	Makkah	Tabuk	Fatick	Louga	Kolda	Tambacounda	Matam	Severno-Backi	Srednje-Banatski	Banskobystrick\xFD	Trnavsk\xFD	\u017Dilinsk\xFD	Pre\u0161ov	Choiseul	Temotu	Guadalcanal	Bakool	Gedo	Jubbada Dhexe	Galguduud	Bay	Hiiraan	Shabeellaha Dhexe	Bari	Jubbada Hoose	Shabeellaha Hoose	Mudug	Nugaal	Eastern Cape	Northern Cape	Western Cape	North West	Orange Free State	Mpumalanga	Limpopo	KwaZulu-Natal	Chungcheongbuk-do	Gangwon-do	Unity	West Equatoria	Upper Nile	Warap	East Equatoria	North Bahr-al-Ghazal	Lakes	Jungoli	West Bahr-al-Ghazal	Extremadura	Andaluc\xEDa	Castilla-La Mancha	Regi\xF3n de Murcia	Galicia	Ceuta	Puttalam	Ratnapura	Kilinochchi	Matara	Badulla	Galle	Anuradhapura	Red Sea	River Nile	White Nile	North Kurdufan	South Kordofan	Para	Saramacca	Brokopondo	Marowijne	Commewijne	Nickerie	Coronie	Sipaliwini	Svalbard	Hhohho	Lubombo	Shiselweni	Manzini	Dalarna	S\xF6dermanland	V\xE4sternorrland	Blekinge	V\xE4stra G\xF6taland	G\xE4vleborg	Kalmar	Kronoberg	Orebro	\xD6sterg\xF6tland	Halland	V\xE4rmland	V\xE4sterbotten	Gotland	Sk\xE5ne	J\xF6nk\xF6ping	J\xE4mtland	Norrbotten	Jura	Neuch\xE2tel	Aargau	Nidwalden	Valais	Appenzell Ausserrhoden	Sankt Gallen	Ticino	Glarus	Schaffhausen	Schwyz	Thurgau	Uri	Zug	Fribourg	Basel-Landschaft	Solothurn	Obwalden	Appenzell Innerrhoden	Graub\xFCnden	Bern	Ar Raqqah	Aleppo (Halab)	Homs (Hims)	Dayr Az Zawr	As Suwayda'	Damascus	Golan	Chiayi	Penghu	Leninabad	Khatlon	Gorno-Badakhshan	Kaskazini-Pemba	Pwani	Kaskazini-Unguja	Mbeya	Rukwa	Shinyanga	Tabora	Kagera	Kigoma	Morogoro	Kusini-Pemba	Dodoma	Iringa	Mtwara	Ruvuma	Singida	Arusha	Kilimanjaro	Tanga	Lindi	Mae Hong Son	Phangnga	Ranong	Krabi	Phatthalung	Satun	Lamphun	Kamphaeng Phet	Phichit	Phetchabun	Suphan Buri	Ang Thong	Chai Nat	Nakhon Nayok	Sing Buri	Prachuap Khiri Khan	Samut Sakhon	Samut Songkhram	Yasothon	Chachoengsao	Trat	Kalasin	Maha Sarakham	Roi Et	Pattani	Chumphon	Nakhon Si Thammarat	Chiang Rai	Nan	Phayao	Phrae	Sukhothai	Uttaradit	Kanchanaburi	Tak	Uthai Thani	Lop Buri	Prachin Buri	Saraburi	Phetchaburi	Si Sa Ket	Chon Buri	Chanthaburi	Sa Kaeo	Rayong	Buri Ram	Chaiyaphum	Nakhon Ratchasima	Surin	Loei	Nong Khai	Sakon Nakhon	Nakhon Phanom	Narathiwat	Songkhla (Songkhla Lake)	Maccarthy Island	Upper River	Lower River	Banjul	Kara	M\xE9denine	Kebili	Tataouine	Manubah	Jendouba	Kass\xE9rine	Sidi Bou Zid	Siliana	Mahdia	Monastir	Zaghouan	Tozeur	B\xE9ja	Le Kef	Kirklareli	Bilecik	Kastamonu	Burdur	Kirsehir	Nevsehir	Giresun	Sinop	Artvin	Bing\xF6l	Bitlis	\xC7ankiri	Nigde	Yozgat	G\xFCm\xFCshane	Tunceli	Mugla	Ankara	Hakkari	Aydin	\xC7anakkale	Bolu	Hatay	Amasya	Samsun	Agri	Mus	Konya	Gaziantep	Kars	Mardin	Balkan	Ahal	Tashauz	Chardzhou	Kalangala	Kumi	Kaberamaido	Kayunga	Iganga	Kamuli	Pallisa	Mpigi	Adjumani	Nebbi	Kiboga	Nakasongola	Bamunanika	Masindi	Kabarole	Kibale	Budadiri	Busia	Usuk	Ntungamo	Kisoro	Soroti	Moyo	Mubende	Busujju	Kitgum	Tororo	Kaabong	Moroto	Masaka	Kasese	Kashari	Kabale	Cherkasy	Kyiv	Odessa	Sumy	Zaporizhzhya	Crimea	Mykolayiv	Chernihiv	Volyn	Zhytomyr	Kharkiv	Umm Al Qaywayn	Dubay	Fujayrah	Inverclyde	Omagh	Cheshire	Cumbria	Highland	South Ayrshire	Perthshire and Kinross	Bath and North East Somerset	Derry	Dungannon	Cornwall	Dumfries and Galloway	North Yorkshire	Moray	Kent	Aberdeen	Minnesota	North Dakota	Idaho	Washington	Arizona	California	Colorado	Nevada	New Mexico	Oregon	Utah	Wyoming	Arkansas	Iowa	Kansas	Missouri	Nebraska	Oklahoma	South Dakota	Louisiana	Texas	Connecticut	Massachusetts	Vermont	Alabama	Florida	Georgia	Mississippi	South Carolina	Illinois	Indiana	Kentucky	North Carolina	Ohio	Tennessee	Virginia	Wisconsin	West Virginia	Delaware	New York	Pennsylvania	Maine	Michigan	Alaska	Hawaii	Rhode Island	New Jersey	New Hampshire	Virgin Islands	Colonia	Flores	Canelones	Artigas	Rivera	Tacuaremb\xF3	Treinta y Tres	Lavalleja	Maldonado	Rocha	Soriano	Cerro Largo	San Jos\xE9	Paysand\xFA	Durazno	Karakalpakstan	Samarkand	Sirdaryo	Bukhoro	Navoi	Sanma	Shefa	Cojedes	Yaracuy	Gu\xE1rico	Nueva Esparta	Apure	Trujillo	Zulia	Anzo\xE1tegui	Monagas	\u0110i\u1EC7n Bi\xEAn	Bac Kan	Son La	Tuy\xEAn Quang	Y\xEAn B\xE1i	H\u1EA3i D\u01B0\u01A1ng	Ph\xFA Y\xEAn	Qu\u1EA3ng Tr\u1ECB	B\u1EBFn Tre	Cao B\u1EB1ng	Qu\u1EA3ng Ninh	L\xE0o Cai	B\u1EAFc Giang	B\xECnh Ph\u01B0\u1EDBc	Kon Tum	An Giang	H\xE0 Giang	Kh\xE1nh H\xF2a	Al Bayda'	Shabwah	Ma'rib	Hadramawt	Lahij	Al Mahrah	Luapula	Copperbelt	North-Western	Mashonaland Central	Matabeleland North	Midlands	Matabeleland South	Masvingo	Mashonaland West
-Qal eh-ye Now	Qal eh-ye	0	0	0	9n6	ird	3
-Chaghcharan		0	1	0	9lw	ix9	f
-Zaranj		0	2	0	9cf	inx	1e
-Tarin Kowt		0	3	0	9gn	iyz	a
-Zareh Sharan		0	4	0	9h9	j62	e
-Asadabad		0	5	0	9mv	jdn	1c
-Taloqan		0	6	0	9s1	j96	1s
-Mahmud-E Eraqi		0	7	0	9na	j8l	7
-Mehtar Lam		0	8	0	9m9	jax	h
-Baraki Barak		0	9	0	9kd	j7l	m
-Aybak		0	a	0	9qq	j50	o
-Mayda Shahr		0	b	0	9lp	j74	z
-Karokh		0	c	0	9lt	ipv	e
-Sheberghan		0	d	0	9ru	iym	22
-Pol-e Khomri		0	e	0	9pv	j6u	15
-Andkhvoy		0	f	0	9sl	iwu	1e
-Qalat		0	g	0	9f7	j1t	c
-Feyzabad		0	h	0	9t5	jc2	1g
-Charikar		0	i	0	9na	j85	1i
-Gardiz		0	j	0	9jc	j89	2b
-Bamian		0	k	0	9mq	j3k	1q
-Farah		0	l	0	9fz	ioi	1n
-Mariehamn		1	m	1	bky	fff	b
-Kruje		2	n	2	a5c	ff0	l
-Fier		2	o	2	a35	fed	1y
-Lushnje		2	o	2	a3q	fes	15
-Puke		2	p	2	a6r	ff8	6
-Bajram Curri		2	q	2	a7l	ffs	8
-Kukes		2	q	2	a6w	fgr	i
-Sarande		2	r	2	a0s	ffk	f
-Erseke		2	s	2	a21	fhg	8
-Pogradec		2	s	2	a3m	fhe	z
-Korce		2	s	2	a2u	fhp	1m
-Berat		2	t	2	a33	ffh	1b
-Corovode		2	t	2	a2k	fg7	e
-Gramsh		2	u	2	a3j	fg4	c
-Librazhd		2	u	2	a4g	fgl	d
-Tepelene		2	v	2	a1w	ffn	c
-Permet		2	v	2	a1r	fgj	b
-Gjirokaster		2	v	2	a1c	ffz	n
-Peshkopi		2	w	2	a5s	fgr	f
-Burrel		2	w	2	a5n	ffm	f
-Lezhe		2	x	2	a63	fel	j
-Rreshen		2	x	2	a62	ff2	a
-Vlore		2	r	2	a2g	fe6	2i
-Timimoun		3	y	3	978	dwr	r
-Beni Ounif		3	z	3	9f1	dsj	6
-Abadla		3	z	3	9c6	dof	e
-Sefra		3	10	3	9h0	due	1f
-Djanet		3	11	3	8u7	emc	1
-I-n-Amenas		3	11	3	93x	emj	0
-In Amguel		3	12	3	8rt	eac	3
-El Bayadh		3	13	3	9jl	dyt	1v
-Hassi Messaoud		3	14	3	9e2	ect	i
-Adrar		3	y	3	93f	dv7	1l
-Reggane		3	y	3	906	dwh	m
-Tindouf		3	15	3	92v	d9d	i
-Illizi		3	11	3	8zk	ejj	7
-I-n-Salah		3	12	3	91m	e2v	t
-El Golea		3	16	3	9ax	e40	w
-Touggourt		3	14	3	9hy	ecu	2j
-Tamanrasset		3	12	3	8pb	ebc	20
-Pago Pago		4	17	4	5uc	pt	c
-Andorra		5	17	5	a82	e08	12
-Mucusso		6	18	6	5jy	fjj	0
-Lucapa		6	19	6	6am	fhm	q
-Capenda-Camulemba		6	19	6	67u	fb7	28
-Saurimo		6	1a	6	676	fgn	15
-Muconda		6	1a	6	64k	fj8	2
-Cacolo		6	1a	6	65t	fdi	1
-Caxito		6	1b	6	6a6	exy	g
-Camabatela		6	1c	6	6b9	f2p	d
-Ndalatando		6	1c	6	686	f1f	8
-Quibala		6	1d	6	647	f1m	5
-Calulo		6	1d	6	668	f1e	1
-Waku Kungo		6	1d	6	62g	f20	c
-Songo		6	1e	6	6dl	f19	b
-Mbanza-Congo		6	1f	6	6gl	ezk	16
-Nzeto		6	1f	6	6dx	evq	k
-Soyo		6	1f	6	6gz	eud	1t
-Cabinda		6	1g	6	6ik	etv	27
-Calucinga		6	1h	6	62k	f50	1
-Camacupa		6	1h	6	60m	f8j	j
-Cubal		6	1i	6	5xs	ezk	5
-Mavinga		6	18	6	5q5	fgk	u
-Cuito Caunavale		6	18	6	5rw	fd9	0
-Luiana		6	18	6	5lr	fnw	0
-Ondjiva		6	1j	6	5ml	f3p	9
-Chitado		6	1j	6	5lw	eyo	0
-Chibemba		6	1k	6	5q9	ez4	2
-Chibia		6	1k	6	5rt	ey1	1
-Quipungo		6	1k	6	5st	f0f	0
-Luau		6	1l	6	649	flr	a
-Cangamba		6	1l	6	5vy	ff6	1
-Lumbala Nguimbo		6	1l	6	5uu	fjk	0
-Cazombo		6	1l	6	60z	fnm	0
-Dundo		6	19	6	6di	fhv	c
-Ambriz		6	1b	6	6c7	ewh	h
-Dondo		6	1c	6	673	f03	2
-Sumbe		6	1d	6	62v	eyh	u
-Uige		6	1e	6	6cu	f1t	1l
-Xangongo		6	1j	6	5ni	f1l	0
-Luena		6	1l	6	619	ffa	h
-T\xF4mbua	Tombua	6	1m	6	5q4	esy	14
-Menongue		6	18	6	5t9	f96	d
-Saint John's		7	17	7	89k	947	u
-28 de Noviembre		8	1n	8	2yj	8b6	5
-Gobernador Gregores		8	1n	8	36j	8gv	3
-Comondante Luis Piedrabuena		8	1n	8	337	8km	0
-Paso Rio Mayo		8	1o	9	3f4	8gt	2
-Alto Rio Sanguer		8	1o	9	3gx	8f9	2
-El Maiten		8	1o	9	3p7	8eb	4
-Puerto Madryn		8	1o	9	3n7	8vc	1p
-Trelew		8	1o	9	3lv	8uj	2l
-Las Heras		8	1p	a	4et	8kw	1v
-Uspallata		8	1p	a	4fh	8jd	2
-Cutral Co		8	1q	b	3xu	8jo	1c
-Punta Alta		8	1r	c	3y0	93k	1k
-Campana		8	1r	c	4b4	9c8	25
-Chacabuco		8	1r	c	49r	97z	r
-Mercedes		8	1r	c	49q	9aw	1c
-Lincoln		8	1r	c	494	952	k
-Chivilcoy		8	1r	c	492	998	18
-Veinticinco de Mayo		8	1r	c	47l	98u	j
-Nueve de Julio		8	1r	c	47j	96v	r
-Dolores		8	1r	c	453	9fr	m
-Pedro Luro		8	1r	c	3wc	91w	7
-Tres Arroyos		8	1r	c	3zf	98l	z
-Coronel Suarez		8	1r	c	41x	940	l
-Balcarce		8	1r	c	40x	9e7	j
-25 de Mayo		8	1s	b	410	8o0	h
-General Roca		8	1s	b	3xm	8o7	13
-Comallo		8	1s	b	3s1	8gt	1
-Ingeniero Jacobacci		8	1s	b	3ra	8iq	6
-General Conesa		8	1s	b	3um	8x1	3
-Choele Choel		8	1s	b	3wx	8tk	a
-San Francisco		8	1t	d	4ip	93j	17
-Alta Gracia		8	1t	d	4i2	8x1	v
-Villa Maria		8	1t	d	4fz	90a	25
-Bell Ville		8	1t	d	4fg	91w	u
-Villa Rumipal		8	1t	d	4gm	8ww	1
-Villa Carlos Paz		8	1t	d	4iq	8wu	1o
-Chumbicha		8	1u	9	4pt	8s1	3
-Tinogasta		8	1u	9	4s1	8ob	1
-Abra Pampa		8	1v	e	56w	8ti	4
-Humahuaca		8	1v	e	55k	8uh	b
-Susques		8	1v	e	54y	8rc	1
-Chepes		8	1w	f	4ix	8r0	6
-Yacuiba		8	1x	b	58t	8z2	1t
-Tartagal		8	1x	b	57d	8yr	1o
-Joaquin V. Gonzalez		8	1x	b	50c	8xq	d
-General Guemes		8	1x	b	51h	8vb	k
-Trancas		8	1y	g	4x6	8uo	2
-Presidencia Roque Saenz Pena		8	1z	d	4vl	983	24
-Pampa del Infierno		8	1z	d	4wc	963	3
-Villa Angela		8	1z	d	4te	97c	u
-Ingeniero Guillermo N. Juarez		8	20	d	53m	947	6
-Comandante Fontana		8	20	d	4zn	9a8	4
-Doctor Pedro P. Pena		8	20	h	57k	92y	6
-San Lorenzo		8	21	d	4rw	9cr	q
-Concepcion del Uruguay		8	22	d	4fs	9e8	1c
-Victoria		8	22	d	4ff	98u	k
-Gualeguay		8	22	d	4dx	9b6	q
-Villa Constitucion		8	23	d	4dp	98d	u
-Rafaela		8	23	d	4j7	956	1y
-Eldorado		8	24	d	4x8	9oc	h
-Rodeo		8	25	i	4m2	8jy	1
-Las Plumas		8	1o	9	3le	8p7	1
-Gastre		8	1o	9	3ok	8jp	1
-Telsen		8	1o	9	3o8	8q1	0
-Malargue		8	1p	a	47h	8iq	c
-Tunuyan		8	1p	a	4cr	8ka	n
-La Paz		8	1p	a	4d1	8od	4
-Chos Malal		8	1q	b	426	8gt	9
-Las Lajas		8	1q	b	3z0	8gj	1
-Zarate		8	1r	c	4bb	9c0	2e
-Carhue		8	1r	c	42q	91r	7
-Darregueira		8	1r	c	41a	90j	3
-Juarez		8	1r	c	41d	99w	b
-Mar de Ajo		8	1r	c	440	9ik	e
-Lobos		8	1r	c	48a	9bv	i
-Chascomus		8	1r	c	477	9eu	l
-Junin		8	1r	c	49y	96o	1u
-Pergamino		8	1r	c	4bu	97r	1z
-Lujan		8	1r	c	49y	9bt	1y
-Azul		8	1r	c	43u	99p	17
-Villalonga		8	1r	c	3v8	926	3
-Victorica		8	26	b	45e	8u7	4
-General Pico		8	26	b	46y	8yv	1a
-San Antonio Oeste		8	1s	b	3sv	8vn	8
-Sierra Colorado		8	1s	b	3ta	8no	2
-Mercedes		8	27	j	4cf	8u5	1d
-Rio Tercero		8	1t	d	4gm	8xw	12
-Belen		8	1u	9	4t7	8pt	b
-Rinconada		8	1v	e	57p	8s7	6
-San Pedro		8	1v	e	52q	8vt	1j
-Libertador General San Martin		8	1v	e	53u	8w1	1c
-Chamical		8	1w	f	4lp	8rs	9
-Los Blancos		8	1x	b	54g	924	1
-Cafayate		8	1x	b	4xk	8sr	9
-Cerrillos		8	1x	b	50u	8u4	b
-San Antonio de los Cobres		8	1x	b	52u	8rp	4
-Anatuya		8	28	d	4qx	91h	e
-Frias		8	28	9	4qf	8v1	e
-Monte Quemado		8	28	d	4yc	91d	b
-Juan Jose Castelli		8	1z	d	4xx	97m	9
-Charata		8	1z	d	4ue	960	i
-Las Lomitas		8	20	d	51e	97o	8
-Mercedes		8	21	d	4oy	9eo	n
-Sunchales		8	23	d	4k3	94z	d
-San Justo		8	23	d	4ki	97q	a
-Vera		8	23	d	4o5	98q	a
-Reconquista		8	23	d	4p2	9ab	2f
-Venado Tuerto		8	23	d	4c9	93v	1g
-Esquel		8	1o	9	3mu	8dw	k
-Zapala		8	1q	b	3xy	8hd	j
-Olavarria		8	1r	c	43i	98f	1t
-Tandil		8	1r	c	42c	9bp	2d
-Viedma		8	1r	b	3so	910	1i
-San Ramon de la Nueva Oran		8	1x	b	55q	8xc	1x
-Goya		8	21	d	4p2	9bd	1z
-Puerto San Julian		8	1n	8	352	8nw	2
-Perito Moreno		8	1n	8	3ck	8ez	4
-Rio Grande		8	29	k	2sl	8ny	v
-Ushuaia		8	29	k	2pt	8m9	1e
-Sarmiento		8	1o	9	3fc	8k4	5
-San Rafael		8	1p	a	49w	8m7	28
-Necochea		8	1r	c	3yw	9ct	1z
-Rio Colorado		8	26	b	3xr	8y0	b
-Gualeguaychu		8	22	d	4ea	9dg	1k
-El Calafate		8	1n	8	327	8b6	6
-Rawson		8	1o	9	3lq	8v6	p
-Santa Rosa		8	26	b	44a	8xe	2q
-San Carlos de Bariloche		8	1s	b	3rp	8dy	2k
-Puerto Deseado		8	1n	8	39d	8sy	3
-Rio Gallegos		8	1n	8	2yl	8jq	25
-Ashtarak		9	2a	l	a1y	hb8	j
-Ijevan		9	2b	l	a3k	hdf	f
-Artashat		9	2c	l	a0z	hbr	l
-Gavarr		9	2d	l	a24	hdd	m
-Yeghegnadzor		9	2e	l	a0g	hdx	8
-Vanadzor		9	2f	l	a3d	hbl	2h
-Oranjestad		a	17	m	7wt	8hh	1f
-Central Coast		b	2g	n	4d6	pka	3
-Sunshine Coast		b	2h	o	4vw	pp5	1l
-Bourke		b	2g	n	4me	p5d	2
-Pine Creek		b	2i	p	5vm	o26	1
-Adelaide River		b	2i	p	5x7	o06	0
-McMinns Lagoon		b	2i	p	5z7	o01	5
-Newcastle Waters		b	2i	p	5l9	o6r	0
-Ravensthorpe		b	2j	q	4cq	n5f	1
-Wagin		b	2j	q	4di	mxz	1
-Roebourne		b	2j	q	5ca	mxd	b
-Pannawonica		b	2j	q	59w	mv5	1
-Tom Price		b	2j	q	56z	mz7	2
-Kalbarri		b	2j	q	4t5	mp5	2
-Mount Magnet		b	2j	q	4s1	mza	0
-Morawa		b	2j	q	4ou	mu8	0
-Port Denison		b	2j	q	4oo	mr8	1
-Merredin		b	2j	q	4ik	n0j	2
-Mount Barker		b	2j	q	49t	myv	2
-Katanning		b	2j	q	4ce	myj	3
-Narrogin		b	2j	q	4ej	mxh	4
-Gingin		b	2j	q	4ix	mty	1
-Bunbury		b	2j	q	4de	mt9	r
-Kwinana		b	2j	q	4gg	mtl	j
-Southern Cross		b	2j	q	4ja	n3g	0
-Kaltukatjara		b	2i	q	4yd	nuc	0
-Queanbeyan		b	2k	n	47t	peh	w
-Tweed Heads		b	2g	n	4rq	pqj	x
-Ivanhoe		b	2g	n	4em	p0u	0
-Wilcannia		b	2g	n	4ib	oya	0
-Merimbula		b	2g	n	43i	pge	4
-Echuca		b	2g	r	45n	p23	d
-Deniliquin		b	2g	n	47b	p2n	6
-Nowra		b	2g	n	494	pic	1p
-Ulladulla		b	2g	n	47t	phz	7
-Batemans Bay		b	2g	n	46v	ph9	6
-Cooma		b	2g	n	45c	pe8	6
-Tumut		b	2g	n	47x	pbq	5
-Leeton		b	2g	n	4a2	p6o	6
-Young		b	2g	n	4ap	pbx	6
-Cowra		b	2g	n	4c1	pd0	6
-Forbes		b	2g	n	4d9	pb6	4
-Goulburn		b	2g	n	49h	pfv	g
-Kiama		b	2g	n	49l	pj0	a
-Katoomba		b	2g	n	4cd	phk	k
-Richmond		b	2g	n	4co	piq	a
-Lithgow		b	2g	n	4cy	ph3	a
-Parkes		b	2g	n	4dz	pbl	7
-Bathurst		b	2g	n	4d6	pfh	6
-Maitland		b	2g	n	4f4	pl0	a
-Singleton		b	2g	n	4fj	pjw	8
-Mudgee		b	2g	n	4fh	pfi	5
-Muswellbrook		b	2g	n	4gd	pj5	8
-Taree		b	2g	n	4he	pni	u
-Kempsey		b	2g	n	4jn	poi	b
-Gunnedah		b	2g	n	4jx	phe	6
-Coffs Harbour		b	2g	n	4lt	ppb	1d
-Narrabri		b	2g	n	4lr	pg3	6
-Inverell		b	2g	n	4nb	pjr	7
-Yamba		b	2g	n	4oa	ppz	2
-Ballina		b	2g	n	4pu	pql	e
-Wagga Wagga		b	2g	n	48g	p9a	1a
-Scone		b	2g	n	4gw	pj1	5
-Byron Bay		b	2g	n	4qe	pqp	5
-Berri		b	2l	s	4as	oqk	5
-Peterborough		b	2l	s	4ef	oln	1
-Wallaroo		b	2l	s	4br	oib	2
-Clare		b	2l	s	4c1	ol0	3
-Meningie		b	2l	s	46u	on1	1
-Kingston South East		b	2l	s	43p	ooh	0
-Bordertown		b	2l	s	454	or1	2
-Penola		b	2l	s	426	or6	2
-Kingoonya		b	2l	s	4k6	obu	0
-Kimba		b	2l	s	4dx	oez	1
-Streaky Bay		b	2l	s	4ev	o8t	1
-Cowell		b	2l	s	4cg	ogc	1
-Tumby Bay		b	2l	s	4ai	oe0	2
-Andamooka		b	2l	s	4lh	oh1	1
-Woomera		b	2l	s	4jh	og0	0
-Port Pirie		b	2l	s	4dt	ojb	c
-Gawler		b	2l	s	49v	old	g
-Murray Bridge		b	2l	s	48f	omu	e
-Victor Harbor		b	2l	s	478	ol2	7
-Hamilton		b	2m	r	417	oui	7
-Ouyen		b	2m	r	48l	ovc	1
-Colac		b	2m	r	3zi	oyu	7
-Stawell		b	2m	r	432	owk	5
-Horsham		b	2m	r	441	ouz	c
-Ararat		b	2m	r	42g	owz	5
-Maryborough		b	2m	r	433	oz9	6
-Bairnsdale		b	2m	r	40x	pa1	9
-Sale		b	2m	r	405	p8i	i
-Traralgon		b	2m	r	3zw	p71	h
-Wonthaggi		b	2m	r	3yr	p4f	4
-Ballarat		b	2m	r	41o	ozk	21
-Melton		b	2m	r	41b	p1l	u
-Seymour		b	2m	r	435	p35	4
-Shepparton		b	2m	r	44z	p3v	x
-Cobram		b	2m	r	468	p4l	5
-Swan Hill		b	2m	r	47u	oyq	9
-Sunbury		b	2m	r	41n	p1z	j
-Proserpine		b	2h	o	5da	pcq	4
-Theodore		b	2h	o	50p	pgw	0
-Eidsvold		b	2h	o	4zj	pjt	0
-Barcaldine		b	2h	o	54j	p3k	1
-Winton		b	2h	o	57s	oxb	1
-Longreach		b	2h	o	54v	p0p	3
-Caboolture		b	2h	o	4us	pov	q
-Warwick		b	2h	o	4rl	pma	a
-Kingaroy		b	2h	o	4wa	pls	7
-Dalby		b	2h	o	4uh	pk7	a
-Bongaree		b	2h	o	4us	ppf	a
-Gympie		b	2h	o	4x9	po3	b
-Ingham		b	2h	o	5i7	p61	6
-Birdsville		b	2h	o	4y2	on5	0
-Bedourie		b	2h	o	52d	onf	0
-Boulia		b	2h	o	56e	oom	0
-Richmond		b	2h	o	5cg	oxl	0
-Burketown		b	2h	o	5ks	onp	0
-Hervey Bay		b	2h	o	4zr	pok	p
-Biloela		b	2h	o	529	pi2	4
-Yeppoon		b	2h	o	55r	pis	6
-Emerald		b	2h	o	54p	pbl	7
-Moranbah		b	2h	o	58w	pb8	7
-Charters Towers		b	2h	o	5e8	p6a	8
-Ayr		b	2h	o	5fn	p9g	7
-Atherton		b	2h	o	5m1	p43	6
-Port Douglas		b	2h	o	5o8	p42	2
-Smithton		b	2n	t	3sl	p34	3
-Scottsdale		b	2n	t	3rp	p9s	2
-Bicheno		b	2n	t	3po	pbx	0
-Oatlands		b	2n	t	3oi	p9d	1
-Queenstown		b	2n	t	3p4	p4b	2
-Kingston		b	2n	t	3ml	p97	d
-Tennant Creek		b	2i	p	5ff	o8s	3
-Yulara		b	2i	p	4zw	nzv	1
-Erldunda		b	2i	p	4zx	o60	0
-Norseman		b	2j	q	4gk	na9	1
-Halls Creek		b	2j	q	5j9	nqx	1
-Kununurra		b	2j	q	5q7	ntl	5
-Derby		b	2j	q	5ly	ngd	3
-Onslow		b	2j	q	59u	mrq	1
-Exmouth		b	2j	q	593	mp0	1
-Carnarvon		b	2j	q	50u	mnp	7
-Newman		b	2j	q	553	n4l	3
-Meekatharra		b	2j	q	4w4	n14	1
-Three Springs		b	2j	q	4nz	mtj	0
-Manjimup		b	2j	q	4ax	mun	4
-Northam		b	2j	q	4i2	mw1	5
-Esperance		b	2j	q	4by	nal	7
-Leonara		b	2j	q	4ps	n91	0
-Laverton		b	2j	q	4qh	nc0	0
-Wyndham		b	2j	q	5rb	nsk	1
-Albury		b	2g	n	45u	p84	1x
-Forster-Tuncurry		b	2g	n	4gl	pnp	d
-Port Macquarie		b	2g	n	4in	pos	16
-Tamworth		b	2g	n	4jm	pj8	z
-Grafton		b	2g	n	4nh	pou	8
-Moree		b	2g	n	4o5	pg7	8
-Goondiwindi		b	2g	o	4qp	phl	4
-Lismore		b	2g	n	4py	ppt	s
-Ceduna		b	2l	s	4gu	o7a	1
-Mount Gambier		b	2l	s	40x	or1	m
-Port Augusta		b	2l	s	4fr	oip	b
-Warrnambool		b	2m	r	3ze	ovr	u
-Mildura		b	2m	r	4b1	ouv	x
-Camooweal		b	2h	o	5eo	ojo	0
-Quilpie		b	2h	o	4w2	p0p	1
-Charleville		b	2h	o	4wo	p69	2
-Hughenden		b	2h	o	5c3	p0k	0
-Caloundra		b	2h	o	4vk	ppd	y
-Roma		b	2h	o	4w8	pdb	5
-Toowoomba		b	2h	o	4tg	pm4	2f
-Georgetown		b	2h	o	5j6	oyp	1
-Thargomindah		b	2h	o	4s8	ozi	0
-Weipa		b	2h	o	5yt	ou3	3
-Karumba		b	2h	o	5lg	or7	0
-Cloncurry		b	2h	o	5ci	oqa	1
-Maryborough		b	2h	o	4z1	po8	j
-Bundaberg		b	2h	o	50w	pn7	1a
-Gladstone		b	2h	o	53r	pk5	t
-Bowen		b	2h	o	5eg	pbp	b
-Innisfail		b	2h	o	5lb	p5o	a
-Mackay		b	2h	o	5ba	peb	1u
-Burnie		b	2n	t	3rx	p5c	i
-Launceston		b	2n	t	3qv	p8p	1t
-Katherine		b	2i	p	5tt	o3f	8
-Busselton		b	2j	q	4ci	msf	a
-Mandurah		b	2j	q	4fo	mtj	1h
-Broome		b	2j	q	5k4	nbj	c
-Kalgoorlie		b	2j	q	4km	n9e	w
-Albany		b	2j	q	48q	mzh	p
-Port Hedland		b	2j	q	5dl	n1h	9
-Karratha		b	2j	q	5cf	mwn	h
-Geraldton		b	2j	q	4q3	mqc	r
-Griffith		b	2g	n	4ar	p5o	c
-Orange		b	2g	n	4dk	pe6	11
-Dubbo		b	2g	n	4ge	pcs	u
-Armidale		b	2g	n	4l9	plb	m
-Broken Hill		b	2g	u	4h9	osv	h
-Port Lincoln		b	2l	s	49j	odf	c
-Whyalla		b	2l	s	4e9	oi4	l
-Portland		b	2m	r	3zi	otb	a
-Bendigo		b	2m	r	43w	p0s	1x
-Wangaratta		b	2m	r	450	p6e	b
-Windorah		b	2h	o	4zd	ow9	0
-Mount Isa		b	2h	o	5cg	onh	s
-Rockhampton		b	2h	o	554	pi4	1n
-Devonport		b	2n	t	3rl	p6h	i
-Darwin		b	2i	p	5zh	nzh	2b
-Alice Springs		b	2i	p	546	o7w	r
-Hobart		b	2n	t	3mz	p96	1s
-Bregenz		c	2o	v	am0	en5	r
-Eisenstadt		c	2p	v	amv	f5x	d
-Wiener Neustadt		c	2q	v	amu	f55	1p
-Klagenfurt		c	2r	v	aji	ezr	2h
-Passau		c	2s	w	aox	exf	1e
-Gadabay		d	2t	x	a2p	hfa	9
-Goranboy		d	2u	x	a2t	hhz	7
-Tovuz		d	2v	x	a3v	her	d
-Agdam		d	2v	x	a3n	hek	
-Qabala		d	2w	x	a3u	hkx	c
-Oguz		d	2x	x	a43	hju	7
-Yevlax		d	2y	x	a2u	hiz	1e
-Ali Bayramli		d	2z	x	a0x	hnw	1y
-Goycay		d	30	x	a2x	hkm	z
-Lankaran		d	31	x	9xn	hnp	1o
-Saki		d	32	x	a4f	hj1	1s
-Stepanakert		d	33	x	a0m	hhv	1l
-Kapan		d	34	l	9yw	hgx	12
-Naxcivan		d	35	x	9yx	he5	28
-Polatsk		e	36	y	b85	g3z	27
-Maladzyechna		e	37	y	b4w	fyn	2o
-Lida		e	38	y	b3p	fu8	2r
-Mons		f	39	z	au5	e6y	2j
-Hasselt		f	3a	z	avk	eb8	1x
-Arlon		f	3b	z	as0	ec6	q
-Namur		f	3c	z	au7	e9j	2p
-El Cayo		g	3d	10	89o	70m	d
-Corozal		g	3e	10	8d4	72h	9
-Dangriga		g	3f	10	895	72y	9
-Belize City		g	3g	10	8am	731	1q
-Orange Walk		g	3h	10	8c9	720	i
-Punta Gorda		g	3i	10	86q	71b	6
-Belmopan		g	3d	10	89x	71f	e
-Lokossa		h	3j	11	7ge	e0s	2f
-Kandi		h	3k	11	7sx	e46	21
-Ouidah		h	3l	11	7fo	e1t	2c
-Abomey		h	3m	11	7hz	e1j	2a
-Natitingou		h	3n	11	7qo	dzv	1t
-Hamilton		i	17	12	9fp	8w2	x
-Paro		j	3o	13	922	kso	f
-Punakha		j	3p	13	92r	ktj	5
-Wangdue Prodrang		j	3q	13	927	kts	5
-Thimphu		j	3o	13	92b	kt0	2h
-Punata		k	3r	14	5l9	8t4	l
-Cliza		k	3r	14	5l5	8sv	c
-Puerto Villarroel		k	3r	14	5n5	8w2	2
-Tarabuco		k	3s	14	5gq	8vo	2
-Guayaramerin		k	3t	14	63x	8ub	10
-Baures		k	3t	14	5wa	8ze	2
-Sica Sica		k	3u	14	5lv	8nv	1
-Rurrenabaque		k	3u	14	5tu	8oc	c
-Sorata		k	3u	14	5q5	8la	2
-Achacachi		k	3u	14	5pc	8l9	8
-Viacha		k	3u	14	5nr	8ma	z
-Quime		k	3u	14	5mu	8pa	3
-Llallagua		k	3v	14	5iu	8qw	s
-Uncia		k	3v	14	5ip	8r3	5
-Uyuni		k	3v	14	5d6	8qd	c
-Villa Martin		k	3v	14	5cb	8nq	0
-Betanzos		k	3v	14	5fo	8u7	5
-Portachuelo		k	1n	14	5ls	8zw	a
-Samaipata		k	1n	14	5ji	8yv	3
-Cuevo		k	1n	14	5d7	8zj	1
-San Carlos		k	1n	14	5lo	8yz	5
-San Lorenzo		k	3w	14	5ac	8w3	3
-Entre Rios		k	3w	14	5a7	8xp	3
-Aiquile		k	3r	14	5jh	8uy	6
-Padilla		k	3s	14	5ge	8xd	2
-Camargo		k	3s	14	5co	8uv	5
-Reyes		k	3t	14	5u9	8ov	7
-San Borja		k	3t	14	5su	8qb	k
-Magdalena		k	3t	14	5x6	8y3	3
-San Ramon		k	3t	14	5x3	8w9	5
-Puerto Heath		k	3u	15	5za	8l9	0
-Charana		k	3u	14	5l4	8j1	0
-Puerto Acosta		k	3u	14	5qy	8jv	1
-Apolo		k	3u	14	5t4	8ly	4
-Coroico		k	3u	14	5p1	8nw	2
-Coro Coro		k	3u	14	5mb	8lv	2
-Sabaya		k	3x	14	5h6	8m2	1
-Challapata		k	3x	14	5hi	8qi	9
-Llica		k	3v	14	5ev	8mf	1
-Villazon		k	3v	14	58o	8ts	y
-Tupiza		k	3v	14	5ag	8tg	p
-Montero		k	1n	14	5lt	90a	2c
-Piso Firme		k	1n	14	5w0	945	0
-Robore		k	1n	14	5j3	9a0	a
-Puerto Quijarro		k	1n	14	5km	9fj	a
-San Ignacio		k	1n	14	5oj	96o	o
-Ascension		k	1n	14	5qe	90s	c
-San Javier		k	1n	14	5or	92e	4
-San Rafael		k	1n	14	5ne	97g	1
-Vallegrande		k	1n	14	5in	8xx	7
-Puerto Suarez		k	1n	14	5hd	9fb	h
-Charagua		k	1n	14	5f0	90e	3
-Villamontes		k	3w	14	5az	8zm	j
-Bermejo		k	3w	14	56v	8x9	11
-Camiri		k	1n	14	5eb	8zk	j
-Cobija		k	3y	16	63d	8l3	10
-San Matias		k	1n	14	5ok	9dq	6
-San Jos\xE9	San Jose	k	1n	14	5kf	976	9
-Trinidad		k	3t	14	5st	8vq	1x
-Riberalta		k	3t	14	63i	8se	22
-Prijedor		l	3z	17	aey	f6e	1z
-Mochudi		m	40	18	52a	fwn	14
-Ghanzi		m	41	18	59q	fk4	6
-Lokhwabe		m	42	18	52v	fkn	1
-Lehututu		m	42	18	53f	fkr	2
-Tshabong		m	42	18	4xr	fm8	a
-Tsau		m	43	18	5e0	fme	1
-Nokaneng		m	43	18	5fd	flv	2
-Mohembo		m	43	18	5j6	fkk	1
-Maun		m	43	18	5eh	fp2	1b
-Kasane		m	43	18	5kj	ftv	8
-Nata		m	44	18	5dv	fwr	2
-Mopipi		m	44	18	5b6	ft4	3
-Palapye		m	44	18	57c	fzd	r
-Lobatse		m	45	18	4zy	fvc	1e
-Kanye		m	46	18	50n	fue	1a
-Molepolole		m	47	18	528	fuv	1m
-Francistown		m	44	18	5b7	g0e	2h
-Mahalapye		m	44	18	55u	fyi	1c
-Serowe		m	44	18	57t	fy7	1c
-Grajau		n	48	19	6hv	abt	u
-Presidente Dutra		n	48	19	6jf	agc	u
-Itapecuru Mirim		n	48	19	6ok	ags	m
-Sao Jose de Ribamar		n	48	19	6qx	ahl	16
-Santa Ines		n	48	19	6nu	adx	1n
-Rosario		n	48	19	6pu	ah2	7
-Capanema		n	49	1a	6up	a8y	1a
-Portel		n	49	1a	6sl	9yu	b
-Itupiranga		n	49	1a	6js	a32	l
-Pimenta Bueno		n	4a	1b	61o	95z	q
-Ponta Pora		n	4b	1c	57f	9l7	23
-Maracaju		n	4b	1c	59z	9mq	i
-Jardim		n	4b	1c	5ac	9k1	l
-Tres Lagoas		n	4b	1c	5c9	9wc	1s
-Guanhaes		n	4c	1d	5hu	akp	h
-Leopoldina		n	4c	1d	5a7	alk	11
-Nova Lima		n	4c	1d	5ei	ai7	1o
-Itauna		n	4c	1d	5ea	ag7	1y
-Caratinga		n	4c	1d	5f1	amy	1c
-Diamantina		n	4c	1d	5jc	aiv	p
-Nanuque		n	4c	1d	5kg	arx	r
-Guaxupe		n	4c	1d	5av	aa9	17
-Sao Joao del Rei		n	4c	1d	5bb	ah3	1x
-Muriae		n	4c	1d	5bb	am9	25
-Passos		n	4c	1d	5ch	aaj	2d
-Formiga		n	4c	1d	5d6	adt	1a
-Frutal		n	4c	1d	5ed	a42	r
-Iturama		n	4c	1d	5f7	a0k	l
-Ituiutaba		n	4c	1d	5hb	a2m	1s
-Araguari		n	4c	1d	5i8	a64	28
-Almenara		n	4c	1d	5p3	aqy	m
-C\xE1ceres	Caceres	n	4d	1e	5pf	9g9	2d
-Santana do Livramento		n	4e	1d	4k8	9lr	2f
-Quarai		n	4e	1d	4lm	9j6	i
-Santa Vitoria do Palmar		n	4e	1d	4cw	9rr	m
-Sao Lourenco do Sul		n	4e	1d	4iv	9vm	m
-Canela		n	4e	1d	4og	9yv	1b
-Sao Gabriel		n	4e	1d	4ls	9p4	16
-Rosario do Sul		n	4e	1d	4lz	9ng	t
-Cachoeira do Sul		n	4e	1d	4ml	9t1	1q
-Osorio		n	4e	1d	4n0	a0d	v
-Sao Luiz Gonzaga		n	4e	1d	4r3	9nc	s
-Santo Angelo		n	4e	1d	4re	9p8	1t
-Carazinho		n	4e	1d	4rf	9tc	1d
-Erechim		n	4e	1d	4t9	9ut	2d
-Guaira		n	4f	1d	533	9p9	t
-Palmas		n	4f	1d	4wg	9vk	u
-Arapongas		n	4f	1d	54z	9x5	2j
-Rio Negro		n	4f	1d	4xi	a1p	18
-Lapa		n	4f	1d	4yg	a1v	k
-Irati		n	4f	1d	4z9	9za	16
-Castro		n	4f	1d	515	a13	12
-Telemaco Borba		n	4f	1d	52f	9ze	1i
-Jacarezinho		n	4f	1d	55o	a16	y
-Concordia		n	4g	1d	4ud	9vh	1a
-Brusque		n	4g	1d	4un	a43	29
-Ararangua		n	4g	1d	4pm	a2i	16
-Tubarao		n	4g	1d	4qw	a3u	28
-Laguna		n	4g	1d	4qw	a4i	x
-Joacaba		n	4g	1d	4uj	9wy	v
-Cacador		n	4g	1d	4vn	9ya	1l
-Canoinhas		n	4g	1d	4xa	a00	14
-Camocim		n	4h	19	6py	aqj	s
-Russas		n	4h	19	6ka	ayi	y
-Iguatu		n	4h	19	6gc	auu	1l
-Quixada		n	4h	19	6k7	avm	v
-Caninde		n	4h	19	6lx	aut	w
-Campo Maior		n	4i	19	6km	amu	o
-Barras		n	4i	19	6m7	ami	c
-Palmeira dos Indios		n	4j	1f	67u	b2a	15
-Santa Cruz Cabralia		n	4k	1g	5os	avl	a
-Paulo Afonso		n	4k	1g	683	axp	2d
-Brumado		n	4k	1g	5uj	ao9	t
-Jaguaquara		n	4k	1g	5wf	asz	v
-Itapetinga		n	4k	1g	5rn	as7	17
-Ubaitaba		n	4k	1g	5ua	aur	r
-Miracema		n	4l	1d	5aj	ams	n
-Apodi		n	4m	19	6ib	az0	9
-Santa Cruz		n	4m	19	6gq	b3x	m
-Morrinhos		n	4n	1d	5kr	a3l	s
-Ceres		n	4n	1d	5ri	a27	j
-Catalao		n	4n	1d	5ji	a6t	1i
-Cristalina		n	4n	1d	5nf	a7r	q
-Trindade		n	4n	1d	5nr	a2i	2l
-Ipora		n	4n	1d	5ob	9xz	n
-Inhumas		n	4n	1d	5ok	a2i	10
-Itaberai		n	4n	1d	5pi	a1n	j
-Ourinhos		n	4o	1d	567	a1h	2p
-Itanhaem		n	4o	1d	52u	aa0	2b
-Jaboticabal		n	4o	1d	5az	a5r	1p
-Pirassununga		n	4o	1d	58x	a89	1g
-Sao Joao da Boa Vista		n	4o	1d	58y	aa1	1x
-Tupa		n	4o	1d	593	9zo	1g
-Penapolis		n	4o	1d	5aj	a0w	19
-Registro		n	4o	1d	51z	a74	1d
-Tatui		n	4o	1d	555	a72	2a
-Avare		n	4o	1d	55t	a43	1z
-Garca		n	4o	1d	58a	a22	12
-Batatais		n	4o	1d	5bz	a7t	18
-Barretos		n	4o	1d	5cx	a52	2q
-Arcoverde		n	4p	1h	6am	b11	1h
-Manacapuru		n	4q	1i	6ov	97m	1k
-Maues		n	4q	1i	6ol	9fo	s
-Pedreiras		n	48	19	6lb	afx	e
-Codo		n	48	19	6lk	ai4	2b
-Coroata		n	48	19	6mj	ahd	y
-Chapadinha		n	48	19	6nm	ajk	u
-Pinheiro		n	48	19	6r0	aer	p
-Barra do Corda		n	48	19	6ip	aea	1d
-Viana		n	48	19	6p3	af0	g
-Colinas		n	48	19	6h8	ah4	e
-Viseu		n	49	1a	6uo	abu	a
-Capitao Poco		n	49	1a	6t5	a97	x
-Salinopolis		n	49	1a	6wb	a8i	w
-Alenquer		n	49	1j	6sm	9nt	q
-Oriximina		n	49	1j	6t4	9kt	z
-Xinguara		n	49	1a	6ea	a19	4
-Jacund\xE1	Jacunda	n	49	1a	6l8	a2t	1f
-Uruara		n	49	1j	6nd	9px	0
-Altamira		n	49	1j	6p4	9uz	1l
-Paragominas		n	49	1a	6ps	a83	12
-Cameta		n	49	1a	6rs	a2h	n
-Rolim de Moura		n	4a	1b	61f	94e	p
-Ariquemes		n	4a	1b	66e	90s	1m
-Abuna		n	4a	1b	672	8ug	2
-Tocantinopolis		n	4r	1k	6gg	a8a	9
-Gurupi		n	4r	1k	61g	a3q	1a
-Aquidauana		n	4b	1c	5d5	9l1	12
-Paranaiba		n	4b	1c	5fc	9xs	p
-Araxa		n	4c	1d	5fm	a9l	1y
-Lavras		n	4c	1d	5az	aez	1y
-Uba		n	4c	1d	5bc	akp	2a
-Campo Belo		n	4c	1d	5bz	ae8	16
-Ponte Nova		n	4c	1d	5db	aku	14
-Curvelo		n	4c	1d	5hw	agl	1a
-Paracatu		n	4c	1d	5m8	a9t	1g
-Bocaiuva		n	4c	1d	5mh	aib	n
-Aracuai		n	4c	1d	5n6	an5	f
-Janauba		n	4c	1d	5q4	ajp	13
-Juina		n	4d	1e	62c	9aq	1
-Barra do Garcas		n	4d	1e	5pw	9uu	15
-Pontes e Lacerda		n	4d	1e	5rq	9b5	n
-Barra do Bugres		n	4d	1e	5s5	9h5	m
-Uruguaiana		n	4e	1d	4nb	9hf	2q
-Sao Borja		n	4e	1d	4qe	9kf	1c
-Camaqua		n	4e	1d	4kc	9w3	19
-Bento Goncalves		n	4e	1d	4oz	9ww	2l
-Vacaria		n	4e	1d	4qu	9yi	1b
-Ijui		n	4e	1d	4r5	9q8	1n
-Santa Rosa		n	4e	1d	4sl	9oq	1n
-Campo Murao		n	4f	1d	537	9ue	22
-Sao Francisco do Sul		n	4g	1d	4x4	a50	o
-Porto Uniao		n	4g	1d	4x4	9y4	1e
-Imbituba		n	4g	1d	4rl	a4u	s
-Granja		n	4h	19	6pc	aqk	h
-Itapipoca		n	4h	19	6oa	au2	v
-Paracuru		n	4h	19	6ok	avk	k
-Acarau		n	4h	19	6pz	ask	l
-Taua		n	4h	19	6hc	as1	t
-Crateus		n	4h	19	6jn	ar1	14
-Baturite		n	4h	19	6lz	aw0	i
-Ipu		n	4h	19	6m0	aqw	e
-Floriano		n	4i	19	6f7	akh	10
-Piripiri		n	4i	19	6m5	anx	x
-Penedo		n	4j	1f	65h	b2e	12
-Itamaraju		n	4k	1g	5mo	au7	z
-Guanambi		n	4k	1g	5uh	al5	1a
-Porto Seguro		n	4k	1g	5od	avg	20
-Valenca		n	4k	1g	5ww	avg	1l
-Serrinha		n	4k	1g	61n	avn	1h
-Tucano		n	4k	1g	63j	aw9	g
-Senhor do Bonfim		n	4k	1g	64z	asd	18
-Remanso		n	4k	1g	67c	an1	12
-Itambe		n	4k	1g	5ro	ar5	f
-Bom Jesus da Lapa		n	4k	1g	5x7	ajc	15
-Itaberaba		n	4k	1g	5z8	as2	w
-Sao Mateus		n	4s	1d	5hz	ata	1r
-Patos		n	4t	19	6ei	b0f	2e
-Nova Cruz		n	4m	19	6g1	b5k	n
-Caico		n	4m	19	6g2	b0y	16
-Acu		n	4m	19	6ii	b1h	x
-Estancia		n	4u	1f	62p	azz	1f
-Caracarai		n	4v	1l	732	967	b
-Porto Santana		n	4w	1a	6xw	9xu	1x
-Rio Verde		n	4n	1d	5ki	9yj	1c
-Pires do Rio		n	4n	1d	5ly	a5w	m
-Goianesia		n	4n	1d	5rh	a3j	13
-Niquelandia		n	4n	1d	5tt	a5d	k
-Itumbiara		n	4n	1d	5iw	a3b	1t
-Jatai		n	4n	1d	5kc	9w9	1l
-Mineiros		n	4n	1d	5l7	9u0	s
-Formosa		n	4n	1d	5qu	a8i	1r
-Assis		n	4o	1d	572	9zy	27
-Itapeva		n	4o	1d	53e	a48	1j
-Botucatu		n	4o	1d	56g	a5f	2n
-Novo Horizonte		n	4o	1d	5ae	a3a	u
-Andradina		n	4o	1d	5bx	9xa	1a
-Fernandopolis		n	4o	1d	5dp	a0e	1k
-Barreiros		n	4p	1h	69h	b68	z
-Salgueiro		n	4p	1h	6bm	avb	w
-Goiana		n	4p	1h	6d0	b6s	1m
-Timbauba		n	4p	1h	6d6	b5w	1f
-Bacabal		n	48	19	6m9	afk	1l
-Braganca		n	49	1a	6v3	aa3	1l
-Obidos		n	49	1j	6sp	9ls	q
-Guajara-Miram		n	4a	14	640	8uh	1g
-Porto Nacional		n	4r	1k	64a	a5i	9
-Pirapora		n	4c	1d	5lv	af7	1k
-Nova Vicosa		n	4k	1g	5kc	aun	u
-Juazeiro		n	4k	1g	67u	ari	2n
-Sena Madureira		n	4x	16	68t	8l9	n
-Fonte Boa		n	4q	1i	6r1	8sf	e
-Eirunepe		n	4q	1m	6fi	8hx	j
-Manicore		n	4q	1i	6hv	95q	i
-Barcelos		n	4q	1i	6vb	918	a
-Tonantins		n	4q	1i	6q1	8no	3
-Tefe		n	4q	1i	6oo	8wa	1c
-Coari		n	4q	1i	6mo	90n	1g
-Sao Cabriel da Cachoeira		n	4q	1i	6xn	8po	f
-Novo Airao		n	4q	1i	6qq	96q	9
-Itacoatiara		n	4q	1i	6pa	9do	1g
-Parintins		n	4q	1i	6qr	9ie	1s
-Balsas		n	48	19	6d4	ac3	14
-Breves		n	49	1a	6tc	9zr	1b
-Jacareacanga		n	49	1j	6gl	9fv	w
-Tucurui		n	49	1a	6ns	a1w	12
-Itaituba		n	49	1j	6m6	9kn	27
-Conceicao do Araguaia		n	49	1a	6b3	a33	r
-Abaetetuba		n	49	1a	6t8	a48	27
-Principe da Beira		n	4a	1b	5zi	8x2	1
-Araguaina		n	4r	1k	6e1	a63	1e
-Teofilo Otoni		n	4c	1d	5kd	aoq	2f
-Januaria		n	4c	1d	5r0	agr	q
-Mato Grosso		n	4d	1e	5sc	99h	2
-Aripuana		n	4d	1e	68j	97k	r
-Sinop		n	4d	1e	613	9ly	9
-Jaguarao		n	4e	1d	4fk	9rr	q
-Aracati		n	4h	19	6lc	az3	s
-Ico		n	4h	19	6g8	aw3	g
-Picos		n	4i	19	6ec	aow	1c
-Canavieiras		n	4k	1g	5qk	avs	q
-Santa Maria da Vitoria		n	4k	1g	5wt	ah7	d
-Irece		n	4k	1g	62m	anp	1c
-Xique-Xique		n	4k	1g	63y	alb	j
-Linhares		n	4s	1d	5g5	asr	2e
-Laranjal do Jari		n	4w	1j	6vn	9u8	17
-Amapa		n	4w	1a	73p	9yw	2
-Iguape		n	4o	1d	51c	a7v	o
-Alvorada		n	4r	1k	5zd	a3o	9
-Corumba		n	4b	1c	5h6	9fv	1y
-Colider		n	4d	1e	63y	9lz	r
-Alta Floresta		n	4d	1e	66i	9kp	14
-Barreiras		n	4k	1g	60a	af0	2e
-Cruzeiro do Sul		n	4x	16	6ct	8a5	1l
-Vilhena		n	4a	1b	5yo	990	1r
-Ji-Parana		n	4a	1b	63x	93v	1t
-Lovec		o	4y	1n	a9u	fso	16
-Montana		o	4z	1n	aal	fok	1b
-Razgrad		o	50	1n	aax	fxq	12
-Sliven		o	51	1n	a8k	fx5	2f
-Pernik		o	52	1n	a8d	fny	29
-Vratsa		o	53	1n	aa1	fpg	1w
-Shumen		o	54	1n	aa7	fyt	23
-Khaskovo		o	55	1n	a6i	fv0	21
-Turnovo		o	56	1n	a9p	fva	1h
-Kyustendil		o	57	1n	a7g	fn1	1e
-Dobrich		o	58	1n	ab3	g1c	22
-Fada Ngourma		p	59	1o	7vh	dx0	y
-Orodara		p	5a	1o	7sh	did	j
-Solenzo		p	5b	1o	7vu	dko	a
-Nouna		p	5c	1o	7xd	dla	t
-Dedougou		p	5d	1o	7wm	dme	19
-Gorom Gorom		p	5e	1o	825	dvd	7
-Djibo		p	5f	1o	816	drh	m
-Tougan		p	5g	1o	7yb	dnh	i
-Kombissiri		p	5h	1o	7vi	dsb	u
-Ziniare		p	5i	1o	7wy	dsf	d
-Yako		p	5j	1o	7xz	dpq	n
-Reo		p	5k	1o	7w9	dp5	12
-Leo		p	5l	1o	7st	dq6	r
-Sapouy		p	5m	1o	7u3	dr3	4
-Boulsa		p	5n	1o	7x6	duf	h
-Zorgo		p	5o	1o	7w0	dub	o
-Koupela		p	5p	1o	7vu	dv0	w
-Po		p	5q	1o	7t1	dsv	i
-Manga		p	5r	1o	7ue	dt2	f
-Diebougou		p	5s	1o	7sf	dmz	d
-Gaoua		p	5t	1o	7qo	dn7	s
-Bogande		p	5u	1o	7y1	dvm	a
-Dori		p	5v	1o	80z	dvx	12
-Sebba		p	5w	1o	7zc	dxh	3
-Diapaga		p	5x	1o	7vk	e10	q
-Koudougou		p	5y	1o	7w1	dpf	2d
-Ouahigouya		p	5z	1o	7zp	dpa	1y
-Kaya		p	60	1o	7yd	dsz	14
-Tenkodogo		p	61	1o	7uq	duz	12
-Banfora		p	62	1o	7rj	dis	1a
-Cankuzo		q	63	1p	6p7	g8s	7
-Karusi		q	64	1p	6pe	g7s	b
-Rutana		q	65	1p	6n3	g7b	l
-Ruyigi		q	66	1p	6oc	g80	12
-Bubanza		q	67	1p	6pg	g5l	d
-Kayanza		q	68	1p	6py	g65	j
-Makamba		q	69	1p	6mj	g6s	k
-Ngozi		q	6a	1p	6px	g6v	m
-Kirundo		q	6b	1p	6qu	g7m	6
-Muramvya		q	6c	1p	6oy	g69	i
-Bururi		q	6d	1p	6n1	g6a	k
-Muyinga		q	6e	1p	6q3	g88	1z
-Gitega		q	6c	1p	6oh	g6w	n
-Kampong Spoe		r	6f	1q	7tt	lyc	x
-Kampong Thum		r	6g	1q	7xb	lzd	k
-Prey Veng		r	6h	1q	7tw	m0k	22
-Phnum Tbeng Meanchey		r	6i	1q	80e	lzl	o
-Stoeng Treng		r	6j	1q	7zk	m2d	u
-Kracheh		r	6k	1q	7wn	m2i	k
-Senmonorom		r	6l	1q	7wl	m5s	8
-Lumphat		r	6m	1q	7zj	m56	j
-Svay Rieng		r	6n	1q	7ss	m1w	o
-Sisophon		r	6o	1q	7zq	lu2	11
-Krong Koh Kong		r	6p	1q	7ua	lu2	u
-Pursat		r	6q	1q	7wt	lwo	x
-Kampong Cham		r	6r	1q	7vc	m0x	20
-Kompong Chhnang		r	6s	1q	7w1	lyr	1u
-Kampot		r	6t	1q	7ri	lxe	10
-Takeo		r	6u	1q	7si	lz2	f
-Siem Reap		r	6v	1q	7z5	lwh	2p
-Buea		s	6w	1r	79k	eln	2i
-Bafang		s	6x	1r	7cd	eoa	2f
-Foumban		s	6x	1r	7dx	eqa	1s
-Eyumojok		s	6w	1r	7dz	eky	6
-Kribi		s	6y	1r	766	enj	v
-Wum		s	6z	1r	7fs	enz	17
-Kumbo		s	6z	1r	7fa	epo	2i
-Bafia		s	70	1r	7b7	er7	15
-Mbalmayo		s	70	1r	77s	ery	1i
-Eseka		s	70	1r	785	epx	e
-Abong Mbang		s	71	1r	792	ewm	8
-Batouri		s	71	1r	7ab	ezx	16
-Belabo		s	71	1r	7bp	ewy	b
-Meiganga		s	72	1r	7g4	ezp	1j
-Tibati		s	72	1r	7fz	ev3	m
-Kontcha		s	72	1r	7k5	etz	6
-Guider		s	73	1r	7pl	eyq	2b
-Mbe		s	73	1r	7jt	exs	4
-Ebolowa		s	6y	1r	762	eqz	2c
-Selkirk		t	74	1s	atb	6ew	a
-Berens River		t	74	1s	azh	6eh	1
-Pukatawagan		t	74	1s	b8t	62k	0
-Gimli		t	74	1s	aun	6ek	2
-Island Lake		t	74	1s	b3x	6kr	0
-Melville		t	75	1t	avh	5yg	4
-Weyburn		t	75	1t	arz	5vj	9
-La Ronge		t	75	1t	b72	5ri	3
-Stony Rapids		t	75	1t	bin	5q1	0
-Camrose		t	76	1u	b1a	56m	g
-Hinton		t	76	1u	b2c	4te	a
-Vegreville		t	76	1u	b2m	58r	6
-Stettler		t	76	1u	azd	570	5
-Lac La Biche		t	76	1u	b65	590	3
-Wetaskiwin		t	76	1u	b15	552	c
-Meander River		t	76	1u	bhz	4t4	0
-Creston		t	77	1v	aqe	4wc	5
-Cranbrook		t	77	1u	ark	4yf	i
-Terrace		t	77	1w	b5e	3yu	f
-Chilliwack		t	77	1w	aql	4h9	1g
-Hall Beach		t	78	1x	c91	7mc	1
-Lutselke		t	79	1y	brc	5cf	0
-Hay River		t	79	1y	bn1	4ym	4
-D\xE9line	Deline	t	79	1y	bz2	4d6	0
-Paulatuk		t	79	1y	caq	4bm	0
-Tsiigehtchic		t	79	1y	c5b	3kh	0
-Owen Sound		t	7a	1z	adt	7nf	n
-Orillia		t	7a	1z	adw	7re	y
-Kapuskasing		t	7a	1z	ara	7j1	9
-Thessalon		t	7a	1z	aih	7fx	1
-Geraldton		t	7a	1z	as4	76f	1
-Belleville		t	7a	1z	acp	7x2	18
-Peterborough		t	7a	1z	ad2	7uf	28
-New Liskeard		t	7a	1z	aly	7qp	5
-Brockville		t	7a	1z	adv	81q	p
-Big Beaver House		t	7a	1s	b13	6yc	0
-Port-Menier		t	7b	20	ase	8x9	0
-Riviere-du-Loup		t	7b	20	amv	8iv	g
-Drummondville		t	7b	20	ahg	8ao	1l
-Cap-Chat		t	7b	20	aqe	8qs	1
-Baie-Comeau		t	7b	20	aqq	8mo	9
-Natashquan		t	7b	20	atf	94b	1
-Eastmain		t	7b	20	az3	7tw	0
-Schefferville		t	7b	20	b68	8qe	0
-Salluit		t	7b	20	bqq	81u	0
-Amos		t	7b	20	aox	7v0	a
-Joliette		t	7b	20	ahv	881	14
-St.-Jerome		t	7b	20	ah5	86g	1v
-St-Augustin		t	7b	21	awc	9d3	4
-Rouyn-Noranda		t	7b	20	ao1	7sh	o
-La Sarre		t	7b	20	apk	7s0	6
-New Glasgow		t	7c	22	agm	921	k
-Liverpool		t	7c	22	acc	8w8	4
-Amherst		t	7c	22	aha	8xm	9
-Baddeck		t	7c	22	ai2	979	1
-Deer Lake		t	7d	23	aql	9gh	4
-La Scie		t	7d	23	ast	9lm	1
-Hopedale		t	7d	24	b81	98q	0
-Happy Valley - Goose Bay		t	7d	24	b22	98i	4
-Port Hope Simpson		t	7d	23	azx	9jm	0
-Tofino		t	77	1w	aqj	46a	2
-Steinbach		t	74	1s	ark	6fg	a
-Nelson House		t	74	1s	b90	69f	3
-Shamattawa		t	74	1s	b95	6s8	1
-Oxford House		t	74	1s	b6n	6jd	0
-Yorkton		t	75	1t	awa	5zd	e
-Swift Current		t	75	1t	ato	5kn	f
-Biggar		t	75	1t	ayl	5k2	2
-Kindersley		t	75	1t	awz	5gv	4
-Meadow Lake		t	75	1t	b4d	5it	5
-Hudson Bay		t	75	1t	b0t	5zm	2
-Lethbridge		t	76	1u	as2	56l	1t
-Brooks		t	76	1u	auh	596	d
-Lake Louise		t	76	1u	awv	4xa	1
-Athabasca		t	76	1u	b60	55d	2
-Fort Chipewyan		t	76	1u	bh4	5b9	3
-Bella Bella		t	77	1w	ayv	404	1
-Sandspit		t	77	1w	b1w	3pt	1
-Campbell River		t	77	1w	asy	483	u
-Port Hardy		t	77	1w	auw	41u	2
-Nanaimo		t	77	1w	aqj	4br	2b
-Quesnel		t	77	1w	b16	4fs	e
-Dawson Creek		t	77	25	b8x	4m1	b
-Penticton		t	77	1w	ari	4nu	y
-Nelson		t	77	1w	arg	4u8	b
-Lillooet		t	77	1w	aus	4hb	3
-Powell River		t	77	1w	ask	4a1	8
-Revelstoke		t	77	1w	avo	4rq	8
-Burns Lake		t	77	1w	b4m	46n	3
-Dease Lake		t	77	1w	bgd	3ut	0
-Coral Harbour		t	78	26	bw7	7gy	1
-Baker Lake		t	78	27	bwo	6ha	2
-Norman Wells		t	79	1y	bzc	43n	1
-Fort McPherson		t	79	1y	c5h	3hb	1
-Burwash Landing		t	7e	28	bof	35w	0
-Orangeville		t	7a	1z	ac0	7pk	v
-Little Current		t	7a	1z	ahp	7kf	2
-Chapleau		t	7a	1z	amv	7gc	3
-Wawa		t	7a	1z	anc	7ci	2
-Hearst		t	7a	1z	as2	7fl	5
-Marathon		t	7a	1z	apf	783	5
-Sioux Lookout		t	7a	1s	atm	6so	5
-Red Lake		t	7a	1s	avr	6nd	2
-Deer Lake		t	7a	1s	b06	6mp	4
-Cat Lake		t	7a	1s	axo	6t0	0
-Cornwall		t	7a	1z	af2	84f	1c
-Parry Sound		t	7a	1z	afx	7pp	7
-Wiarton		t	7a	1z	ae9	7mn	2
-Cobalt		t	7a	1z	alm	7qo	1
-Cochrane		t	7a	1z	aqb	7my	4
-Nipigon		t	7a	29	aq6	72v	1
-Atikokan		t	7a	2a	apf	6ti	4
-Rimouski		t	7b	20	aoj	8lo	10
-Saint-Georges		t	7b	20	ai4	8fp	q
-Victoriaville		t	7b	20	ahx	8c3	12
-Chevery		t	7b	21	au8	9af	0
-Mistassini		t	7b	20	au2	86t	3
-Kangirsuk		t	7b	20	bkq	8hk	1
-Shawinigan		t	7b	20	ajb	89z	16
-Matagami		t	7b	20	as7	7wd	2
-Mont-Laurier		t	7b	20	ajb	82a	c
-Pembroke		t	7b	20	ahd	7xs	g
-Radisson		t	7b	20	b3e	7we	0
-Saint John		t	7f	2b	afr	8sg	1z
-Edmundston		t	7f	2b	alm	8m7	i
-Shelburne		t	7c	22	abl	8uk	3
-Antigonish		t	7c	22	agr	93s	6
-Windsor		t	7c	22	aey	8xv	4
-Digby		t	7c	22	ady	8tc	3
-Stephenville		t	7d	23	aov	9db	7
-Argentia		t	7d	23	ale	9q1	1
-St. Anthony		t	7d	23	awq	9lk	0
-Channel-Port aux Basques		t	7d	23	am5	9bp	3
-Buchans		t	7d	23	apm	9i1	1
-Trout River		t	7d	23	arg	9ek	0
-Churchill Falls		t	7d	24	b2p	8ya	0
-Forteau		t	7d	23	awx	9ht	0
-Trepassey		t	7d	23	aju	9rs	0
-Brochet		t	74	1s	bes	61l	0
-Lynn Lake		t	74	1s	bbx	63b	0
-Gillam		t	74	1s	baj	6ky	1
-North Battleford		t	75	1t	b0l	5j8	g
-Prince Albert		t	75	1t	b1s	5q9	u
-Courtenay		t	77	1w	as0	48s	t
-Pangnirtung		t	78	2c	c1p	8td	1
-Holman		t	79	1y	ceh	4sx	0
-Dryden		t	7a	1s	asa	6q5	8
-Attawapiskat		t	7a	1z	b10	7j1	2
-Sept-\xCEles	Sept-Iles	t	7b	20	ats	8ro	q
-Corner Brook		t	7d	23	apz	9f3	k
-Norway House		t	74	1s	b3x	6c9	6
-Flin Flon		t	74	1s	b65	610	6
-Dauphin		t	74	1s	aw3	663	9
-The Pas		t	74	1s	b3i	62t	5
-Uranium City		t	75	1t	bjh	5ia	0
-Moose Jaw		t	75	1t	au0	5qt	v
-Jasper		t	76	1u	b0w	4s0	4
-Medicine Hat		t	76	1u	asz	5ck	1m
-Red Deer		t	76	1u	az7	53w	22
-Banff		t	76	1u	aw6	4yz	7
-Grand Prairie		t	76	1u	b79	4q0	15
-Smithers		t	77	1w	b65	42r	6
-Kamloops		t	77	1w	aur	4lr	1x
-Williams Lake		t	77	1w	ays	4gp	c
-Prince George		t	77	1w	b3s	4ez	1s
-Fort Nelson		t	77	2d	bhe	4fn	6
-Pond Inlet		t	78	1x	cjw	7vc	2
-Cape Dorset		t	78	1x	bwn	7ze	1
-Kimmirut		t	78	1x	bsl	8hw	0
-Gjoa Haven		t	78	2e	c8n	6hk	1
-Grise Fiord		t	78	1x	cuc	7hl	0
-Alert		t	78	2c	db4	933	0
-Ennadai		t	78	27	bnt	63s	
-Rankin Inlet		t	78	27	bsi	6s6	2
-Fort Resolution		t	79	1y	bnx	548	0
-Fort Simpson		t	79	1y	bpt	4iz	0
-Inuvik		t	79	2f	c7v	3km	3
-Tuktoyaktuk		t	79	1y	cax	3mf	1
-Watson Lake		t	7e	28	bl0	3y8	1
-Lansdowne House		t	7a	1z	az2	73w	0
-Moosonee		t	7a	1z	awg	7ny	2
-Kenora		t	7a	1s	as9	6ll	b
-Gaspe		t	7b	20	apo	8wv	4
-Mingan		t	7b	20	atq	8y6	1
-Dolbeau		t	7b	20	apr	8bd	d
-Val d'Or		t	7b	20	ano	7vz	l
-Ivugivik		t	7b	20	bre	7vm	0
-Inukjuak		t	7b	20	bgf	7uy	2
-Chicoutimi		t	7b	20	aoj	8el	1i
-Moncton		t	7f	2b	ai0	8w3	2h
-Fredericton		t	7f	2b	ahn	8qx	19
-Bathurst		t	7f	2b	am8	8tn	5
-Yarmouth		t	7c	22	abr	8sd	7
-Gander		t	7d	23	apz	9oh	3
-Cartwright		t	7d	24	b36	9hn	1
-Rigolet		t	7d	24	b4i	9dn	0
-Port Burwell		t	7d	24	blf	8w6	3
-Thompson		t	74	1s	b8v	6c5	d
-Brandon		t	74	1s	asf	66d	r
-Fort Smith		t	76	1y	bko	598	1
-Fort McMurray		t	76	1u	bbl	5am	m
-Peace River		t	76	1u	ba7	4u8	5
-Iqaluit		t	78	1x	bv3	8lq	6
-Cambridge Bay		t	78	2e	ca0	5s9	1
-Kugluktuk		t	78	2e	c6c	507	1
-Chesterfield Inlet		t	78	27	bty	6w2	0
-Arviat		t	78	27	bnr	6mq	2
-Taloyoak		t	78	2e	cb5	6o7	1
-Igloolik		t	78	1x	cae	7kt	2
-Dawson City	Dawson	t	7e	2g	bvz	34q	1
-Timmins		t	7a	1z	aon	7m3	y
-North Bay		t	7a	1z	aim	7rb	1a
-Kuujjuarapik		t	7b	20	b7k	7vz	1
-Kuujjuaq		t	7b	20	bfe	8m0	1
-Sydney		t	7c	2h	ahz	98u	12
-Labrador City		t	7d	24	b12	8q4	9
-Churchill		t	74	1s	bh9	6mf	1
-Prince Rupert		t	77	1w	b4w	3tz	f
-Arctic Bay		t	78	27	ckv	7bf	1
-Resolute		t	78	2i	cpg	6ke	0
-Repulse Bay		t	78	27	c2t	78c	1
-Yellowknife		t	79	1y	brg	528	j
-Fort Good Hope		t	79	1y	c23	3yp	1
-Whitehorse		t	7e	28	bmo	3gv	n
-Fort Severn		t	7a	1z	b9i	74j	0
-Thunder Bay		t	7a	2j	aol	701	2q
-Nain		t	7d	24	bb3	94n	1
-Charlottetown		t	7g	22	aih	90n	11
-Mindelo		u	17	2k	88w	byk	1r
-George Town		v	17	2l	8fk	7m3	3
-Mobaye		w	7h	2m	7a0	fiu	j
-Mbaiki		w	7i	2m	78r	fa0	18
-Carnot		w	7j	2m	7bp	f43	w
-Bozoum		w	7k	2m	7fk	f5i	p
-Kaga Bandoro		w	7l	2m	7he	fda	17
-Zemio		w	7m	2m	7bz	ftt	j
-Yakossi		w	7n	2m	7dm	fos	0
-Nola		w	7o	2m	77t	f4n	p
-Sibut		w	7p	2m	7dx	fd0	q
-Bossangoa		w	7q	2m	7g0	f8h	19
-Birao		w	7r	2m	7qk	fna	6
-Ouadda		w	7s	2m	7kf	fm8	3
-Bangassou		w	7n	2m	7b5	fne	t
-Bossembele		w	7t	2m	7cn	f91	7
-Berberati		w	7j	2m	79t	f3u	1p
-Bria		w	7s	2m	7g5	fl2	p
-Bouar		w	7u	2m	7ej	f3c	v
-Bambari		w	7v	2m	7e0	fhf	1b
-Ndele		w	7w	2m	7ld	fhd	7
-Obo		w	7m	2m	7d0	fxm	d
-Lai		x	7x	2n	7o4	f5b	j
-Zouar		x	7y	2n	8iu	f5x	0
-Bol		x	7z	2n	7ze	f0v	3
-Ati		x	80	2n	7yq	fax	p
-Oum Hadjer		x	80	2n	7yy	feo	c
-Mongo		x	81	2n	7vu	fby	s
-Doba		x	82	2n	7m1	f6t	r
-Pala		x	83	2n	7nz	f1l	i
-Kelo		x	7x	2n	7nw	f3w	1x
-Fada		x	7y	2n	89q	fjz	0
-Faya Largeau		x	7y	2n	8bs	fd4	d
-Mao		x	84	2n	818	f2j	f
-Biltine		x	85	2n	82d	fi4	7
-Am Timan		x	86	2n	7sn	fgc	u
-Rio Verde		y	87	2o	2vr	8dh	0
-Cuya		y	88	2o	5gw	8h7	0
-Chuquicamata		y	89	2o	580	8kj	c
-Maria Elena		y	89	2o	57x	8ih	2
-Tierra Amarilla		y	8a	2o	4to	8gs	b
-Combarbala		y	8b	2o	4je	8es	5
-San Felipe		y	8c	2o	4f1	8fk	1d
-La Ligua		y	8c	2o	4fu	8e4	q
-Quillota		y	8c	2o	4eo	8e2	22
-Nueva Imperial		y	8d	2o	3ye	89c	d
-Loncoche		y	8d	2o	3wn	8a9	9
-Villarica		y	8d	2o	3ww	8bd	h
-Tolten		y	8d	2o	3x2	88n	2
-Lonquimay		y	8d	2o	3z9	8e5	9
-Angol		y	8d	2o	411	8a1	12
-Collipulli		y	8d	2o	40k	8at	b
-La Union		y	8e	2o	3u3	88z	n
-Rio Bueno		y	8e	2o	3ty	89c	d
-Coronel		y	8f	2o	435	88s	27
-Quirihue		y	8f	2o	458	8aj	7
-Curanilahue		y	8f	2o	41w	88a	m
-Santa Barbara		y	8f	2o	41d	8by	3
-Pichilemu		y	8g	2o	4ai	8c0	c
-San Fernando		y	8g	2o	49y	8et	1p
-Puerto Varas		y	8h	2o	3r7	899	k
-Calbuco		y	8h	2o	3q1	88u	7
-Castro		y	8h	2o	3o0	874	p
-Chonchi		y	8h	2o	3nn	86z	0
-Linares		y	8i	2o	46g	8d5	23
-Cauquenes		y	8i	2o	464	8b4	o
-Cochrane		y	8j	2o	3ap	8ah	4
-Lagunas		y	88	2o	5bq	8ig	0
-Pozo Almonte		y	88	2o	5dp	8i4	b
-Toconao		y	89	2o	55m	8n2	0
-Huasco		y	8a	2o	4qx	8e6	3
-Diego de Almagro		y	8a	2o	4wr	8hf	i
-Caldera		y	8a	2o	4ut	8f9	a
-Vicuna		y	8b	2o	4ml	8fi	d
-Illapel		y	8b	2o	4i5	8eb	p
-Salamanca		y	8b	2o	4hq	8eu	h
-Los Andes		y	8c	2o	4et	8fw	1h
-San Antonio		y	8c	2o	4co	8d3	2n
-Victoria		y	8d	2o	3zs	8b2	i
-Carahue		y	8d	2o	3yh	88r	9
-Los Lagos		y	8e	2o	3vb	89p	d
-Lota		y	8f	2o	42z	88s	x
-Lebu		y	8f	2o	41j	87f	h
-Quellon		y	8h	2o	3ma	87k	7
-Constitucion		y	8i	2o	47v	8au	r
-Villa O'Higgins		y	1n	2o	37d	8ag	0
-Puerto Aisen		y	8j	2o	3fw	8a2	8
-Puerto Natales		y	87	2o	2yc	8al	a
-Puerto Williams		y	87	2o	2pf	8o6	2
-Tocopilla		y	89	2o	58n	8h1	m
-Mejillones		y	89	2o	55u	8gb	2
-Taltal		y	89	2o	4zg	8g9	9
-Vallenar		y	8a	2o	4qn	8fg	12
-Chanaral		y	8a	2o	4pd	8dl	e
-Ovalle		y	8b	2o	4l1	8e8	21
-Ancud		y	8h	2o	3pp	86x	o
-Coihaique		y	8j	2o	3ff	8bt	17
-Gyangze		z	8k	2p	96f	ksz	a
-Danjiangkou		z	8l	2q	9gc	mhq	2k
-Anlu		z	8l	2q	9cv	mnr	1z
-Zixing		z	8m	2q	8y5	mn0	7
-Daan		z	8n	2r	age	nha	2d
-Changling		z	8n	2r	acz	ngf	1b
-Tonghua		z	8n	2r	a5s	nlb	r
-Ergun Zuoqi		z	8o	2q	av2	n9k	17
-Shangdu		z	8o	2s	a5f	mnd	j
-Orongen Zizhiqi		z	8o	2q	auh	nfo	14
-Wuchuan		z	8o	2s	a46	mhk	o
-Hanggin Houqi		z	8o	2s	a3k	m5m	14
-Qinggang		z	8p	2r	ajp	nma	1p
-Angangxi		z	8p	2r	al0	nfw	o
-Qingan		z	8p	2r	ak7	nq7	1h
-Baiquan		z	8p	2r	am8	nm8	1h
-Suileng		z	8p	2r	al9	np3	1l
-Linkou		z	8p	2r	afs	nxt	1u
-Anxi		z	8q	2p	a2i	la4	i
-Minxian		z	8q	2s	9lo	lwz	1w
-Guide		z	8q	2s	9q5	lpq	8
-Pingxiang		z	8r	2s	8ne	m4k	v
-Yishan		z	8r	2s	8u2	m9v	1b
-Fengjie		z	8s	2s	9c9	mc8	1d
-Shaowu		z	8t	2q	91u	mye	1l
-Fuan		z	8t	2q	917	n4a	2a
-Changting		z	8t	2q	8xv	mv4	2f
-Gar		z	8k	2t	9fg	k26	5
-Quiemo		z	8u	2p	9vx	khl	w
-Koktokay		z	8u	2p	akk	ksj	1o
-Jiexiu		z	8v	2q	9sw	miu	25
-Langzhong		z	8w	2s	9dq	m2d	1p
-Rongzhag		z	8w	2s	9bz	lr4	1h
-Huize		z	8x	2s	8z7	lva	5
-Nangong		z	8y	2q	9tt	msh	2a
-Dengzhou		z	8z	2q	9gs	mjc	1n
-Huanren		z	90	2q	a4m	nk7	2j
-Yishui		z	91	2q	9pf	n1i	2m
-Shanxian		z	91	2q	9mn	mug	22
-Pingyi		z	91	2q	9on	myq	26
-Pingdu		z	91	2q	9s7	n56	2j
-Fengcheng		z	92	2q	94c	mtl	1p
-Liuhe		z	8n	2r	a7g	nl8	1w
-Huinan		z	8n	2r	a8e	nmq	17
-Panshi		z	8n	2r	a9a	nm6	2b
-Jiaohe		z	8n	2r	abg	npr	2i
-Linjiang		z	8n	2r	a68	nom	25
-Wangqing		z	8n	2r	aac	nwd	28
-Helong		z	8n	2r	a85	nuc	2b
-Shulan		z	8n	2r	add	non	26
-Alxa Zuoqi		z	8o	2s	9xw	m1j	1k
-Linxi		z	8o	2q	aaw	mzv	1
-Kailu		z	8o	2q	ab2	n8o	3
-Bairin Zuoqi		z	8o	2q	ac6	n32	1d
-Yitulihe		z	8o	2q	aup	n9k	k
-Bugt		z	8o	2q	api	nap	h
-Wuyuan		z	8o	2s	a45	m8r	u
-Bayan Obo		z	8o	2s	a61	mdh	r
-Fengzhen		z	8o	2s	a2d	mma	2e
-Shangzhi		z	8p	2r	afm	nrh	2i
-Fujin		z	8p	2r	alb	o2q	28
-Yian		z	8p	2r	an0	nk2	14
-Tailai		z	8p	2r	aiv	net	1z
-Longjiang		z	8p	2r	ali	ne6	2f
-Gannan		z	8p	2r	an4	nf3	1b
-Mishan		z	8p	2r	agj	o2c	28
-Lanxi		z	8p	2r	aij	nms	1v
-Keshan		z	8p	2r	anf	nln	20
-Xinqing		z	8p	2r	ao0	nvr	17
-Hulin		z	8p	2r	ah5	o5f	17
-Boli		z	8p	2r	ah4	nyq	2b
-Ningan		z	8p	2r	ad5	nvn	1j
-Jyekundo		z	8q	2p	9hq	lcp	h
-Nagchu		z	8k	2p	9dg	kzp	2
-Nyingchi		z	8k	2p	981	l6a	0
-Chamdo		z	8k	2p	9cl	le3	2l
-Kuqa		z	8u	2p	a5x	kae	2i
-Tacheng		z	8u	2p	ajv	kaf	1e
-Shaoyang		z	8m	2q	910	mgw	1a
-Fulin		z	8w	2s	97j	ltc	1
-Lijiang		z	8x	2s	90g	lmj	i
-Tumen		z	8n	2r	a9d	nwm	2h
-Erenhot		z	8o	2q	aba	mj1	j
-Arxan		z	8o	2q	al2	n59	w
-Manzhouli		z	8o	2q	ars	my7	22
-Heihe		z	8p	2r	atl	nq1	1j
-Nenjiang		z	8p	2r	aqm	njv	28
-Nehe		z	8p	2r	aop	niw	23
-Dulan		z	8q	2p	9qh	lgz	0
-Xigaze		z	8k	2p	979	kqw	1n
-Yopal		10	93	2u	7cv	8av	1p
-San Andres		10	17	2u	7ww	7l3	1m
-Sonson		10	94	2u	7dw	82s	i
-Campoalegre		10	95	2u	75h	82r	h
-Tuquerres		10	96	2u	711	7we	r
-Mocoa		10	97	2u	717	7z5	m
-Sabanalarga		10	98	2u	7rk	83w	1u
-Arjona		10	99	2u	7qi	82p	1b
-Magangue		10	99	2u	7nn	84e	2n
-San Jose del Guaviare		10	9a	2u	755	8a8	m
-Puerto Lopez		10	9a	2u	79d	89c	c
-Yarumal		10	94	2u	7hj	821	z
-Puerto Berrio		10	94	2u	7g0	85a	x
-Turbo		10	94	2u	7ki	7yu	16
-Chiquinquira		10	9b	2u	7dm	86y	1e
-Duitama		10	9b	2u	7e7	896	2p
-Ayapel		10	1t	2u	7l5	839	n
-Lorica		10	1t	2u	7no	81e	1b
-Socorro		10	9c	2u	7fy	88h	l
-Honda		10	9d	2u	7cf	84d	w
-San Vicente del Caguan		10	9e	2u	73r	84o	1
-Florencia		10	9e	2u	72h	81y	2g
-Guapi		10	9f	2u	754	7vq	e
-Garzon		10	95	2u	745	81v	17
-Ipiales		10	96	2u	70b	7wb	2m
-El Carmen de Bolivar		10	99	2u	7p0	83b	1i
-Jurado		10	9g	2u	7hs	7w0	2
-Nuqui		10	9g	2u	7dt	7xd	1
-Quibdo		10	9g	2u	7dt	7z2	2c
-El Banco		10	9h	2u	7n0	86i	14
-Tolu		10	9i	2u	7oi	823	k
-Arauca		10	9j	2u	7hp	8fg	1b
-Tame		10	9j	2u	7fy	8cq	p
-Pamplona		10	9k	2u	7ij	8a6	1h
-Ocana		10	9k	2u	7kw	889	2b
-Orocue		10	93	2u	7bb	8du	2
-Obando		10	9l	2u	78p	8nd	8
-San Martin		10	9a	2u	789	87b	c
-Puerto Carreno		10	9m	2u	7f7	8oj	8
-Tumaco		10	96	2u	731	7t3	2f
-Mitu		10	9n	2u	71c	8h3	6
-Leticia		10	4q	2u	6ma	8hq	1a
-Moroni		11	17	2v	61i	h84	2e
-Madingou		12	9o	2w	6mg	exn	n
-Kinkala		12	9p	2w	6lw	f10	e
-Ewo		12	9q	2w	6vk	f16	8
-Impfondo		12	9r	2w	72k	fa4	l
-Sembe		12	9s	2w	72k	f0i	6
-Moloundou		12	9s	2w	73n	f2a	c
-Owando		12	9t	2w	6wo	f48	t
-Makoua		12	9t	2w	6xz	f3g	a
-Sibiti		12	9u	2w	6nr	ex3	l
-Mossendjo		12	9v	2w	6pu	evc	p
-Loubomo		12	9v	2w	6me	ev7	2q
-Gamboma		12	9w	2w	6ss	f41	l
-Djambala		12	9w	2w	6qy	f0z	a
-Ouesso		12	9s	2w	72h	f4l	q
-Kayes		12	9o	2w	6me	eww	1p
-Buluko		13	9x	2x	6vw	g39	1
-Zongo		13	9y	2y	7a1	fbq	i
-Libenge		13	9y	2y	786	fbq	h
-Bongandanga		13	9y	2y	727	fih	3
-Ikela		13	9y	2y	6uq	fon	0
-Binga		13	9y	2y	74m	fgq	1t
-Basankusu		13	9y	2y	71f	ff0	1g
-Boende		13	9y	2y	6xe	fhy	p
-Gbadolite		13	9y	2y	79x	fie	z
-Businga		13	9y	2y	77a	fhz	w
-Bosobolo		13	9y	2y	79n	ff8	9
-Yangambi		13	9z	2x	705	frv	i
-Aketi		13	9z	2x	75m	fq2	1b
-Mongbwalu		13	9z	2x	73f	g7f	3
-Bafwasende		13	9z	2x	710	fzr	0
-Bunia		13	9z	2x	72c	g80	1q
-Wamba		13	9z	2x	73y	g1r	2a
-Basoko		13	9z	2x	71g	fpj	n
-Kenge		13	a0	2y	6kl	f6y	0
-Bolobo		13	a0	2y	6s0	f54	n
-Kahemba		13	a0	2y	6ds	fcs	1a
-Bulungu		13	a0	2y	6ld	fbo	16
-Lusanga		13	a0	2y	6ii	f5w	0
-Mangai		13	a0	2y	6ms	fe9	k
-Kasongo-Lunda		13	a0	2y	6g0	f6r	j
-Mushie		13	a0	2y	6pm	f70	o
-Dibaya		13	a1	2x	6fx	fnj	1
-Mweka		13	a1	2x	6kk	fjx	19
-Luebo		13	a1	2x	6j5	fjh	i
-Demba		13	a1	2x	6ip	flu	h
-Ilebo		13	a1	2x	6m0	fh9	1z
-Kimpese		13	a2	2y	6il	f03	b
-Kasangulu		13	a2	2y	6la	f26	n
-Tshela		13	a2	2y	6k7	evx	k
-Mwenga		13	a3	2x	6pk	g2z	2
-Kampene		13	a4	2x	6o0	fy3	k
-Kalima		13	a4	2x	6r1	fxf	0
-Lubutu		13	a4	2x	6vz	fxu	1
-Kabinda		13	a5	2x	6gz	fs0	11
-Lubao		13	a5	2x	6j1	fvj	q
-Lusambo		13	a5	2x	6k7	fp3	r
-Lodja		13	a5	2x	6ob	fp2	1w
-Dilolo		13	a6	2x	64a	fm1	8
-Nyunzu		13	a6	2x	6hh	g1u	f
-Kasaji		13	a6	2x	657	fp5	c
-Luanza		13	a6	2x	69u	g3q	1
-Moba		13	a6	2x	6ee	g6k	a
-Bukama		13	a6	2x	68f	fvs	l
-Kaniama		13	a6	2x	6cz	fr5	x
-Kipushi		13	a6	2x	61c	fzp	2g
-Kambove		13	a6	2x	63t	fxw	j
-Kongolo		13	a6	2x	6j2	fyy	1x
-Kabalo		13	a6	2x	6h7	fyr	m
-Lisala		13	9y	2y	73y	fjr	1s
-Buta		13	9z	2x	75u	fsq	18
-Watsa		13	9z	2x	76g	g61	i
-Bondo		13	9z	2x	78l	fpr	l
-Inongo		13	a0	2y	6sm	fas	u
-Manono		13	a6	2x	6dq	g09	1a
-Kasongo		13	a4	2x	6ln	fy2	1n
-Rarotonga		14	17	2z	5az	1k9	3
-Heredia		15	a7	30	7pr	7ec	m
-Golfito		15	a8	30	7m1	7h1	7
-Canas		15	a9	30	7qz	7bm	f
-Sixaola		15	aa	30	7og	7ii	1
-Puntarenas		15	a8	30	7pp	7cd	1a
-Ciudad Cortes		15	a8	30	7mw	7fz	4
-Quesada		15	ab	30	7qp	7dg	t
-Liberia		15	a9	30	7rj	7ap	16
-La Cruz		15	a9	30	7sr	7a5	4
-Puerto Limon		15	aa	30	7ps	7hd	22
-Sibenik		16	ac	31	abh	f47	11
-Karlovac		16	ad	31	agd	f37	1g
-Slavonski Brod		16	ae	31	afg	fa2	27
-Dubrovnik		16	af	31	a8i	fa9	x
-Zadar		16	ag	31	ack	f2e	1n
-Pula		16	ah	31	aen	eyh	1o
-Osijek		16	ai	31	agj	fbw	2k
-Palma Soriano		17	aj	32	8i6	80w	2d
-San Antonio de los Banos		17	ak	32	8pl	7iu	12
-Guines		17	ak	32	8pg	7k5	1l
-Caibarien		17	al	32	8ok	7r9	p
-Placetas		17	al	32	8o0	7qq	z
-Nueva Gerona		17	am	32	8ms	7i0	n
-Moron		17	an	32	8nf	7tl	1m
-Nuevitas		17	ao	32	8lv	7xe	1b
-Banes		17	ap	32	8k8	81o	1c
-Artemisa		17	ak	32	8pd	7i4	1a
-Colon		17	aq	32	8p4	7n9	15
-Sagua la Grande		17	al	32	8pd	7pl	15
-Larnaka		18	ar	33	9n0	ghg	1d
-Paphos		18	as	33	9mk	ge2	10
-Usti Nad Labem		19	at	34	auq	ez4	2m
-Hradec Kralove		19	au	34	ath	f3x	2n
-Ceske Budejovice		19	av	34	aq2	f06	2p
-Olomouc		19	aw	34	arv	f7x	2q
-Jihlava		19	ax	34	ar8	f3a	1g
-Pardubice		19	au	34	at0	f3s	2q
-Vejle		1a	ay	35	b8r	emh	1f
-Hillerod		1a	az	35	b9d	eu8	s
-Soro		1a	b0	35	b7z	es5	7
-Viborg		1a	b1	35	bar	em4	x
-Roskilde		1a	b0	35	b8l	etk	16
-Svendborg		1a	ay	35	b6z	epi	s
-Esbjerg		1a	ay	35	b83	ejh	1w
-Frederikshavn		1a	b2	35	bdj	ep9	m
-Dikhil		1b	b3	36	7su	h5p	c
-Tadjoura		1b	b4	36	7uq	h76	m
-Ali Sabih		1b	b5	36	7t0	h6n	w
-Obock		1b	b6	36	7v9	h89	d
-Roseau		1c	b7	37	84i	95h	k
-Sabaneta		1d	b8	38	8g6	8du	g
-Mao		1d	b9	38	8gb	8el	1c
-Cotui		1d	ba	38	8ey	8h5	16
-Dajabon		1d	bb	38	8gb	8cu	g
-Moca		1d	bc	38	8fw	8g4	1q
-Salcedo		1d	bd	38	8fu	8ge	19
-Jimani		1d	be	38	8dd	8cf	7
-Comendador	Elias Pina	1d	bf	38	8eg	8ct	10
-Pedernales		1d	bg	38	8c4	8cq	b
-Azua		1d	bh	38	8d9	8fj	1n
-Bonao		1d	bi	38	8em	8gf	21
-Bani		1d	bj	38	8cs	8gn	1v
-Hato Mayor		1d	bk	38	8e4	8jm	10
-Monte Plata		1d	bl	38	8e9	8i6	g
-Nagua		1d	bm	38	8fu	8hz	y
-Samana		1d	bn	38	8fd	8jf	b
-El Seibo		1d	bo	38	8e4	8k8	o
-Neiba		1d	bp	38	8db	8dm	m
-Monte Cristi		1d	bq	38	8h7	8cz	h
-Barahona		1d	br	38	8ck	8ei	2c
-Bavaro		1d	bs	38	8e0	8lv	1
-San Juan		1d	25	38	8e9	8e5	21
-Puyo		1e	bt	39	6tw	7vd	p
-Tulcan		1e	bu	39	70a	7w3	2b
-Pinas		1e	bv	39	6nt	7qr	h
-Puerto Villamil		1e	bw	3a	6vf	6v6	2
-Puerto Baquerizo Moreno		1e	bw	3a	6vi	6z4	5
-Guaranda		1e	bx	39	6tj	7sj	o
-Azogues		1e	by	39	6qe	7t0	1g
-Salinas		1e	bz	39	6rw	7n2	p
-Alausi		1e	c0	39	6rx	7sz	e
-Sangolqui		1e	c1	39	6x5	7u2	2k
-Muisne		1e	c2	39	6zp	7pq	8
-San Gabriel		1e	bu	39	6zp	7vs	g
-Macara		1e	c3	39	6lu	7px	c
-Zamora		1e	c4	39	6mp	7sn	c
-Latacunga		1e	c5	39	6vf	7tn	21
-Milagro		1e	bz	39	6ry	7qw	1j
-Babahoyo		1e	c6	39	6t0	7r2	1o
-Chone		1e	c7	39	6w3	7pj	14
-Jipijapa		1e	c7	39	6u9	7o6	t
-Yaupi		1e	c8	39	6q3	7vi	0
-Macas		1e	c8	39	6rl	7v0	l
-Cayambe		1e	c1	39	6y5	7uw	r
-Tena		1e	c9	39	6va	7vv	o
-Valdez		1e	c2	39	71j	7sl	7
-San Lorenzo		1e	c2	39	71j	7sy	k
-Santa Cruz		1e	bw	3a	6wj	6x1	8
-Matruh		1f	ca	3b	9d3	fzn	2b
-El Alamein		1f	ca	3b	9bm	g4f	5
-El Daba		1f	ca	3b	9c7	g2z	e
-Salum		1f	ca	3b	9dp	ftv	7
-Beni Mazar		1f	cb	3b	955	g9l	1x
-Qasr Farafra		1f	cc	3b	917	g1p	5
-El Qasr		1f	cc	3b	8xe	g48	2
-Isna		1f	cd	3b	8w9	gef	2d
-Berenice		1f	ce	3b	8sj	gmk	0
-Bur Safaga		1f	ce	3b	909	gi9	l
-El Tur		1f	cf	3b	94g	ghd	l
-Siwa		1f	ca	3b	974	fuw	n
-El Kharga		1f	cc	3b	8wo	g8v	1e
-Ahuachapan		1g	cg	3c	80o	6yf	y
-Cojutepeque		1g	ch	3c	804	70z	1c
-Zacatecoluca		1g	3u	3c	7zj	715	14
-La Union		1g	ci	3c	7z1	740	r
-San Francisco Gotera		1g	cj	3c	802	73a	g
-San Vicente		1g	ck	3c	7zw	71e	11
-Usulutan		1g	cl	3c	7z3	72d	1g
-Chalatenango		1g	cm	3c	813	70j	t
-Sensuntepeque		1g	cn	3c	80k	71t	o
-Evinayong		1h	co	3d	721	epd	8
-Luba		1h	cp	3d	77l	ejr	9
-Calatrava		1h	cq	3d	714	em6	1
-Mongomo		1h	cr	3d	72j	erg	6
-Tessenei		1i	cs	3e	83z	gpu	a
-Agordat		1i	cs	3e	857	gt9	j
-Haapsalu		1j	ct	3f	bhq	fpe	c
-Viljandi		1j	cu	3f	bg4	fv3	k
-Kohtla-Jarve		1j	cv	3f	bj0	fzs	v
-Narva		1j	cv	3f	biy	g28	1u
-Tartu		1j	cw	3f	bg6	fy7	2i
-Parnu		1j	cx	3f	bg5	fs3	14
-Gore		1k	cy	3g	7kn	gmq	9
-Debre Birhan		1k	cz	3g	7ow	gxt	1q
-Bati		1k	cz	3g	7t2	gz6	d
-Aksum		1k	d0	3g	819	gvk	18
-Yirga Alem		1k	d1	3g	7gr	gup	10
-Hosaina		1k	d1	3g	7iz	gt5	2h
-Dila		1k	d1	3g	7ft	guf	1b
-Giyon		1k	cy	3g	7lp	gth	24
-Hagere Hiywet		1k	cy	3g	7my	gt5	13
-Nekemte		1k	cy	3g	7n9	gph	21
-Asela		1k	cy	3g	7k3	gwq	2a
-Dembi Dolo		1k	cy	3g	7lp	gko	r
-Gimbi		1k	cy	3g	7nh	gnj	m
-Asosa		1k	d2	3g	7pz	gjx	o
-Jijiga		1k	d3	3g	7nz	h6v	1h
-Debre Markos		1k	cz	3g	7qq	gss	1t
-Sodo		1k	d1	3g	7h6	gsv	1u
-Arba Minch		1k	d1	3g	7es	gsb	1i
-Goba		1k	cy	3g	7hh	gz1	x
-Nagele		1k	cy	3g	7cs	gxy	c
-Gode		1k	d3	3g	7ej	h8p	20
-Dolo Bay		1k	d3	3g	79m	h4w	c
-Mekele		1k	d0	3g	7zi	gxn	2o
-Fox Bay		1l	17	3h	2xp	993	0
-Stanley		1l	17	3h	2ye	9fb	2
-Klaksvik		1m	d4	3i	bqw	ddu	5
-T\xF3rshavn	Torshavn	1m	d4	3i	bqb	dd2	e
-Palikir		1n	17	3j	7h8	q3b	5
-Nandi		1o	d5	3k	5kk	rku	r
-Lautoka		1o	d5	3k	5l2	rkz	1k
-Labasa		1o	d5	3k	5oe	rqa	o
-Hameenlinna		1p	d6	3l	bng	frz	1b
-Kouvola		1p	d7	3l	bn4	fy7	v
-Mikkeli		1p	d8	3l	bpd	fzt	1b
-Savonlinna		1p	d8	3l	bpv	g48	k
-Pori		1p	d9	3l	bos	fkh	20
-Sodankyl\xE4	Sodankyla	1p	da	3l	c5a	fxw	7
-Jyv\xE4skyl\xE4	Jyvaskyla	1p	db	3l	bqy	fvj	2k
-Kuopio		1p	dc	3l	bsp	g0x	2j
-Lappeenranta		1p	dd	3l	bnn	g2a	1j
-Porvoo		1p	de	3l	bls	fvb	c
-Kemijarvi		1p	da	3l	c37	g06	9
-Kokkola		1p	df	3l	bvb	fo8	1b
-Lahti		1p	dg	3l	bnf	fva	2q
-Joensuu		1p	dh	3l	brw	g6p	1h
-Kemi		1p	da	3l	c0l	fsa	h
-Rovaniemi		1p	da	3l	c2q	fvg	u
-Vaasa		1p	df	3l	bta	fk0	1d
-Annecy		1q	di	3m	ahi	ed0	25
-Roanne		1q	di	3m	ahv	e7b	1l
-Roura		1r	dj	3n	7b5	9un	2
-Sinnamary		1r	dj	3n	7cy	9sw	3
-St.-Brieuc		1q	dk	3m	aos	doa	1h
-Poitier		1q	dl	3m	aje	dwx	2d
-Biarritz		1q	dm	3m	aar	dro	2h
-Tarbes		1q	dn	3m	aa3	dw8	1h
-Arras		1q	do	3m	ato	e3q	1k
-Saint-Georges		1r	4w	3n	78v	9w3	2
-Saint-Laurent-du-Maroni		1r	dj	3n	7da	9px	l
-Iracoubo		1r	dj	3n	7d8	9s6	1
-Cherbourg		1q	dp	3m	arx	drf	1p
-Lorient		1q	dk	3m	amn	dmn	20
-Agen		1q	dm	3m	acs	dxr	1a
-Ajaccio		1q	dq	3m	a6h	ek9	1b
-Bastia		1q	dq	3m	a8m	em9	15
-Beziers		1q	dr	3m	aaf	e4x	26
-Vichy		1q	ds	3m	ai4	e5i	z
-Nevers		1q	dt	3m	aki	e4t	19
-Auxerre		1q	dt	3m	ams	e5x	12
-Bourges		1q	70	3m	aks	e2o	1y
-Dieppe		1q	du	3m	asp	dz0	13
-Versailles		1q	dv	3m	apk	e1x	2d
-Brive		1q	dw	3m	aff	e09	1i
-Troyes		1q	dx	3m	aoa	e7c	1p
-Calais		1q	do	3m	avj	e13	2b
-Pointe-a-Pitre		1s	dy	3o	874	953	2a
-Basse-terre		1s	dy	3o	873	95c	0
-St.-Benoit		1t	dz	3p	5bl	i6r	o
-Dzaoudzi		1u	e0	3q	5yh	hds	n
-Kourou		1r	dj	3n	7cc	9tr	m
-La Rochelle		1q	dl	3m	ai9	dst	25
-Cayenne		1r	dj	3n	7bp	9un	1l
-Papeete		1v	17	3r	5lb	2cj	27
-Ebebiyin		1w	e1	3d	73z	erh	p
-Tchibanga		1w	e2	3s	6q2	eqn	j
-Mekambo		1w	e3	3s	70u	eyp	3
-Makokou		1w	e3	3s	6zl	evr	f
-Mitzik		1w	e1	3s	706	es5	4
-Bitam		1w	e1	3s	73s	erw	e
-Lambarene		1w	e4	3s	6w2	eoe	n
-Bifoum		1w	e4	3s	6x3	eou	0
-Ndende		1w	e5	3s	6re	erm	4
-Mouila		1w	e5	3s	6st	eqm	p
-Omboue		1w	e6	3s	6tn	elp	2
-Moanda		1w	e7	3s	6tn	ewo	t
-Okandja		1w	e7	3s	6w4	eya	7
-Koulamoutou		1w	e8	3s	6uv	euo	e
-Oyem		1w	e1	3s	72i	es6	11
-Mayumba		1w	e2	3s	6oi	epl	4
-Gamba		1w	e6	3s	6qn	ens	7
-Franceville		1w	e7	3s	6th	exq	15
-Tskhinvali		1x	e9	3t	a7b	ha6	r
-Poti		1x	ea	3t	a74	h3r	1a
-Sukhumi		1x	eb	3t	a9i	h1y	24
-Schwerin		1y	ec	w	b2z	erq	2p
-Emden		1y	ed	w	b29	eg2	1e
-Coburg		1y	ee	w	atn	eqh	1f
-Giessen		1y	ef	w	aui	ek1	26
-Flensburg		1y	eg	w	b66	em7	2k
-Rosenheim		1y	ee	w	amx	etp	24
-Hof		1y	ee	w	ats	et4	1h
-Cottbus		1y	eh	w	axt	ezt	2n
-Stralsund		1y	ec	w	b4u	ewe	1o
-Sunyani		1z	ei	3u	7ie	dpi	1y
-Yendi		1z	ej	3u	7o7	dvy	v
-Bolgatanga		1z	ek	3u	7rz	dtn	1w
-Bawku		1z	ek	3u	7sq	dvc	1t
-Wa		1z	el	3u	7py	dp2	25
-Berekum		1z	ei	3u	7ip	dot	10
-Winneba		1z	44	3u	7cv	du9	16
-Nkawkaw		1z	em	3u	7g7	dtu	1j
-Ho		1z	en	3u	7gc	dxb	2a
-Lamia		20	eo	3v	9y2	fmb	1b
-Polygyros		20	ep	3v	a26	fp5	5
-Komatini		20	eq	3v	a49	fum	1a
-Volos		20	er	3v	9zd	fnr	2q
-Hania		20	es	3v	9on	fqq	1v
-Kavala		20	eq	3v	a3q	frs	1k
-Alexandroupoli		20	eq	3v	a3h	fvv	1d
-Kerkira		20	et	3v	a02	ffb	x
-Tripoli		20	eu	3v	9u7	fm6	s
-Sparti		20	eu	3v	9sz	fmb	g
-Agrinio		20	ev	3v	9xa	fjh	1n
-Pirgos		20	ev	3v	9uo	fjl	m
-Ioanina		20	ew	3v	a07	fhx	23
-Mitilini		20	ex	3v	9yn	fxr	t
-Hios		20	ex	3v	9wl	fwm	p
-Chalkida		20	eo	3v	9wu	fpl	1r
-Sitia		20	es	3v	9ns	fwi	9
-Katerini		20	ep	3v	a1v	fmi	1f
-Seres		20	ep	3v	a45	fpf	1f
-Xanthi		20	eq	3v	a4a	ft4	1d
-Ermoupoli		20	ey	3v	9u1	ft9	c
-Kos		20	ey	3v	9sh	fzt	j
-Rodos		20	ey	3v	9r8	g2e	1l
-Kalamata		20	eu	3v	9sw	flf	1p
-Qasigiannguit		21	ez	3w	c96	9xu	1
-Kullorsuaq		21	17	3w	cp6	9h2	0
-Tasiusaq		21	17	3w	clt	9ka	0
-Kulusuk		21	f0	3w	c05	b0q	0
-Paamiut		21	f0	3w	bq8	a24	2
-Ittoqqortoormiit		21	f0	3x	cds	c6z	0
-Timmiarmiut		21	f1	3w	brp	amq	0
-Qaqortoq		21	f1	3w	bmp	ac4	3
-Kangerlussuaq		21	f2	3w	c45	9z5	1
-Nord		21	f3	3w	d90	cik	0
-Qeqertasuaq		21	ez	3w	cac	9r7	0
-Nuussuaq		21	ez	3w	cnw	9hh	0
-Ilulissat		21	ez	3w	caa	9y2	4
-Tasiilaq		21	17	3w	c08	azh	2
-Savissivik		21	17	3y	ct6	8v5	0
-Kangersuatsiaq		21	17	3w	cj2	9lp	0
-Uummannaq		21	17	3w	cec	9v8	1
-Narsarsuaq		21	f1	3w	bnx	adu	0
-Sisimiut		21	f2	3w	c3z	9qx	5
-Upernavik		21	ez	3w	cjz	9k2	1
-Qaanaaq		21	ez	3y	cx8	8jf	0
-Nuuk		21	f0	3w	bwc	9wb	f
-Saint George's		22	17	3z	7vh	94i	v
-Agana		23	17	40	7zf	p23	1q
-Salama		24	f4	41	83y	6x5	14
-Retalhuleu		24	f5	41	82e	6tc	11
-San Marcos		24	f6	41	83l	6t0	p
-Chimaltenango		24	f7	41	82q	6vq	2a
-Antigua Guatemala		24	f8	41	82h	6vz	13
-Solola		24	f9	41	831	6uq	19
-Totonicapan		24	fa	41	83f	6u8	1y
-Cuilapa		24	fb	41	81o	6x6	g
-Chiquimula		24	fc	41	834	6za	16
-Jalapa		24	fd	41	82n	6y1	1a
-Zacapa		24	fe	41	83l	6zb	10
-Santa Cruz Del Quiche		24	ff	41	83r	6uv	o
-San Luis		24	fg	41	870	6zk	1y
-Coban		24	fh	41	84z	6wy	1n
-Livingston		24	fi	41	85z	71g	c
-Jutiapa		24	fj	41	81p	6ya	17
-Huehuetenango		24	fk	41	84k	6tx	2b
-Flores		24	fg	41	891	6yc	t
-La Libertad		24	fg	41	88m	6xo	9
-San Jose		24	fl	41	80q	6vq	e
-Mazatenango		24	fm	41	82d	6tt	1i
-Puerto Barrios		24	fi	41	85o	71x	1j
-Mali		25	fn	42	7vk	cxu	5
-Tongue		25	fn	42	7ts	czl	q
-Kouroussa		25	fo	42	7rl	d4j	e
-Pita		25	fp	42	7ss	cxk	k
-Dalaba		25	fp	42	7rm	cxx	6
-Boffa		25	fq	42	7qb	ct0	2
-Koundara		25	fq	42	7wo	cv2	e
-Gaoual		25	fq	42	7un	cvb	7
-Telimele		25	fr	42	7sb	cvs	u
-Forecariah		25	fr	42	7o7	cvm	c
-Beyla		25	fs	42	7m5	d7y	d
-Dinguiraye		25	ft	42	7te	d27	6
-Dabola		25	ft	42	7rv	d15	d
-Kerouane		25	fo	42	7nr	d6y	b
-Siguiri		25	fo	42	7tq	d6j	1b
-Mamou		25	fp	42	7qu	cye	1k
-Kamsar		25	fq	42	7rp	crf	z
-Fria		25	fq	42	7qu	cud	o
-Macenta		25	fs	42	7lr	d5o	16
-Yomou		25	fs	42	7j1	d69	3
-Faranah		25	ft	42	7pw	d25	e
-Kissidougou		25	ft	42	7nj	d3w	1l
-Kindia		25	fr	42	7py	cw9	2m
-Cacheu		26	fu	43	7w3	cn4	a
-Farim		26	fv	43	7wp	cpp	7
-Fulacunda		26	fw	43	7up	cpt	1
-Gabu		26	fx	43	7w4	csh	e
-Catio		26	fy	43	7t6	cpv	a
-Bolama		26	fz	43	7u6	cp0	9
-Bafata		26	g0	43	7vt	cr9	q
-Corriverton		27	g1	44	7ee	9h7	c
-Ituni		27	g2	44	7d3	9e7	0
-Lethem		27	g3	44	77f	99w	0
-Kumaka		27	g3	44	78u	9du	1
-Bartica		27	g4	44	7ft	9d5	b
-Anna Regina		27	g5	44	7i7	9di	3
-Linden		27	g2	44	7en	9e5	s
-Mabaruma		27	g6	44	7ks	99y	3
-New Amsterdam		27	g7	44	7fd	9g7	15
-Jeremie		28	g8	45	8dr	864	v
-Port-De-Paix		28	6z	45	8hd	89p	z
-Hinche		28	70	45	8f6	8c0	j
-Fort-Liberte		28	g9	45	8gn	8cg	b
-Jacmel		28	ga	45	8cn	8ai	y
-Yoro		29	gb	46	83u	75j	g
-La Esperanza		29	gc	46	81t	733	5
-La Paz		29	3u	46	81s	74g	i
-Santa Barbara		29	gd	46	83g	72w	f
-Gracias		29	ge	46	82i	71y	8
-Nueva Ocotepeque		29	gf	46	824	70a	9
-Yuscaran		29	gg	46	80q	76r	2
-Roatan		29	gh	46	87d	77o	8
-Nacaome		29	gi	46	7zl	74z	u
-Santa Rosa de Copan		29	gj	46	831	71e	w
-Trujillo		29	gk	46	867	798	7
-Brus Laguna		29	gl	46	85r	7dc	4
-Puerto Lempira		29	gl	46	84e	7fb	5
-Juticalpa		29	gm	46	82r	78h	10
-Comayagua		29	gn	46	826	74j	1t
-Choluteca		29	go	46	7yy	75t	2g
-Veszprem		2a	gp	47	akt	f9r	1q
-Zalaegerszeg		2a	gq	47	ak4	f6s	1q
-Tatabanya		2a	gr	47	am3	fb7	1z
-Szekszard		2a	gs	47	aiq	fbz	y
-Salgotarjan		2a	gt	47	ann	ff3	14
-Bekescsaba		2a	gu	47	ajn	fim	1t
-Eger		2a	gv	47	an2	fgm	1l
-Szombathely		2a	gw	47	al7	f67	2n
-Kaposvar		2a	gx	47	ait	f9g	2g
-Vac		2a	gy	47	amq	fd5	z
-Szolnok		2a	gz	47	al3	fg2	2k
-Borgarnes		2b	h0	48	bxd	c7a	2
-Egilssta\xF0ir	Egilsstadir	2b	h1	48	bzb	cs1	2
-Sau\xF0\xE1rkr\xF3kur	Saudarkrokur	2b	h2	48	c0n	cdg	2
-Selfoss		2b	h3	48	bvl	c9o	5
-Hofn		2b	h4	48	bwj	cpr	2
-\xCDsafj\xF6r\xF0ur	Isafjordur	2b	h5	48	c1k	c3p	2
-Akureyi		2b	h6	48	c0f	chq	f
-Keflav\xEDk	Keflavik	2b	h7	48	bvu	c5b	7
-Panaji		2c	h8	49	851	jl2	1u
-Sopore	Sopur	2c	h9	49	9la	jmv	1p
-Silvassa		2c	ha	49	8ib	jiu	r
-Jorhat		2c	hb	49	90b	l5q	1x
-Gangtok		2c	hc	49	91x	kq6	1i
-Diu		2c	ha	49	8jk	jd7	o
-Vizianagaram		2c	hd	49	8cc	kby	2i
-Kavaratti		2c	he	49	7rc	jhs	b
-Tezpur		2c	hb	49	8zz	l1s	1n
-Kohima		2c	hf	49	8xb	l5g	2k
-Chhatrapati Sambhajinagar		2c	hg	49	8ut	kee	2o
-Karur		2c	hh	49	7sf	jww	25
-Daman		2c	ha	49	8iq	jid	14
-Itanagar		2c	hi	49	91a	l42	19
-Dispur		2c	hb	49	8ym	kyx	g
-Tarutung		2d	hj	4a	73m	lix	1
-Tidore		2d	hk	4b	6zy	nq0	1p
-Sawahlunto		2d	hl	4a	6w5	lny	1e
-Padangpanjang		2d	hl	4a	6wr	lmy	18
-Amahai		2d	hm	4b	6or	nu6	q
-Praya		2d	hn	4c	69s	mv1	z
-Baubau		2d	ho	4c	6it	ncm	o
-Luwuk		2d	hp	4c	6ve	nd3	18
-Poso		2d	hp	4c	6u5	n7g	16
-Timika		2d	hq	4b	6ld	og9	q
-Perabumulih		2d	hr	4a	6og	lxj	2c
-Kuta		2d	hs	4c	69s	mry	n
-Sumenep		2d	ht	4a	6ek	mo9	2d
-Tuban		2d	ht	4a	6eu	mj9	24
-Waingapu		2d	hu	4c	676	n61	10
-Maumere		2d	hu	4c	6a2	nbh	24
-Ende		2d	hu	4c	69e	n9x	1p
-Makale		2d	hv	4c	6pe	n4x	a
-Palopo		2d	hv	4c	6pe	n60	2
-Watampone		2d	hv	4c	6lf	n69	1n
-Telukbutun		2d	hw	4a	79q	m8k	0
-Sungaipenuh		2d	hx	4a	6sa	lpo	1l
-Sampit		2d	hy	4d	6qz	mlr	27
-Kualakapuas		2d	hy	4d	6pe	mpn	j
-Nabire		2d	hq	4b	6op	ocf	t
-Merauke		2d	hq	4b	6af	oq0	y
-Kotabumi		2d	hz	4a	6kl	lze	16
-Lahat		2d	hr	4a	6ng	lvl	1e
-Ruteng		2d	hu	4c	6a3	n6n	18
-Manokwari		2d	i0	4b	6vl	o8f	1s
-Tanjungpandan		2d	i1	4a	6qd	m71	1q
-Parepare		2d	hv	4c	6mu	n4b	2g
-Yasuj		2e	i2	4e	9b6	hvb	2p
-Ahar		2e	i3	4e	9ww	hiq	2r
-Behbehan		2e	i4	4e	9ay	hrm	2b
-Qasr-e Shirin		2e	i5	4e	9lv	hem	b
-Bijar		2e	i6	4e	9pn	hk7	1d
-Yazdan		2e	i7	4e	9j3	il5	2
-Torbat-e Jam		2e	i8	4e	9nu	ikd	2a
-Chabahar		2e	i9	4e	8wa	ikf	1l
-Bam		2e	ia	4e	96v	ie4	2r
-Mandali		2f	ib	4f	9jq	hej	g
-Al Musayyib		2f	ic	4f	9h2	hb1	1o
-Tikrit		2f	id	4f	9m4	h9c	1e
-Ar Rutbah		2f	ie	4f	9hs	gzw	h
-Ros Comain		2g	if	4g	b2z	d9a	5
-Muineachan		2g	ig	4g	b4p	dcn	6
-Shannon		2g	ih	4g	b0e	d7e	8
-Waterford		2g	ii	4g	az6	dc9	1d
-Tralee		2g	ij	4g	az7	d50	p
-Donegal		2g	ik	4g	b5t	d9g	2
-Drogheda		2g	il	4g	b38	ded	z
-Dundalk		2g	il	4g	b40	de6	13
-Galway		2g	im	4g	b1z	d6v	21
-Kilkenny		2g	ii	4g	b09	dbv	l
-Killarney		2g	ij	4g	ayl	d5k	a
-Sligo		2g	in	4g	b4r	d8g	h
-Limerick		2g	io	4g	b0a	d82	2c
-Douglas		2h	17	4h	b4f	djk	v
-Ramla		2i	ip	4i	9eo	gkv	1s
-Potenza		2j	iq	4j	a2w	f3w	1x
-Campobasso		2j	ir	4j	a5g	f0q	1f
-Aosta		2j	is	4j	ah2	egc	y
-Crotone		2j	it	4j	9yk	f7k	1n
-Vibo Valentia		2j	it	4j	9xf	f4q	w
-Ragusa		2j	iu	4j	9sl	f0x	1v
-Asti		2j	iv	4j	aet	eit	1r
-Novara		2j	iv	4j	ag9	ejy	2h
-Olbia		2j	iw	4j	a3n	emg	18
-Siena		2j	ix	4j	aac	erj	1d
-Arezzo		2j	ix	4j	aaq	esz	2b
-Catanzaro		2j	it	4j	9y2	f64	2j
-Benevento		2j	iy	4j	a49	f0z	1n
-Brindisi		2j	iz	4j	a2w	f9t	2p
-Marsala		2j	iu	4j	9v1	euk	1o
-L'Aquila		2j	j0	4j	a7n	ex7	1q
-Civitavecchia		2j	j1	4j	a6y	ess	1k
-Ancona		2j	j2	4j	ab4	exi	2o
-Bolzano		2j	j3	4j	aj6	erk	2n
-Touba		2k	j4	4k	7l0	dao	s
-Bouafle		2k	j5	4k	7he	dg1	1p
-Toumodi		2k	j6	4k	7g7	di2	13
-Aboisso		2k	j7	4k	7d7	dn4	12
-Ferkessedougou		2k	j8	4k	7oo	dhk	1l
-Odienne		2k	j9	4k	7of	day	y
-Seguela		2k	ja	4k	7k3	ddh	w
-Soubre		2k	jb	4k	7e3	ddn	2c
-Sassandra		2k	jb	4k	7br	df4	v
-Bondoukou		2k	jc	4k	7kb	do8	13
-Agboville		2k	jd	4k	7ei	dk4	21
-Dimbokro		2k	je	4k	7gh	dix	1a
-Grand Bassam		2k	jf	4k	7cg	dll	1p
-Dabou		2k	jf	4k	7cs	djt	1z
-Guiglo		2k	jg	4k	7g7	db7	11
-Abengourou		2k	jh	4k	7gp	dmb	2g
-Lucea		2l	ji	4l	8d8	7uu	6
-Mandeville		2l	jj	4l	8c3	7wq	1b
-Black River		2l	jk	4l	8c3	7vr	4
-Falmouth		2l	jl	4l	8dc	7wa	8
-Savanna-la-Mar	Savanna La Mar	2l	jm	4l	8cg	7vh	p
-Port Antonio		2l	jn	4l	8cg	7zu	e
-St. Ann's Bay	St. Anns Bay	2l	jo	4l	8d7	7xk	e
-Port Maria		2l	jp	4l	8d2	7ye	8
-Half Way Tree	Halfway Tree	2l	jq	4l	8c3	7yo	2o
-Port Morant		2l	jr	4l	8bp	7zz	c
-May Pen		2l	js	4l	8bx	7xh	2i
-Kanoya		2m	jt	4m	9d6	nzh	1x
-Maizuru		2m	ju	4m	9oh	obx	1r
-Tsuruoka		2m	jv	4m	9xi	oof	2g
-Sakata		2m	jv	4m	9y4	ooh	2f
-Al Mafraq		2n	jw	4n	9fo	gon	1l
-At Tafilah		2n	jx	4n	9bn	gmw	p
-Ma'an		2n	jy	4n	99v	gna	1e
-Al Aqabah		2n	jz	4n	981	glg	2n
-Al Karak		2n	k0	4n	9cn	gn6	1f
-Turgay		2o	k1	4o	arv	ise	5
-Maqat		2o	k2	4p	amd	i05	c
-Bestobe		2o	k3	4q	azu	jj2	7
-Osakarovka		2o	k4	4q	aui	jhl	4
-Aqadyr		2o	k4	4q	ao3	jie	5
-Sharbaqty		2o	k5	4q	azu	jx3	0
-Shemonaikha		2o	k6	4q	aun	k7i	o
-Serebryansk		2o	k6	4q	as2	kbq	1
-Boralday		2o	k7	4q	aad	jtf	l
-Zharkent		2o	k7	4q	aco	k26	z
-Esik		2o	k7	4q	aah	jv4	v
-Lenger		2o	k8	4q	a77	ja4	m
-Kentau		2o	k8	4q	aaw	j6c	1k
-Zhosaly		2o	k9	4o	agd	iu0	j
-Oktyabrsk		2o	ka	4r	arf	ibk	r
-Algha		2o	ka	4r	asm	ib9	s
-Bayghanin		2o	ka	4r	ap9	i77	4
-Embi		2o	ka	4r	apn	idi	a
-Zhetiqara		2o	k1	4o	ayz	im4	19
-Komsomolets		2o	k1	4o	b3b	iod	6
-Tobol		2o	k1	4o	b0e	ipt	4
-Qusmuryn		2o	k1	4o	azq	ivg	4
-Shieli		2o	k9	4o	acp	j1f	q
-Makhambet		2o	k2	4p	amf	hva	5
-Chapaev		2o	kb	4s	atf	hu2	4
-Zhanibek		2o	kb	4s	arb	hi8	7
-Aqsay		2o	kb	4s	aw5	hzb	u
-Esil		2o	k3	4q	ayc	j0e	7
-Derzhavinsk		2o	k3	4q	avy	j07	f
-Zhaltyr		2o	k3	4q	axf	j9z	1
-Makinsk		2o	k3	4q	b08	jbl	k
-Aqsu		2o	k3	4q	azp	jfw	9
-Zholymbet		2o	k3	4q	axr	jf7	4
-Erymentau		2o	k3	4q	axf	jj2	k
-Saryshaghan		2o	k4	4q	ai4	jki	2
-Qarazhal		2o	k4	4q	anf	jco	i
-Atasu		2o	k4	4q	ap9	jf1	g
-Kishkenekol		2o	kc	4q	b30	jgy	7
-Tayynsha		2o	kc	4q	b3l	j9s	7
-Bulaevo		2o	kc	4q	b6j	jbo	5
-Ertis		2o	k5	4q	b27	jpl	6
-Kachiry		2o	k5	4q	b1g	jrd	5
-Zaysan		2o	k6	4q	alw	kfq	e
-Zyryanovsk		2o	k6	4q	as7	ke1	1b
-Ridder		2o	k6	4q	atw	kbz	1j
-Shar		2o	k6	4q	ars	k55	5
-Urzhar		2o	k6	4q	aku	k6o	e
-Sarqan		2o	k7	4q	ag6	k1z	1p
-Ushtobe		2o	k7	4q	afr	jwl	j
-Shonzhy		2o	k7	4q	aay	k0r	4
-Qapshaghay		2o	k7	4q	abw	ju3	14
-Otar		2o	k7	4q	aax	jox	b
-Fort Shevchenko		2o	kd	4t	ado	hrn	3
-Zhangaozen		2o	kd	4t	aaa	hyo	9
-Arys		2o	k8	4q	a7w	j74	13
-Burylbaytal		2o	ke	4q	aeu	jln	0
-Shu		2o	ke	4q	ab4	jku	15
-Qulan		2o	ke	4q	a98	jhy	a
-Oytal		2o	ke	4q	a98	jjh	g
-Qaratau		2o	ke	4q	a9z	jbq	10
-Khromtau		2o	ka	4r	atn	ied	m
-Arqalyq		2o	k1	4o	atk	j1u	1d
-Baykonur		2o	k9	4o	agx	iro	10
-Balyqshy		2o	k2	4p	akr	hw3	p
-Atbasar		2o	k3	4q	axy	j5v	z
-Qarqaraly		2o	k4	4q	ara	jpm	5
-Balqash		2o	k4	4q	ak5	jo7	29
-Ayakoz		2o	k6	4q	an8	k3f	14
-Taldyqorghan		2o	k7	4q	af0	jxs	2g
-Turkistan		2o	k8	4q	aaa	j5l	2f
-Shalqar		2o	ka	4r	amw	ihl	r
-Qazaly		2o	k9	4o	ah4	ioj	3
-Aral		2o	k9	4o	ak0	inb	u
-Qulsary		2o	k2	4p	aki	i22	11
-Beyneu		2o	kd	4t	afi	i52	w
-Aktau		2o	kd	4t	ab6	huc	4
-Nyeri		2p	44	4u	6wu	gqn	1f
-Mwingi		2p	em	4u	6vf	gtr	a
-Embu		2p	em	4u	6wk	gs1	1b
-Machakos		2p	em	4u	6tt	gri	2g
-Nanyuki		2p	kf	4u	6y2	gqy	y
-Maralal		2p	kf	4u	713	gpw	l
-Konza		2p	kf	4u	6t5	gr4	2
-Lodwar		2p	kf	4u	76p	gmt	h
-Eldama Ravine		2p	kf	4u	6y5	gn8	f
-Sotik		2p	kf	4u	6w4	glk	11
-Namanga		2p	kf	4u	6qy	gq8	8
-Naivasha		2p	kf	4u	6w1	gp7	15
-Kericho		2p	kf	4u	6x0	gm0	1v
-Bungoma		2p	d5	4u	6zl	gk0	1k
-Kakamega		2p	d5	4u	6yt	gkh	1r
-Wajir		2p	kg	4u	72v	gz9	14
-Garissa		2p	kg	4u	6ws	gy7	1u
-Witu		2p	kh	4u	6re	h0b	4
-Tsavo		2p	kh	4u	6pq	guv	0
-Voi		2p	kh	4u	6on	gv5	s
-Kilifi		2p	kh	4u	6nz	gyp	1r
-Thika		2p	44	4u	6v4	gr1	2m
-Kendu Bay		2p	ki	4u	6x0	gk8	2j
-Karungu		2p	ki	4u	6vn	giv	2
-Kisii		2p	ki	4u	6w5	gkk	t
-Marsabit		2p	em	4u	74h	gti	g
-Moyale		2p	em	4u	77s	gwh	l
-Lamu		2p	kh	4u	6rq	h1o	h
-Malindi		2p	kh	4u	6p3	gze	29
-Meru		2p	em	4u	6y6	gsk	1b
-Tarawa		2q	17	4v	71q	r8m	q
-Pec		2r	kj	4w	a8i	fgf	2l
-Al Ahmadi		2s	kk	4x	96s	hlk	1x
-Tokmak		2t	kl	4y	a8z	jp4	2g
-Kara Balta		2t	kl	4y	a8z	jl9	1w
-Cholpon Ata		2t	km	4y	a8h	ju4	e
-Naryn		2t	kn	4y	a53	jr3	18
-Kok Yangak		2t	ko	4y	a3z	jjd	f
-Balykchy		2t	km	4y	a7y	jrn	14
-At Bashy		2t	kn	4y	a4d	jqk	f
-Toktogul		2t	ko	4y	a6c	jim	n
-Tash Komur		2t	ko	4y	a4u	jgn	k
-Talas		2t	kp	4y	a84	jgo	t
-Karakol		2t	km	4y	a81	jxq	1r
-Ban Houayxay		2u	kq	4z	8ic	lmx	6
-Louang Namtha		2u	kr	4z	8k7	lpq	3
-Champasak		2u	ks	4z	83c	m23	d
-Saravan		2u	kt	4z	85o	m3n	6
-Xam Nua		2u	ku	4z	8iq	lwz	13
-Phongsali		2u	kv	4z	8m8	lrm	6
-Attapu		2u	kw	4z	835	m4s	4
-Xaignabouri		2u	kx	4z	8fh	lqn	g
-Pakxe		2u	ks	4z	840	m1y	2o
-Xiangkhoang		2u	ky	4z	8fp	lv5	5
-Louangphrabang		2u	kz	4z	8h8	lrq	25
-Thakhek		2u	l0	4z	8ad	lz8	1g
-Savannakhet		2u	l1	4z	87y	lz1	24
-Rezekne		2v	l2	50	bay	fzw	12
-Ventspils		2v	l3	50	bdf	fjw	17
-Jelgava		2v	l4	50	bbd	fpv	1s
-Liepaga		2v	l5	50	baz	fid	2c
-B'abda		2w	l6	51	9jz	gmp	9
-Nabatiye et Tahta		2w	l7	51	9iq	gmh	1o
-Zahle		2w	l6	51	9k1	gnq	1p
-Teyateyaneng		2x	l8	52	4p1	g13	5
-Mohales Hoek		2x	l9	52	4m8	g0c	p
-Moyeni		2x	la	52	4lj	g10	o
-Hlotse		2x	lb	52	4ps	g1y	1c
-Butha-Buthe		2x	lb	52	4q5	g2h	g
-Mokhotlong		2x	lc	52	4on	g4s	9
-Mafetang		2x	ld	52	4n6	fzp	1j
-Barclayville		2y	le	53	7bc	d9b	3
-Voinjama		2y	lf	53	7le	d4x	r
-Bensonville	Bentol	2y	lg	53	7fv	d2k	4
-Kakata		2y	lh	53	7g5	d39	y
-Sanniquellie		2y	li	53	7ih	d7w	b
-Rivercess		2y	lj	53	7d6	d5e	3
-Harper		2y	lk	53	7a6	dak	p
-Gbarnga		2y	ll	53	7hh	d5n	w
-Zwedru		2y	lm	53	7ev	d9f	j
-Greenville		2y	ln	53	7bx	d6w	a
-Buchanan		2y	lo	53	7eg	d43	11
-Robertsport		2y	lp	53	7gr	d0f	8
-Dirj		2z	lq	54	99t	ep2	1
-Nalut		2z	lq	54	9ek	eqh	1u
-Zillah		2z	lr	54	95b	f8u	0
-Tajarhi		2z	ls	54	8tp	f07	1
-Umm al Abid		2z	lt	54	92g	f1r	0
-Mizdah		2z	lu	54	9db	ew2	g
-Bani Walid		2z	lv	54	9e9	eyv	1k
-Al Bayda		2z	lw	54	9h0	fk2	2
-Shahhat		2z	lw	54	9h7	fkq	18
-El Agheila		2z	lx	54	9a2	fdc	0
-Maradah		2z	lx	54	977	fde	2
-Qaminis		2z	ly	54	9dy	ffm	5
-As Sidr		2z	lz	54	9b7	far	0
-Al Jaghbub		2z	m0	54	98n	fs4	2
-Ghadamis		2z	lq	54	99p	eme	7
-Hun		2z	lr	54	96w	f49	h
-Birak		2z	m1	54	92h	ezo	16
-Ghat		2z	m2	54	8vc	eo9	m
-Marzuq		2z	ls	54	8xy	eym	1d
-Awjilah		2z	lx	54	96v	fj5	7
-Al Jawf		2z	m3	54	8t8	fop	o
-Tmassah		2z	ls	54	8z9	f3w	0
-Vaduz		30	17	55	akx	emg	l
-Diekirch		31	m4	56	ask	ed5	6
-Grevenmacher		31	m5	56	as2	edl	4
-Luxembourg		31	m6	56	art	ed1	2k
-Tetovo		32	m7	57	a6p	fi9	2o
-Bitola		32	m8	57	a40	fja	24
-Sambava		33	m9	58	5ud	hrd	11
-Ambanja		33	m9	58	5w0	hml	q
-Ihosy		33	ma	58	57s	hg4	e
-Mandritsara		33	mb	58	5q1	hnm	a
-Besalampy		33	mb	58	5nh	hbk	1
-Marovoay		33	mb	58	5pa	hhj	h
-Antsohihy		33	mb	58	5sp	hla	f
-Ambatondrazaka		33	mc	58	5kh	hmi	16
-Bekiy		33	md	58	52q	hdw	4
-Manja		33	md	58	5ah	hb5	2
-Miandrivazo		33	md	58	5fs	heb	c
-Antalaha		33	m9	58	5so	hro	15
-Andoany		33	m9	58	5ws	hm3	l
-Farafangana		33	ma	58	56m	hkv	f
-Mananjary		33	ma	58	5b2	hm9	k
-Maintirano		33	mb	58	5jt	haa	6
-Maroantsetra		33	mc	58	5r5	hq5	v
-Tolanaro		33	md	58	50h	hij	h
-Morombe		33	md	58	59m	h8h	h
-Androka		33	md	58	50i	haf	0
-Morondava		33	md	58	5do	hb0	k
-Antsiranana		33	m9	58	5zw	hoz	24
-Mzimba		34	me	59	60y	ghc	j
-Machinga		34	mf	59	5sf	gmo	1
-Dedza		34	mg	59	5u3	gjd	g
-Mchinji		34	mh	59	5vo	gfe	i
-Ntcheu		34	mi	59	5su	gk7	a
-Chiradzulu		34	mj	59	5qe	glq	2
-Nsanje		34	mk	59	5n0	glz	m
-Mwanza		34	ml	59	5qm	gjw	b
-Mulanje		34	mm	59	5ph	gmm	g
-Karonga		34	mn	59	66f	gi9	x
-Chitipa		34	mn	59	670	ggf	b
-Nkhata Bay		34	mo	59	61s	gja	h
-Nkhotakota		34	mp	59	5y4	gja	16
-Mangochi		34	mq	59	5tu	glz	1x
-Salima		34	mr	59	5vq	gjn	1f
-Chiromo		34	mk	59	5o1	gll	p
-Zomba		34	ms	59	5r9	gm3	29
-Kangar		35	mt	5a	7fv	lmb	1s
-Kuala Lipis		35	mu	5a	79m	lrg	f
-Teluk Intan		35	mv	5a	795	lon	2b
-Raub		35	mu	5a	78j	lqw	11
-Chukai		35	mw	5a	79r	lvd	1s
-Lahad Datu		35	mx	5b	7c1	n0q	2b
-Putrajaya		35	my	5a	763	lqi	1n
-Goundam		36	mz	5c	87m	dlt	6
-Aguelhok		36	n0	5c	8g1	dye	9
-Bourem		36	n1	5c	88y	dv1	t
-Kati		36	n2	5c	7xf	d9k	1j
-Banamba		36	n2	5c	7zn	dbb	i
-Kangaba		36	n2	5c	7v6	d8k	h
-Nioro du Sahel		36	n3	5c	84b	d5d	e
-Bafoulabe		36	n3	5c	80c	d1y	r
-Satadougou		36	n3	5c	7x2	d0b	1
-Yelimane		36	n3	5c	841	d2n	1
-Kita		36	n3	5c	7y9	d5o	q
-Bougouni		36	n4	5c	7tq	db7	v
-Markala		36	n5	5c	7zz	df5	1a
-Sokolo		36	n5	5c	82x	dez	4
-San		36	n5	5c	7yy	die	x
-Taoudenni		36	mz	5c	8oz	dky	3
-Araouane		36	mz	5c	8ei	dm7	4
-Tessalit		36	n0	5c	8i4	dz1	6
-Menaka		36	n1	5c	868	e2o	9
-Nara		36	n2	5c	846	dbs	i
-Koulikoro		36	n2	5c	7xs	db1	d
-Mopti		36	n6	5c	829	dke	2l
-Gao		36	n1	5c	877	dvv	2f
-Kayes		36	n3	5c	825	d08	25
-Timbuktu		36	mz	5c	88l	dnm	1x
-Djenne		36	n6	5c	80m	djd	s
-Majuro		37	17	5d	7hq	r42	n
-Fderik		38	n7	5e	8p0	cwp	6
-Aleg		38	n8	5e	89e	ctd	8
-Akjoujt		38	n9	5e	8gv	cs1	0
-Zouirat		38	n7	5e	8p5	cxc	1k
-Chegga		38	n7	5e	8wi	dfy	0
-Magta Lajar		38	n8	5e	898	cui	0
-Bogue		38	n8	5e	883	csd	a
-Boutilimit		38	na	5e	8ar	cr6	e
-Selibaby		38	nb	5e	845	cy6	0
-Timbedra		38	nc	5e	875	d9b	0
-Tidjikdja		38	nd	5e	8dj	d0a	k
-Bir Mogrein		38	n7	5e	8w3	czu	0
-Rosso		38	na	5e	87w	co3	1b
-Kiffa		38	ne	5e	886	d0c	22
-Nouadhibou		38	nf	5e	8k2	ckm	2f
-Ayoun el Atrous		38	ng	5e	88b	d5a	1
-Atar		38	y	5e	8j0	cvr	18
-Vicente Guerrero		39	nh	5f	9bg	4xr	7
-Loreto		39	ni	5g	8y9	5ap	b
-Ciudad Constitucion		39	ni	5g	8vk	59u	12
-Allende		39	nj	5h	94p	63v	i
-Nueva Rosita		39	nj	5h	93n	62u	10
-Ascension		39	nk	5i	9ce	5k2	b
-Canatlan		39	nl	5h	8u4	5sy	8
-Villa Union		39	nm	5g	8qg	5ox	f
-Altata		39	nm	5g	8ug	5k8	1
-Esperanza		39	nn	5j	92m	5en	4
-Magdalena		39	nn	5j	9b2	5bj	d
-Nacozari Viejo		39	nn	5j	9ai	5ff	c
-Villanueva		39	no	5k	8o3	5y8	9
-Montemorelos		39	np	5h	8vz	66o	14
-Sabinas Hidalgo		39	np	5h	8zn	65q	q
-Cardenas		39	nq	5k	8n4	675	f
-Rio Verde		39	nq	5k	8mx	66a	1n
-Ciudad Mante		39	nr	5h	8p5	695	26
-Autlan		39	ns	5k	8gx	5u3	19
-Ciudad Hidalgo		39	nt	5k	8go	64n	1o
-Apatzingan		39	nt	5k	8f0	5zp	2l
-Santiago Ixcuintla		39	nu	5g	8mm	5rq	h
-Juchitan		39	nv	5k	87n	6k2	1q
-Miahuatlan		39	nv	5k	87d	6fo	h
-Atlixco		39	nw	5k	8ei	6aj	2k
-Acatlan		39	nw	5k	8ck	6bn	i
-Paraiso		39	nx	5k	8d4	6p1	e
-Balancan		39	nx	5k	8bg	6tr	8
-Tecpan		39	ny	5k	89x	64c	f
-Atoyac		39	ny	5k	89s	651	k
-Jaltipan		39	nz	5k	8bu	6ku	1v
-Nautla		39	nz	5k	8i6	6f6	3
-Escuintla		39	o0	5k	84l	6qp	1m
-Motul		39	o1	5l	8km	700	l
-Tekax		39	o1	5l	8i4	700	l
-Peto		39	o1	5l	8hx	710	d
-Halacho		39	o1	5l	8iw	6xs	8
-San Quintin		39	nh	5f	9ao	4xx	5
-Punta Prieta		39	nh	5f	96d	52v	1
-San Felipe		39	nh	5f	9c6	50z	i
-Santa Rosalia		39	ni	5g	91w	584	b
-Guerrero Negro		39	ni	5g	93r	52v	d
-San Pedro de las Colonias		39	nj	5h	8xk	5xy	1i
-Sierra Mojada		39	nj	5m	91t	5x3	0
-Parras		39	nj	5h	8wm	606	o
-Cuauhtemoc		39	nk	5n	94z	5n5	2d
-Nuevo Casas Grandes		39	nk	5n	9ai	5k9	1h
-Ojinaga		39	nk	5i	982	5tz	k
-Villa Ahumada		39	nk	5n	9b1	5o5	8
-Santa Barbara		39	nk	5n	90g	5q2	8
-Ciudad Camargo		39	nk	5n	92x	5rv	10
-Cuencame		39	nl	5h	8v3	5vy	5
-Papasquiaro		39	nl	5h	8uz	5re	c
-Escuinapa		39	nm	5g	8ph	5q4	s
-Guamuchil		39	nm	5g	8wr	5jr	1p
-Guasave		39	nm	5g	8x1	5ip	2b
-El Fuerte		39	nm	5g	8ze	5ia	8
-Eldorado		39	nm	5g	8tl	5lr	g
-La Cruz		39	nm	5g	8sg	5n2	c
-Agua Prieta		39	nn	5j	9d0	5fo	25
-Caborca		39	nn	5j	9bc	58g	1j
-Cananea		39	nn	5j	9c3	5dm	t
-Huatabampo		39	nn	5j	90j	5fh	s
-Juan Aldama		39	no	5k	8th	5wt	d
-Valparaiso		39	no	5k	8p9	5wb	8
-Linares		39	np	5h	8v2	67f	1g
-Matehuala		39	nq	5k	8rq	64f	1s
-Tamuin		39	nq	5k	8n2	69p	b
-Tamazunchale		39	nq	5k	8l3	69m	1b
-Tula		39	nr	5h	8pw	670	5
-Aldama		39	nr	5h	8po	6bl	b
-San Fernando		39	nr	5h	8v1	6bc	q
-Tecoman		39	o2	5k	8ek	5vg	2d
-La Barca		39	ns	5k	8ic	5z4	z
-Ciudad Guzman		39	ns	5k	8gr	5wm	2i
-Lagos de Moreno		39	ns	5k	8ld	60v	2h
-Coalcoman		39	nt	5k	8e6	5xh	a
-Tuxpan		39	nu	5g	8mx	5rl	q
-Compostela		39	nu	5g	8kz	5sm	f
-Tecuala		39	nu	5g	8o8	5r2	d
-Champoton		39	o3	5l	8fr	6w0	q
-Salina Cruz		39	nv	5k	86x	6jk	25
-Puerto Escondido		39	nv	5k	862	6ed	f
-Pochutla		39	nv	5k	85p	6g1	j
-Mitla		39	nv	5k	890	6g8	4
-Tlaxiaco		39	nv	5k	89z	6co	i
-Huajuapan de Leon		39	nv	5k	8bh	6cd	16
-Frontera		39	nx	5k	8dm	6qn	f
-Tenosique		39	nx	5k	8ak	6u1	p
-Guanajuato		39	o4	5k	8ke	62o	2n
-Taxco		39	ny	5k	8dl	67a	1h
-Ayutla		39	ny	5k	88y	68e	a
-Ciudad Altamirano		39	ny	5k	8cw	64f	p
-Petatlan		39	ny	5k	8ao	62p	q
-Santiago Tuxtla		39	nz	5k	8db	6ja	e
-Tuxpam		39	nz	5k	8k8	6df	1n
-Panuco		39	nz	5k	8na	6b9	x
-Pijijiapan		39	o0	5k	85l	6p2	j
-Isla Mujeres		39	o5	5o	8kx	775	c
-Felipe Carrillo Puerto		39	o5	5o	8ge	73f	o
-Tizimin		39	o1	5l	8kp	735	15
-Valladolid		39	o1	5l	8jf	730	18
-Izamal		39	o1	5l	8k5	70q	f
-Ticul		39	o1	5l	8io	6zb	u
-Manzanillo		39	o2	5k	8ex	5u8	2d
-Tehuantepec		39	nv	5k	87d	6jh	14
-Progreso		39	o1	5l	8l4	6yx	y
-Cabo San Lucas		39	ni	5g	8pl	5eq	13
-Ometepec		39	ny	5k	88c	6am	o
-Cozumel		39	o5	5o	8iz	76h	1w
-Nogales		39	nn	5j	9cz	5bu	2r
-Guaymas		39	nn	5j	93l	5bz	2c
-Dubasari		3a	o6	5p	ala	g50	n
-Cahul		3a	o7	5p	ahj	g2b	1d
-Monaco		3b	17	3m	abi	egl	10
-Suchboatar		3c	o8	5q	atl	m30	o
-Dzuunmod		3c	o9	5q	amj	m53	i
-Tsetserleg		3c	oa	5q	alw	lpt	i
-Olgiy		3c	ob	5r	apx	ktv	w
-Ulaan-Uul		3c	oc	5q	ad5	mgz	4
-Hodrogo		3c	od	5r	aq1	lcu	0
-Buyant-Uhaa		3c	oc	5q	aen	mdz	9
-Ondorhaan		3c	oe	5q	alg	mfd	c
-Bayankhongor		3c	of	5q	aim	loi	q
-Uliastay		3c	od	5r	amn	lcy	8
-Altay		3c	og	5r	aiw	la9	w
-Moron		3c	oh	5q	arx	lm7	p
-Ulaangom		3c	oi	5r	asu	kzr	w
-Bulgan		3c	oj	5q	apl	lvl	h
-Mandalgovi		3c	ok	5q	ah3	m37	3
-Darhan		3c	o8	5q	aru	m3f	23
-Dzuunharaa		3c	o8	5q	apr	m3r	g
-Arvayheer		3c	ol	5q	aih	lth	s
-Baruun Urt		3c	om	5s	ajq	mmo	g
-Dalandzadgad		3c	on	5q	ab2	ly4	d
-Dund-Us		3c	oo	5r	ane	kyj	r
-Choybalsan		3c	op	5s	anj	mq3	x
-Erdenet		3c	oq	5q	aq9	lx8	28
-Ouezzane		3d	or	5t	9mp	dgj	1s
-Tiznit		3d	os	5t	98j	d4y	1k
-Dawra		3d	ot	5u	92a	cvx	0
-Lemsid		3d	ot	5u	8zr	ctj	0
-Tan Tan		3d	ou	5t	94z	d16	1r
-Bir Anzarane		3d	ov	5u	8sc	crn	7
-Smara		3d	ou	5u	909	czk	1c
-Ad Dakhla		3d	ov	5u	8rv	cnq	2a
-Moatize		3e	ow	5v	5pa	gib	15
-Luangwa		3e	ow	5w	5qm	g8h	3
-Manica		3e	ox	5v	5hb	gfc	4
-Espungabera		3e	ox	5v	5d7	gf1	0
-Montepuez		3e	oy	5v	5xk	gwc	1d
-Mocimboa		3e	oy	5v	62k	h03	s
-Marrupa		3e	oz	5v	5xc	gs6	9
-Cuamba		3e	oz	5v	5sx	gpi	1w
-Ligonha		3e	p0	5v	5ru	gsu	3
-Macia		3e	p1	5v	50i	gfx	d
-Massangena		3e	p1	5v	5a6	gfk	1
-Mapai		3e	p1	5v	56k	gcs	0
-Dondo		3e	p2	5v	5fi	gkh	23
-Chiramba		3e	p2	5v	5n3	gka	1
-Mocuba		3e	p3	5v	5n7	gua	1x
-Nicuadala		3e	p3	5v	5l3	gqa	7
-Panda		3e	p4	5v	536	gkh	1
-Quissico		3e	p4	5v	51b	gkl	1
-Vilanculos		3e	p4	5v	58w	gm4	0
-Lichinga		3e	oz	5v	5x2	glw	2m
-Angoche		3e	p0	5v	5ox	gyv	1m
-Mocambique		3e	p0	5v	5s8	h10	15
-Inhambane		3e	p4	5v	53q	gm6	2n
-Loikaw		3f	p5	5x	8gn	le1	h
-Pa-an		3f	p6	5x	88t	lf6	1e
-Hakha	Haka	3f	p7	5x	8ox	l42	k
-Sagaing		3f	p8	5x	8ms	lak	27
-Thongwa		3f	p9	5x	88j	lc4	10
-Ye		3f	pa	5x	84d	lfv	1f
-Kyaukphyu		3f	pb	5x	8fz	l3v	4
-Wakema		3f	pc	5x	885	l8e	1a
-Labutta		3f	pc	5x	86w	l72	2
-Phyarpon		3f	pc	5x	879	l9s	1r
-Yandoon		3f	pc	5x	89c	l9o	10
-Allanmyo		3f	pd	5x	8fu	l8j	1c
-Chauk		3f	pd	5x	8k3	l7e	2d
-Namtu		3f	pe	5x	8q4	lek	1d
-Shwebo		3f	p8	5x	8oq	l9t	2a
-Pyu		3f	pf	5x	8dc	lbw	12
-Omaruru		3g	pg	5y	5ag	f4b	c
-Karibib		3g	pg	5y	592	f41	7
-Otavi		3g	ph	5y	5fg	f86	5
-Gobabis		3g	pi	5y	57n	fco	g
-Karasburg		3g	pj	5y	4s6	fc2	5
-Bethanie		3g	pj	5y	4we	f7n	8
-Oranjemund		3g	pj	5y	4qp	f5n	7
-Mariental		3g	pk	5y	51m	f9w	d
-Rehoboth		3g	pk	5y	558	f7g	n
-Outjo		3g	pl	5y	5e5	f4u	6
-Opuwo		3g	pl	5y	5ju	eye	5
-Usakos		3g	pg	5y	58w	f3a	5
-Okahandja		3g	ph	5y	58y	f6z	k
-Otjiwarongo		3g	ph	5y	5d6	f68	n
-Oshikango		3g	pm	5y	5lo	f44	8
-Cuangar		3g	pn	6	5l3	fbq	0
-Katima Mulilo		3g	po	5y	5le	fre	m
-Keetmanshoop		3g	pj	5y	4w7	fad	h
-Maltah\xF6he	Maltahohe	3g	pk	5y	510	f72	2
-Swakopmund		3g	pg	5y	571	f0e	r
-Ongwediva		3g	pp	5y	5km	f3t	h
-Rundu		3g	pn	5y	5k8	fev	17
-Tsumeb		3g	pq	5y	5gk	f97	e
-L\xFCderitz	Luderitz	3g	pj	5y	4vz	f24	e
-Walvis Bay		3g	pg	5y	568	f0b	1e
-Grootfontein		3g	ph	5y	5fn	fac	j
-Salyan	Sallyan	3h	pr	5z	94r	k8a	f
-Baglung		3h	ps	5z	94j	kc6	n
-Jumla		3h	pt	5z	979	k8e	9
-Bhairawa		3h	pu	5z	92h	kbm	1r
-Dandeldhura		3h	pv	5z	97e	k3w	j
-Dhangarhi		3h	pw	5z	95p	k3v	2k
-Ramechhap		3h	px	5z	91x	kj5	f
-Bhimphedi		3h	py	5z	92j	kgh	f
-Rajbiraj		3h	pz	5z	8zp	kkx	x
-Ilam		3h	q0	5z	90r	ko9	h
-Nepalganj		3h	q1	5z	93x	k6q	1s
-Assen		3i	q2	60	b18	ee7	1q
-Middelburg		3i	q3	60	ax2	e61	1a
-Noumea		3j	6y	61	586	qqc	2i
-Greymouth		3k	q4	62	3o1	r3l	9
-Upper Hutt		3k	q5	62	3rq	re7	z
-Masterton		3k	q5	62	3sa	rfx	h
-Levin		3k	q5	62	3t7	rew	j
-Waitakere		3k	q6	62	43n	rcv	2b
-Whakatane		3k	q7	62	40i	rjo	l
-Ashburton		3k	q8	62	3k2	r51	9
-Kaiapoi		3k	q8	62	3li	r7k	7
-New Plymouth		3k	q9	62	3xi	rbk	1a
-Westport		3k	q4	62	3pz	r4l	2
-Hokitika		3k	q4	62	3nb	r2x	2
-Oamaru		3k	qa	62	3gq	r2x	7
-Palmerston North		3k	q5	62	3tx	rft	1v
-Wanganui		3k	q5	62	3v3	re7	10
-Hastings		3k	qb	62	3vw	rj8	13
-Gisborne		3k	qb	62	3yo	rmi	v
-Rotorua		3k	q6	62	403	rhl	1f
-Taupo		3k	q6	62	3yj	rh4	h
-Tauranga		3k	q7	62	41a	rhb	2d
-Timaru		3k	q8	62	3iq	r3m	n
-Nelson		3k	qc	62	3rb	r99	11
-Whangarei		3k	qd	62	46s	rc7	1h
-Queenstown		3k	qa	62	3gx	qwi	5
-Invercargill		3k	qe	62	3d3	qvp	11
-Napier		3k	qb	62	3wb	rjg	1l
-Blenheim		3k	qf	62	3qo	rb8	n
-Dunedin		3k	qa	62	3ek	r1k	2k
-Somoto		3l	qg	63	7zg	77i	k
-Ocotal		3l	qh	63	7zv	77t	y
-San Carlos		3l	qi	63	7t4	7cd	d
-Jinotepe		3l	qj	63	7ux	78l	u
-Jinotega		3l	qk	63	7yd	794	1f
-Boaco		3l	ql	63	7wn	7a2	m
-Juigalpa		3l	qm	63	7vn	7au	z
-Rivas		3l	qi	63	7ts	79m	v
-San Juan de Nicaragua		3l	qi	63	7sc	7fi	1
-Granada		3l	qn	63	7v5	799	2p
-Puerto Cabezas		3l	qo	63	80z	7ge	12
-Bluefields		3l	qp	63	7vc	7fc	14
-Goure		3m	qq	64	80v	eoj	d
-Gaya		3m	qr	64	7v1	e5l	t
-Tillaberi		3m	qs	64	81h	e01	e
-Ayorou		3m	qs	64	82x	dyk	e
-Birni Nkonni		3m	qt	64	80b	eam	1l
-Madaoua		3m	qt	64	814	eck	k
-Diffa		3m	qu	64	7z0	ev1	t
-Nguigmi		3m	qu	64	81l	ewf	f
-Dosso		3m	qr	64	7y9	e4w	1a
-Arlit		3m	qv	64	8ea	egd	2i
-Djado		3m	qv	64	8kd	eu7	0
-Tahoua		3m	qt	64	83e	eam	2q
-Dutse		3n	qw	65	7us	elz	h
-Iseyin		3n	qx	65	7k5	e5z	2q
-Biu		3n	qy	65	7ri	etv	1t
-Bama		3n	qy	65	7u0	ey1	2e
-Opobo		3n	qz	65	7ap	eh0	z
-Orlu		3n	r0	65	7e2	efj	9
-Oturkpo		3n	r1	65	7hz	eil	1w
-Wukari		3n	r2	65	7jv	en6	22
-Kontagora		3n	r3	65	7qw	eb7	1q
-Onitsha		3n	r4	65	7f2	eeu	21
-Azare		3n	r5	65	7ug	eob	2g
-Kumo		3n	r6	65	7px	er5	j
-Lokoja		3n	r7	65	7jo	eeq	1h
-Idah		3n	r7	65	7hr	eeq	20
-Lafia		3n	r8	65	7ll	ejo	27
-Keffi		3n	r8	65	7ml	ehv	25
-Nguru		3n	r9	65	7xs	ep1	2a
-Gashua		3n	r9	65	7xr	eqo	23
-Potiskum		3n	r9	65	7uj	eqs	2b
-Koko		3n	ra	65	7tq	e8k	q
-Numan		3n	rb	65	7oa	etg	19
-Yola		3n	rb	65	7nl	euo	2k
-Sin-Ni		3o	rc	66	9zp	nki	j
-Changyon		3o	rd	66	9w9	nji	18
-Anbyon		3o	re	66	9yf	nq8	z
-Munchon		3o	re	66	9ze	nph	22
-Chosan		3o	rf	66	a3f	nlg	8
-Kimhyonggwon		3o	rg	66	a3e	ns0	4
-Pyongsan		3o	rh	66	9wi	nn3	1u
-Ongjin		3o	rd	66	9ve	nk8	1v
-Kilchu		3o	ri	66	a3s	nv8	2a
-Musan		3o	ri	66	a7b	nuz	1f
-Sonbong		3o	ri	66	a7m	ny8	18
-Taedong		3o	rj	66	a2u	nkh	2
-Chongju		3o	rj	66	a08	nju	2d
-Kyrenia		3p	17	67	9o5	ggl	r
-Ammochostos		3p	17	67	9nl	gib	x
-Capitol Hill		3q	17	68	849	p4v	2
-Arendal		3r	rk	69	bge	ekd	v
-Vossavangen		3r	rl	69	bmf	edw	6
-Leikanger	Hermansverk	3r	rm	69	bny	ef1	2
-Hamar		3r	rn	69	bmy	eqr	t
-T\xF8nsberg	Tonsberg	3r	ro	69	bim	eoy	13
-Finnsnes		3r	rp	69	cac	fa1	4
-Gj\xF8vik	Gjovik	3r	rq	69	bmw	epq	k
-R\xF8rvik	Rorvik	3r	rr	69	by7	er5	3
-Harstad		3r	rp	69	c93	f5w	j
-\xC5lesund	Alesund	3r	rs	69	brr	edr	19
-Sandnes		3r	rt	69	bhh	ebt	1b
-Drammen		3r	ru	69	bk0	eob	2d
-Moss		3r	rv	69	bj4	epn	10
-Steinkjer		3r	rr	69	bvu	ery	b
-Svolv\xE6r	Svolvaer	3r	rw	69	c7j	f0h	4
-Mo i Rana		3r	rw	69	c28	ezd	j
-Narvik		3r	rw	69	c7y	f81	j
-Bod\xF8	Bodo	3r	rw	69	c4t	f00	v
-Haugesund		3r	rt	69	bj1	eao	10
-Skien		3r	rx	69	big	emo	21
-Namsos		3r	rr	69	bx4	ery	9
-Alta		3r	ry	69	ccd	fok	c
-Vads\xF8	Vadso	3r	ry	69	ccq	g6p	5
-Molde		3r	rs	69	bsb	efy	g
-Lillehammer		3r	rq	69	bnt	ep6	j
-Kirkenes		3r	ry	69	cbp	g7h	3
-Kristiansand		3r	rz	69	bfl	ei8	1m
-Hammerfest		3r	ry	69	cea	fpt	a
-Troms\xF8	Tromso	3r	rp	69	cbg	fcr	1d
-Alayat Samail		3s	s0	6a	8qq	id2	x
-Dawwah		3s	s1	6a	8jb	ifn	1
-Mirbat		3s	s2	6a	897	i3x	1
-Nizwa		3s	s0	6a	8pp	ibt	1y
-Sur		3s	s1	6a	8oq	ihd	1x
-Parachinar		3t	s3	6b	9k6	jaq	1k
-Mansehra		3t	s4	6b	9le	jjc	1u
-Gwadar		3t	s5	6b	8vu	ip5	12
-Zhob		3t	s5	6b	9d3	j8w	1x
-Kundian		3t	s6	6b	9g5	jej	z
-Dera Ismail Khan		3t	s4	6b	9ef	jcy	1v
-Chaman		3t	s5	6b	9bx	j0l	2h
-Koror		3u	17	6c	7if	o9j	b
-Melekeok		3u	17	6c	7it	o9z	7
-Ramallah		3v	17	6d	9em	glt	p
-El Porvenir		3w	s7	6e	7oi	7sn	0
-Penonome		3w	s8	6e	7ln	7os	l
-Chitre		3w	s9	6e	7k5	7om	18
-Jaque		3w	sa	6e	7iw	7uv	1
-Bocas del Toro		3w	sb	6e	7ny	7jj	6
-Almirante		3w	sb	6e	7nu	7j4	7
-Las Tablas		3w	sc	6e	7jk	7p0	a
-Santiago		3w	sd	6e	7ki	7n2	1a
-La Palma		3w	sa	6e	7lc	7uy	2
-Balboa		3w	se	6e	7mv	7qz	1r
-Puerto Armuelles		3w	sf	6e	7l0	7ht	n
-David		3w	sf	6e	7lf	7j1	2o
-Wabag		3x	sg	6f	6ir	oz8	4
-Vanimo		3x	sh	6f	6qj	osi	b
-Kundiawa		3x	si	6f	6ha	p2o	9
-Kerema		3x	sj	6f	6bz	p54	6
-Arawa		3x	sk	6g	6gp	pw5	14
-Lorengau		3x	sl	6f	6sd	p94	6
-Kimbe		3x	sm	6f	6il	ph2	j
-Daru		3x	17	6f	68p	oxv	f
-Sohano		3x	sk	6g	6ix	ptn	2
-Kieta		3x	sk	6g	6gq	pwb	5
-Mendi		3x	sn	6f	6gy	oz1	m
-Abau		3x	44	6f	664	pcp	0
-Alotau		3x	so	6f	65e	phy	c
-Popondetta		3x	ej	6f	69n	pbt	p
-Hoskins		3x	sm	6f	6it	pht	1
-Wewak		3x	sp	6f	6o5	oz0	m
-Madang		3x	sq	6f	6ji	p4z	19
-Kavieng		3x	sr	6f	6qu	pix	h
-Goroka		3x	ss	6f	6h4	p3v	t
-Mt. Hagen		3x	st	6f	6hq	p0m	1a
-Rabaul		3x	su	6f	6mb	pmm	6
-Mariscal Estigarribia	Mariscal Jose F. Estigarribia	3y	sv	h	58t	97n	2
-Caacupe		3y	sw	h	4zh	9ha	m
-General Eugenio Alejandrino Garay		3y	sv	h	5d0	937	1
-Arroyos y Esteros		3y	sw	h	50f	9hf	3
-Villa Hayes		3y	sx	h	50b	9g7	g
-Fortin Falcon		3y	sx	h	55z	99r	0
-Puerto Pinasco		3y	sx	h	574	9fh	0
-Pozo Colorado		3y	sx	h	54x	9ci	2
-San Pedro		3y	sy	h	533	9hg	7
-Ypacarai		3y	sz	h	4zf	9gw	o
-San Juan Bautista		3y	24	h	4vw	9h9	8
-Paraguari		3y	t0	h	4yu	9h8	e
-Nacunday		3y	t1	h	4xq	9nv	1
-Coronel Oviedo		3y	t2	h	4zb	9j8	1y
-Caazapa		3y	t3	h	4x8	9je	6
-Ype Jhu		3y	t4	h	53l	9ly	1
-Coronel Bogado		3y	t5	h	4uj	9jr	e
-Fuerte Olimpo		3y	t6	h	5bh	9f6	2
-Capitan Pablo Lagerenza		3y	t6	h	5eo	976	1
-La Victoria		3y	t6	h	583	9f2	5
-Horqueta		3y	t7	h	556	9hj	d
-Belen		3y	t7	h	54t	9h0	6
-Rosario		3y	sy	h	526	9he	4
-Ita		3y	sz	h	4z5	9go	u
-Pilar		3y	t8	h	4vd	9e2	s
-Pedro Juan Caballero		3y	t9	h	57e	9l4	1u
-Bella Vista		3y	t9	h	58j	9j0	b
-Abai		3y	t3	h	4xp	9km	3
-Ygatimi		3y	t4	h	534	9lu	3
-Hohenau		3y	t5	h	4us	9l5	5
-Concepcion		3y	t7	h	54z	9gh	1i
-Villarrica		3y	ta	h	4yh	9j9	15
-Filadelfia		3y	sv	h	57y	999	9
-Ferrenafe		3z	tb	15	6fl	7qc	16
-Motupe		3z	tb	15	6gx	7ql	9
-Mollendo		3z	tc	15	5mq	8by	13
-Urubamba		3z	td	15	5x2	8bo	6
-Santo Tomas		3z	td	15	5tu	8bs	4
-Putina		3z	te	15	5r1	8j5	8
-Casma		3z	tf	15	67s	7ur	r
-Tournavista		3z	tg	15	697	84h	1
-Huamachuco		3z	th	15	6cb	7v7	q
-Otuzco		3z	th	15	6c2	7tr	9
-Lamas		3z	ti	15	6g5	7zg	d
-Nauta		3z	tj	15	6lb	872	2
-Puquio		3z	tk	15	5t6	863	9
-Chosica		3z	tl	15	60v	7yx	19
-Satipo		3z	tm	15	62q	84j	g
-Tarma		3z	tm	15	62b	81n	q
-La Oroya		3z	tm	15	620	812	x
-Huaura		3z	tl	15	63a	7wg	v
-Huacho		3z	tl	15	635	7we	1w
-Pimentel		3z	tb	15	6f1	7pz	e
-Olmos		3z	tb	15	6he	7qh	8
-Sechura		3z	tn	15	6ik	7ni	g
-Chulucanas		3z	tn	15	6jv	7pb	1o
-Abancay		3z	to	15	5w4	89j	1i
-Camana		3z	tc	15	5nu	8a0	j
-Sicuani		3z	td	15	5ub	8e5	l
-Ayaviri		3z	te	15	5so	8fw	d
-Ilave		3z	te	15	5pc	8ih	g
-Desaguadero		3z	te	15	5o0	8k8	5
-Huarmey		3z	tf	15	661	7uw	9
-Cajabamba		3z	tp	15	6cu	7v8	c
-Jaen		3z	tp	15	6i5	7t3	1d
-Chota		3z	tp	15	6ft	7tj	d
-Tingo Maria		3z	tg	15	687	80x	10
-Moyobamba		3z	ti	15	6h7	7y7	1a
-Juanjui		3z	ti	15	6e3	7yu	r
-Tocache		3z	ti	15	6ba	7zg	g
-Sechura		3z	4q	15	6jg	7ty	9
-Chachapoyas		3z	4q	15	6gp	7vp	n
-Caballococha		3z	tj	15	6n4	8g5	3
-Puca Urco		3z	tj	15	6rj	8c8	0
-Andoas		3z	tj	15	6py	7zs	0
-Soldado Bartra		3z	tj	15	6r0	81j	0
-Nuevo Rocafuerte		3z	tj	39	6vf	82k	0
-Requena		3z	tj	15	6jx	86p	h
-Huanta		3z	tk	15	5y1	85r	g
-Coracora		3z	tk	15	5sa	871	6
-Santiago		3z	tq	15	5ul	81m	a
-San Ramon		3z	tm	15	633	82q	b
-Junin		3z	tm	15	631	80v	b
-Jauja		3z	tm	15	618	82a	l
-Pativilca		3z	tl	15	64a	7vw	n
-Chancay		3z	tl	15	61w	7xd	j
-Chilca		3z	tl	15	5z8	7yu	7
-Tarapoto		3z	ti	15	6fx	7zk	1
-Paita		3z	tn	15	6jv	7mo	1c
-Talara		3z	tn	15	6la	7m8	23
-Puerto Maldonado		3z	tr	15	5z0	8ju	1g
-Ilo		3z	ts	15	5l0	8du	1h
-Moquegua		3z	ts	15	5m9	8ey	13
-Huaraz		3z	tf	15	67j	7wn	23
-Pacasmayo		3z	th	15	6dg	7qz	y
-Salaverry		3z	th	15	6b6	7sl	7
-Gueppi		3z	tj	15	6xo	831	0
-Contamana		3z	tj	15	6dm	83m	g
-Huancavelica		3z	tt	15	5yh	83p	17
-Pisco		3z	tq	15	5vx	80a	20
-Nasca		3z	tq	15	5st	83u	n
-San Carlos		40	tu	6h	7rb	neq	6
-Ozamis		40	tv	6h	7kn	ng0	2n
-Tagum		40	tw	6h	7ii	nlg	7
-Surigao		40	tx	6h	7p6	nkl	1t
-Gingoog		40	ty	6h	7mj	njl	0
-Vigan		40	tz	6h	8at	n6f	1d
-Roxas		40	u0	6h	7u7	ncz	2k
-Calbayog		40	u1	6h	7vj	ni4	1j
-Inowroclaw		41	u2	6i	b0m	fap	26
-Elk		41	u3	6i	b3j	fm3	1f
-Aveiro		42	u4	6j	a2w	d7z	1i
-Leiria		42	u5	6j	a0e	d7k	19
-Viana Do Castelo		42	u6	6j	a5u	d7g	g
-Beja		42	u7	6j	9vl	da6	t
-Evora		42	u8	6j	9x4	da1	1k
-Portalegre		42	u9	6j	9z5	dbe	g
-Santarem		42	ua	6j	9yz	d7w	t
-Braganca		42	ub	6j	a65	dd8	y
-Castelo Branco		42	uc	6j	a0l	db7	x
-Guarda		42	ud	6j	a2m	dbu	w
-Viseu		42	ue	6j	a2y	da1	q
-Vila Real		42	uf	6j	a4p	dai	h
-Covilha		42	uc	6j	a1w	db6	l
-Horta		42	ug	6k	9x1	bog	7
-Angra do Heroismo		42	ug	6k	9xd	bse	b
-Portimao		42	uh	6j	9t5	d8b	1e
-Faro		42	uh	6j	9su	d9z	v
-Coimbra		42	ui	6j	a1o	d8m	2q
-Ponta Delgada		42	ug	6k	9uv	bwp	15
-Arecibo		43	17	6l	8d8	8qn	1n
-Targu Jiu		44	uj	6m	af5	fon	2p
-Slatina		44	uk	6m	adf	frp	27
-Alexandria		44	ul	6m	aby	fu9	1d
-Targoviste		44	um	6m	aeu	fuq	2g
-Giurgiu		44	un	6m	ac1	fvs	1x
-Slobozia		44	uo	6m	adt	g02	1h
-Alba Lulia		44	up	6m	ai0	fpi	1u
-Bistrita		44	uq	6m	aky	fs3	29
-Deva		44	ur	6m	ahg	fno	1w
-Zalau		44	us	6m	al2	fo2	1r
-Sfintu-Gheorghe		44	ut	6m	ahf	fvn	1p
-Miercurea Cuic	Miercurea-Cuic	44	uu	6m	ais	fuw	14
-Vaslui		44	uv	6m	ajj	g11	1x
-Tulcea		44	uw	6m	afk	g40	2h
-Suceava		44	ux	6m	amc	fwy	2p
-Focsani		44	uy	6m	agy	fzj	2l
-Calarasi		44	uz	6m	act	fzx	1z
-Resita		44	v0	6m	afu	fkt	2a
-Nazran		45	v1	6n	aa3	hce	2l
-Ust' Ordynskiy		45	v2	6o	b0r	lyu	f
-Mozdok		45	v3	6n	abj	hc1	17
-Georgievsk		45	v4	6n	aco	h8r	1n
-Pyatigorsk		45	v4	6n	acg	h7p	2e
-Enurmino		45	v5	6p	c3z	mq	0
-Lavrentiya		45	v5	6p	c06	oy	1
-Zvezdnyy		45	v5	6p	cf4	15	0
-Mikhalkino		45	v6	6q	cau	qck	1
-Chernyakhovsk		45	v7	6r	b5r	fkl	16
-Severomorsk		45	v8	6n	c9v	ggu	1b
-Apatity		45	v8	6n	c5p	ggr	1s
-Polyarnyy		45	v8	6n	ca9	ggx	i
-Slantsy		45	v9	6n	bi7	g1z	r
-Novozybkov		45	va	6n	azx	gcq	17
-Dyatkovo		45	va	6n	b2v	gje	x
-Shuya		45	vb	6n	bbx	h2w	1o
-Kineshma		45	vb	6n	bdn	h51	2k
-Balakhna		45	vc	6n	bax	h93	1q
-Rzhev		45	vd	6n	baa	gjd	1r
-Vyshnniy Volochek		45	vd	6n	bdy	gk0	1e
-Uglich		45	ve	6n	bds	guh	10
-Klin		45	vf	6n	bai	gpy	20
-Kamensk Shakhtinskiy		45	vg	6n	ao9	gzt	1x
-Novoshakhtinsk		45	vg	6n	amp	gyw	2b
-Aleksin		45	vh	6n	b5f	gr1	1n
-Novomoskovsk		45	vh	6n	b49	gu6	23
-Shchekino		45	vh	6n	b41	gs7	21
-Nikolayevsk		45	vi	6s	asy	he7	a
-Shebekino		45	vj	6n	au1	gqh	15
-Gubkin		45	vj	6n	awf	gru	0
-Apsheronsk		45	vk	6n	adj	gyd	17
-Kropotkin		45	vk	6n	ag9	h0q	1z
-Ruzayevka		45	vl	6n	b46	hcs	19
-Kirsanov		45	vm	6n	b0a	h6o	h
-Michurinsk		45	vm	6n	b0y	h0i	2l
-Borisoglebsk		45	vn	6n	awp	h4x	1t
-Oktyabrskiy		45	vo	6t	b5a	i0i	2g
-Plast		45	vp	6t	b51	ikx	f
-Bakal		45	vp	6t	b6n	ifc	o
-Verkhniy Ufaley		45	vp	6t	b9r	ijb	y
-Severnyy		45	vq	6n	c5t	iu4	c
-Kirovo-Chepetsk		45	vr	6u	bgn	hr0	20
-Krasnoturinsk		45	vs	6t	bk3	ik0	1t
-Asbest		45	vs	6t	bce	imq	26
-Alapayevsk		45	vs	6t	bep	ind	18
-Krasnouralsk		45	vs	6t	bg3	iit	l
-Severouralsk		45	vs	6t	bl4	iik	z
-Novotroitsk		45	vt	6t	aw8	ie1	2i
-Buguruslan		45	vt	6t	b32	hxn	1g
-Chapayevsk		45	vu	6v	b15	hq4	2h
-Zelenodolsk		45	vv	6n	b94	hn6	1e
-Leninogorsk		45	vv	6n	b5o	hxp	1h
-Bugulma		45	vv	6n	b5j	hyn	2d
-Anzhero Sudzhensk		45	vw	6w	b9s	kj0	2b
-Kiselevsk		45	vw	6w	b40	kko	2f
-Mundybash		45	vw	6w	b1v	kmk	6
-Chernogorsk		45	vx	6x	b3j	kxe	14
-Abaza		45	vx	6x	b0b	kua	i
-Iskitim		45	vy	6y	b5t	kbd	1p
-Toguchin		45	vy	6y	b7g	kee	k
-Kupina		45	vy	6y	b50	jun	a
-Zaozernyy		45	vz	6x	b9g	l72	y
-Bogotol		45	vz	6x	ba6	kso	n
-Shilka		45	w0	6z	ay3	mub	b
-Sherlovaya Gora		45	w0	6z	aud	mv2	0
-Petrovsk Zabaykalskiy		45	w0	6z	awg	mab	k
-Arsenyev		45	w1	70	aco	o68	1l
-Partizansk		45	w1	70	a9t	o5t	15
-Dalnerechensk		45	w1	70	ahl	o7g	q
-Zemlya Bunge		45	w2	70	cq2	our	0
-Khorgo		45	w2	71	cm4	mnn	0
-Put Lenina		45	w2	71	c8c	m7g	0
-Obluchye		45	w3	70	aq4	o04	a
-Vanino		45	w4	70	aqd	opk	g
-Omchak		45	w5	72	bp7	paw	0
-Uglegorsk		45	w6	73	aqc	ouj	c
-Kholmsk		45	w6	73	akp	oum	x
-Solikamsk		45	w7	6t	bjr	i9n	2p
-Kizel		45	w7	6t	bi2	ic3	m
-Pakhachi		45	w8	74	bma	qxl	0
-Timiryazevskiy		45	w9	75	bax	kfu	7
-Asino		45	w9	75	bcb	kjc	p
-Strezhevoy		45	w9	75	bmp	jvi	13
-Blagodarnyy		45	v4	6n	afa	h8n	s
-Zelenokumsk		45	v4	6n	add	h9w	z
-Mukhomornoye		45	v5	6p	c2i	r9h	0
-Beringovskiy		45	v5	6p	bt7	rq3	2
-Bilibino		45	v5	6p	c71	qq1	6
-Mys Shmidta		45	v5	6p	c9h	1e	0
-Egvekinot		45	v5	6p	c28	2a	2
-Sovetsk		45	v7	6r	b6z	fks	14
-Nikel		45	v8	6n	cat	g7y	g
-Monchegorsk		45	v8	6n	c6p	gf7	1b
-Kirovsk		45	v8	6n	c5t	ghj	n
-Borovichi		45	wa	6n	bg8	gi6	1l
-Staraya Russa		45	wa	6n	bf3	gb3	x
-Volkhov		45	v9	6n	bkh	gdu	19
-Tikhvin		45	v9	6n	bjo	gh3	1f
-Svetogorsk		45	v9	6n	bnq	g4c	n
-Gatchina		45	v9	6n	bjh	g7p	2i
-Luga		45	v9	6n	bh6	g6w	11
-Klintsy		45	va	6n	b0l	gdk	1p
-Roslavl		45	wb	6n	b3v	gfa	1i
-Safonovo		45	wb	6n	b77	gga	18
-Vyazma		45	wb	6n	b7d	gj9	1d
-Segezha		45	wc	6n	bv3	gjc	t
-Vichuga		45	vb	6n	bcy	h4h	12
-Sharya		45	wd	6n	bg6	hef	x
-Buy		45	wd	6n	bgg	h3c	q
-Vyska		45	vc	6n	b7o	h54	1o
-Kimry		45	vd	6n	bbz	grq	1f
-Bezhetsk		45	vd	6n	beg	gpx	v
-Nelidovo		45	vd	6n	ba6	gf1	p
-Bologoye		45	vd	6n	ber	gil	m
-Torzhok		45	vd	6n	bcf	gl6	1a
-Sokol		45	we	6n	bj6	gzf	10
-Rostov		45	ve	6n	bcv	gxg	y
-Kirov		45	wf	6n	b49	gja	y
-Obninsk		45	wf	6n	b70	gpq	1u
-Lgov		45	wg	6n	axl	glz	g
-Zheleznogorsk		45	wg	6n	azf	gmc	2m
-Gryazi		45	wh	6n	azt	gyx	1a
-Yegoryevsk		45	vf	6n	b7u	gwf	2f
-Solnechnogorsk		45	vf	6n	ba2	gqq	1c
-Livny		45	wi	6n	azm	gsg	1g
-Mtsensk		45	wi	6n	b1y	gpj	o
-Salsk		45	vg	6n	aj4	h3e	1j
-Belaya Kalitva		45	vg	6n	anv	h1b	1c
-Millerovo		45	vg	6n	apy	h08	x
-Yefremov		45	vh	6n	b1n	gtw	19
-Bogoroditsk		45	vh	6n	b3d	gtv	z
-Kamyshin		45	vi	6s	at4	he4	2b
-Pallasovka		45	vi	6s	at1	hi8	a
-Frolovo		45	vi	6s	as9	h99	14
-Mikhaylovka		45	vi	6s	at3	h82	1l
-Uryupinsk		45	vi	6s	av1	h4o	12
-Alekseyevka		45	vj	6n	aup	gvh	13
-Valuyki		45	vj	6n	ath	gtu	w
-Tuapse		45	vk	6n	acj	gwi	2a
-Gelendzhik		45	vk	6n	adt	gtq	1h
-Labinsk		45	vk	6n	adz	h16	1g
-Timashevsk		45	vk	6n	agq	gw6	18
-Tikhoretsk		45	vk	6n	ahd	gzi	1q
-Yeysk		45	vk	6n	ajq	gua	25
-Kamenka		45	wj	6n	b1r	hac	h
-Kuznetsk		45	wj	6n	b1k	hhg	2l
-Serdobsk		45	wj	6n	azq	hau	u
-Kasimov		45	wk	6n	b6m	h2z	10
-Sasovo		45	wk	6n	b4z	h4f	v
-Kotovsk		45	vm	6n	b03	h3a	v
-Morshansk		45	vm	6n	b2h	h44	1a
-Rayevskiy		45	vo	6t	b47	i4l	e
-Sibay		45	vo	6t	b0f	iew	1j
-Kumertau		45	vo	6t	b0l	i6y	1d
-Belebey		45	vo	6t	b4d	i2c	1m
-Tuymazy		45	vo	6t	b5o	i15	1q
-Troitsk		45	vp	6t	b4b	in1	1y
-Yemanzhelinsk		45	vp	6t	b63	im9	10
-Kartaly		45	vp	6t	b1d	ikk	r
-Asha		45	vp	6t	b6s	ib3	10
-Kyshtym		45	vp	6t	b8q	ik8	1a
-Kurtamysh		45	wl	6t	b6j	iuz	a
-Shadrinsk		45	wl	6t	b9s	isr	1v
-Varnek		45	wm	6n	cbp	iiu	0
-Bugrino		45	wm	6n	c95	hoy	0
-Yamburg		45	wn	6t	c7v	ju9	1c
-Sosnogorsk		45	vq	6n	bun	i1p	o
-Sovetsk		45	vr	6u	bdy	ho0	a
-Slobodskoy		45	vr	6u	bh4	hrf	15
-Kirs		45	vr	6u	bir	hx5	8
-Omutninsk		45	vr	6u	bgy	hww	t
-Kotelnich		45	vr	6u	bfy	hm7	s
-Polevskoy		45	vs	6t	bas	ij7	17
-Tavda		45	vs	6t	bf9	ixa	w
-Artemovskiy		45	vs	6t	bdd	inv	13
-Nevyansk		45	vs	6t	bdp	ij9	r
-Verkhnyaya Salda		45	vs	6t	bf9	ik7	1d
-Nizhnyaya Tura		45	vs	6t	bgw	ii4	1k
-Karpinsk		45	vs	6t	bk0	iip	u
-Ivdel		45	vs	6t	bml	ijt	b
-Krasnoufimsk		45	vs	6t	bb8	icg	14
-Sarapul		45	wo	6v	baw	i1g	2l
-Mozhga		45	wo	6v	bat	hwy	17
-Votkinsk		45	wo	6v	bcf	i1z	2j
-Glazov		45	wo	6v	bfg	hy7	2l
-Kanash		45	wp	6n	b87	hjv	1d
-Shumerlya		45	wp	6n	b84	hgy	z
-Alatyr		45	wp	6n	b6d	hhg	18
-Sol-lletsk		45	vt	6t	aw4	i4s	p
-Dombarovskiy		45	vt	6t	auz	ihe	6
-Mednogorsk		45	vt	6t	awu	iby	r
-Gay		45	vt	6t	awz	ied	14
-Buzuluk		45	vt	6t	b0m	hx6	2d
-Otradnyy		45	vu	6v	b2a	hun	1a
-Pugachev		45	wq	76	ayh	hnj	r
-Volsk		45	wq	76	ayj	hjl	1q
-Atkarsk		45	wq	76	ay4	hd0	n
-Balashov		45	wq	76	ax7	h7w	2c
-Chistopol		45	vv	6n	b7s	hso	1g
-Peregrebnoye		45	wr	6t	bsx	iwt	0
-Saranpaul		45	wr	6t	bwh	ild	3
-Uray		45	wr	6t	bl2	ivv	k
-Laryak		45	wr	6t	bnq	k2x	0
-Kogalym		45	wr	6t	bqc	jmx	1m
-Megion		45	wr	6t	bnm	jre	1c
-Cherlak		45	ws	77	b4g	jnu	7
-Kalachinsk		45	ws	77	b6x	jn5	l
-Nazyvayevsk		45	ws	77	b8d	je7	b
-Isikul		45	ws	77	b6l	jdz	l
-Ishim		45	wt	6t	b9z	j8x	1p
-Golyshmanovo		45	wt	6t	bam	j5x	9
-Yalutorovsk		45	wt	6t	bbf	j06	w
-Zmeinogorsk		45	wu	78	aw4	k8c	a
-Aleysk		45	wu	78	azt	k9y	m
-Novoaltaysk		45	wu	78	b2c	kd8	24
-Kamenna Obi		45	wu	78	b3f	k5y	15
-Gornyak		45	wu	78	avn	k6d	a
-Kulunda		45	wu	78	b02	jzb	9
-Slavgorod		45	wu	78	b18	jyj	s
-Tashtagol		45	vw	6w	b0n	ko3	m
-Guryevsk		45	vw	6w	b4u	kiq	w
-Yurga		45	vw	6w	b8t	kft	20
-Topki		45	vw	6w	b7k	kht	p
-Mariinsk		45	vw	6w	ba5	kns	15
-Shira		45	vx	6x	b5d	ktv	5
-Cherepanovo		45	vy	6y	b4n	kbl	f
-Kargat		45	vy	6y	b7c	k30	6
-Ob		45	vy	6y	b6s	k9r	w
-Karasuk		45	vy	6y	b39	jwq	r
-Barabinsk		45	vy	6y	b7s	jxn	u
-Tatarsk		45	vy	6y	b7e	jr1	o
-Kaspiysk		45	wv	6n	a93	hka	1p
-Derbent		45	wv	6n	a6u	hm4	2p
-Buynaksk		45	wv	6n	a8z	hiv	24
-Yessey		45	ww	6x	c88	lrt	0
-Ulkan		45	wx	6o	b9a	m7e	0
-Kirensk		45	wx	6o	bej	m8b	7
-Zheleznogorsk Ilimskiy		45	wx	6o	bb6	lx8	r
-Vikhorevka		45	wx	6o	b9t	lp8	0
-Biryusinsk		45	wx	6o	b9g	lfp	8
-Kodinskiy		45	vz	6x	bh2	lji	g
-Artemovsk		45	vz	6x	b4z	l3k	5
-Uyar		45	vz	6x	b91	l60	c
-Uzhur		45	vz	6x	b7p	kti	h
-Sayanogorsk		45	vz	6x	b1h	kxw	1h
-Podkamennaya		45	vz	6x	bp4	kuc	0
-Igarka		45	vz	6x	c5f	kki	6
-Agapa		45	wy	6x	cgh	krx	0
-Boyarka		45	wy	6x	cel	leu	10
-Nordvik		45	wy	6x	cnm	mhr	
-Chelyuskin		45	wy	6x	cxw	lxl	1
-Taksimo		45	wz	6o	bah	mr5	a
-Gusinoozyorsk		45	wz	6o	awg	m3u	k
-Aginskoye		45	x0	6z	avy	mq4	b
-Progress		45	x1	71	as7	nw2	0
-Belogorsk		45	x1	71	avg	nsu	1x
-Nyukzha		45	x1	71	bb1	n9t	0
-Nerchinsk		45	w0	6z	ayh	mvr	c
-Kavalerovo		45	w1	70	acz	ob5	i
-Spassk Dalniy		45	w1	70	adw	o4y	19
-Shalaurova		45	w2	70	cle	oxq	0
-Logashkino		45	w2	6q	cet	pri	
-Ust Kuyga		45	w2	70	cci	oco	2
-Pokrovsk		45	w2	71	bot	nup	8
-Verkhnevilyuysk		45	w2	71	bu9	n68	6
-Vitim		45	w2	71	bj5	mko	4
-Olyokminsk		45	w2	71	bm2	n6f	a
-Tunguskhaya		45	w2	71	bya	njx	0
-Natara		45	w2	71	c81	ng9	0
-Zhilinda		45	w2	71	cct	moo	0
-Trofimovsk		45	w2	71	cjo	nov	0
-Tukchi		45	w4	70	bdd	oni	0
-Amursk		45	w4	70	ati	oga	1a
-Bikin		45	w4	70	ak2	o8y	j
-Vyazemskiy		45	w4	70	am1	oab	e
-Chegdomyn		45	w4	70	aw0	o5i	7
-Siglan		45	w5	72	bhz	pne	0
-Karamken		45	w5	72	bl8	pjx	0
-Strelka		45	w5	72	bpv	pmx	0
-Severo Kurilsk		45	w6	6q	aut	pxl	2
-Krasnogorsk		45	w6	73	aom	oup	3
-Poronaysk		45	w6	73	aqs	oxh	g
-Makarov		45	w6	73	ap3	owo	5
-Dolinsk		45	w6	73	alj	owo	c
-Nevelsk		45	w6	73	ajo	ou3	h
-Kudymkar		45	x2	6t	bhy	i3r	w
-Kungur		45	w7	6t	bdj	ia7	1o
-Krasnokamsk		45	w7	6t	bfb	i6u	1e
-Chusovoy		45	w7	6t	bfx	icl	1p
-Gubakha		45	w7	6t	bhj	ibz	j
-Utkholok		45	w8	74	bdv	q0r	0
-Bol'sheretsk		45	w8	74	azo	pyc	0
-Il'pyrskiy		45	w8	74	bkl	qk1	0
-Korf		45	w8	74	bll	qom	0
-Kolpashevo		45	w9	75	bfy	kak	s
-Omolon		45	v5	6p	bz9	q9u	1
-Pevek		45	v5	6p	cbm	r13	5
-Umba		45	v8	6n	c38	gjf	6
-Kovda		45	v8	6n	c39	gfb	0
-Velikiye Luki		45	x3	6n	bag	g8s	2l
-Belomorsk		45	wc	6n	bx9	gkl	c
-Kem		45	wc	6n	byf	gk1	e
-Krasino		45	x4	6n	ceh	i36	0
-Matochkin Shar		45	x4	6n	clj	i8t	0
-Indiga		45	wm	6n	c61	ho6	0
-Shoyna		45	wm	6n	c6j	hal	0
-Novy Port	Novyy Port	45	wn	6t	c62	jil	2
-Salekhard		45	wn	6t	c2u	j11	w
-Gyda		45	wn	6t	cew	jxz	0
-Tazovskiy		45	wn	6t	c5f	jym	6
-Novy Urengoy		45	wn	6t	c1k	jsv	1b
-Nadym		45	wn	6t	c01	jhf	r
-Ukhta		45	vq	6n	buk	i15	2o
-Serov		45	vs	6t	bjl	ika	2k
-Igrim		45	wr	6t	btj	iuy	a
-Nyagan		45	wr	6t	bqn	ixm	1a
-Khanty Mansiysk		45	wr	6t	bng	j7o	1c
-Numto		45	wr	6t	buv	je5	0
-Tara		45	ws	77	bc2	jmm	o
-Tobolsk		45	wt	6t	bfo	j5m	2g
-Gorno Altaysk		45	x5	78	ayc	kis	1l
-Tura		45	ww	6x	bwk	lmh	5
-Yerema		45	wx	6o	blq	m7e	1
-Tayshet		45	wx	6o	b9d	lg7	19
-Usolye Sibirskoye		45	wx	6o	b0k	lvw	2d
-Slyudyanka		45	wx	6o	axh	lw2	f
-Cheremkhovo		45	wx	6o	b1o	lub	1g
-Zima		45	wx	6o	b3t	lrf	1b
-Tulun		45	wx	6o	b5l	lnd	1c
-Nizhneudinsk		45	wx	6o	b6i	lj3	15
-Ust Kut		45	wx	6o	bbo	m1s	p
-Bodaybo		45	wx	6o	bf0	mpl	g
-Komsa		45	vz	6x	bpv	kry	0
-Kansk		45	vz	6x	ba3	l9v	2m
-Yeniseysk		45	vz	6x	bgd	l00	f
-Lesosibirsk		45	vz	6x	bfs	l0w	1u
-Turukhansk		45	vz	6x	c0w	kob	5
-Vorontsovo		45	wy	6x	ch6	kc4	0
-Starorybnoye		45	wy	6x	ck5	lz4	0
-Mikhaylova		45	wy	6x	cql	klm	0
-Dudinka		45	wy	6x	cau	kjj	n
-Teli		45	x6	6x	avr	kun	4
-Novyy Uoyin		45	wz	6o	b9x	mid	4
-Bagdarin		45	wz	6o	b57	mnk	5
-Severobaykalsk		45	wz	6o	b8j	mbn	q
-Kyakhta		45	wz	6o	atv	m3p	c
-Svobodnyy		45	x1	71	awt	nrx	1q
-Zeya		45	x1	71	b3b	npj	r
-Magdagachi		45	x1	71	b2h	nlg	8
-Shimanovsk		45	x1	71	ayg	nqq	h
-Skovorodino		45	x1	71	b3y	ng8	6
-Tynda		45	x1	71	b79	nif	x
-Olovyannaya		45	w0	6z	avj	mt1	5
-Mogocha		45	w0	6z	b39	n4p	b
-Krasnokamensk		45	w0	6z	at3	mzv	1g
-Borzya		45	w0	6z	atz	mvo	u
-Khilok		45	w0	6z	awn	met	7
-Lesozavodsk		45	w1	70	agb	o6n	13
-Kavache		45	w2	70	ceh	oee	0
-Verkhoyansk		45	w2	70	c5m	o6i	1
-Cherskiy		45	w2	6q	c8z	qc5	4
-Srednekolymsk		45	w2	6q	c5d	pqz	3
-Zyryanka		45	w2	6q	c0m	pj5	4
-Eldikan		45	w2	79	bmw	obi	2
-Chagda		45	w2	79	bky	o7y	0
-Khandyga		45	w2	79	bs3	oco	7
-Ust Maya		45	w2	79	bly	o9q	3
-Neryungri		45	w2	71	bbf	nif	x
-Chernyshevskiy		45	w2	71	bt1	mkf	5
-Terbyas		45	w2	71	bwu	n6v	0
-Vilyuysk		45	w2	71	bv4	n9u	6
-Sangar		45	w2	71	bvk	nq3	5
-Menkere		45	w2	71	c6v	nen	0
-Saskylakh		45	w2	71	chs	mow	2
-Govorovo		45	w2	71	cd1	nlz	1
-Sagastyr		45	w2	71	clu	nnn	0
-Ust Olensk		45	w2	71	cks	n4p	0
-Suntar		45	w2	71	bqm	myr	5
-Olenek		45	w2	71	c8d	mkd	0
-Udachnyy		45	w2	71	c2i	mk8	f
-Birobidzhan		45	w3	70	apk	o5b	23
-Khakhar		45	w4	70	be7	oc7	0
-De Kastri		45	w4	70	awz	or2	4
-Chumikan		45	w4	70	b5z	obv	1
-Ayan		45	w4	70	bat	ojt	1
-Nikolayevsk na Amure		45	w4	70	b1n	oqx	r
-Savetskaya Gavan		45	w4	70	aq1	opn	s
-Evensk		45	w5	72	bq3	q6b	2
-Palatka		45	w5	72	bky	pj6	d
-Omsukchan		45	w5	72	brp	pws	4
-Susuman		45	w5	72	bse	pbl	7
-Nogliki		45	w6	73	axz	oxp	a
-Aleksandrovsk Sakhalinskiy		45	w6	73	ave	ouw	9
-Korsakov		45	w6	73	ajk	owm	x
-Manily		45	w8	74	brr	qn6	0
-Oktyabrskiy		45	w8	74	b0a	py0	1v
-Klyuchi		45	w8	74	bae	qat	1
-Ust Kamchatsk		45	w8	74	ba5	qf7	5
-Provideniya		45	v5	6p	bwy	it	2
-Uelen		45	v5	6p	c1r	sb	1
-Kandalaksha		45	v8	6n	c4k	ge1	21
-Vyborg		45	v9	6n	bmm	g3v	2q
-Kondopoga		45	wc	6n	bqt	gj9	w
-Rusanovo		45	x4	6n	ce4	i8l	0
-Mezen		45	x4	6n	c0x	haw	2
-Velsk		45	x4	6n	bnn	h4y	q
-Kotlas		45	x4	6n	bo6	hhm	1o
-Onega		45	x4	6n	bvl	gts	k
-Velikiy Ustyug		45	we	6n	bmt	hgm	x
-Birsk		45	vo	6t	b7y	i6a	y
-Amderma		45	wm	6n	cbs	inb	0
-Naryan Mar		45	wm	6n	c5x	hze	k
-Inta		45	vq	6n	c1g	ij5	c
-Usinsk		45	vq	6n	c14	ibg	17
-Pechora		45	vq	6n	bz0	iax	1a
-Akhtubinsk		45	x7	7a	ao4	hg9	12
-Krasnoarmeysk		45	wq	76	avq	hey	l
-Ugolnye Kopi	Ugolnyye Kopi	45	v5	6p	bxt	rlm	3
-Vorkuta		45	vq	6n	c5i	itt	1z
-Ust-Ulimsk		45	wx	6o	bf3	lt3	1x
-Khatanga		45	wy	6x	ci4	lsn	3
-Bukachacha		45	w0	6z	b16	mws	2
-Dalnegorsk		45	w1	70	adq	ocg	8
-Ambarchik		45	w2	6q	cbh	qex	
-Batagay		45	w2	70	c5y	oa0	4
-Chokurdakh		45	w2	6q	ce6	pat	3
-Ust Nera		45	w2	7b	bxd	oxs	9
-Lensk		45	w2	71	bmp	mrb	p
-Aldan		45	w2	71	bgs	nkb	j
-Mirnyy		45	w2	71	brq	mok	v
-Zhigansk		45	w2	71	c3h	nep	3
-Okhotsk		45	w4	70	biy	oxu	6
-Okha		45	w6	73	b2t	ox3	p
-Anadyr		45	v5	6p	bxu	rkz	a
-Dickson		45	wy	6x	cm7	k3r	1
-Nizhneyansk		45	w2	70	cgf	odz	0
-Tiksi		45	w2	71	cgz	ntv	6
-Magadan		45	w5	72	bjh	pix	2j
-Palana		45	w8	74	bi4	q8b	4
-Gikongoro		46	46	7c	6r4	g65	f
-Kibuye		46	d5	7c	6sb	g5j	1c
-Kibungo		46	em	7c	6rz	g8t	1a
-Gitarama		46	46	7c	6s9	g6o	2g
-Butare		46	46	7c	6qt	g6l	25
-Gisenyi		46	d5	7c	6tc	g5a	2c
-Cyangugu		46	d5	7c	6r4	g4a	k
-Byumba		46	ej	7c	6tm	g7i	1z
-Ruhengeri		46	ej	7c	6tu	g6b	2f
-Basseterre		47	17	7d	8a2	91s	j
-Castries		48	17	7e	80w	96k	o
-Kingstown		49	17	7f	7yj	95z	11
-Apia		4a	17	7g	5vk	my	1e
-San Marino		4b	17	7h	ac0	eun	t
-Santo Antonio		4c	17	7i	72l	egl	1
-Sao Tome		4c	17	7i	6yx	eep	20
-An Nabk		4d	x8	7j	9d1	grp	8
-Dawmat al Jandal		4d	x8	7j	98u	gyr	n
-Qal at Bishah		4d	x9	7j	8hl	h6c	2d
-Al Quwayiyah		4d	xa	7j	8sv	hds	9
-Az Zahran		4d	s1	7j	8z1	hrc	1i
-Rafha		4d	xb	7j	98a	h8t	1t
-Al Qunfudhah		4d	xc	7j	8f5	h24	0
-Al Wajh		4d	xd	7j	8yv	gpa	z
-As Sulayyil		4d	xa	7j	8iu	hel	l
-Fatick		4e	xe	7k	81u	cme	o
-Louga		4e	xf	7k	85d	cmv	2d
-Kolda		4e	xg	7k	7xv	cqh	1s
-Tambacounda		4e	xh	7k	80a	cu0	2h
-Kedougou		4e	xh	7k	7ww	cy6	i
-Kaedi		4e	xi	5e	86v	cui	m
-Subotica		4f	xj	4w	ahz	feo	2p
-Zrenjanin		4f	xk	4w	ag2	fgo	1s
-Victoria		4g	17	7l	6l6	i61	s
-Makeni		4h	ej	7m	7mo	cyj	2b
-Koidu		4h	em	7m	7lg	d1v	19
-Banska Bystrica		4i	xl	7n	apd	fd7	29
-Trnava		4i	xm	7n	aod	f8w	1p
-Zvolen		4i	xl	7n	aoy	fd5	12
-Zilina		4i	xn	7n	aqq	fc3	2f
-Presov		4i	xo	7n	aq4	fj0	2d
-Gizo		4j	xp	7o	6bi	pzo	6
-Lata		4j	xq	7o	646	qoq	1
-Honiara		4j	xr	7o	67s	q8b	1u
-Hudur	Xuddur	4k	xs	7p	79m	h9v	2
-Garbahaarey		4k	xt	7p	779	h5b	d
-Bu'aale		4k	xu	7p	710	h6a	1
-Dhuusa Mareeb		4k	xv	7p	7dy	hh7	0
-Buurhakaba		4k	xw	7p	75q	hag	u
-Luuq		4k	xt	7p	78k	h67	y
-Mandera		4k	xt	4u	78y	h4a	18
-Ferfer		4k	xx	7p	7c5	hdh	5
-Jawhar		4k	xy	7p	75p	heg	2f
-Hurdiyo		4k	xz	7p	7re	hu0	0
-Qardho		4k	xz	7p	7oe	hol	1
-Caluula		4k	xz	7p	7v9	hsz	1
-Buur Gaabo		4k	y0	7p	6uo	h49	3
-Marka		4k	y1	7p	72y	hcl	2
-Mereeg		4k	xv	7p	78h	hje	1
-Beledweyne		4k	xx	7p	7b6	hdk	1n
-Boosaaso		4k	xz	7p	7tc	hom	1b
-Bandarbeyla		4k	xz	7p	7oc	ht6	e
-Gaalkacyo		4k	y2	7p	7gt	hjr	1l
-Eyl		4k	y3	7p	7k6	hqf	a
-Garoowe		4k	y3	7p	7lc	hmq	3
-Laascaanood		4l	17	7p	7lf	hjg	1o
-Boorama		4l	17	7p	7pm	h7y	1w
-Maydh		4l	17	7p	7si	hiu	u
-Qacha's Nek		4m	y4	52	4mc	g3q	q
-Colesberg		4m	y5	7q	4ko	ftq	7
-Poffader		4m	y5	7q	4p3	fdu	4
-Carnarvon		4m	y5	7q	4k1	flh	6
-Prieska		4m	y5	7q	4nm	fn5	8
-Kuruman		4m	y5	7q	4tr	fp2	a
-Knysna		4m	y6	7q	4bh	fnz	y
-Swellendam		4m	y6	7q	4bi	fgr	9
-Hermanus		4m	y6	7q	4af	fdf	g
-Bredasdorp		4m	y6	7q	4a3	ffn	8
-Beaufort West		4m	y6	7q	4g5	fmp	s
-Brits		4m	y7	7q	4yt	g16	29
-Bloemhof		4m	y7	7q	4t7	fv3	b
-Brandfort		4m	y8	7q	4qa	fxj	6
-Bethlehem		4m	y8	7q	4rm	g2m	1u
-Volksrust		4m	y9	7q	4u0	g71	p
-Komatipoort		4m	y9	7q	4zf	gcq	a
-Bethal		4m	y9	7q	4wh	g5t	2o
-Standerton		4m	y9	7q	4v6	g58	1a
-Lebowakgomo		4m	ya	7q	52s	g5y	h
-Tzaneen		4m	ya	7q	53u	g7t	16
-Ulundi		4m	yb	7q	4rb	gb9	d
-Ladysmith		4m	yb	7q	4qp	g6q	1b
-Port Shepstone		4m	yb	7q	4ko	g8m	11
-Ubomba		4m	yb	7q	4tf	gd4	1
-Cradock		4m	y4	7q	4gk	fv5	x
-Port Alfred		4m	y4	7q	4co	fyo	9
-Grahamstown		4m	y4	7q	4di	fxo	1y
-Port St. Johns		4m	y4	7q	4i5	g61	6
-Aliwal North		4m	y4	7q	4kr	fy7	q
-Queenstown		4m	y4	7q	4he	fyo	2o
-De Aar		4m	y5	7q	4kv	fqo	j
-Alexander Bay		4m	y5	7q	4qj	f5u	1
-Oudtshoorn		4m	y6	7q	4cq	fln	1q
-Vanhynsdorp		4m	y6	7q	4i6	fc1	3
-Saldanha		4m	y6	7q	4eb	f9t	11
-Mossel Bay		4m	y6	7q	4b3	flh	h
-Vryburg		4m	y7	7q	4v4	fsp	w
-Mmabatho		4m	y7	7q	4y9	fv5	2j
-Kroonstad		4m	y8	7q	4t6	fzl	2g
-Musina		4m	ya	7q	57y	g7f	c
-Graaff Reinet		4m	y4	7q	4ga	fs6	x
-Springbok		4m	y5	7q	4nl	f9o	7
-Upington		4m	y5	7q	4qy	fiz	1q
-Middelburg		4m	y4	7q	4ii	fth	b
-Grytviken		4n	17	7r	2r8	b2l	0
-Eumseong		4o	yc	7s	9sm	nqp	a
-Sokcho		4o	yd	7s	9w5	nt7	2d
-Bentiu		4p	ye	7t	7nn	g6v	8
-Maridi		4p	yf	7t	7bo	g5w	8
-Melut		4p	yg	7t	7qz	gdg	6
-Nasir		4p	yg	7t	7lw	gfv	2
-Gogrial		4p	yh	7t	7lp	g24	18
-Kapoeta		4p	yi	7t	7b9	ghb	5
-Aweil		4p	yj	7t	7md	g04	17
-Rumbek		4p	yk	7t	7gw	g6g	i
-Yambio		4p	yf	7t	7ap	g2y	o
-Bor		4p	yl	7t	7f9	gbo	r
-Nimule		4p	yi	7t	780	gd1	0
-Wau		4p	ym	7t	7je	g1r	2r
-Merida		4q	yn	7u	9y3	dee	1g
-Linares		4q	yo	7u	9vs	dlx	1e
-Ja\xE9n	Jaen	4q	yo	7u	9ux	dlg	2l
-Toledo		4q	yp	7u	a0r	dku	1i
-Guadalajara		4q	yp	7u	a2v	dn7	1g
-Lorca		4q	yq	7u	9up	dra	1l
-Santiago de Compostela		4q	yr	7u	a94	d8a	2g
-Arrecife		4q	17	7v	96h	cue	1b
-Ceuta		4q	ys	7w	9pp	dh9	27
-Puttalan		4r	yt	7x	7kb	k1r	1a
-Ratnapura		4r	yu	7x	7gl	k3b	1c
-Kilinochchi		4r	yv	7x	7o4	k3c	1s
-Matara		4r	yw	7x	7ej	k3q	1w
-Badulla		4r	yx	7x	7he	k55	19
-Galle		4r	yy	7x	7er	k2w	2o
-Anuradhapura		4r	yz	7x	7l7	k3a	2i
-Haiya		4s	z0	7y	8cy	gp2	h
-Berber		4s	z1	7y	8c2	gie	10
-Kerma		4s	ej	7y	8gj	g8i	4
-Ed Dueim		4s	z2	7y	80v	gdq	1j
-Umm Ruwaba		4s	z3	7y	7xv	gao	10
-En Nuhud		4s	z4	7y	7x9	g2y	2d
-Muglad		4s	z4	7y	7sn	g11	h
-Tokar		4s	z0	7y	8d7	gst	1c
-EdDamer		4s	z1	7y	8av	gic	2m
-Wadi Halfa		4s	ej	7y	8mk	gb3	h
-Merowe		4s	ej	7y	8dc	gce	7
-Babanusa		4s	z4	7y	7th	g18	k
-Dongola		4s	ej	7y	8f9	g8o	q
-Onverwacht		4t	z5	7z	7dk	9mo	2
-Groningen		4t	z6	7z	7e4	9lw	3
-Brownsweg		4t	z7	7z	7by	9mr	4
-Moengo		4t	z8	7z	7dn	9ov	7
-Nieuw Amsterdam		4t	z9	7z	7ef	9n1	5
-Nieuw Nickerie		4t	za	7z	7ej	9hp	f
-Brokopondo		4t	z7	7z	7c0	9n6	6
-Totness		4t	zb	7z	7ed	9jk	1
-Cottica		4t	zc	7z	78p	9pd	p
-Longyearbyen		4u	zd	80	cza	f37	1
-Piggs Peak		4v	ze	81	4xw	gat	6
-Siteki		4v	zf	81	4wj	gcr	6
-Hlatikulu		4v	zg	81	4v0	gba	3
-Golela		4v	zg	81	4u6	gcm	4
-Lobamba		4v	zh	81	4wh	gao	7
-Mbabane		4v	ze	81	4ww	gah	2b
-Falun		4w	zi	82	bmd	f3h	10
-Nykoping		4w	zj	82	bh8	f7a	s
-Harnosand		4w	zk	82	brz	f9t	h
-Karlskrona		4w	zl	82	ba4	f2i	z
-Mariestad		4w	zm	82	bh3	eyf	f
-Vannersborg		4w	zm	82	bg4	eu9	m
-Borl\xE4nge	Borlange	4w	zi	82	bm0	f2u	13
-Bolln\xE4s	Bollnas	4w	zn	82	bof	f5h	d
-G\xE4vle	Gavle	4w	zn	82	bmj	f7p	1w
-Kalmar		4w	zo	82	bbf	f5h	z
-V\xE4xj\xF6	Vaxjo	4w	zp	82	bc0	f16	1h
-\xD6rebro	Orebro	4w	zq	82	bio	f2a	2o
-Norrk\xF6ping	Norrkoping	4w	zr	82	bgs	f4y	2e
-Halmstad		4w	zs	82	bbf	evq	1j
-Karlstad		4w	zt	82	bix	exi	1v
-Skellefte\xE5	Skelleftea	4w	zu	82	bxx	fi7	v
-Visby		4w	zv	82	be3	fau	m
-Trollh\xE4ttan	Trollhattan	4w	zm	82	bfv	eu6	19
-Bor\xE5s	Boras	4w	zm	82	bed	evw	1s
-Kristianstad		4w	zw	82	b9n	ez9	r
-Helsingborg		4w	zw	82	b9p	eva	2j
-J\xF6nk\xF6ping	Jonkoping	4w	zx	82	beh	ezd	2e
-\xD6rnsk\xF6ldsvik	Ornskoldsvik	4w	zk	82	btw	fc0	q
-Link\xF6ping	Linkoping	4w	zr	82	bg9	f3f	2m
-\xD6stersund	Ostersund	4w	zy	82	bti	f0p	19
-Kiruna		4w	zz	82	c6h	fg6	d
-Ume\xE5	Umea	4w	zu	82	bvb	fg8	24
-Lule\xE5	Lulea	4w	zz	82	c08	flk	1b
-Sundsvall		4w	zk	82	brc	f84	1p
-Delemont		4x	100	83	all	ege	b
-Neuchatel		4x	101	83	akk	ef8	v
-Aarau		4x	102	83	aln	eib	g
-Stans		4x	103	83	akf	eja	7
-Sion		4x	104	83	aig	egf	s
-Herisau		4x	105	83	alm	els	f
-Saint Gallen		4x	106	83	alq	em0	1z
-Bellinzona		4x	107	83	aic	el2	h
-Glarus		4x	108	83	akp	el7	6
-Schaffhausen		4x	109	83	amj	ejz	y
-Schwyz		4x	10a	83	akm	ek1	e
-Frauenfeld		4x	10b	83	am5	elb	m
-Altdorf		4x	10c	83	ak8	ek0	9
-Zug		4x	10d	83	al2	ejl	n
-Fribourg		4x	10e	83	ak0	efv	x
-Liestal		4x	10f	83	alw	ehi	d
-Solothurn		4x	10g	83	al5	egy	f
-Sarnen		4x	10h	83	aka	eiw	9
-Appenzell		4x	10i	83	alh	em6	6
-Chur		4x	10j	83	ak5	eme	z
-Biel		4x	10k	83	al1	eg5	1s
-Lugano		4x	107	83	ahs	ekx	1u
-Madinat ath Thawrah		4y	10l	84	9pk	gv3	2e
-Izaz		4y	10m	84	9rn	gqw	w
-Manbij		4y	10m	84	9rh	gtg	2n
-Tadmur		4y	10n	84	9lz	guc	1h
-Abu Kamal		4y	10o	84	9lp	h1o	1x
-As Suwayda		4y	10p	84	9gu	gpl	1u
-Ad Nabk		4y	10q	84	9ki	gq1	1e
-Al Qunaytirah		4y	10r	84	9i1	gni	2
-Taibao		4z	10s	85	8r5	n69	z
-Puzi		4z	10s	85	8r6	n60	1b
-Magong		4z	10t	85	8rh	n46	1k
-Leninobod		50	10u	86	a0f	j7o	b
-Kuybyshevskiy		50	10v	86	9vi	j6t	9
-Kulob		50	10v	86	9vc	j9u	2p
-Khorugh		50	10w	86	9u5	jer	l
-Wete		51	10x	87	6jy	gyd	q
-Kibaha		51	10y	87	6f7	gw4	o
-Mkokotoni		51	10z	87	6ho	gx2	3
-Tunduma		51	110	87	688	gf1	s
-Tukuyu		51	110	87	68b	ghg	26
-Sumbawanga		51	111	87	6bw	gbu	25
-Mpanda		51	111	87	6gc	ga9	21
-Kipili		51	111	87	6dd	g90	2
-Karema		51	111	87	6f2	g8j	f
-Geita		51	ml	87	6q1	gdd	2
-Nyahanga		51	ml	87	6re	gh7	g
-Kahama		51	112	87	6ne	gei	z
-Shinyanga		51	112	87	6nu	ggu	2m
-Nzega		51	113	87	6mb	gg6	i
-Sikonge		51	113	87	6id	gf1	f
-Biharamulo		51	114	87	6qp	gaz	m
-Bukoba		51	114	87	6uc	gcc	2e
-Ngara		51	114	87	6r5	g95	b
-Kakonko		51	115	87	6ow	ga0	g
-Kasulu		51	115	87	6la	g7m	v
-Kanyato		51	115	87	6lm	g82	0
-Uvinza		51	115	87	6js	g8f	1h
-Mikumi		51	116	87	6dg	gqq	c
-Ifakara		51	116	87	6bf	gpw	s
-Kilosa		51	116	87	6f0	gqr	1h
-Chake Chake		51	117	87	6jg	gyh	10
-Kibiti		51	10y	87	6cj	gw7	g
-Bagamoyo		51	10y	87	6g4	gw1	16
-Kilindoni		51	10y	87	6c0	gy5	8
-Mpwapwa		51	118	87	6gd	gpc	a
-Njombe		51	119	87	683	gkl	16
-Masasi		51	11a	87	647	gvs	w
-Mtwara		51	11a	87	65h	gzn	2k
-Tunduru		51	11b	87	637	grt	1
-Mbamba Bay		51	11b	59	62o	gkl	9
-Manyoni		51	11c	87	6hy	gky	0
-Itigi		51	11c	87	6i6	gjs	c
-Singida		51	11c	87	6km	gki	1c
-Ngorongoro		51	11d	87	6oz	gmo	b
-Oldeani		51	11d	87	6op	gmr	7
-Mbulu		51	11d	87	6nb	gmp	a
-Babati		51	11d	87	6ma	gnb	j
-Same		51	11e	87	6mp	gss	a
-Korogwe		51	11f	87	6jv	gv2	1b
-Lindi		51	11g	87	668	gya	s
-Mae Hong Son		52	11h	88	8fm	lg5	9
-Phangnga		52	11i	88	7lh	lhp	a
-Ranong		52	11j	88	7po	li0	p
-Krabi		52	11k	88	7kd	lir	v
-Phatthalung		52	11l	88	7j5	lm0	18
-Satun		52	11m	88	7ge	llz	z
-Lamphun		52	11n	88	8de	lj7	e
-Kamphaeng Phet		52	11o	88	87r	lkh	1n
-Phichit		52	11p	88	87o	lmr	10
-Phetchabun		52	11q	88	87m	lp0	1f
-Supham Buri		52	11r	88	827	lm5	1h
-Ang Thong		52	11s	88	82i	ln1	e
-Chainat		52	11t	88	846	lm5	f
-Nakhon Nayok		52	11u	88	81g	lp6	l
-Sing Buri		52	11v	88	83d	lmw	k
-Prachuap Khiri Khan		52	11w	88	7us	ll8	y
-Samut Sakhon		52	11x	88	7zm	lmj	1r
-Samut Songkhram		52	11y	88	7z9	lls	z
-Yasothon		52	11z	88	85v	lxb	m
-Chachoengsao		52	120	88	800	los	1e
-Trat		52	121	88	7w0	lsr	m
-Kalasin		52	122	88	87n	lvj	1j
-Maha Sarakham		52	123	88	86y	luy	1g
-Roi Et		52	124	88	86l	lvx	13
-Pattani		52	125	88	7h2	lp9	2p
-Chumphon		52	126	88	7r7	ljj	1z
-Thung Song		52	127	88	7kn	ll1	q
-Chiang Rai		52	128	88	8hb	llb	2q
-Nan		52	129	88	8e7	lnx	1i
-Phayao		52	12a	88	8f9	llj	k
-Phrae		52	12b	88	8cf	lm8	s
-Sukhothai		52	12c	88	899	ll3	a
-Uttaradit		52	12d	88	8az	lm2	1v
-Kanchanaburi		52	12e	88	80y	lkg	1s
-Mae Sot		52	12f	88	88g	lht	19
-Tak		52	12f	88	88w	ljd	t
-Uthai Thani		52	12g	88	84q	llv	j
-Lop Buri		52	12h	88	834	lni	16
-Prachin Buri		52	12i	88	812	lpm	1k
-Saraburi		52	12j	88	82d	lo8	1z
-Phetchaburi		52	12k	88	7yf	llm	1x
-Hua Hin		52	11w	88	7wx	llm	y
-Sisaket		52	12l	88	840	lxt	17
-Si Racha		52	12m	88	7yk	lod	2m
-Chanthaburi		52	12n	88	7x1	lrm	2n
-Aranyaprathet		52	12o	88	800	lsq	l
-Rayong		52	12p	88	7x7	lpc	11
-Buriram		52	12q	88	83o	lug	1b
-Chaiyaphum		52	12r	88	85w	lrg	1j
-Bua Yai		52	12s	88	85a	lsi	i
-Surin		52	12t	88	83d	lvh	1j
-Loei		52	12u	88	8al	lql	u
-Nong Khai		52	12v	88	8bn	ltf	2c
-Sakhon Nakhon		52	12w	88	89p	lxb	1w
-Nakhon Phanom		52	12x	88	8ab	lz1	19
-Narathiwat		52	12y	88	7fv	lqu	1m
-Songkhla		52	12z	88	7i1	lnc	1d
-Freeport		53	17	89	8zp	7te	p
-Georgetown		54	130	8a	7zn	cqz	4
-Basse Santa Su		54	131	8a	7yz	csi	e
-Kerewan		54	132	8a	7zh	cnb	3
-Mansa Konko		54	132	8a	7z6	cog	j
-Bansang		54	130	8a	7zb	crb	5
-Banjul		54	133	8a	7zd	clx	13
-Bassar		55	134	8b	7nq	dy7	1q
-Sotouboua		55	70	8b	7ls	dyq	l
-Kpalime		55	9w	8b	7h6	dxr	2q
-Mango		55	j8	8b	7qs	dxb	14
-Atakpame		55	9w	8b	7ix	dz4	23
-Neiafu		56	17	8c	5i7	gq	6
-Nukualofa		56	17	8c	5ba	da	x
-Medenine	Medemine	57	135	8d	9is	eoy	1q
-Kebili		57	136	8d	9jl	ekx	k
-Tataouine		57	137	8d	9ho	ep3	1r
-L'Ariana		57	138	8d	9sf	eoc	2q
-Jendouba		57	139	8d	9re	ekb	1f
-Kasserine		57	13a	8d	9nu	ek8	24
-Sdid Bouzid		57	13b	8d	9na	eme	16
-Siliana		57	13c	8d	9q8	em2	r
-Mahdia		57	13d	8d	9ok	eqo	1a
-Monastir	Monasir	57	13e	8d	9p9	epx	1k
-Zaghouan		57	13f	8d	9r4	eo7	h
-Ben Gardane		57	135	8d	9i2	er6	h
-Dehibat		57	137	8d	9ey	epq	4
-Tozeur		57	13g	8d	9k9	eil	11
-Beja		57	13h	8d	9s1	elj	1m
-El Kef		57	13i	8d	9qi	ek7	16
-Qasserine		57	13a	8d	9nq	ekj	28
-Kirklareli		58	13j	8e	a5y	fzn	1m
-Bilecik		58	13k	8e	a1j	g7a	14
-Kastamonu		58	13l	8e	a4z	ghu	1y
-Burdur		58	13m	8e	9us	g84	1u
-Kirsehir		58	13n	8e	9yq	gix	2m
-Nevsehir		58	13o	8e	9xa	gkg	24
-Giresun		58	13p	8e	a3n	gun	2r
-Sinop		58	13q	8e	a6q	gln	z
-Artvin	Coruh	58	13r	8e	a4e	h46	s
-Bingol		58	13s	8e	9y1	h0i	29
-Bitlis		58	13t	8e	9wn	h50	1h
-Cankiri		58	13u	8e	a2t	ghe	1z
-Nigde		58	13v	8e	9vi	gkd	2j
-Yozgat		58	13w	8e	a0m	gkp	2g
-Gumushane		58	13x	8e	a2e	gxo	w
-Tunceli		58	13y	8e	9yo	gxt	t
-Luleburgaz		58	13j	8e	a51	g00	1w
-Mugla		58	13z	8e	9te	g2s	18
-Tatvan		58	13t	8e	9wz	h5g	1w
-Polatli		58	140	8e	9zy	gdb	21
-Hakkari		58	141	8e	9ud	h9i	16
-Soke		58	142	8e	9uv	g05	21
-Canakkale		58	143	8e	a1j	fxd	23
-Bolu		58	144	8e	a36	gbt	2o
-Samandagi		58	145	8e	9qc	gnt	2m
-Amasya		58	146	8e	a2x	gnj	26
-Bafra		58	147	8e	a5h	gnr	2n
-Agri		58	148	8e	a0c	h7l	2g
-Mus		58	149	8e	9xn	h3a	29
-Eregli		58	14a	8e	9u7	gil	2f
-Kilis		58	14b	8e	9s0	gr4	21
-Kars		58	14c	8e	a2t	h7q	1r
-Mardin		58	14d	8e	9tn	h16	1s
-Gyzlarbat		59	14e	8f	9ya	i8c	u
-Celeken		59	14e	8f	9zk	hzk	1
-Tejen		59	14f	8f	9tu	ik2	1r
-Buzmeyin		59	14f	8f	9vp	idp	14
-Koneurgench		59	14g	8f	a7k	igd	v
-Balkanabat		59	14e	8f	9zr	i30	2r
-Kaka		59	14f	8f	9tr	ihk	s
-Atamyrat		59	14h	8f	9v2	ix4	w
-Turkmenbasy		59	14e	8f	a16	hz5	1v
-Grand Turk		5a	17	8g	8ln	8ee	5
-Funafuti		5b	17	8h	6ac	rpu	5
-Kalangala		5c	14i	8i	6x5	gdj	5
-Kumi		5c	14j	8i	722	gia	d
-Kaberamaido		5c	14k	8i	72u	gg4	3
-Kayunga		5c	14l	8i	6zy	gfd	m
-Iganga		5c	14m	8i	6zp	ggz	19
-Kamuli		5c	14n	8i	70n	gg0	d
-Pallisa		5c	14o	8i	717	ghn	v
-Mpigi		5c	14p	8i	6yn	gdr	b
-Adjumani		5c	14q	8i	77c	gcd	z
-Nebbi		5c	14r	8i	74w	gae	u
-Kiboga		5c	14s	8i	70k	gc9	f
-Nakasongola		5c	14t	8i	71n	ge6	7
-Bombo		5c	14u	8i	6zm	ged	1c
-Masindi		5c	14v	8i	72n	gc4	v
-Fort Portal		5c	14w	8i	6zv	g84	17
-Kibale		5c	14x	8i	708	gab	5
-Sironko		5c	14y	8i	71h	gja	e
-Busia		5c	14z	8i	6z9	gio	1b
-Katakwi		5c	150	8i	739	gid	8
-Ntungamo		5c	151	8i	6vk	g82	g
-Kisoro		5c	152	8i	6u9	g6i	d
-Soroti		5c	153	8i	72r	ghc	1
-Pakwach		5c	14r	8i	74v	gbg	i
-Moyo		5c	154	8i	785	gc4	m
-Mubende		5c	155	8i	6zn	gb5	a
-Mityana		5c	156	8i	6z4	gd1	11
-Kitgum		5c	157	8i	776	gfb	x
-Masindi-Port		5c	14v	8i	72q	gd3	8
-Tororo		5c	158	8i	6zz	gix	2p
-Kaabong		5c	159	8i	77s	gis	1
-Moroto		5c	15a	8i	752	gk8	0
-Masaka		5c	15b	8i	6x3	gc5	1t
-Katwe		5c	15c	8i	6xn	g74	2
-Mbarara		5c	15d	8i	6wc	g95	2c
-Kabale		5c	15e	8i	6uj	g7a	19
-Kasese		5c	15c	8i	6yn	g7b	1v
-Uman		5d	15f	8j	apf	g7x	2g
-Brovary		5d	15g	8j	au9	g9i	25
-Illichivsk		5d	15h	8j	aim	g97	1i
-Konotop		5d	15i	8j	awc	gg9	2q
-Berdyansk		5d	15j	8k	ajw	gq7	2g
-Dzhankoy		5d	15k	8l	ah0	gjk	17
-Yevpatoriya		5d	15k	8l	afk	ggo	2j
-Voznesensk		5d	15l	8j	am3	gb1	17
-Nizhyn		5d	15m	8j	avt	gcl	2o
-Kovel		5d	15n	8j	awa	fso	1x
-Izmayil		5d	15h	8j	afz	g44	2b
-Korosten		5d	15o	8j	avj	g3l	1x
-Shostka		5d	15i	8j	ay3	gh0	2j
-Kupyansk		5d	15p	8j	as4	gsg	27
-Yalta		5d	15k	8l	adm	giw	25
-Chernobyl		5d	15g	8j	awr	g7m	
-Umm al Qaywayn		5e	15q	8m	8x1	i6b	13
-Jabal Ali		5e	15r	8m	8ve	i4t	1k
-Al Fujayrah		5e	15s	8m	8vs	i8i	26
-Greenock		5f	15t	8n	b9d	dit	1n
-Omagh		5f	15u	8n	b5o	dbq	j
-Chester		5f	15v	8n	b1s	dnw	2b
-Carlisle		5f	15w	8n	b6g	dnv	1x
-Fort William		5f	15x	8n	bbu	dht	a
-Ayr		5f	15y	8n	b81	dj6	1l
-Perth		5f	15z	8n	bao	dmd	14
-Bath		5f	160	8n	awq	dph	2l
-Londonderry		5f	161	8n	b6s	dbn	2b
-Lisburn		5f	162	8n	b5g	ddh	d
-Penzance		5f	163	8n	at9	dgl	i
-Dumfries		5f	164	8n	b6z	dm5	v
-Scarborough		5f	165	8n	b4s	dut	1z
-Kirkwall		5f	166	8n	bht	dnt	6
-Inverness		5f	15x	8n	bdn	dk9	17
-Dover		5f	167	8n	aw1	dzm	w
-Wick		5f	15x	8n	bgb	dng	7
-Lerwick		5f	168	8n	bl3	dst	6
-Faribault		5g	169	8o	ad1	6ox	o
-Mankato		5g	169	8o	aco	6mw	1a
-Albert Lea		5g	169	8o	ab9	6on	j
-Willmar		5g	169	8o	afc	6k0	i
-Brainerd		5g	169	8o	ais	6mc	l
-Crookston		5g	169	8o	amp	6fn	8
-Hardin		5g	4z	8p	ah1	5l3	4
-Glendive		5g	4z	8p	akv	5t5	5
-Dillon		5g	4z	8p	afm	570	4
-Polson		5g	4z	8p	amh	52w	5
-Devils Lake		5g	16a	8o	ann	69e	7
-Burley		5g	16b	8q	a86	53x	c
-Wallace		5g	16b	8r	alv	4xz	1
-Kennewick		5g	16c	8r	aid	4p2	2a
-Centralia		5g	16c	8r	ajs	4eh	h
-Safford		5g	16d	8s	9h7	5f9	a
-Casa Grande		5g	16d	8s	9hc	59k	12
-Lake Havasu City		5g	16d	8s	9lu	52h	1j
-Nogales		5g	16d	8s	9d2	5bv	l
-Mendocino		5g	16e	8r	9z7	4c4	1
-Paso Robles		5g	16e	8r	9oz	4kr	q
-Delano		5g	16e	8r	9pc	4os	16
-Glenwood Springs		5g	16f	8p	9zv	5lw	b
-Tonopah		5g	16g	8r	9vr	4ud	2
-Deming		5g	16h	8p	9fm	5ko	g
-Truth or Consequences		5g	16h	8p	9i1	5m3	6
-Las Vegas		5g	16h	8p	9ow	5rq	g
-Farmington		5g	16h	8p	9s3	5jh	17
-Springfield		5g	16i	8r	acd	4ee	1k
-Tillamook		5g	16i	8r	aga	4c0	6
-Ontario		5g	16i	8q	acb	4v4	c
-La Grande		5g	16i	8r	afw	4rz	e
-Richfield		5g	16j	8p	9xp	58o	7
-Nephi		5g	16j	8p	a0b	59c	5
-Lander		5g	16k	8p	a8z	5hz	7
-Powell		5g	16k	8p	aec	5hw	6
-Paragould		5g	16l	8o	9q6	6wm	n
-Iowa City		5g	16m	8o	a5q	6tr	29
-Ottumwa		5g	16m	8o	a3x	6rb	p
-Spencer		5g	16m	8o	a9v	6jp	b
-Ft. Dodge		5g	16m	8o	a83	6me	q
-Hutchinson		5g	16n	8o	9vr	6c0	17
-Lawrence		5g	16n	8o	9y8	6je	2g
-Garden City		5g	16n	8o	9vi	63u	r
-Manhattan		5g	16n	8o	9yv	6fp	1f
-Hays		5g	16n	8o	9y0	684	l
-Goodland		5g	16n	8p	9zb	61h	4
-Kirksville		5g	16o	8o	a1n	6qu	i
-Kearney		5g	16p	8o	a32	68s	u
-Grand Island		5g	16p	8o	a3o	6as	19
-Alliance		5g	16p	8p	a6y	5y9	8
-Bartlesville		5g	16q	8o	9s3	6he	p
-Enid		5g	16q	8o	9r4	6c4	1a
-Ardmore		5g	16q	8o	9ky	6e7	o
-McAlester		5g	16q	8o	9n1	6hz	k
-Stillwater		5g	16q	8o	9qe	6ed	19
-Lead		5g	16r	8p	ad7	5vr	2
-Slidell		5g	16s	8o	9a3	6ym	1k
-Lake Charles		5g	16s	8o	99z	6p2	25
-New Iberia		5g	16s	8o	99c	6sy	z
-San Marcos		5g	16t	8o	990	6by	1n
-Longview		5g	16t	8o	9ga	6ku	24
-Harlingen		5g	16t	8o	8ys	6cn	2f
-Alice		5g	16t	8o	933	6bl	l
-New Braunfels		5g	16t	8o	98i	6bf	19
-Cleburne		5g	16t	8o	9fv	6dh	w
-Brownwood		5g	16t	8o	9e3	692	k
-Alpine		5g	16t	8o	9ac	5w1	6
-Van Horn		5g	16t	8o	9c8	5st	2
-Big Spring		5g	16t	8o	9fk	624	o
-Vernon		5g	16t	8o	9kv	687	c
-Childress		5g	16t	8o	9lm	65n	6
-Hereford		5g	16t	8o	9mq	5zk	f
-Dalhart		5g	16t	8o	9q6	5z8	7
-Texas City		5g	16t	8o	97p	6k8	1k
-Baytown		5g	16t	8o	98o	6k7	25
-New London		5g	16u	8t	a4w	8bq	1p
-Pittsfield		5g	16v	8t	a7x	88i	19
-Montpelier		5g	16w	8t	acy	8ae	8
-Auburn		5g	16x	8o	9gl	7ak	1q
-Florence		5g	16x	8o	9mo	74g	15
-Winter Haven		5g	16y	8t	93u	7kz	1w
-Homestead		5g	16y	8t	8wr	7og	1p
-Port Charlotte		5g	16y	8t	910	7jx	1l
-Spring Hill		5g	16y	8t	954	7ip	2k
-Palm Coast		5g	16y	8t	982	7me	19
-Palatka		5g	16y	8t	98d	7l7	g
-Leesburg		5g	16y	8t	961	7kk	y
-Lake City		5g	16y	8t	99v	7ig	k
-Crestview		5g	16y	8o	9bf	77j	k
-Panama City		5g	16y	8o	99s	7a2	1x
-Dalton		5g	16z	8t	9ml	7bz	19
-Marietta		5g	16z	8t	9kc	7d6	1p
-Waycross		5g	16z	8t	9cp	7j9	h
-La Grange		5g	16z	8t	9hs	7bt	t
-Southaven		5g	170	8o	9n5	6y0	28
-Meridian		5g	170	8o	9fw	71m	15
-Laurel		5g	170	8o	9e2	70e	n
-Spartanburg		5g	171	8t	9n3	7kf	29
-Orangeburg		5g	171	8t	9j2	7ne	o
-Galesburg		5g	172	8o	a3r	6wz	w
-Cape Girardeau		5g	172	8o	9tn	6zc	12
-Richmond		5g	173	8u	a0n	7c7	15
-Terre Haute		5g	173	8u	9zn	757	1t
-Lafayette		5g	173	8u	a2a	76o	2q
-Marion		5g	173	8u	a2o	7a2	y
-New Albany		5g	173	8v	9wf	79m	26
-Hopkinsville		5g	174	8o	9sf	74z	w
-London		5g	174	8t	9t5	7eg	8
-Madisonville		5g	174	8o	9tp	74y	l
-Rocky Mount		5g	175	8t	9pu	7vx	1l
-Salisbury		5g	175	8t	9p3	7oh	y
-Lumberton		5g	175	8t	9m7	7sj	r
-Zanesville		5g	176	8t	a0y	7k7	x
-Mansfield		5g	176	8t	a38	7is	1s
-Bowling Green		5g	176	8t	a4x	7fn	x
-Springfield		5g	176	8t	a0w	7f8	22
-Lancaster		5g	176	8t	a0c	7ij	16
-Johnson City		5g	177	8t	9qv	7j9	1w
-Kingsport		5g	177	8t	9rj	7io	1f
-Columbia		5g	177	8o	9ox	768	23
-Blacksburg		5g	178	8t	9tf	7on	1i
-Harrisonburg		5g	178	8t	9wt	7sx	16
-Petersburg		5g	178	8t	9tf	7x0	24
-Sheboygan		5g	179	8o	abj	74d	1f
-La Crosse		5g	179	8o	abo	6uk	1y
-Eau Claire		5g	179	8o	aeh	6tu	1z
-Tomah		5g	179	8o	ac7	6wm	b
-Janesville		5g	179	8o	a8k	70q	1t
-Parkersburg		5g	17a	8t	9z3	7lg	1b
-White Sulphur Springs		5g	17a	8t	9uz	7oy	2
-Clarksburg		5g	17a	8t	9z4	7ou	n
-Dover		5g	17b	8t	9ys	828	1j
-St. Charles		5g	lk	8t	9x8	7ya	1h
-Annapolis		5g	lk	8t	9ya	7zj	1n
-Hagerstown		5g	lk	8t	a04	7w4	1m
-Saratoga Springs		5g	17c	8t	a9o	871	16
-Plattsburg		5g	17c	8t	ae5	87y	o
-Beaver Falls		5g	17d	8t	a37	7ow	1t
-Altoona		5g	17d	8t	a2k	7u9	1r
-Williamsport		5g	17d	8t	a4k	7y4	18
-Waterville		5g	17e	8t	adr	8ij	l
-Calais		5g	17e	8t	afh	8p8	2
-Houlton		5g	17e	8t	ai5	8nk	6
-Benton Harbor		5g	17f	8w	a70	77v	z
-Battle Creek		5g	17f	8w	a7k	7be	1q
-Bay City		5g	17f	8w	ab3	7ez	1g
-Alpena		5g	17f	8w	af6	7g9	f
-Iron Mountain		5g	17f	8x	aha	73e	c
-Ironwood		5g	17f	8x	aj2	6xk	6
-Sand Point		5g	17g	8y	b7q	1i6	1
-Hydaburg		5g	17g	8z	b7d	3n4	0
-Mekoryuk		5g	17g	90	blr	12d	0
-Atqasuk		5g	17g	8y	cdr	1qs	0
-Port Heiden		5g	17g	8y	bc7	1nd	0
-Perryville		5g	17g	8y	b9c	1lx	0
-Dillingham		5g	17g	8y	bi2	1ns	2
-Goodnews Bay		5g	17g	8y	bi8	1f5	0
-Nyac		5g	17g	8y	bng	1jq	0
-Tununak		5g	17g	90	bmb	14y	0
-Mountain Village		5g	17g	90	bqh	197	1
-Emmonak		5g	17g	90	bse	170	0
-Kaltag		5g	17g	8y	bwp	1n4	0
-Teller		5g	17g	90	bza	11w	0
-Koyukuk		5g	17g	8y	by8	1py	0
-Kobuk		5g	17g	8y	c3v	1s8	0
-Selawik		5g	17g	8y	c30	1jj	1
-Talkeetna		5g	17g	8y	br4	2b1	1
-Whittier		5g	17g	8y	bmu	2f0	0
-Montana		5g	17g	8y	bqg	2b5	0
-Lake Minchumina		5g	17g	8y	bvg	24x	0
-Cantwell		5g	17g	8y	bu3	2e9	0
-Gulkana		5g	17g	8y	bqz	2o6	0
-Eagle		5g	17g	8y	bxz	2zs	0
-Nenana		5g	17g	8y	bxc	2dv	0
-Big Delta		5g	17g	8y	bw7	2mw	1
-Allakaket		5g	17g	8y	c2x	23z	0
-Tanana		5g	17g	8y	bz1	25k	0
-Virginia		5g	169	8o	am0	6qy	9
-Winona		5g	169	8o	acd	6tg	u
-Ely		5g	169	8o	an2	6sx	4
-Moorhead		5g	169	8o	ak7	6fa	y
-St. Cloud		5g	169	8o	agk	6mg	2e
-Miles City		5g	4z	8p	aix	5q0	8
-Bozeman		5g	4z	8p	agw	5bk	13
-Glasgow		5g	4z	8p	anu	5ns	3
-Dickinson		5g	16a	8p	ak8	5yh	g
-Jamestown		5g	16a	8o	akb	69u	f
-Williston		5g	16a	8o	ans	5w5	d
-Lihue		5g	17h	91	8n2	1lb	b
-Wahiawa		5g	17h	91	8lq	1p2	2n
-Wailuku		5g	17h	91	8k1	1ta	x
-Montpelier		5g	16b	8q	a7k	5au	3
-Twin Falls		5g	16b	8q	a88	522	17
-Caldwell		5g	16b	8q	aba	4vx	2b
-Salmon		5g	16b	8q	afi	53n	3
-Coeur d'Alene		5g	16b	8r	amg	4vm	z
-Richland		5g	16c	8r	ail	4on	14
-Bellingham		5g	16c	8r	apg	4fr	2f
-Longview		5g	16c	8r	ai6	4ei	1f
-Walla Walla		5g	16c	8r	ahz	4ra	12
-Aberdeen		5g	16c	8r	akh	4c3	o
-Bremerton		5g	16c	8r	am5	4fc	2a
-Bullhead City		5g	16d	8s	9nn	51r	12
-Winslow		5g	16d	8p	9o0	5ci	a
-Gila Bend		5g	16d	8s	9hj	56w	2
-Tombstone		5g	16d	8s	9e3	5e9	1
-Willcox		5g	16d	8s	9fl	5ex	4
-Scottsdale		5g	16d	8s	9jl	599	f
-Kingman		5g	16d	8s	9nr	537	x
-Grand Canyon		5g	16d	8s	9q5	58i	1
-Arcata		5g	16e	8r	a3l	4bb	j
-Barstow		5g	16e	8r	9my	4uy	l
-Victorville	Victoriaville	5g	16e	8r	9ly	4u7	2b
-El Centro		5g	16e	8r	9h3	4z0	16
-San Luis Obispo		5g	16e	8r	9o0	4ku	1j
-Merced		5g	16e	8r	9tm	4lc	2c
-Yuba City		5g	16e	8r	9yq	4i6	2c
-Redding		5g	16e	8r	a2r	4g1	2m
-Ukiah		5g	16e	8r	9yr	4dr	m
-Needles		5g	16e	8r	9mt	51n	6
-Bishop		5g	16e	8r	9ts	4r5	4
-Santa Maria		5g	16e	8r	9n2	4lg	2q
-Tulare		5g	16e	8r	9ql	4oi	1h
-Mt. Shasta		5g	16e	8r	a4r	4g9	4
-Crescent City		5g	16e	8r	a60	4b0	9
-Lamar		5g	16f	8p	9vt	5yy	9
-Trinidad		5g	16f	8p	9t9	5tp	9
-Gunnison		5g	16f	8p	9x2	5mz	6
-Durango		5g	16f	8p	9tk	5kc	j
-Montrose		5g	16f	8p	9ww	5kd	i
-Craig		5g	16f	8p	a2k	5l9	9
-Boulder City		5g	16g	8r	9py	511	f
-Winnemucca		5g	16g	8r	a3t	4sz	8
-Roswell		5g	16h	8p	9ir	5to	19
-Clovis		5g	16h	8p	9ll	5xc	x
-Las Cruces		5g	16h	8p	9fr	5ne	2q
-Hobbs		5g	16h	8p	9gv	5xi	s
-Socorro		5g	16h	8p	9km	5n2	8
-Gallup		5g	16h	8p	9oo	5hz	m
-Raton		5g	16h	8p	9si	5tw	7
-Tucumcari		5g	16h	8p	9np	5vv	5
-Roseburg		5g	16i	8r	aa2	4dc	p
-Pendleton		5g	16i	8r	agv	4q1	h
-John Day		5g	16i	8r	ade	4pl	1
-Grants Pass		5g	16i	8r	a7w	4df	11
-Corvallis		5g	16i	8r	adt	4dk	1j
-Albany		5g	16i	8r	ady	4e3	1c
-Astoria		5g	16i	8r	aib	4c1	a
-Logan		5g	16j	8p	a5y	59d	1n
-Parowan		5g	16j	8p	9v4	56l	3
-Kanab		5g	16j	8p	9sx	57f	3
-Monticello		5g	16j	8p	9v7	5ga	2
-Moab		5g	16j	8p	9x5	5fp	5
-Price		5g	16j	8p	a00	5c7	9
-Cedar City		5g	16j	8p	9uo	55y	p
-Vernal		5g	16j	8p	a2e	5fr	b
-Green River		5g	16k	8p	a5b	5fy	a
-Rawlins		5g	16k	8p	a63	5m5	8
-Douglas		5g	16k	8p	a8s	5ra	6
-Riverton		5g	16k	8p	a9j	5iw	a
-Thermopolis		5g	16k	8p	ab9	5jf	3
-Gillette		5g	16k	8p	ad0	5qx	q
-Jonesboro		5g	16l	8o	9pk	6w2	1m
-Texarkana		5g	16l	8o	9iw	6ms	1g
-Pine Bluff		5g	16l	8o	9l3	6sg	1f
-Hot Springs		5g	16l	8o	9lu	6pi	15
-Fort Smith		5g	16l	8o	9ob	6ls	2g
-Conway		5g	16l	8o	9nh	6r7	1l
-El Dorado		5g	16l	8o	9i9	6qm	l
-Burlington		5g	16m	8o	a3d	6ux	s
-Dubuque		5g	16m	8o	a82	6w6	1o
-Waterloo		5g	16m	8o	a81	6ri	2a
-Sioux City		5g	16m	8o	a82	6g8	2f
-Council Bluffs		5g	16m	8o	a4m	6hq	28
-Ames		5g	16m	8o	a6t	6ny	1l
-Mason City		5g	16m	8o	a9v	6p4	r
-Emporia		5g	16n	8o	9wo	6gu	s
-Salina		5g	16n	8o	9xu	6cv	1b
-Dodge City		5g	16n	8o	9uw	666	p
-Coffeyville		5g	16n	8o	9sw	6id	b
-Poplar Bluff		5g	16o	8o	9s4	6ww	j
-Joplin		5g	16o	8o	9t0	6lh	1o
-St. Joseph		5g	16o	8o	a0h	6kj	23
-McCook		5g	16p	8o	a1p	64h	8
-Norfolk		5g	16p	8o	a6r	6dd	p
-North Platte		5g	16p	8o	a4a	643	p
-Sidney		5g	16p	8p	a4a	5xy	6
-Scottsbluff		5g	16p	8p	a6b	5w2	k
-Chadron		5g	16p	8p	a8z	5xw	6
-Lawton		5g	16q	8o	9m4	6an	2e
-Muskogee		5g	16q	8o	9pb	6j3	13
-Ponca City		5g	16q	8o	9rz	6eb	p
-Shawnee		5g	16q	8o	9o6	6er	t
-Woodward		5g	16q	8o	9r7	67w	c
-Guymon		5g	16q	8o	9rx	624	b
-Yankton		5g	16r	8o	a94	6dh	e
-Brookings		5g	16r	8o	ad3	6f5	k
-Mitchell		5g	16r	8o	abf	6bp	f
-Aberdeen		5g	16r	8o	agb	6af	p
-Mobridge		5g	16r	8o	agi	651	3
-Houma		5g	16s	8o	988	6w0	1c
-Monroe		5g	16s	8o	9gb	6s4	25
-Conroe		5g	16t	8o	9a7	6iu	16
-Nacogdoches		5g	16t	8o	9ds	6l2	v
-Eagle Pass		5g	16t	8o	95r	64v	14
-Kingsville		5g	16t	8o	92g	6c6	p
-Port Arthur		5g	16t	8o	992	6n3	1j
-Huntsville		5g	16t	8o	9bc	6il	y
-Lufkin		5g	16t	8o	9d2	6kv	12
-Del Rio		5g	16t	8o	97k	63q	10
-San Angelo		5g	16t	8o	9de	650	2f
-Sherman		5g	16t	8o	9jg	6fn	13
-Bay City		5g	16t	8o	96i	6hg	h
-Port Lavaca		5g	16t	8o	95i	6fl	b
-Falfurrias		5g	16t	8o	91n	6be	5
-Beeville		5g	16t	8o	94x	6ch	c
-Fort Stockton		5g	16t	8o	9bt	5y8	7
-Pecos		5g	16t	8o	9da	5wi	8
-Dumas		5g	16t	8o	9pm	60r	e
-Midland		5g	16t	8o	9ez	60e	2q
-Temple		5g	16t	8o	9ce	6dk	1m
-Newport		5g	17i	8t	a59	8dx	10
-Dothan		5g	16x	8o	9cq	7at	1q
-Gadsden		5g	16x	8o	9kh	793	13
-Enterprise		5g	16x	8o	9d1	79k	n
-Selma		5g	16x	8o	9g1	76a	k
-Coral Gables		5g	16y	8t	8xg	7oz	2r
-Titusville		5g	16y	8t	95h	7nj	1c
-St. Augustine		5g	16y	8t	991	7m5	18
-Ocala		5g	16y	8t	973	7ju	2n
-Apalachicola		5g	16y	8t	98l	7bx	2
-Vero Beach		5g	16y	8t	92s	7op	1g
-Valdosta		5g	16z	8t	9bn	7go	1h
-Albany		5g	16z	8t	9dq	7e8	2a
-Athens		5g	16z	8t	9kc	7ge	26
-Douglas		5g	16z	8t	9dj	7hv	c
-Dublin		5g	16z	8t	9ge	7ho	j
-Gulfport		5g	170	8o	9ad	70j	25
-Hattiesburg		5g	170	8o	9d1	6zz	1h
-Tupelo		5g	170	8o	9l6	71m	y
-Greenville		5g	170	8o	9it	6v2	11
-Natchez		5g	170	8o	9dn	6u5	k
-Florence		5g	171	8t	9l0	7qg	18
-Sumter		5g	171	8t	9k8	7ou	r
-Anderson		5g	171	8t	9lu	7if	17
-Aiken		5g	171	8t	9j7	7l0	11
-Beaufort		5g	171	8t	9g3	7nv	m
-Rock Hill		5g	171	8t	9n2	7mx	25
-Decatur		5g	172	8o	a0o	70x	23
-Alton		5g	172	8o	9y1	6xi	1l
-Quincy		5g	172	8o	a0y	6u3	17
-Urbana		5g	172	8o	a1f	730	2k
-Kankakee		5g	172	8o	a48	73y	1c
-Carbondale		5g	172	8o	9ut	706	s
-Belleville		5g	172	8o	9x1	6y0	2k
-Bloomington		5g	173	8u	9yt	77n	2e
-Muncie		5g	173	8u	a1n	7at	23
-Kokomo		5g	173	8u	a2h	78r	1i
-Bowling Green		5g	174	8o	9sr	77w	1p
-Paducah		5g	174	8o	9t0	71w	y
-Owensboro		5g	174	8o	9ux	761	1p
-Jacksonville		5g	175	8t	9mj	7wx	21
-Goldsboro		5g	175	8t	9ob	7vd	17
-Greenville		5g	175	8t	9ox	7x3	2a
-Hickory		5g	175	8t	9p9	7m2	1t
-Kitty Hawk		5g	175	8t	9q8	81q	2
-Lima		5g	176	8t	a36	7ed	1i
-Oak Ridge		5g	177	8t	9q1	7dx	u
-Jackson		5g	177	8o	9ox	71b	1r
-Fredericksburg		5g	178	8t	9we	7wu	25
-Danville		5g	178	8t	9rn	7rg	17
-Winchester		5g	178	8t	9yu	7uv	13
-Bristol		5g	178	8t	9rp	7jq	v
-Superior		5g	179	8o	ajs	6s6	r
-West Bend		5g	179	8o	aan	732	w
-Fond du Lac		5g	179	8o	abl	72b	1c
-Oshkosh		5g	179	8o	acb	722	1w
-Rhinelander		5g	179	8o	ags	6zn	a
-Marinette		5g	179	8o	afa	74l	j
-Wheeling		5g	17a	8t	a1a	7ns	15
-Morgantown		5g	17a	8t	a03	7pw	18
-Huntington		5g	17a	8t	9wq	7iz	1v
-Beckley		5g	17a	8t	9uy	7mi	r
-Cumberland		5g	lk	8t	a05	7t8	l
-Atlantic City		5g	17j	8t	9zc	85a	1n
-Binghamton		5g	17c	8t	a6y	814	2l
-Utica		5g	17c	8t	a9q	831	2a
-Watertown		5g	17c	8t	ac6	815	v
-Jamestown		5g	17c	8t	a6y	7rw	12
-Elmira		5g	17c	8t	a6x	7yn	1a
-Johnstown		5g	17d	8t	a21	7ss	1a
-State College		5g	17d	8t	a3b	7vq	1t
-Bar Harbor		5g	17e	8t	adb	8mk	4
-Lewiston		5g	17e	8t	aci	8gy	1b
-Presque Isle		5g	17e	8t	ajz	8n4	9
-Muskegon		5g	17f	8w	aa3	78f	1z
-Pontiac		5g	17f	8w	a8h	7gn	1w
-Cadillac		5g	17f	8w	acx	7ar	c
-Traverse City		5g	17f	8w	aed	7a6	t
-Petoskey		5g	17f	8w	ag1	7c0	9
-Escanaba		5g	17f	8w	ah3	766	f
-Marquette		5g	17f	8w	ajb	757	o
-Hancock		5g	17f	8w	akx	71y	a
-Wrangell		5g	17g	8z	bav	3ob	2
-Shishmaref		5g	17g	90	c22	12p	0
-Hoonah		5g	17g	92	bfg	3fs	0
-Atka		5g	17g	93	az0	g4	0
-Nikolski		5g	17g	90	b12	ux	0
-Karluk		5g	17g	8y	bdx	1yy	0
-False Pass		5g	17g	90	b6d	1a2	0
-Kivalina		5g	17g	90	c65	173	0
-Newhalen		5g	17g	8y	bjw	1xq	0
-Pilot Point		5g	17g	8y	bdw	1qb	0
-Chignik		5g	17g	8y	bae	1o0	0
-King Salmon		5g	17g	8y	bh1	1su	0
-Quinhagak		5g	17g	8y	bjz	1e8	0
-Aniak		5g	17g	8y	bp2	1kw	1
-Kotlit		5g	17g	90	bt3	19p	1
-Unalakleet		5g	17g	8y	bvf	1hd	1
-Koyuk		5g	17g	8y	bye	1gc	0
-McGrath		5g	17g	8y	bsw	1vs	0
-Hughes		5g	17g	8y	c1h	1zj	0
-Ambler		5g	17g	8y	c4d	1pj	0
-Wales		5g	17g	90	c09	x3	0
-Kotzebue		5g	17g	90	c3u	1cc	3
-Wasilla		5g	17g	8y	bp2	2cw	9
-Circle		5g	17g	8y	c0v	2ru	0
-Denali Park		5g	17g	8y	bv1	2ed	1
-Yakutat		5g	17g	94	bjf	33v	0
-Homer		5g	17g	8y	bjo	271	5
-Tanacross		5g	17g	8y	bu3	2tt	0
-Wiseman		5g	17g	8y	c59	2b1	0
-Kailua-Kona		5g	17h	91	8gk	1uo	a
-Butte		5g	4z	8p	ahs	57f	v
-Grand Forks		5g	16a	8o	an5	6eh	1h
-Pocatello		5g	16b	8q	a93	57o	1l
-Yuma		5g	16d	8s	9gt	51m	2g
-Prescott		5g	16d	8s	9m3	57n	1c
-Grand Junction		5g	16f	8p	9yl	5ih	23
-Ely		5g	16g	8r	9z1	50v	4
-Carson City		5g	16g	8r	9ys	4nb	1i
-Carlsbad		5g	16h	8p	9g2	5uh	p
-Alamogordo		5g	16h	8p	9he	5po	y
-Medford		5g	16i	8r	a7l	4ep	2h
-Klamath Falls		5g	16i	8r	a7b	4hq	v
-St. George		5g	16j	8p	9t2	54i	28
-Laramie		5g	16k	8p	a4r	5qp	q
-Jefferson City		5g	16o	8o	9x6	6rz	1a
-Rapid City		5g	16r	8p	acg	5x9	1w
-Galveston		5g	16t	8o	97e	6ko	1r
-Freeport		5g	16t	8o	96g	6j4	18
-Victoria		5g	16t	8o	960	6ek	1r
-Odessa		5g	16t	8o	9eh	5zn	2r
-Wichita Falls		5g	16t	8o	9k7	6af	2p
-Biloxi		5g	170	8o	9ag	713	18
-Frankfort		5g	174	8t	9w4	7c9	w
-Gambell		5g	17g	90	bv6	mz	1
-Palmer		5g	17g	8y	bp4	2dt	a
-Seward		5g	17g	8y	bl1	2ct	3
-Duluth		5g	169	8o	ajy	6s5	2a
-Bemidji		5g	169	8o	alv	6kg	e
-Havre		5g	4z	8p	aov	5fc	a
-Kalispell		5g	4z	8p	anw	52g	p
-Idaho Falls		5g	16b	8q	aar	58t	1u
-Lewiston		5g	16b	8r	aiy	4uy	14
-Yakima		5g	16c	8r	ajg	4la	2m
-Wenatchee		5g	16c	8r	alq	4lt	1a
-Douglas		5g	16d	8s	9d4	5fp	n
-Chico		5g	16e	8r	a0d	4hk	2b
-Monterey		5g	16e	8r	9ro	4hf	25
-Los Alamos		5g	16h	8p	9pp	5oq	c
-Coos Bay		5g	16i	8r	aah	4ay	o
-Bend		5g	16i	8r	acf	4j1	1z
-Cody		5g	16k	8p	ado	5h2	9
-Alexandria		5g	16s	8o	9cz	6r7	1p
-Concord		5g	17k	8t	aa1	8da	17
-Key West		5g	16y	8t	8u8	7ku	r
-Brunswick		5g	16z	8t	9cj	7ln	w
-Vicksburg		5g	170	8o	9fv	6vk	p
-Myrtle Beach		5g	171	8t	9jl	7sv	11
-Charlottesville		5g	178	8t	9vn	7u0	1p
-Lynchburg		5g	178	8t	9tx	7s6	2d
-Wausau		5g	179	8o	aew	6z1	1k
-Ithaca		5g	17c	8t	a7w	7zi	1a
-Bangor		5g	17e	8t	aeg	8ky	15
-Saginaw		5g	17f	8w	aam	7et	2h
-Ketchikan		5g	17g	8z	b7s	3qa	8
-Unalaska		5g	17g	90	b3n	11f	2
-Togiak		5g	17g	8y	bi3	1ii	0
-Red Devil		5g	17g	8y	bpk	1r1	0
-Hooper Bay		5g	17g	90	box	12m	1
-Wainwright		5g	17g	8y	ce8	1jg	0
-Galena		5g	17g	8y	bxt	1s3	0
-Kaktovik		5g	17g	8y	ccp	2t4	0
-Skagway		5g	17g	92	bj6	3g5	1
-Cordova		5g	17g	8y	bm6	2n4	2
-Kenai		5g	17g	8y	bm7	27u	7
-Fort Yukon		5g	17g	8y	c2w	2oh	1
-International Falls		5g	169	8o	ap0	6oj	b
-Great Falls		5g	4z	8p	aly	5au	1p
-Missoula		5g	4z	8p	ak7	53d	1w
-Minot		5g	16a	8o	anz	62m	11
-Hilo		5g	17h	91	8gq	1x7	1c
-Flagstaff		5g	16d	8s	9ns	59v	1p
-Eureka		5g	16e	8r	a3c	4b5	y
-Elko		5g	16g	8r	a3f	4yg	i
-Casper		5g	16k	8p	a93	5op	1k
-Burlington		5g	16w	8t	adk	88n	1u
-Charleston		5g	17a	8t	9wj	7l9	2f
-Augusta		5g	17e	8t	ad3	8i6	l
-Sault Ste. Marie		5g	17f	8w	aj6	7dp	1e
-Sitka		5g	17g	8z	bci	3g3	8
-Helena		5g	4z	8p	ajf	58s	x
-Bismarck		5g	16a	8o	ak1	642	1o
-Santa Fe		5g	16h	8p	9p5	5pq	29
-Cheyenne		5g	16k	8p	a4a	5su	1s
-Pierre		5g	16r	8o	ad9	659	e
-Kodiak		5g	17g	8y	bej	24n	8
-Cold Bay		5g	17g	90	b7c	1c0	0
-Bethel		5g	17g	8y	bmv	1eo	5
-Point Hope		5g	17g	90	c7v	10n	0
-Barrow		5g	17g	8y	cg1	1sh	3
-Nome		5g	17g	90	bx7	14j	3
-Valdez		5g	17g	8y	bnu	2lh	3
-Juneau		5g	17g	92	bfz	3im	q
-Fairbanks		5g	17g	8y	by4	2hp	18
-Prudhoe Bay		5g	17g	8y	cd9	2f1	2
-Christiansted		5h	17l	95	8bb	8w5	x
-Colonia del Sacramento		5i	17m	96	4a8	9fc	m
-Trinidad		5i	17n	96	4cu	9hy	l
-Fray Bentos		5i	1s	96	4dy	9e2	n
-Canelones		5i	17o	96	4a2	9jo	k
-Florida		5i	16y	96	4ba	9jv	w
-Artigas		5i	17p	96	4li	9j3	w
-Baltasar Brum		5i	17p	96	4kn	9gs	2
-Tranqueras		5i	17q	96	4jc	9l5	5
-Tacuarembo		5i	17r	96	4hx	9ki	1h
-Paso de los Toros		5i	17r	96	4ev	9j1	b
-Vergara		5i	17s	96	4ej	9q5	4
-Treinta y Tres		5i	17s	96	4dp	9oy	r
-Santa Lucia		5i	17o	96	4a9	9jc	f
-Jose Batlle y Ordonez		5i	17t	96	4d1	9mw	2
-Minas		5i	17t	96	4aj	9ml	14
-Maldonado		5i	17u	96	491	9nc	1g
-Punta del Este		5i	17u	96	48v	9nd	2c
-Aigua		5i	17u	96	4b0	9nx	3
-La Paloma		5i	17v	96	49p	9pj	3
-Carmelo		5i	17m	96	4bl	9e2	f
-Bella Union		5i	17p	96	4ly	9g0	i
-Mercedes		5i	17w	96	4dm	9et	16
-Melo		5i	17x	96	4g4	9pi	1h
-Lascano		5i	17v	96	4ch	9pg	5
-Castillos		5i	17v	96	4b3	9qh	8
-San Jose de Mayo		5i	17y	96	4al	9ih	10
-Rocha		5i	17v	96	4a8	9p3	q
-Paysandu		5i	17z	96	4g7	9eo	24
-Durazno		5i	180	96	4d7	9j1	y
-Khujayli		5j	181	97	a7s	ih5	1j
-Urgut		5j	182	97	9zg	j2u	22
-Guliston		5j	183	98	a2i	j73	22
-Kogon		5j	184	97	a0c	ivb	2d
-Chimboy		5j	181	97	a99	ii1	y
-Qunghirot		5j	181	97	a9n	ifm	1m
-Zarafshon		5j	185	97	a5i	iuc	1j
-Muynoq		5j	181	97	abl	ify	d
-Luganville		5k	186	99	5qx	qse	b
-Port Vila	Port-Vila	5k	187	99	5kr	qvk	14
-Vatican City		5l	j1	4j	a6e	eul	1
-San Carlos		5m	188	9a	7ou	8lh	25
-San Felipe		5m	189	9a	7qq	8l1	25
-San Juan De Los Morros		5m	18a	9a	7pi	8ox	2g
-La Asuncion		5m	18b	9a	7sn	8yk	z
-Guasdualito		5m	18c	9a	7i4	8fi	s
-Valle de la Pascua		5m	18a	9a	7nl	8sm	2e
-Trujillo		5m	18d	9a	7o2	8gc	18
-Santa Rita		5m	18d	9a	7r9	8de	l
-Machiques		5m	18e	9a	7pz	8ah	19
-San Carlos del Zulia		5m	18e	9a	7n1	8c8	25
-Upata		5m	99	9a	7ka	92n	1h
-El Manteco		5m	99	9a	7if	92b	2
-Chaguaramas		5m	18f	9a	7nm	8yx	d
-Zaraza		5m	18a	9a	7ny	8uk	z
-Altagracia de Orituco		5m	18a	9a	7pd	8rm	y
-Tucupita		5m	18g	9a	7n6	93m	1e
-La Esmeralda		5m	4q	9a	76t	8tx	0
-El Dorado		5m	99	9a	7gp	94t	2
-Puerto Ayacucho		5m	4q	9a	7dq	8o6	1g
-Luan Chau		5n	18h	9b	8me	lv2	7
-Bac Kan		5n	18i	9b	8nh	m1z	t
-Son La		5n	18j	9b	8l9	lwn	j
-Tuyen Quang		5n	18k	9b	8mm	m09	10
-Yen Bai		5n	18l	9b	8mb	lzc	2p
-Hai Duong		5n	18m	9b	8k6	m3d	1m
-Tuy Hoa		5n	18n	9b	7yc	mbo	1y
-Dong Ha		5n	18o	9b	88t	m5l	i
-Truc Giang		5n	18p	9b	7qf	m3h	1n
-Cao Bang		5n	18q	9b	8oy	m37	15
-Cam Pha		5n	18r	9b	8kg	m64	24
-Lao Chi		5n	18s	9b	8oi	lwt	1g
-Bac Giang		5n	18t	9b	8l3	m30	1i
-Hon Quan		5n	18u	9b	7ud	m44	14
-Kon Tum		5n	18v	9b	81y	m7y	24
-Quang Tri		5n	18o	9b	88j	m5s	21
-Chau Doc		5n	18w	9b	7rq	m00	1y
-Ha Giang		5n	18x	9b	8pf	lzm	10
-Cam Ranh		5n	18y	9b	7v2	mbe	2d
-Bir Lehlou		5o	17	5u	8yk	d57	0
-Al Bayda		5p	18z	9c	80u	hel	12
-'Ataq		5p	190	9c	82f	hi0	11
-Marib		5p	191	9c	84u	hdx	h
-Ash Shihr		5p	192	9c	830	hpt	1i
-Lahij		5p	193	9c	7ya	hco	19
-Al Ghaydah		5p	194	9c	874	hww	o
-Rida		5p	18z	9c	823	hcj	19
-Hadiboh		5p	192	9c	7x5	i22	a
-Saywun		5p	192	9c	86a	hnj	1x
-Sayhut		5p	194	9c	849	hud	0
-Kawambwa		5q	195	5w	66u	g4s	k
-Nchelenge		5q	195	5w	681	g3t	g
-Chinsali		5q	ej	5w	64p	gd2	7
-Kapiri Mposhi		5q	44	5w	5v7	g3m	u
-Mumbwa		5q	44	5w	5se	fz7	e
-Chililabombwe		5q	196	5w	5zn	g1a	1y
-Nyimba		5q	em	5w	5tl	g9l	1
-Lundazi		5q	em	5w	5zv	gg5	a
-Chipata		5q	em	5w	5w5	geo	2a
-Mwinilunga		5q	197	5w	61e	frw	8
-Kasempa		5q	197	5w	5wm	fvq	6
-Solwezi		5q	197	5w	606	fxc	1g
-Choma		5q	46	5w	5nb	fyx	16
-Mongu		5q	d5	5w	5rk	fo8	19
-Kaoma		5q	d5	5w	5sy	fsw	7
-Sesheke		5q	d5	5w	5lh	fri	a
-Lukulu		5q	d5	5w	5u1	fok	3
-Kalabo		5q	d5	5w	5sd	fn0	8
-Senanga		5q	d5	5w	5p8	fon	a
-Mansa		5q	195	5w	62w	g49	v
-Mpika		5q	ej	5w	615	gbe	h
-Mbala		5q	ej	5w	69g	gb5	i
-Zambezi		5q	197	5w	5we	fo7	5
-Kafue		5q	46	5w	5q6	g2a	q
-Mazabuka		5q	46	5w	5py	g14	1m
-Mazowe		5r	198	9d	5lc	ga1	a
-Shamva		5r	198	9d	5lw	gbp	9
-Victoria Falls		5r	199	9d	5k7	fvs	o
-Zvishavane		5r	19a	9d	5dj	g7h	z
-Kwekwe		5r	19a	9d	5hf	g6s	29
-Plumtree		5r	19b	9d	5d4	g1a	2
-Beitbridge		5r	19b	9d	58b	g7b	e
-Gwanda		5r	19b	9d	5bu	g4l	8
-Chiredzi		5r	19c	9d	5bj	gby	i
-Masvingo		5r	19c	9d	5ea	g9m	24
-Karoi		5r	19d	9d	5na	g6g	d
-Chinhoyi		5r	19d	9d	5ls	g7u	1h
-Kariba		5r	19d	9d	5o3	g40	n
-Hwange		5r	199	9d	5iz	fxm	y
-Kadoma		5r	19d	9d	5j3	g73	1k
-Oakleigh		b	2m	r	40p	p32	8
-Oak Park		5g	172	8o	a6c	744	1g
-Oxford		5g	170	8o	9lh	6zc	p
-Starkville		5g	170	8o	9ix	71a	p`;
-  }
-});
 
 // node_modules/react/cjs/react-jsx-runtime.production.js
 var require_react_jsx_runtime_production = __commonJS({
@@ -6172,2983 +1753,168 @@ var require_jsx_runtime = __commonJS({
 import { ImageResponse } from "@vercel/og";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { gunzipSync } from "node:zlib";
 
 // src/engine/city-data.generated.ts
-var CITY_HEAD = `Asia/Kabul	Europe/Tirane	Africa/Algiers	Africa/Luanda	America/Argentina/Mendoza	America/Argentina/Buenos_Aires	America/Argentina/Cordoba	America/Argentina/San_Luis	America/Argentina/Jujuy	America/Argentina/Catamarca	America/Argentina/La_Rioja	America/Argentina/San_Juan	America/Argentina/Salta	America/Argentina/Tucuman	Asia/Yerevan	Australia/Melbourne	Australia/Sydney	Australia/Brisbane	Australia/Adelaide	Australia/Perth	Europe/Vienna	Asia/Baku	Asia/Bahrain	Asia/Dhaka	America/Barbados	Europe/Minsk	Europe/Brussels	Africa/Porto-Novo	America/La_Paz	Europe/Sarajevo	Africa/Gaborone	America/Fortaleza	America/Sao_Paulo	America/Cuiaba	America/Maceio	America/Recife	America/Belem	America/Bahia	America/Campo_Grande	America/Manaus	America/Araguaina	America/Rio_Branco	America/Porto_Velho	America/Santarem	America/Boa_Vista	Asia/Brunei	Europe/Sofia	Africa/Ouagadougou	Africa/Bujumbura	Asia/Phnom_Penh	Africa/Douala	America/Toronto	America/Montreal	America/Vancouver	America/Detroit	America/Winnipeg	America/Regina	America/Edmonton	America/Halifax	America/St_Johns	Atlantic/Cape_Verde	Africa/Bangui	Africa/Ndjamena	America/Santiago	Asia/Urumqi	Asia/Chongqing	Asia/Shanghai	Asia/Harbin	Asia/Kashgar	America/Bogota	Africa/Brazzaville	Africa/Kinshasa	Africa/Lubumbashi	America/Costa_Rica	Europe/Zagreb	America/Havana	America/Curacao	Asia/Nicosia	Europe/Prague	Europe/Copenhagen	Africa/Djibouti	America/Santo_Domingo	Asia/Dili	America/Guayaquil	Africa/Cairo	America/El_Salvador	Africa/Malabo	Africa/Asmara	Europe/Tallinn	Africa/Addis_Ababa	Pacific/Fiji	Europe/Helsinki	Europe/Paris	America/Martinique	Indian/Reunion	Africa/Libreville	Asia/Tbilisi	Europe/Berlin	Africa/Accra	Europe/Gibraltar	Europe/Athens	America/Guatemala	Africa/Conakry	Africa/Bissau	America/Guyana	America/Port-au-Prince	America/Tegucigalpa	Asia/Hong_Kong	Europe/Budapest	Atlantic/Reykjavik	Asia/Kolkata	Asia/Jakarta	Asia/Makassar	Asia/Jayapura	Asia/Pontianak	Asia/Tehran	Asia/Baghdad	Europe/Dublin	Asia/Jerusalem	Europe/Rome	Africa/Abidjan	America/Jamaica	Asia/Tokyo	Asia/Amman	Asia/Aqtau	Asia/Qyzylorda	Asia/Almaty	Asia/Oral	Asia/Aqtobe	Asia/Atyrau	Africa/Nairobi	Europe/Belgrade	Asia/Kuwait	Asia/Bishkek	Asia/Vientiane	Europe/Riga	Asia/Beirut	Africa/Maseru	Africa/Monrovia	Africa/Tripoli	Europe/Vilnius	Asia/Macau	Europe/Skopje	Indian/Antananarivo	Africa/Blantyre	Asia/Kuala_Lumpur	Asia/Kuching	Indian/Maldives	Africa/Bamako	Europe/Malta	Africa/Nouakchott	Africa/Dakar	Indian/Mauritius	America/Chihuahua	America/Monterrey	America/Mexico_City	America/Matamoros	America/Hermosillo	America/Mazatlan	America/Merida	America/Tijuana	America/Ojinaga	America/Cancun	Europe/Chisinau	Asia/Ulaanbaatar	Europe/Podgorica	Africa/Casablanca	Africa/El_Aaiun	Africa/Maputo	Asia/Rangoon	Africa/Windhoek	Asia/Kathmandu	Europe/Amsterdam	Pacific/Auckland	America/Managua	Africa/Niamey	Africa/Lagos	Asia/Pyongyang	Europe/Oslo	Asia/Muscat	Asia/Karachi	Asia/Hebron	Asia/Gaza	America/Panama	Pacific/Port_Moresby	America/Asuncion	America/Lima	Asia/Manila	Europe/Warsaw	Europe/Lisbon	Atlantic/Madeira	America/Puerto_Rico	Asia/Qatar	Europe/Bucharest	Europe/Moscow	Europe/Samara	Asia/Yekaterinburg	Asia/Novokuznetsk	Europe/Volgograd	Europe/Saratov	Europe/Ulyanovsk	Asia/Barnaul	Asia/Krasnoyarsk	Asia/Vladivostok	Europe/Kaliningrad	Europe/Kirov	Europe/Astrakhan	Asia/Omsk	Asia/Irkutsk	Asia/Yakutsk	Asia/Sakhalin	Asia/Tomsk	Asia/Novosibirsk	Asia/Chita	Asia/Kamchatka	Africa/Kigali	Asia/Riyadh	Africa/Freetown	Asia/Singapore	Europe/Bratislava	Europe/Ljubljana	Africa/Mogadishu	Africa/Johannesburg	Asia/Seoul	Africa/Juba	Europe/Madrid	Africa/Ceuta	Atlantic/Canary	Asia/Colombo	Africa/Khartoum	America/Paramaribo	Africa/Mbabane	Europe/Stockholm	Europe/Zurich	Asia/Damascus	Asia/Taipei	Asia/Dushanbe	Africa/Dar_es_Salaam	Asia/Bangkok	America/Nassau	Africa/Banjul	Africa/Lome	America/Port_of_Spain	Africa/Tunis	Europe/Istanbul	Asia/Ashgabat	Africa/Kampala	Europe/Kyiv	Europe/Uzhgorod	Europe/Simferopol	Europe/Zaporozhye	Asia/Dubai	Europe/London	America/Phoenix	America/Los_Angeles	America/Denver	America/Chicago	America/New_York	America/Indiana/Indianapolis	America/Kentucky/Louisville	America/Boise	Pacific/Honolulu	America/Anchorage	America/Montevideo	Asia/Samarkand	Asia/Tashkent	America/Caracas	Asia/Ho_Chi_Minh	Asia/Aden	Africa/Lusaka	Africa/Harare
-Afghanistan|AF|AFG	Albania|AL|ALB	Algeria|DZ|DZA	Angola|AO|AGO	Argentina|AR|ARG	Armenia|AM|ARM	Australia|AU|AUS	Austria|AT|AUT	Azerbaijan|AZ|AZE	Bahrain|BH|BHR	Bangladesh|BD|BGD	Barbados|BB|BRB	Belarus|BY|BLR	Belgium|BE|BEL	Benin|BJ|BEN	Bolivia|BO|BOL	Bosnia and Herzegovina|BA|BIH	Botswana|BW|BWA	Brazil|BR|BRA	Brunei|BN|BRN	Bulgaria|BG|BGR	Burkina Faso|BF|BFA	Burundi|BI|BDI	Cambodia|KH|KHM	Cameroon|CM|CMR	Canada|CA|CAN	Cape Verde|CV|CPV	Central African Republic|CF|CAF	Chad|TD|TCD	Chile|CL|CHL	China|CN|CHN	Colombia|CO|COL	Congo (Brazzaville)|CG|COG	Congo (Kinshasa)|CD|COD	Costa Rica|CR|CRI	Croatia|HR|HRV	Cuba|CU|CUB	Curacao|CW|CUW	Cyprus|CY|CYP	Czech Republic|CZ|CZE	Denmark|DK|DNK	Djibouti|DJ|DJI	Dominican Republic|DO|DOM	East Timor|TL|TLS	Ecuador|EC|ECU	Egypt|EG|EGY	El Salvador|SV|SLV	Equatorial Guinea|GQ|GNQ	Eritrea|ER|ERI	Estonia|EE|EST	Ethiopia|ET|ETH	Fiji|FJ|FJI	Finland|FI|FIN	France|FR|FRA	France|MQ|FRA	France|RE|FRA	Gabon|GA|GAB	Georgia|GE|GEO	Germany|DE|DEU	Ghana|GH|GHA	Gibraltar|GI|GIB	Greece|GR|GRC	Guatemala|GT|GTM	Guinea|GN|GIN	Guinea Bissau|GW|GNB	Guyana|GY|GUY	Haiti|HT|HTI	Honduras|HN|HND	Hong Kong S.A.R.|HK|HKG	Hungary|HU|HUN	Iceland|IS|ISL	India|IN|IND	Indonesia|ID|IDN	Iran|IR|IRN	Iraq|IQ|IRQ	Ireland|IE|IRL	Israel|IL|ISR	Italy|IT|ITA	Ivory Coast|CI|CIV	Jamaica|JM|JAM	Japan|JP|JPN	Jordan|JO|JOR	Kazakhstan|KZ|KAZ	Kenya|KE|KEN	Kosovo||KOS	Kuwait|KW|KWT	Kyrgyzstan|KG|KGZ	Laos|LA|LAO	Latvia|LV|LVA	Lebanon|LB|LBN	Lesotho|LS|LSO	Liberia|LR|LBR	Libya|LY|LBY	Lithuania|LT|LTU	Macau S.A.R|MO|MAC	Macedonia|MK|MKD	Madagascar|MG|MDG	Malawi|MW|MWI	Malaysia|MY|MYS	Maldives|MV|MDV	Mali|ML|MLI	Malta|MT|MLT	Mauritania|MR|MRT	Mauritius|MU|MUS	Mexico|MX|MEX	Moldova|MD|MDA	Mongolia|MN|MNG	Montenegro|ME|MNE	Morocco|MA|MAR	Mozambique|MZ|MOZ	Myanmar|MM|MMR	Namibia|NA|NAM	Nepal|NP|NPL	Netherlands|NL|NLD	New Zealand|NZ|NZL	Nicaragua|NI|NIC	Niger|NE|NER	Nigeria|NG|NGA	North Korea|KP|PRK	Norway|NO|NOR	Oman|OM|OMN	Pakistan|PK|PAK	Palestine|PS|PSE	Panama|PA|PAN	Papua New Guinea|PG|PNG	Paraguay|PY|PRY	Peru|PE|PER	Philippines|PH|PHL	Poland|PL|POL	Portugal|PT|PRT	Puerto Rico|PR|PRI	Qatar|QA|QAT	Romania|RO|ROU	Russia|RU|RUS	Rwanda|RW|RWA	Saudi Arabia|SA|SAU	Senegal|SN|SEN	Serbia|RS|SRB	Sierra Leone|SL|SLE	Singapore|SG|SGP	Slovakia|SK|SVK	Slovenia|SI|SVN	Somalia|SO|SOM	Somaliland||SOL	South Africa|ZA|ZAF	South Korea|KR|KOR	South Sudan|SS|SSD	Spain|ES|ESP	Sri Lanka|LK|LKA	Sudan|SD|SDN	Suriname|SR|SUR	Swaziland|SZ|SWZ	Sweden|SE|SWE	Switzerland|CH|CHE	Syria|SY|SYR	Taiwan|TW|TWN	Tajikistan|TJ|TJK	Tanzania|TZ|TZA	Thailand|TH|THA	The Bahamas|BS|BHS	The Gambia|GM|GMB	Togo|TG|TGO	Trinidad and Tobago|TT|TTO	Tunisia|TN|TUN	Turkey|TR|TUR	Turkmenistan|TM|TKM	Uganda|UG|UGA	Ukraine|UA|UKR	United Arab Emirates|AE|ARE	United Kingdom|GB|GBR	United States of America|US|USA	Uruguay|UY|URY	Uzbekistan|UZ|UZB	Venezuela|VE|VEN	Vietnam|VN|VNM	Yemen|YE|YEM	Zambia|ZM|ZMB	Zimbabwe|ZW|ZWE
-Hilmand	Balkh	Faryab	Ghazni	Kunduz	Nangarhar	Baghlan	Hirat	Kandahar	Kabul	Elbasan	Durr\xEBs	Shkod\xEBr	Jijel	Tizi Ouzou	Bordj Bou Arr\xE9ridj	M'Sila	Guelma	Oum el Bouaghi	Sidi Bel Abb\xE8s	Tlemcen	Skikda	Biskra	Chlef	Mascara	Mostaganem	Sa\xEFda	Tiaret	B\xE9ja\xEFa	Blida	Bouira	M\xE9d\xE9a	Souk Ahras	T\xE9bessa	B\xE9char	Tamanghasset	Laghouat	Ouargla	Djelfa	S\xE9tif	Batna	Annaba	Constantine	Oran	Gharda\xEFa	Alger	Bi\xE9	Benguela	Malanje	Hu\xEDla	Namibe	Huambo	Luanda	Mendoza	Ciudad de Buenos Aires	Corrientes	Entre R\xEDos	San Luis	C\xF3rdoba	Jujuy	Catamarca	La Rioja	Santiago del Estero	Chaco	San Juan	Neuqu\xE9n	Salta	Tucum\xE1n	Formosa	Santa Fe	Misiones	Shirak	Erevan	Victoria	New South Wales	Queensland	Australian Capital Territory	South Australia	Western Australia	Steiermark	Ober\xF6sterreich	Salzburg	Tirol	Wien	Ganca	Sumqayit	Baki		Dhaka	Sylhet	Khulna	Barisal	Chittagong	Rajshahi	Saint Michael	Brest	Homyel'	Mahilyow	Vitsyebsk	Hrodna	Minsk	East Flanders	Liege	Brugge	Charleroi	Antwerp	Brussels	Donga	Borgou	Ou\xE9m\xE9	Cochabamba	El Beni	Potos\xED	Oruro	Tarija	Chuquisaca	La Paz	Santa Cruz	Zenica-Doboj	Herzegovina-Neretva	Tuzla	Serbian Republic	Sarajevo	South-East	Maranh\xE3o	Minas Gerais	Mato Grosso	Rio Grande do Sul	Paran\xE1	Santa Catarina	Cear\xE1	Alagoas	Esp\xEDrito Santo	Rio de Janeiro	S\xE3o Paulo	Pernambuco	Par\xE1	Bahia	Goi\xE1s	Mato Grosso do Sul	Para\xEDba	Amazonas	Tocantins	Piau\xED	Rio Grande do Norte	Sergipe	Amap\xE1	Acre	Rond\xF4nia	Roraima	Distrito Federal	Brunei and Muara	Plovdiv	Stara Zagora	Pleven	Varna	Ruse	Burgas	Grad Sofiya	Houet	Kadiogo	Bujumbura Mairie	Batd\xE2mb\xE2ng	Phnom Penh	Ouest	Sud-Ouest	Littoral	Est	Adamaoua	Nord-Ouest	Nord	Extr\xEAme-Nord	Centre	Ontario	Qu\xE9bec	British Columbia	Manitoba	Saskatchewan	Alberta	Nova Scotia	Newfoundland and Labrador	Bangui	Mayo-Kebbi Est	Mandoul	Logone Oriental	Hadjer-Lamis	Ouadda\xEF	Regi\xF3n Metropolitana de Santiago	Valpara\xEDso	B\xEDo-B\xEDo	Coquimbo	La Araucan\xEDa	Antofagasta	Libertador General Bernardo O'Higgins	Los Lagos	Maule	Arica y Parinacota	Atacama	Magallanes y Ant\xE1rtica Chilena	Tarapac\xE1	Los R\xEDos	Gansu	Beijing	Fujian	Guangdong	Shaanxi	Shanxi	Hubei	Sichuan	Yunnan	Hebei	Henan	Liaoning	Shandong	Tianjin	Jiangsu	Zhejiang	Jilin	Nei Mongol	Heilongjiang	Guangxi	Guizhou	Anhui	Xinjiang Uygur	Hunan	Jiangxi	Chongqing	Hainan	Ningxia Hui	Xizang	Shanghai	Boyac\xE1	Santander	Cundinamarca	Valle del Cauca	Atl\xE1ntico	Cesar	La Guajira	Quind\xEDo	Risaralda	Huila	Magdalena	Sucre	Antioquia	Tolima	Cauca	Norte de Santander	Meta	Caldas	Nari\xF1o	Bol\xEDvar	Bogota	Kouilou	Pool	Bas-Congo	Kasa\xEF-Oriental	Nord-Kivu	\xC9quateur	Orientale	Kasa\xEF-Occidental	Sud-Kivu	Maniema	Katanga	Bandundu	Kinshasa City	Cartago	Alajuela	San Jos\xE9	Primorsko-Goranska	Splitsko-Dalmatinska	Grad Zagreb	Ciego de \xC1vila	Cienfuegos	Sancti Sp\xEDritus	Granma	Las Tunas	Matanzas	Pinar del R\xEDo	Camag\xFCey	Guant\xE1namo	Holgu\xEDn	Villa Clara	Santiago de Cuba	Ciudad de la Habana	Limassol	Libereck\xFD	Karlovarsk\xFD	Kraj Vysocina	Moravskoslezsk\xFD	Prague	Syddanmark	Nordjylland	Midtjylland	Hovedstaden	Djibouti	Puerto Plata	San Crist\xF3bal	La Altagracia	La Vega	Duarte	San Pedro de Macor\xEDs	La Romana	Santiago	Distrito Nacional	Dili	Napo	Esmeraldas	Imbabura	Manabi	El Oro	Loja	Chimborazo	Azuay	Pichincha	Guayas	Al Minufiyah	Al Qalyubiyah	Ash Sharqiyah	Kafr ash Shaykh	Al Gharbiyah	Al Isma\`iliyah	Ad Daqahliyah	Dumyat	Al Buhayrah	Al Minya	Bani Suwayf	Qina	Suhaj	Shamal Sina'	Al Jizah	Aswan	Al Bahr al Ahmar	As Suways	Bur Sa\`id	Al Fayyum	Asyut	Al Iskandariyah	Al Qahirah	La Libertad	Sonsonate	San Miguel	Santa Ana	San Salvador	Litoral	Bioko Norte	Debub	Semenawi Keyih Bahri	Maekel	Debubawi Keyih Bahri	Anseba	Harju	Southern Nations, Nationalities and Peoples	Tigray	Addis Ababa	Amhara	Harari	Dire Dawa	Central	Finland Proper	Northern Ostrobothnia	Pirkanmaa	Southern Finland	Pays de la Loire	Provence-Alpes-C\xF4te-d'Azur	Languedoc-Roussillon	Auvergne	\xCEle-de-France	Franche-Comt\xE9	Rh\xF4ne-Alpes	Martinique	Basse-Normandie	Bretagne	Bourgogne	Haute-Normandie	Champagne-Ardenne	Picardie	Alsace	Lorraine	Midi-Pyr\xE9n\xE9es	Limousin	Nord-Pas-de-Calais	Aquitaine	La R\xE9union	Estuaire	Ogoou\xE9-Maritime	Imereti	Kvemo Kartli	Ajaria	Tbilisi	Rheinland-Pfalz	Nordrhein-Westfalen	Baden-W\xFCrttemberg	Hessen	Niedersachsen	Th\xFCringen	Bayern	Sachsen	Bremen	Schleswig-Holstein	Saarland	Brandenburg	Sachsen-Anhalt	Mecklenburg-Vorpommern	Hamburg	Berlin	Northern	Ashanti	Eastern	Greater Accra	Western	Gibraltar	Attiki	Thessalia	Dytiki Ellada	Kriti	Kentriki Makedonia	El Progreso	Escuintla	Quezaltenango	Guatemala	Nzerekore	Labe	Boke	Kankan	Conakry	Bissau	East Berbice-Corentyne	Sud	L'Artibonite	Atl\xE1ntida	Cort\xE9s	Francisco Moraz\xE1n	B\xE1cs-Kiskun	Fej\xE9r	Szabolcs-Szatm\xE1r-Bereg	Baranya	Gyor-Moson-Sopron	Borsod-Aba\xFAj-Zempl\xE9n	Csongr\xE1d	Hajd\xFA-Bihar	Budapest	Su\xF0urnes	Himachal Pradesh	Haryana	Maharashtra	Punjab	Rajasthan	Uttar Pradesh	Jammu and Kashmir	Andhra Pradesh	Kerala	Orissa	Karnataka	Andaman and Nicobar	Assam	Meghalaya	Uttaranchal	West Bengal	Bihar	Chhattisgarh	Madhya Pradesh	Tamil Nadu	Dadra and Nagar Haveli	Mizoram	Tripura	Manipur	Chandigarh	Jharkhand	Puducherry	Delhi	Sumatera Utara	Sumatera Barat	Nusa Tenggara Barat	Papua	Aceh	Jawa Barat	Jawa Tengah	Banten	Jakarta Raya	Kalimantan Barat	Lampung	Bali	Jawa Timur	Sulawesi Selatan	Sulawesi Barat	Kepulauan Riau	Kalimantan Tengah	Kalimantan Timur	Irian Jaya Barat	Riau	Sulawesi Utara	Yogyakarta	Sulawesi Tenggara	Sulawesi Tengah	Bengkulu	Bangka-Belitung	Kalimantan Selatan	Jambi	Maluku Utara	Maluku	Nusa Tenggara Timur	Gorontalo	Sumatera Selatan	Chahar Mahall and Bakhtiari	Fars	Semnan	Tehran	Khuzestan	Lorestan	Hamadan	Zanjan	Kordestan	Razavi Khorasan	North Khorasan	Kerman	Esfahan	Golestan	Mazandaran	Ilam	Markazi	West Azarbaijan	East Azarbaijan	Bushehr	Ardebil	Qom	Qazvin	Kermanshah	Gilan	South Khorasan	Sistan and Baluchestan	Yazd	Hormozgan	Dihok	Sala ad-Din	Al-Basrah	Al-Qadisiyah	Dhi-Qar	Al-Anbar	Ninawa	Karbala'	Al-Muthannia	Maysan	Wasit	As-Sulaymaniyah	Diyala	Babil	Arbil	At-Ta'mim	An-Najaf	Baghdad	Cork	Dublin	HaDarom	Haifa	HaZafon	Jerusalem	Tel Aviv	Emilia-Romagna	Calabria	Campania	Apulia	Lombardia	Friuli-Venezia Giulia	Veneto	Sardegna	Toscana	Sicily	Abruzzo	Umbria	Trentino-Alto Adige	Piemonte	Liguria	Lazio	Sud-Bandama	Dix-Huit Montagnes	Fromager	Bas-Sassandra	Savanes	Haut-Sassandra	Vall\xE9e du Bandama	Lacs	Lagunes	Saint Catherine	Saint James	Kingston	Okayama	Yamaguchi	Kagawa	Tokushima	Toyama	Shiga	Gunma	Kanagawa	Saitama	Tochigi	Tokyo	Fukushima	Hiroshima	Shimane	Tottori	Nagasaki	Fukuoka	Kumamoto	Oita	Gifu	Mie	Nagano	Shizuoka	Hokkaido	Fukui	Wakayama	Ibaraki	Yamanashi	Niigata	Yamagata	Kagoshima	Ehime	Ishikawa	Hyogo	Akita	Aomori	Iwate	Miyazaki	Okinawa	Kochi	Aichi	Kyoto	Miyagi	Osaka	Irbid	Balqa	Zarqa	Amman	Mangghystau	Qostanay	Aqmola	Qaraghandy	North Kazakhstan	West Kazakhstan	Aqt\xF6be	Qyzylorda	Atyrau	Pavlodar	East Kazakhstan	South Kazakhstan	Zhambyl	Almaty	Rift Valley	Nyanza	Coast	Nairobi	Prizren	Pristina	Hawalli	Al Jahrah	Al Kuwayt	Jalal-Abad	Osh	Bishkek	Vientiane [prefecture]	Daugavpils	Riga	South Lebanon	North Lebanon	Beirut	Maseru	Montserrado	Al Marqab	Az Zawiyah	Mizdah	Al Hizam Al Akhdar	Ajdabiya	Surt	Al Qubbah	Al Butnan	Misratah	An Nuqat al Khams	Sabha	Benghazi	Tajura' wa an Nawahi al Arba	Panevezio	\u0160iauliai	Klaipedos	Kauno	Vilniaus	Centar	Antananarivo	Toamasina	Fianarantsoa	Mahajanga	Toliary	Mzimba	Blantyre	Lilongwe	Selangor	Pulau Pinang	Kedah	Johor	Negeri Sembilan	Trengganu	Sarawak	Perak	Kelantan	Melaka	Pahang	Sabah	Sikasso	S\xE9gou	Bamako	Hodh ech Chargui	Trarza	Nouakchott	Chihuahua	Durango	San Luis Potos\xED	Tamaulipas	Tlaxcala	Guanajuato	Guerrero	M\xE9xico	Quer\xE9taro	Veracruz	Chiapas	Coahuila	Sonora	Zacatecas	Jalisco	Michoac\xE1n	Nayarit	Campeche	Puebla	Hidalgo	Baja California	Sinaloa	Aguascalientes	Tabasco	Morelos	Quintana Roo	Baja California Sur	Colima	Oaxaca	Yucat\xE1n	Nuevo Le\xF3n	Balti	Bender	Chisinau	Ulaanbaatar	Podgorica	Tanger - T\xE9touan	Taza - Al Hoceima - Taounate	Gharb - Chrarda - B\xE9ni Hssen	Chaouia - Ouardigha	Mekn\xE8s - Tafilalet	Doukkala - Abda	Souss - Massa - Dra\xE2	Guelmim - Es-Semara	Oriental	La\xE2youne - Boujdour - Sakia El Hamra	F\xE8s - Boulemane	Rabat - Sal\xE9 - Zemmour - Zaer	Marrakech - Tensift - Al Haouz	Grand Casablanca	Inhambane	Maputo	Manica	Tete	Cabo Delgado	Nampula	Gaza	Zambezia	Sofala	Shan	Mandalay	Bago	Mon	Ayeyarwady	Magway	Tanintharyi	Kachin	Sagaing	Rakhine	Yangon	Khomas	Bhaktapur	Narayani	Bhojpur	Gorkha	Gelderland	Limburg	Overijssel	Noord-Brabant	Friesland	Groningen	Utrecht	Noord-Holland	Zuid-Holland	Auckland	Manawatu-Wanganui	Canterbury	Masaya	Estel\xED	Chinandega	Matagalpa	Le\xF3n	Managua	Maradi	Zinder	Niamey	Agadez	Abia	Akwa Ibom	Imo	Yobe	Osun	Cross River	Taraba	Niger	Ogun	Ondo	Ekiti	Oyo	Anambra	Bauchi	Gombe	Delta	Enugu	Katsina	Zamfara	Kebbi	Adamawa	Kwara	Kaduna	Plateau	Edo	Borno	Rivers	Benue	Sokoto	Federal Capital Territory	Kano	Lagos	Hwanghae-bukto	Kaesong	Chagang-do	P'yongan-namdo	Hwanghae-namdo	Hamgyong-namdo	Ryanggang	Namp'o-si	Hamgyong-bukto	Kangwon-do	P'yongan-bukto	P'yongyang	Akershus	Rogaland	S\xF8r-Tr\xF8ndelag	Hordaland	Oslo	Al Dhahira	Dhofar	Al Batnah	Muscat	N.W.F.P.	Northern Areas	Sind	Baluchistan	F.C.T.	Col\xF3n	Panama	Morobe	Asunci\xF3n	Itap\xFAa	Alto Paran\xE1	Piura	Callao	Ica	Lambayeque	Pasco	Ayacucho	Lima	Tumbes	Cajamarca	Hu\xE1nuco	Arequipa	Ancash	Ucayali	Loreto	Jun\xEDn	Cusco	Tacna	Negros Occidental	Zamboanga Del Sur	Tarlac	Nueva Ecija	Zambales	Pangasinan	Laguna	Metropolitan Manila	Lanao del Norte	Leyte	Agusan del Norte	Albay	Cagayan	Palawan	Camarines Sur	Pampanga	Batangas	Shariff Kabunsuan	Misamis Oriental	Zamboanga del Sur	Ilocos Norte	Benguet	South Cotabato	Cebu	Iloilo	Davao Del Sur	Warmian-Masurian	Silesian	Opole	West Pomeranian	Pomeranian	Lower Silesian	Lubusz	Greater Poland	Kuyavian-Pomeranian	Swietokrzyskie	Podlachian	Lublin	Subcarpathian	L\xF3dz	Lesser Poland	Masovian	Braga	Lisboa	Porto	Madeira	Ad Dawhah	Satu Mare	V\xE2lcea	Neamt	Braila	Mehedinti	Arad	Bihor	Sibiu	Buzau	Galati	Dolj	Timis	Botosani	Maramures	Mures	Arges	Brasov	Prahova	Bacau	Cluj	Constanta	Iasi	Bucharest	Adygey	Stavropol'	City of St. Petersburg	Nizhegorod	Lipetsk	Moskovsskaya	Rostov	Samara	Tatarstan	Khanty-Mansiy	Kemerovo	Karachay-Cherkess	North Ossetia	Vologda	Yaroslavl'	Kaluga	Volgograd	Belgorod	Krasnodar	Mordovia	Vladimir	Bashkortostan	Chelyabinsk	Yamal-Nenets	Mariy-El	Sverdlovsk	Saratov	Ul'yanovsk	Altay	Novgorod	Arkhangel'sk	Kursk	Tula	Tambov	Kurgan	Komi	Chuvash	Orenburg	Dagestan	Evenk	Krasnoyarsk	Primor'ye	Khabarovsk	Ivanovo	Kostroma	Orel	Udmurt	Kalmyk	Perm'	Kabardin-Balkar	Kaliningrad	Pskov	Bryansk	Smolensk	Karelia	Tver'	Ryazan'	Voronezh	Kirov	Astrakhan'	Omsk	Tyumen'	Chechnya	Irkutsk	Taymyr	Tuva	Buryat	Amur	Sakhalin	Tomsk	Murmansk	Novosibirsk	Chita	Sakha (Yakutia)	Kamchatka	Moskva	Southern	Kigali City	Al Jawf	Al Madinah	Makkah	Najran	Ar Riyad	Al Quassim	Ha'il	Al Hudud ash Shamaliyah	\`Asir	Jizan	Tabuk	Diourbel	Thi\xE8s	Ziguinchor	Kaolack	Dakar	\u0160umadijski	Moravicki	Ni\u0161avski	Ju\u017Eno-Backi	Grad Beograd	Ko\u0161ick\xFD	Bratislavsk\xFD	Maribor	Osrednjeslovenska	Bay	Jubbada Hoose	Banaadir	Western Cape	North West	Gauteng	Mpumalanga	Eastern Cape	Northern Cape	Limpopo	KwaZulu-Natal	Orange Free State	Chungcheongbuk-do	Gangwon-do	Gyeonggi-do	Jeollabuk-do	Daegu	Gyeongsangnam-do	Gwangju	Jeju	Ulsan	Taegu-gwangyoksi	Inch'on-gwangyoksi	Daejeon	Kwangju-gwangyoksi	Busan	Seoul	Central Equatoria	Upper Nile	Andaluc\xEDa	Castilla y Le\xF3n	Catalu\xF1a	Principado de Asturias	Pa\xEDs Vasco	Castilla-La Mancha	Cantabria	Regi\xF3n de Murcia	Extremadura	Comunidad Valenciana	Galicia	Comunidad Foral de Navarra	Melilla	Islas Baleares	Arag\xF3n	Comunidad de Madrid	Trincomalee	Batticaloa	Colombo	Jaffna	Kandy	Blue Nile	Gezira	River Nile	Gedarif	White Nile	Sennar	Northern Darfur	South Kordufan	West Darfur	Khartoum	North Kurdufan	Red Sea	South Darfur	Kassala	Paramaribo	Manzini	V\xE4stmanland	Uppsala	V\xE4stra G\xF6taland	Sk\xE5ne	Stockholm	Lucerne	Vaud	Basel-Stadt	Bern	Z\xFCrich	Gen\xE8ve	Dar\`a	Lattakia (Al Ladhiqiyah)	Idlib	Hasaka (Al Haksa)	Damascus	Tartus	Ar Raqqah	Hamah	Dayr Az Zawr	Homs (Hims)	Aleppo (Halab)	Taoyuan	Yilan	Hsinchu	Yunlin	Keelung City	Nantou	Changhua	Chiayi City	Hsinchu City	Miaoli	Pingtung	Hualien	New Taipei City	Tainan City	Taitung	Taichung City	Kaohsiung City	Taipei City	Khatlon	Leninabad	Tadzhikistan Territories	Kigoma	Iringa	Kilimanjaro	Mara	Tabora	Ruvuma	Tanga	Mwanza	Morogoro	Dodoma	Arusha	Mbeya	Zanzibar West	Dar-Es-Salaam	Nakhon Pathom	Trang	Yala	Lampang	Phitsanulok	Phra Nakhon Si Ayutthaya	Pathum Thani	Nonthaburi	Ratchaburi	Samut Prakan	Chon Buri	Udon Thani	Khon Kaen	Phuket	Nakhon Si Thammarat	Songkhla	Nakhon Sawan	Ubon Ratchathani	Surat Thani	Chiang Mai	Nakhon Ratchasima	Bangkok Metropolis	Banjul	Maritime	San Fernando	Port of Spain	M\xE9denine	Bizerte	Nabeul	Gab\xE8s	Gafsa	Kairouan	Sfax	Sousse	Tunis	Sakarya	Hatay	Tokat	Siirt	Aydin	Isparta	K\xFCtahya	Elazig	K. Maras	Mersin	\xC7orum	Rize	Zinguldak	Mardin	Balikesir	Edirne	Tekirdag	Kocaeli	Afyon	Denizli	Manisa	Adiyaman	Malatya	Ordu	Sivas	Erzurum	Erzincan	Diyarbakir	Karaman	Usak	Kinkkale	Batman	Van	Trabzon	Sanliurfa	Eskisehir	Antalya	Kayseri	Gaziantep	Izmir	Bursa	Samsun	Konya	Adana	Ankara	Istanbul	Tashauz	Chardzhou	Mary	Ahal	Jinja	Arua Municipality	Wakiso	Lira	Bungokho	Aswa	Kampala	Mykolayiv	Chernihiv	Khmel'nyts'kyy	L'viv	Transcarpathia	Kyiv	Dnipropetrovs'k	Donets'k	Crimea	Rivne	Chernivtsi	Ivano-Frankivs'k	Ternopil	Volyn	Cherkasy	Kirovohrad	Vinnytsya	Luhans'k	Poltava	Zaporizhzhya	Sumy	Odessa	Zhytomyr	Kharkiv	Sharjah	Ras Al Khaymah	Abu Dhabi	Dubay	Tyne and Wear	Southampton	Bristol	Bournemouth	Swansea	Southend-on-Sea	Oxfordshire	Leicester	West Yorkshire	South Yorkshire	Aberdeen	Dundee	Stockton-on-Tees	West Midlands	Devon	Cambridgeshire	Kingston upon Hull	York	Lancashire	Plymouth	Suffolk	Norfolk	Brighton and Hove	Luton	Portsmouth	Peterborough	Nottingham	Stoke-on-Trent	Edinburgh	Merseyside	Cardiff	Manchester	Belfast	Glasgow	Westminster	Arizona	California	Colorado	Kansas	Missouri	Louisiana	Texas	Connecticut	Massachusetts	Florida	Illinois	Indiana	North Carolina	Tennessee	Virginia	Wisconsin	New Jersey	New York	Pennsylvania	Minnesota	Washington	Utah	Arkansas	Iowa	Oklahoma	New Hampshire	Alabama	Georgia	South Carolina	Kentucky	Ohio	Delaware	Michigan	Rhode Island	Oregon	Nebraska	Maine	Montana	North Dakota	Nevada	New Mexico	South Dakota	Maryland	Idaho	Mississippi	Hawaii	Alaska	District of Columbia	Rivera	Salto	Montevideo	Samarkand	Surkhandarya	Tashkent	Khorezm	Navoi	Kashkadarya	Ferghana	Jizzakh	Namangan	Bukhoro	Karakalpakstan	Andijon	Barinas	Trujillo	Lara	Portuguesa	Anzo\xE1tegui	Distrito Capital	Miranda	Carabobo	Vargas	Gu\xE1rico	Nueva Esparta	Apure	Monagas	Falc\xF3n	Aragua	M\xE9rida	T\xE1chira	Zulia	T\xE2y Ninh	L\u1EA1ng S\u01A1n	Th\xE1i B\xECnh	B\xECnh Duong	\u0110\u1ED3ng Th\xE1p	Tr\xE0 Vinh	Vinh Long	Qu\u1EA3ng Ninh	H\xF2a B\xECnh	H\xE0 T\xE2y	Ninh B\xECnh	Ph\xFA Th\u1ECD	Ha Tinh	Dak Lak	L\xE2m \u0110\u1ED3ng	Ninh Thu\u1EADn	Qu\u1EA3ng Ng\xE3i	B\xE0 R\u1ECBa\u2013V\u0169ng T\xE0u	B\xECnh Thu\u1EADn	An Giang	Ki\xEAn Giang	Long An	Ti\u1EC1n Giang	B\u1EA1c Li\xEAu	C\xE0 Mau	S\xF3c Trang	Th\xE1i Nguy\xEAn	Thanh H\xF3a	Nam \u0110\u1ECBnh	Ngh\u1EC7 An	Qu\u1EA3ng B\xECnh	Gia Lai	Kh\xE1nh H\xF2a	B\xECnh \u0110\u1ECBnh	Th\u1EEBa Thi\xEAn\u2013Hu\u1EBF	\u0110\u1ED3ng Nai	Can Tho	Da Nang	Ho Chi Minh City	Dhamar	Ibb	Al Hudaydah	Hajjah	Sa\`dah	Hadramawt	Ta\`izz	\`Adan	Amanat Al Asimah	Copperbelt	Lusaka	Midlands	Manicaland	Harare	Bulawayo
-Lashkar Gah		0	0	0	9dq	ius	5m
-Balkh		0	1	0	9s3	j1u	43
-Meymaneh		0	2	0	9pt	ivx	5k
-Ghazni		0	3	0	9j8	j62	3m
-Kondoz		0	4	0	9s1	j7b	5v
-Jalalabad		0	5	0	9lo	jbo	b6
-Baghlan		0	6	0	9qe	j6u	4k
-Herat		0	7	0	9ld	iop	c7
-Mazar-e Sharif		0	1	0	9ry	j2e	a5
-Kandahar		0	8	0	9dt	iyh	h2
-Kabul		0	9	0	9lw	j86	2fs
-Elbasan		1	a	1	a48	ffs	3p
-Durres		1	b	1	a4s	fe1	3o
-Shkoder		1	c	1	a6v	fe8	3e
-Tirana		1	b	1	a4t	ff2	ia
-Jijel		2	d	2	9sa	ec1	44
-Tizi-Ouzou		2	e	2	9s8	e77	40
-Bordj Bou Arreridj		2	f	2	9q6	e8v	3r
-M'sila		2	g	2	9p6	e8n	3h
-Guelma		2	h	2	9rb	egn	3g
-Oum el Bouaghi		2	i	2	9pl	efv	2t
-Sidi bel Abbes		2	j	2	9nr	du8	5k
-Tlimcen		2	k	2	9mx	dsc	51
-Skikda		2	l	2	9sg	ef6	5e
-El Oued		2	m	2	9ip	ef2	4x
-Chlef		2	n	2	9qh	dzo	ch
-Mascara		2	o	2	9oc	dwe	30
-Mostaganem		2	p	2	9pu	dw9	4f
-Saida		2	q	2	9ms	dwe	3r
-Tiarat		2	r	2	9oa	dzo	54
-Bejaia		2	s	2	9s4	ea3	7n
-Blida		2	t	2	9r6	e3v	as
-Bouira		2	u	2	9r2	e6u	32
-Medea		2	v	2	9qr	e3p	42
-Souk Ahras		2	w	2	9qt	ei3	3r
-Tebessa		2	x	2	9od	eik	4s
-Bechar		2	y	2	9dt	dpt	3y
-Arak		2	z	2	8w8	e6f	br
-Laghouat		2	10	2	9jx	e40	30
-Ouargla		2	11	2	9et	eau	4w
-Biskra		2	m	2	9mu	ebx	5m
-Djelfa		2	12	2	9mc	e51	4r
-Setif		2	13	2	9qi	eb0	7n
-Batna		2	14	2	9ot	ed5	7h
-Annaba		2	15	2	9sk	ehk	9v
-Constantine		2	16	2	9r0	eec	eo
-Oran		2	17	2	9p7	dua	k2
-Ghardaia		2	18	2	9g9	e67	3h
-Algiers		2	19	2	9s4	e4h	222
-Kuito		3	1a	3	5zm	f72	36
-Lobito		3	1b	3	5zn	exm	4r
-Malanje		3	1c	3	67i	f5e	2y
-Benguela		3	1b	3	5z2	ex9	3y
-Lubango		3	1d	3	5sl	exh	36
-Namibe		3	1e	3	5rt	ets	3k
-Huambo		3	1f	3	5yl	f3s	re
-Luanda		3	1g	3	69g	ewr	2qy
-San Martin		4	1h	4	4e5	8lr	2s
-San Nicolas		4	1i	5	4df	98o	39
-Corrientes		4	1j	6	4tn	9cn	9g
-Parana		4	1k	6	4hv	97v	6b
-La Plata		4	1i	5	491	9f0	c8
-Concordia		4	1k	6	4it	9et	3p
-San Luis		4	1l	7	4di	8rp	8k
-Rio Cuarto		4	1m	6	4dz	8x9	3s
-San Salvador de Jujuy		4	1n	8	52u	8um	77
-Catamarca		4	1o	9	4qx	8ta	4j
-La Rioja		4	1p	a	4ob	8qb	43
-Santiago del Estero		4	1q	6	4su	8xh	8u
-Resistencia		4	1r	6	4tq	9c5	a8
-San Juan		4	1s	b	4id	8lo	c2
-Neuquen		4	1t	c	3xt	8my	5y
-Salta		4	1u	c	516	8ua	dh
-Tucum\xE1n	San Miguel de Tucuman	4	1v	d	4vi	8uu	iv
-Formosa		4	1w	6	4xb	9ee	5m
-Santa Fe		4	1x	6	4i6	97f	ay
-Rosario		4	1x	6	4eh	97h	uf
-Mendoza		4	1h	4	4eo	8ku	n0
-Bahia Blanca		4	1i	5	3ye	931	7r
-Mar del Plata		4	1i	5	40g	9g2	ff
-C\xF3rdoba	Cordoba	4	1m	6	4is	8xq	126
-Posadas		4	1y	6	4u0	9kr	9b
-Buenos Aires		4	1i	5	49w	9ds	95i
-Gyumri		5	1z	e	a3b	h9t	3w
-Yerevan		5	20	e	a1m	hbn	ui
-Cranbourne		6	21	f	406	p3k	6y
-Wollongong		6	22	g	4ae	pj5	5l
-Geelong		6	21	f	3zz	p14	45
-Cairns		6	23	h	5n3	p4w	3o
-Gold Coast		6	23	h	4s0	pq9	by
-Canberra		6	24	g	480	pe9	7t
-Newcastle		6	22	g	4er	plq	mo
-Adelaide		6	25	i	48z	ol0	rj
-Townsville		6	23	h	5gj	p7p	3l
-Brisbane		6	23	h	4tq	pp4	12p
-Perth		6	26	j	4h8	mts	xi
-Melbourne		6	21	f	40y	p2q	3t4
-Sydney		6	22	g	4bs	pjz	41a
-Graz		7	27	k	aks	f2t	6r
-Linz		7	28	k	ao8	ezp	7d
-Salzburg		7	29	k	amt	ew8	4y
-Innsbruck		7	2a	k	alc	erp	3q
-Vienna		7	2b	k	anw	f5h	1le
-Ganca		8	2c	l	a30	hgr	8e
-Sumqayt		8	2d	l	a2q	hpv	7k
-Baku		8	2e	l	a28	hqi	1jr
-Manama		9	2f	m	8yw	hsi	a1
-Tangail		a	2g	n	8td	kts	50
-Sylhet		a	2h	n	8v6	kz7	6l
-Mymensingh		a	2g	n	8ur	kv2	96
-Jamalpur		a	2g	n	8v6	ktv	4o
-Narayanganj		a	2g	n	8rm	kve	68
-Jessore		a	2i	n	8qd	krs	6s
-Barisal		a	2j	n	8p2	kv1	5m
-Comilla		a	2k	n	8r7	kx9	at
-Pabna		a	2l	n	8so	krx	3u
-Nawabganj		a	2l	n	8ua	kpf	3y
-Saidpur		a	2l	n	8xo	kr8	6g
-Rangpur		a	2l	n	8xj	ks0	7y
-Khulna		a	2i	n	8pg	kss	148
-Rajshahi		a	2l	n	8tp	kq5	kz
-Dhaka		a	2g	n	8rw	kv5	7mz
-Chittagong		a	2k	n	8o1	kz0	39d
-Bridgetown		b	2m	o	7ye	9ae	40
-Baranavichy		c	2n	p	b1m	fw9	4d
-Pinsk		c	2n	p	ayt	fwh	3d
-Mazyr		c	2o	p	ayl	g5b	2t
-Mahilyow		c	2p	p	b3q	g88	9k
-Babruysk		c	2p	p	b1l	g53	5x
-Orsha		c	2q	p	b5g	g8i	3m
-Hrodna		c	2r	p	b34	fq7	7y
-Barysaw		c	2s	p	b4n	g35	3k
-Homyel		c	2o	p	azn	ga4	d4
-Vitsyebsk		c	2q	p	b7b	g7v	99
-Brest		c	2n	p	ayq	fpu	7f
-Minsk		c	2s	p	b3q	g0l	1az
-Gent		d	2t	q	avr	e6a	9e
-Liege		d	2u	q	aun	ebi	d5
-Brugge		d	2v	q	awa	e4z	3o
-Charleroi		d	2w	q	au2	e8d	7l
-Antwerpen		d	2x	q	awa	e8a	j6
-Brussels		d	2y	q	av7	e81	12d
-Djougou		e	2z	r	7oy	e0o	49
-Parakou		e	30	r	7ny	e3a	4w
-Porto-Novo		e	31	r	7g0	e3a	7f
-Cotonou		e	31	r	7fs	e30	k6
-Quillacollo		f	32	s	5lo	8rw	6b
-Santa Ana		f	33	s	5vs	8tu	6i
-Potosi		f	34	s	5fn	8td	4h
-Cochabamba		f	32	s	5ln	8s7	mc
-Oruro		f	35	s	5k2	8pj	6c
-Tarija		f	36	s	5a8	8w5	4c
-Sucre		f	37	s	5h4	8uq	67
-La Paz		f	38	s	5o6	8mp	xd
-Santa Cruz		f	39	s	5kp	90d	1fo
-Zenica		g	3a	t	acu	f9s	47
-Mostar		g	3b	t	aaf	f9i	3q
-Tuzla		g	3c	t	adr	fbw	3z
-Banja Luka		g	3d	t	aee	f7q	65
-Sarajevo		g	3e	t	abt	fb2	if
-Gaborone		h	3f	u	51j	fvz	54
-Timon		i	3g	v	6jt	al0	5n
-Pouso Alegre		i	3h	w	58a	ace	2v
-Barbacena		i	3h	w	5b2	aif	2u
-Pocos de Caldas		i	3h	w	59i	aan	3h
-Conselheiro Lafaiete		i	3h	w	5cl	aid	2v
-Varzea Grande		i	3i	x	5qj	9k2	6q
-Canoas		i	3j	w	4mw	9xu	cz
-Santa Cruz do Sul		i	3j	w	4nh	9uc	32
-Paranagua		i	3k	w	4z3	a57	3r
-Sao Jose dos Pinhais		i	3k	w	4yz	a3e	d4
-Guarapuava		i	3k	w	4zi	9x0	3f
-Apucarana		i	3k	w	54l	9x1	2v
-Blumenau		i	3l	w	4v8	a3n	7y
-Jaragua do Sul		i	3l	w	4wg	a3m	3l
-Sobral		i	3m	v	6nr	arx	44
-Rio Largo		i	3n	y	67o	b4g	33
-Cachoeiro de Itapemirim		i	3o	w	5c3	apr	4v
-Barra Mansa		i	3p	w	57c	ahb	4n
-Nova Iguacu		i	3p	w	56u	aj9	nh
-Duque de Caxias		i	3p	w	56r	ajp	nf
-Niteroi		i	3p	w	56e	aka	rm
-Cabo Frio		i	3p	w	56f	an8	55
-Macae		i	3p	w	57u	anx	3p
-Santo Andre		i	3q	w	54b	aar	ie
-Pindamonhangaba		i	3q	w	56c	adp	3g
-Rio Claro		i	3q	w	57r	a7w	4y
-Braganca Paulista		i	3q	w	569	aap	3i
-Jundiai		i	3q	w	55k	a9s	bi
-Sao Jose dos Campos		i	3q	w	55k	ack	jb
-Guaratingueta		i	3q	w	56m	aeh	4b
-Americana		i	3q	w	56t	a8j	9e
-Piracicaba		i	3q	w	56x	a7o	96
-Sao Carlos		i	3q	w	58u	a6z	4v
-Presidente Prudente		i	3q	w	58k	9x9	5k
-Catanduva		i	3q	w	5ba	a3y	2x
-Marilia		i	3q	w	58b	a19	5b
-Itu		i	3q	w	55e	a8m	6d
-Itapetininga		i	3q	w	54h	a6k	3d
-Jaboatao		i	3r	z	6bh	b6q	ix
-Olinda		i	3r	z	6bs	b77	ic
-Cabo de Santo Agostinho		i	3r	z	6az	b6p	41
-Carpina		i	3r	z	6c8	b62	3a
-Castanhal		i	3s	10	6uf	a6v	3h
-Sete Lagoas		i	3h	w	5fz	ah3	5f
-Divinopolis		i	3h	w	5e1	afa	51
-Ipatinga		i	3h	w	5fw	alw	8u
-Rondonopolis		i	3i	x	5o9	9o8	43
-Novo Hamburgo		i	3j	w	4nh	9xy	fh
-Rio Grande		i	3j	w	4gz	9v8	3z
-Maringa		i	3k	w	54z	9vr	8w
-Cascavel		i	3k	w	50o	9ri	6d
-Foz do Iguacu		i	3k	w	4z4	9oj	a7
-Itajai		i	3l	w	4va	a4s	6p
-Lajes		i	3l	w	4sr	a09	3w
-Crato		i	3m	v	6dx	aui	4k
-Itabuna		i	3t	11	5sx	auw	5y
-Volta Redonda		i	3p	w	57g	ahj	9t
-Petropolis		i	3p	w	57h	ak0	7r
-Anapolis		i	3u	w	5oo	a40	7r
-Sao Jose do Rio Preto		i	3q	w	5c8	a2t	9y
-Limeira		i	3q	w	57d	a8c	6p
-Taubate		i	3q	w	562	adg	94
-Jau		i	3q	w	583	a53	2v
-Dourados		i	3v	12	589	9nr	41
-Governador Valadares		i	3h	w	5hl	anf	5l
-Juiz de Fora		i	3h	w	59j	ajj	cx
-Santa Maria		i	3j	w	4nk	9qk	6n
-Passo Fundo		i	3j	w	4rj	9ue	4k
-Xapeco		i	3l	w	4uq	9ts	4b
-Joinville		i	3l	w	4ww	a4c	jr
-Juazeiro do Norte		i	3m	v	6dz	aus	67
-Alagoinhas		i	3t	11	60a	ax9	3f
-Vit\xF3ria	Vitoria	i	3o	w	5dk	arv	s0
-Joao Pessoa		i	3w	v	6ea	b74	mb
-Campina Grande		i	3w	v	6dx	b4c	an
-Nova Friburgo		i	3p	w	586	alu	4j
-Aracatuba		i	3q	w	5b3	9zv	4m
-Natal		i	3x	13	6em	98l	r9
-Crato		i	3x	13	6da	90w	4k
-Imperatriz		i	3g	v	6io	a83	5n
-Palmas		i	3y	14	65k	a5v	60
-Uberaba		i	3h	w	5f2	a6t	6j
-Bage		i	3j	w	4j0	9pq	2v
-Londrina		i	3k	w	55a	9xu	ds
-Criciuma		i	3l	w	4qc	a2t	53
-Parnaiba		i	3z	v	6px	anz	3i
-Arapiraca		i	3n	y	66x	b25	4x
-Jequie		i	3t	11	5vj	aso	3o
-Ilheus		i	3t	11	5sy	avj	5d
-Campos		i	3p	w	59l	ap8	aj
-Mossoro		i	40	v	6jl	b0a	5m
-Aracaju		i	41	y	63q	b0w	gc
-Vila Velha		i	42	10	76y	9xq	km
-Santos		i	3q	w	53h	abb	tg
-Bauru		i	3q	w	57z	a3o	8k
-Franca		i	3q	w	5cz	a8d	7t
-Garanhuns		i	3r	z	69b	b2m	2z
-Caruaru		i	3r	z	6b0	b42	6n
-Rio Branco		i	43	15	66b	8no	76
-S\xE3o Lu\xEDs	Sao Luis	i	3g	v	6r0	ah1	el
-Porto Velho		i	44	16	69p	8yi	82
-Belo Horizonte		i	3h	w	5eo	ai0	32e
-Montes Claros		i	3h	w	5nk	ai6	8c
-Uberlandia		i	3h	w	5hi	a5w	dh
-Cuiaba		i	3i	x	5qr	9k8	gr
-Pelotas		i	3j	w	4ht	9un	8b
-Caxias do Sul		i	3j	w	4oy	9xv	ai
-Ponta Grossa		i	3k	w	50b	a0o	7j
-Teresina		i	3z	v	6ju	al6	kr
-Maceio		i	3n	y	67a	b4r	rs
-Vitoria da Conquista		i	3t	11	5sr	aqk	7k
-Vila Velha		i	3o	w	5df	as0	km
-Natal		i	40	v	6hy	b64	pq
-Campinas		i	3q	w	56e	a96	1h3
-Sorocaba		i	3q	w	54r	a85	fl
-Ribeirao Preto		i	3q	w	5b7	a75	eh
-Petrolina		i	3r	z	67y	arh	6c
-Manaus		i	3x	13	6pe	99c	19h
-Caxias		i	3g	v	6kl	ajl	3r
-Santarem		i	3s	17	6r9	9o2	5u
-Maraba		i	3s	10	6j5	a3k	4m
-Campo Grande		i	3v	12	5d7	9oa	j4
-Florianopolis		i	3l	w	4te	a58	ft
-Feira de Santana		i	3t	11	5zz	avr	ch
-Boa Vista		i	45	18	75u	97h	5m
-Macap\xE1	Macapa	i	42	10	6y3	9y7	c2
-Belem		i	3s	10	6tz	a5c	1dn
-Brasilia		i	46	w	5q6	a6w	2f8
-Porto Alegre		i	3j	w	4mj	9xs	21h
-Curitiba		i	3k	w	4ze	a30	1rn
-Fortaleza		i	3m	v	6nl	awu	2a7
-Salvador		i	3t	11	5xz	ax4	2dl
-Goiania		i	3u	w	5nk	a32	18d
-Recife		i	3r	z	6bk	b70	1z9
-Rio de Janeiro		i	3p	w	56b	ajx	5b3
-Sao Paulo		i	3q	w	54k	aah	b4x
-Bandar Seri Begawan		j	47	19	7bk	mr9	62
-Plovdiv		k	48	1a	a73	fsr	8v
-Stara Zagora		k	49	1a	a7u	fv6	3k
-Pleven		k	4a	1a	aam	fsd	32
-Varna		k	4b	1a	aa2	g1i	6u
-Ruse		k	4c	1a	abt	fw5	4q
-Burgas		k	4d	1a	a83	g0b	4u
-Sofia		k	4e	1a	a8k	fos	sm
-Bobo Dioulasso		l	4f	1b	7t2	dk3	9m
-Ouagadougou		l	4g	1b	7wd	drs	rk
-Bujumbura		m	4h	1c	6om	g5k	98
-Battambang		n	4i	1d	7ye	luo	49
-Phnom Penh		n	4j	1d	7u3	lzg	14q
-Bafoussam		o	4k	1e	7d9	eox	83
-Kumba		o	4l	1e	7aw	em8	3n
-Limbe		o	4l	1e	797	elj	3y
-Nkongsamba		o	4m	1e	7bs	enm	2x
-Edea		o	4m	1e	78k	eo4	32
-Bertoua		o	4n	1e	7aq	ey0	49
-Ngaoundere		o	4o	1e	7ic	exq	3q
-Douala		o	4m	1e	79a	emz	192
-Bamenda		o	4p	1e	7ek	eo7	bo
-Garoua		o	4q	1e	7nu	ex7	a5
-Maroua		o	4r	1e	7rg	ezs	79
-Yaounde		o	4s	1e	78r	es0	114
-Sarnia		p	4t	1f	a9d	7j4	36
-Oshawa		p	4t	1f	abw	7sz	9p
-London		p	4t	1f	a9d	7mb	9h
-Kitchener		p	4t	1f	aap	7oe	bh
-Sherbrooke		p	4u	1g	ag4	8ca	3r
-Abbotsford		p	4v	1h	aq9	4ga	48
-Kingston		p	4t	1f	acv	7zk	30
-Barrie		p	4t	1f	ada	7qm	47
-Kelowna		p	4v	1h	asm	4o4	32
-Hamilton		p	4t	1f	aa5	7q9	h9
-Windsor		p	4t	1i	a7l	7hd	7d
-Trois-Rivi\xE8res	Trois Rivieres	p	4u	1g	air	8ah	3a
-Sudbury		p	4t	1f	aj6	7n3	3b
-Winnipeg		p	4w	1j	ask	6e3	gs
-Regina		p	4x	1k	au5	5te	4w
-Saskatoon		p	4x	1k	ayx	5np	5e
-Calgary		p	4y	1l	avw	534	s5
-Victoria		p	4v	1h	aoj	4dd	7i
-Ottawa		p	4t	1f	ag6	81q	r7
-Qu\xE9bec	Quebec	p	4u	1g	ak4	8e3	g0
-Halifax		p	4z	1m	ae1	8zc	83
-St. John\u2019s	St. John's	p	50	1n	am6	9to	37
-Edmonton		p	4y	1l	b2r	54q	ol
-Montr\xE9al		p	4u	1g	age	87m	2bt
-Vancouver		p	4v	1h	aqv	4e0	14i
-Toronto		p	4t	1f	abe	7re	3j2
-Praia		q	2f	1o	83g	c2o	2t
-Bangui		r	51	1p	7a5	fbk	k7
-Bongor		s	52	1q	7ql	f2r	34
-Sarh		s	53	1q	7nf	fb3	3s
-Moundou		s	54	1q	7lr	f4p	42
-Ndjamena		s	55	1q	7vn	f1t	n7
-Abeche		s	56	1q	80g	fhv	38
-San Bernardo		t	57	1r	4co	8fm	6s
-Vina del Mar		t	58	1r	4e9	8da	b3
-Talcahuano		t	59	1r	440	88w	7j
-Coquimbo		t	5a	1r	4mt	8du	4f
-Temuco		t	5b	1r	3yf	8ae	70
-Calama		t	5c	1r	57n	8kk	3q
-Chillan		t	59	1r	44c	8bp	46
-Rancagua		t	5d	1r	4b3	8fi	67
-Osorno		t	5e	1r	3tb	88s	41
-Talca		t	5f	1r	47i	8cx	56
-Curico		t	5f	1r	48u	8e4	30
-Arica		t	5g	1r	5im	8gr	4y
-Copiapo		t	5h	1r	4u0	8gm	39
-La Serena		t	5a	1r	4my	8e3	47
-Los Angeles		t	59	1r	41y	8b0	3r
-Punta Arenas		t	5i	1r	2uc	8ey	2y
-Iquique		t	5j	1r	5dr	8h7	67
-Antofagasta		t	5c	1r	54b	8gg	88
-Valparaiso		t	58	1r	4e7	8d2	c3
-Valdivia		t	5k	1r	3vg	88j	43
-Concepcion		t	59	1r	43p	893	fb
-Puerto Montt		t	5e	1r	3qt	89f	4n
-Santiago		t	57	1r	4d3	8fp	283
-Yumen		u	5l	1s	a0n	lfh	6h
-Linxia		u	5l	1t	9ow	luo	a8
-Zhuozhou	Zuozhou	u	5m	1u	9zu	mtn	bj
-Sanming		u	5n	1u	8yv	mym	2x
-Huizhou		u	5o	1u	8q4	mps	81
-Chaozhou		u	5o	1u	8rs	mvz	bt
-Dali		u	5p	1t	9mo	mde	32
-Yangquan		u	5q	1u	9v7	mnh	no
-Shiyan		u	5r	1u	9gh	mfq	i6
-Shashi		u	5r	1u	9a8	mjr	e5
-Deyang		u	5s	1t	9ch	ly0	48
-Tengchong		u	5t	1t	8vj	lhj	3i
-Mengzi		u	5t	1t	8qw	lv9	8f
-Chuxiong		u	5t	1t	8vk	lq3	72
-Hengshui		u	5u	1u	9us	mte	co
-Xuanhua		u	5u	1u	a2r	mri	aw
-Luohe		u	5v	1u	9j9	mor	bl
-Beipiao		u	5w	1u	a65	n7g	5c
-Wafangdian		u	5w	1u	a03	naw	8f
-Zhucheng		u	5x	1u	9pz	n3m	oi
-Hangu		u	5y	1u	9yz	mz6	7j
-Xinyi		u	5z	1u	9li	n0r	qr
-Yangzhou		u	5z	1u	9g0	n3r	f0
-Linhai		u	60	1u	965	n8g	5m
-Huangyan		u	60	1u	95l	n8t	4v
-Baishan		u	61	1v	a6e	nn7	96
-Yanji		u	61	1v	a94	nvr	bc
-Zalantun		u	62	1u	anc	ncw	3r
-Anda		u	63	1v	aiw	nk4	51
-Hulan Ergi		u	63	1v	al5	nfd	7q
-Longxi		u	5l	1t	9nd	lyo	9v
-Pingliang		u	5l	1t	9op	m4c	4e
-Jinchang		u	5l	1t	9wy	lrt	3y
-Qinzhou		u	64	1t	8mz	m9q	4t
-Beihai		u	64	1t	8lo	mb2	fr
-Hechi		u	64	1t	8q6	mch	2iz
-Tongren		u	65	1t	92w	mb5	2w
-Changping		u	5m	1u	a1q	mur	ac
-Longyan		u	5n	1u	8vy	mx3	a8
-Zhangzhou		u	5n	1u	8u4	myv	1vn
-Putian		u	5n	1u	8wn	n2m	ah
-Nanping		u	5n	1u	8zz	n09	5c
-Ninde		u	5n	1u	904	n41	5a
-Jieshou		u	66	1u	9id	msf	3y
-Tongling		u	66	1u	9bz	mz6	c6
-Maanshan		u	66	1u	9e5	n14	rs
-Fuyang		u	66	1u	9he	mtq	4q
-Yangjiang		u	5o	1t	8mp	mj1	kv
-Meizhou		u	5o	1u	8ti	muk	7s
-Heyuan		u	5o	1u	8rx	mqk	7h
-Qingyuan		u	5o	1u	8ru	mlz	jn
-Zhaoqing		u	5o	1u	8q1	mkd	bp
-Lianxian		u	5o	1u	8uu	mk6	44
-Jiangmen		u	5o	1u	8oq	mm4	es
-Maoming		u	5o	1s	8mw	mfz	xu
-Turpan		u	67	1s	a9a	krp	4z
-Hancheng		u	5p	1t	9oj	mer	3w
-Weinan		u	5p	1t	9lu	mc6	4s
-Shuozhou		u	5q	1u	9z6	mka	bc
-Xinzhou		u	5q	1u	9wp	ml4	61
-Jincheng		u	5q	1u	9om	mlf	eg
-Changzhi		u	5q	1u	9qi	mm7	jm
-Guangshui		u	5r	1u	9du	moo	42
-Jingmen		u	5r	1u	9c7	mje	b4
-Zicheng		u	5r	1u	9a6	mhq	5i
-Shishou		u	5r	1u	98i	mk8	4x
-Xiaogan		u	5r	1u	9bw	moe	4g
-Puqi		u	5r	1u	98k	moc	4p
-Yunxian		u	5r	1u	9h5	mft	3q
-Jinshi		u	68	1u	98b	mip	4y
-Chenzhou		u	68	1u	8xo	mlz	6z
-Zhijiang		u	68	1u	928	mco	36
-Xiangtan		u	68	1u	93d	mlm	1on
-Zigong		u	5s	1t	97o	lz2	ox
-Yaan		u	5s	1t	99a	luc	9g
-Simao		u	5t	1t	8pa	loi	4j
-Wenshan		u	5t	1t	8qx	lxl	30
-Zhanyi		u	5t	1t	8x4	lwe	i5
-Chengde		u	5u	1u	a3s	mzl	ai
-Cangzhou		u	5u	1u	9wg	mwn	eo
-Baoding		u	5u	1u	9xz	mss	t7
-Huanghua	Hunanghua	u	5u	1u	9wl	mxx	2w
-Dingzhou		u	5u	1u	9wy	mrg	49
-Linqing		u	5u	1u	9sd	mtc	32
-Xiangtai		u	5u	1u	9sx	mq2	h0
-Puyang		u	5v	1u	9p6	mre	ii
-Hebi		u	5v	1u	9pv	mpa	6t
-Xuchang		u	5v	1u	9ki	mo6	ch
-Zhoukou		u	5v	1u	9jf	mqf	ah
-Tieling		u	5w	1u	a7i	nfy	9d
-Chaoyang		u	5w	1u	a5f	n6i	c8
-Zhuanghe		u	5w	1u	a08	ndk	4r
-Laiwu		u	5x	1u	9qk	myu	3g
-Buizhou		u	5x	1u	9tt	mzu	38
-Liaocheng		u	5x	1u	9r7	mu5	6b
-Rizhao		u	5x	1u	9of	n3t	fg
-Dezhou		u	5x	1u	9u1	mv2	ak
-Linchuan		u	69	1u	93p	mv8	6p
-Jian		u	69	1u	91d	mrg	dm
-Shangrao		u	69	1u	953	mzp	pm
-Jingdezhen		u	69	1u	97b	mxi	ao
-Taizhou		u	5z	1u	9g9	n52	h0
-Shuyang		u	5z	1u	9kt	n1x	1d6
-Lianyungang		u	5z	1u	9m4	n31	jw
-Lishui		u	60	1u	951	n52	3s
-Jiaojing		u	60	1u	95o	n9d	d3
-Quzhou		u	60	1u	96h	n27	6a
-Fuyu		u	61	1v	afi	niq	6w
-Dunhua		u	61	1v	aaf	ns6	4q
-Nongan		u	61	1v	adf	njp	3x
-Taonan		u	61	1v	afx	nd2	37
-Jiutai		u	61	1v	acm	nlk	5a
-Yakeshi		u	62	1u	aqw	n7d	2z
-Suihua		u	63	1v	ajj	noq	6z
-Shuangyashan		u	63	1v	ajn	o0v	dw
-Hailun		u	63	1v	alt	nol	2x
-Tieli		u	63	1v	akf	nrp	31
-Shuangcheng		u	63	1v	afz	nms	3b
-Zhaodong		u	63	1v	ai0	nly	4n
-Nancha		u	63	1v	aky	nv5	2x
-Liuzhou		u	64	1t	8tg	mbh	13w
-Xingyi		u	65	1t	8vp	lzd	f0
-Anshun		u	65	1t	8yx	m29	go
-Zunyi		u	65	1t	92y	m50	ia
-Wanzhou	Wanxian	u	6a	1t	9bm	m94	1ao
-Huaibei		u	66	1u	9kb	mwb	p8
-Wuhu		u	66	1u	9d3	n0t	ib
-Luan		u	66	1u	9e7	mvk	134
-Bengbu		u	66	1u	9hj	mxx	kf
-Anqing		u	66	1u	9aq	mx5	d2
-Foshan		u	5o	1u	8pz	mm8	lt
-Korla		u	67	1s	a5x	kjb	5d
-Shihezi		u	67	1s	ad2	kiz	fx
-Karamay		u	67	1s	agn	kfq	31
-Aksu		u	67	1w	a4b	k2x	8m
-Sanya		u	6b	1t	8cq	mc6	72
-Haikou		u	6b	1t	8hp	meg	18n
-Hanzhong		u	5p	1t	9i1	m5b	42
-Baoji		u	5p	1t	9li	m5n	m8
-Tongchuan		u	5p	1t	9ng	mav	71
-Linfen		u	5q	1u	9q8	mhs	et
-Yuci		u	5q	1u	9uo	ml5	ey
-Datong		u	5q	1u	a1c	mmq	14n
-Jianmen		u	5r	1u	9b5	mmc	q2
-Yichang		u	5r	1u	9ba	mh4	is
-Xiantao		u	5r	1u	9ad	mn4	oy
-Macheng		u	5r	1u	9cm	mrj	3i
-Huangshi		u	5r	1u	99y	mrq	j4
-Zhuzhou		u	68	1u	93b	mmb	ov
-Yongzhou		u	68	1u	8yv	mi2	jg
-Yiyang		u	68	1u	95g	mk1	ll
-Changde		u	68	1u	96n	mi8	rl
-Leshan		u	5s	1t	985	lw5	i8
-Panzhihua		u	5s	1t	8zr	lql	ce
-Guangyuan		u	5s	1t	9g3	m23	91
-Luzhou		u	5s	1t	968	m0q	16p
-Yibin		u	5s	1t	95x	lyh	fw
-Zhaotang		u	5t	1t	91w	lw4	cr
-Yuxi		u	5t	1t	8tq	lsx	6y
-Dali		u	5t	1t	8xe	lma	41
-Qinhuangdao		u	5u	1u	a0x	n4a	oh
-Langfang		u	5u	1u	9zs	mw4	ja
-Zhangjiakou		u	5u	1u	a3f	mr9	mb
-Tangshan		u	5u	1u	a02	n0b	1ca
-Anyang		u	5v	1u	9q8	mpn	n6
-Jiaozuo		u	5v	1u	9nx	mmi	j3
-Kaifeng		u	5v	1u	9mt	mpn	o8
-Shangqiu		u	5v	1u	9lp	mt9	qv
-Pingdingshan		u	5v	1u	9jp	mmq	nl
-Xinyang		u	5v	1u	9f9	mov	138
-Xinxiang		u	5v	1u	9o4	mob	mv
-Luoyang		u	5v	1u	9mc	mkf	175
-Liaoyang		u	5w	1u	a4o	ne6	kl
-Dandong		u	5w	1u	a1i	nhj	kv
-Yingkow		u	5w	1u	a2z	nbo	j9
-Jinzhou		u	5w	1u	a48	n8e	lo
-Fuxin		u	5w	1u	a6p	n9y	ka
-Benxi		u	5w	1u	a4t	nfr	po
-Fushun		u	5w	1u	a6b	ng3	13v
-Jining		u	5x	1u	9oc	mvr	mq
-Weifang		u	5x	1u	9s0	n2u	r2
-Taian		u	5x	1u	9qk	mxc	199
-Heze		u	5x	1u	9nv	msp	m4
-Laiyang		u	5x	1u	9sp	n7b	5u
-Xinyu		u	69	1u	938	mr9	e1
-Ganzhou		u	69	1u	8y0	mrb	xs
-Jiujiang		u	69	1u	98l	mu6	f6
-Changzhou		u	5z	1u	9ea	n59	vm
-Zhenjiang		u	5z	1u	9fi	n3r	kn
-Nantong		u	5z	1u	9ez	n7n	mf
-Jiaxing		u	60	1u	9bh	n7f	k7
-Huzhou		u	60	1u	9br	n5m	jb
-Shaoxing		u	60	1u	99c	n6x	gn
-Jinhua		u	60	1u	96w	n4d	h6
-Liaoyuan		u	61	1v	a96	njl	di
-Siping		u	61	1v	a9x	nhd	ep
-Baicheng		u	61	1v	agq	nd6	9s
-Wuhai		u	62	1t	a06	m4p	62
-Jining		u	62	1t	a3z	mm4	7i
-Xilinhot		u	62	1u	ac2	muc	38
-Qitaihe		u	63	1v	ah8	nzh	b2
-Yichun		u	63	1v	ami	nu2	cb
-Hegang		u	63	1v	alo	ny5	ia
-Mudangiang		u	63	1v	adu	nvz	qj
-Xuanzhou		u	66	1u	9bz	n1w	o2
-Zhuhai		u	5o	1u	8nw	mnh	sf
-Xianyang		u	5p	1t	9lf	m9z	va
-Xiangfan		u	5r	1u	9ey	mjh	la
-Suining		u	5s	1t	9at	m15	13l
-Lingyuan		u	5w	1u	a4k	n3o	me
-Weihai		u	5x	1u	9u6	nb6	9w
-Yichun		u	69	1u	93b	mps	ra
-Yancheng		u	5z	1u	9ir	n5p	nb
-Fuyang		u	60	1u	99h	n57	lf
-Xiamen		u	5n	1u	8tx	n00	171
-Nanchong		u	5s	1t	9bi	m2t	1oe
-Neijiang		u	5s	1t	986	lzt	ry
-Nanyang		u	5v	1u	9ho	mkl	ui
-Jinxi		u	5w	1u	a37	n7n	122
-Yantai		u	5x	1u	9u9	n98	13e
-Zaozhuang		u	5x	1u	9mw	myl	wc
-Suzhou		u	5z	1u	9cy	n72	15l
-Xuzhou		u	5z	1u	9l8	mxi	19p
-Wuxi		u	5z	1u	9dq	n66	13p
-Jilin		u	61	1v	abt	nnj	1nf
-Zhangye		u	5l	1t	9y5	ln1	4j
-Wuwei		u	5l	1t	9vd	lt4	dp
-Dunhuang		u	5l	1s	a1i	l6y	3v
-Tianshui		u	5l	1t	9m4	m28	i2
-Golmud		u	5l	1s	9r6	l7k	2z
-Yulin		u	64	1t	8ov	mdz	hq
-Bose		u	64	1t	8se	m45	3p
-Wuzhou		u	64	1t	8r8	mh8	9u
-Lupanshui		u	65	1t	8zv	lz7	om
-Quanzhou		u	5n	1u	8v6	n1e	mw
-Hefei		u	66	1u	9eh	mxs	1bk
-Suzhou		u	66	1u	9jg	mwy	1ik
-Zhanjiang		u	5o	1s	8kw	mem	uy
-Shaoguan		u	5o	1u	8uw	mni	ir
-Shache		u	67	1w	9wr	jul	7u
-Yining		u	67	1w	aby	k5z	b7
-Altay		u	67	1s	amz	kos	3x
-Shizuishan		u	6c	1t	9yz	m4l	32
-Yulin		u	5p	1t	9wc	mct	3f
-Ankang		u	5p	1t	9gs	mau	sh
-Houma		u	5q	1u	9oy	mgx	2u
-Yueyang		u	68	1u	97m	mm6	my
-Hengyang		u	68	1u	90o	mkr	oo
-Mianyang		u	5s	1t	9df	lz1	n2
-Xichang		u	5s	1t	93g	ls6	71
-Baoshan		u	5t	1t	8vs	ljf	pp
-Gejiu		u	5t	1t	8qy	luj	3z
-Shijianzhuang		u	5u	1u	9vp	mq0	1p9
-Handan		u	5u	1u	9rm	mq0	15j
-Anshan		u	5w	1u	a48	ndi	13f
-Dalian		u	5w	1u	9y4	n9v	209
-Qingdao		u	5x	1u	9q9	n69	1qm
-Linyi		u	5x	1u	9ng	n0p	wo
-Huaiyin		u	5z	1u	9ja	n2n	pa
-Wenzhou		u	60	1u	93u	n75	18o
-Ningbo		u	60	1u	990	n9n	10p
-Tongliao		u	62	1u	ab6	nbn	fx
-Hohhot		u	62	1t	a3e	mi6	yq
-Chifeng		u	62	1u	a7f	n2f	mk
-Ulanhot		u	62	1u	ai0	nb4	5o
-Hailar		u	62	1u	aqo	n4i	65
-Jiamusi		u	63	1v	ak3	ny3	lt
-Beian		u	63	1v	ao0	nnc	4b
-Daqing		u	63	1v	aje	nj8	qc
-Jixi		u	63	1v	afu	nzt	j0
-Jiayuguan		u	5l	1t	a0m	lh2	3r
-Xining		u	5l	1t	9rq	lqp	p8
-Guilin		u	64	1t	8w8	mec	mq
-Huainan		u	66	1u	9gn	mwy	yf
-Shantou		u	5o	1u	8qx	mw3	14r
-Lhasa		u	6d	1s	98d	kx2	4p
-Hami		u	67	1s	a8z	l3s	63
-Hotan		u	67	1w	9t2	k21	58
-Kashgar	Kashi	u	67	1w	9zo	jr1	d4
-Yinchuan		u	6c	1t	9wv	m37	ia
-Pingxiang		u	69	1u	92q	mo9	ij
-Qiqihar		u	63	1v	ali	ngf	z2
-Shenzhen		u	5o	1u	8on	mp0	3b8
-Zibo		u	5x	1u	9s8	mzx	1ft
-Lanzhou		u	5l	1t	9q6	lwb	1rf
-Nanning		u	64	1t	8pe	m8w	159
-Guiyang		u	65	1t	8zu	m4g	1v5
-Chongqing		u	6a	1t	984	m43	40u
-Fuzhou		u	5n	1u	8yg	n3e	1gl
-Guangzhou		u	5o	1u	8qa	mmt	4mf
-Dongguan		u	5o	1u	8q1	mny	3hs
-Xian		u	5p	1t	9l8	mah	2sh
-Taiyuan		u	5q	1u	9v8	mkn	26a
-Wuhan		u	5r	1u	9ay	mpf	4eq
-Changsha		u	68	1u	94c	mlt	1sz
-Kunming		u	5t	1t	8vn	lt8	1ix
-Zhengzhou		u	5v	1u	9mj	mnr	1sl
-Shenyeng		u	5w	1u	a64	nex	37a
-Jinan		u	5x	1u	9rv	mx0	1vm
-Tianjin		u	5y	1u	9yp	mxk	481
-Nanchang		u	69	1u	95o	mtw	1mn
-Nanjing		u	5z	1u	9f1	n1y	2lz
-Hangzhou		u	60	1u	9a1	n5t	1vv
-Changchun		u	61	1v	abv	nk6	27g
-Baotou		u	62	1t	a2x	md2	y6
-Harbin		u	63	1v	ah3	nnt	2n5
-Urumqi		u	67	1s	abp	kna	1eu
-Chengdu		u	5s	1t	9b7	lx3	345
-Beijing		u	5m	1u	a0x	mvb	765
-Shanghai		u	6e	1u	9cq	n9c	bf2
-Sogamoso		v	6f	1x	7dw	89e	3c
-Barrancabermeja		v	6g	1x	7hp	86v	4y
-Girardot		v	6h	1x	79z	847	3e
-Cartago		v	6i	1x	7b7	815	3f
-Soledad		v	6j	1x	7sc	84b	eh
-Valledupar		v	6k	1x	7r4	88j	8a
-Tunja		v	6f	1x	7df	887	3v
-Riohacha		v	6l	1x	7u2	89h	35
-Armenia		v	6m	1x	7al	81s	8r
-Pereira		v	6n	1x	7bd	81s	e0
-Neiva		v	6o	1x	765	82r	8v
-Buenaventura		v	6i	1x	78r	7xz	6v
-Tulua		v	6i	1x	79d	80b	4k
-Cienaga		v	6p	1x	7sl	85r	32
-Sincelejo		v	6q	1x	7nt	82m	6o
-Bello		v	6r	1x	7fl	823	co
-Monteria		v	1m	1x	7mc	817	7m
-Bucaramanga		v	6g	1x	7ht	88v	ly
-Ibague		v	6s	1x	7ac	831	bj
-Popayan		v	6t	1x	74q	7z7	77
-Santa Marta		v	6p	1x	7t9	85w	bl
-Cucuta		v	6u	1x	7k0	8ak	k2
-Villavicencio		v	6v	1x	79j	87h	9o
-Manizales		v	6w	1x	7c2	828	a7
-Pasto		v	6x	1x	71d	7xc	ab
-Barranquilla		v	6j	1x	7sg	848	169
-Cartagena		v	6y	1x	7qw	829	on
-Medellin		v	6r	1x	7fg	822	21k
-Cali		v	6i	1x	77g	7zi	1pk
-Bogota		v	6z	1x	7as	868	5fx
-Pointe-Noire		w	70	1y	6kr	et0	gq
-Brazzaville		w	71	1y	6m6	f2g	yz
-Moanda		x	72	1z	6hk	eub	4a
-Mbanza-Ngungu		x	72	1z	6jf	f1a	3y
-Gandajika		x	73	20	6fa	fqk	2y
-Beni		x	74	20	6zd	g5t	5v
-Gemena		x	75	1z	772	fex	4e
-Isiro		x	76	20	75o	g0q	3y
-Tshikapa		x	77	20	6g7	fhp	5l
-Boma		x	72	1z	6ht	ew9	4z
-Bukavu		x	78	20	6r1	g44	97
-Uvira		x	78	20	6on	g4y	4k
-Kindu		x	79	20	6ps	fvz	5j
-Mwene-Ditu		x	73	20	6ek	fp4	49
-Likasi		x	7a	20	63j	fye	bw
-Kamina		x	7a	20	69r	fth	2t
-Mbandaka		x	75	1z	6y4	faq	6e
-Kisangani		x	76	20	6zg	fu2	fj
-Bandundu		x	7b	1z	6ot	f8a	30
-Kananga		x	77	20	6hn	fm8	h2
-Mbuji-Mayi		x	73	20	6gx	fpk	u5
-Kalemie		x	7a	20	6hj	g54	4x
-Butembo		x	74	20	6yd	g5c	65
-Goma		x	74	20	6tc	g56	40
-Bumba		x	75	1z	743	fme	3k
-Kikwit		x	7b	1z	6k1	fcd	cy
-Matadi		x	72	1z	6hu	exd	5x
-Kolwezi		x	7a	20	648	fur	bm
-Lubumbashi		x	7a	20	61k	g0c	uy
-Kinshasa		x	7c	1z	6lz	f2j	568
-Cartago		y	7d	21	7pf	7ev	34
-Alajuela		y	7e	21	7pu	7e1	62
-San Jose		y	7f	21	7pm	7eg	hv
-Rijeka		z	7g	22	afx	f05	4c
-Split		z	7h	22	aaw	f5r	5g
-Zagreb		z	7i	22	ah8	f4g	jr
-Ciego de Avila		10	7j	23	8mo	7t8	3e
-Cienfuegos		10	7k	23	8ni	7ok	43
-Sancti Spiritus		10	7l	23	8mx	7rc	2u
-Manzanillo		10	7m	23	8ii	7xs	2z
-Bayamo		10	7m	23	8im	7z4	4y
-Las Tunas		10	7n	23	8k8	7y9	50
-Matanzas		10	7o	23	8q0	7le	3r
-Pinar del Rio		10	7p	23	8oa	7fi	4t
-Camaguey		10	7q	23	8le	7vk	8y
-Guantanamo		10	7r	23	8hz	833	6t
-Holguin		10	7s	23	8k1	806	8m
-Santa Clara		10	7t	23	8o8	7pv	6j
-Santiago de Cuba		10	7u	23	8hn	81e	dx
-Havana		10	7v	23	8q9	7j8	1lu
-Willemstad		11	2f	24	7vw	8ka	43
-Lemosos		12	7w	25	9mc	gfr	45
-Nicosia		12	2f	25	9np	ggp	5w
-Liberec		13	7x	26	av4	f1w	2s
-Pizen		13	7y	26	as6	ex4	4h
-Zlin		13	7z	26	aqr	f91	2u
-Brno		13	7z	26	aqo	f65	aj
-Ostrava		13	80	26	asf	fap	b0
-Prague		13	81	26	at4	f07	g6
-Odense		14	82	27	b7w	eou	48
-Aalborg		14	83	27	bcf	enk	34
-\xC5rhus	Aarhus	14	84	27	ba0	eod	6g
-K\xF8benhavn	Kobenhavn	14	85	27	b8o	euw	u5
-Djibouti		15	86	28	7u8	h7v	l8
-Puerto Plata		16	87	29	8gz	8fn	3c
-San Cristobal		16	88	29	8d6	8h9	4a
-Higuey		16	89	29	8dq	8l5	3g
-La Vega		16	8a	29	8fe	8g4	3p
-San Francisco de Macoris		16	8b	29	8fm	8gv	3v
-San Pedro de Macoris		16	8c	29	8d9	8ji	5v
-La Romana		16	8d	29	8d6	8kf	5m
-Santiago		16	8e	29	8g6	8fp	14v
-Santo Domingo		16	8f	29	8db	8hu	ty
-Dili		17	8g	2a	6a8	nku	5y
-Ambato		18	8h	2b	6uh	7tm	62
-Esmeraldas		18	8i	2b	70l	7qp	3q
-Ibarra		18	8j	2b	6z0	7uz	3k
-Portoviejo		18	8k	2b	6v2	7oi	5c
-Machala		18	8l	2b	6oy	7pw	5q
-Loja		18	8m	2b	6mx	7rz	3e
-Manta		18	8k	2b	6va	7nr	4x
-Riobamba		18	8n	2b	6td	7tj	44
-Cuenca		18	8o	2b	6py	7sk	7u
-Quito		18	8p	2b	6xf	7ty	172
-Guayaquil		18	8q	2b	6ru	7q0	1q1
-Shibin el Kom		19	8r	2c	9az	g9u	53
-Benha		19	8s	2c	9an	gam	4n
-Zagazig		19	8t	2c	9ay	gbk	7x
-Kafr el Sheikh		19	8u	2c	9cf	g9y	40
-Tanta		19	8v	2c	9bj	ga4	b9
-Ismailia		19	8w	2c	9az	gdm	d2
-El Mansura		19	8x	2c	9c9	gb6	f0
-Dumyat		19	8y	2c	9da	gce	58
-Damanh\xFBr	Damanhur	19	8z	2c	9c9	g8n	ab
-Samalut		19	90	2c	94m	g9b	3d
-Mallawi		19	90	2c	931	g9o	50
-Beni Suef		19	91	2c	96s	gad	9g
-Rashid		19	8u	2c	9de	g8f	3l
-Qena		19	92	2c	8yn	gew	7h
-Girga		19	93	2c	8z5	gck	37
-Sohag		19	93	2c	8zr	gc2	b9
-El Arish		19	94	2c	9cg	ghw	4a
-El Giza		19	95	2c	99d	gan	22i
-El Minya		19	90	2c	941	g9f	a4
-Kom Ombo		19	96	2c	8tz	gfj	52
-Hurghada		19	97	2c	91n	ghz	4d
-Suez		19	98	2c	99c	gef	du
-Bur Said		19	99	2c	9cu	gdp	fm
-El Faiyum		19	9a	2c	97f	g9o	8o
-Aswan		19	96	2c	8sx	gfe	7p
-Asyut		19	9b	2c	91j	gam	bp
-Luxor		19	92	2c	8xe	gep	f9
-Alexandria		19	9c	2c	9co	g77	32s
-Cairo		19	9d	2c	99h	gat	7km
-Nueva San Salvador		1a	9e	2d	7zz	6zz	3h
-Sonsonate		1a	9f	2d	804	6yr	3w
-San Miguel		1a	9g	2d	7zg	732	52
-Santa Ana		1a	9h	2d	80v	6z8	5q
-San Salvador		1a	9i	2d	803	708	jy
-Bata		1b	9j	2e	737	en5	3s
-Malabo		1b	9k	2e	78f	eke	4c
-Massawa		1c	9l	2f	85d	gxl	3z
-Keren		1c	9m	2f	85k	gut	44
-Mendefera	Adi Ugri	1c	9n	2f	83d	gvu	3u
-Assab		1c	9o	2f	7y5	h6p	2x
-Asmara		1c	9p	2f	84l	gw5	gg
-Tallinn		1d	9q	2g	bj3	fsp	a7
-Awasa		1e	9r	2h	7hm	guw	3p
-Adigrat		1e	9s	2h	81o	gxn	2w
-Shashemene		1e	9t	2h	7i0	gv7	2s
-Dese		1e	9u	2h	7sx	gy3	4g
-Harar		1e	9v	2h	7nw	h53	4h
-Jima		1e	9t	2h	7jc	gqb	3k
-Nazret		1e	9t	2h	7lr	gx3	9l
-Bahir Dar		1e	9u	2h	7u8	gru	58
-Dire Dawa		1e	9w	2h	7on	h4a	6y
-Gonder		1e	9u	2h	7x1	gs2	4b
-Addis Ababa		1e	9t	2h	7n3	gvi	29d
-Suva		1f	9x	2i	5jn	rno	3o
-Turku		1g	9y	2j	blx	flt	4v
-Oulu		1g	9z	2j	byk	fur	3p
-Tampere		1g	a0	2j	bou	fpz	6f
-Helsinki		1g	a1	2j	bl6	ft9	n9
-Angers		1h	a2	2k	alw	duj	4y
-Aix-en-Provence		1h	a3	2k	aaw	eb5	41
-Perpignan		1h	a4	2k	a8m	e42	3l
-Clermont-Ferrand		1h	a5	2k	ah6	e4k	56
-Melun		1h	a6	2k	aot	e3f	40
-Besancon		1h	a7	2k	al7	ecr	3g
-Saint-Etienne		1h	a8	2k	ag7	e86	65
-Grenoble		1h	a8	2k	afi	ebw	7m
-Fort-de-France		1i	a9	2l	82l	96c	4t
-Caen		1h	aa	2k	aqm	dv1	46
-Brest		1h	ab	2k	aof	dji	3z
-Le Mans		1h	a2	2k	anc	dwa	3z
-Nantes		1h	a2	2k	al5	drl	9y
-Toulon		1h	a3	2k	a9t	ecg	7b
-Montpellier		1h	a4	2k	ab5	e6r	80
-Nimes		1h	a4	2k	abr	e83	4f
-Dijon		1h	ac	2k	alh	e9z	4g
-Tours		1h	4s	2k	alm	dxy	59
-Orleans		1h	4s	2k	an2	e1a	4r
-Rouen		1h	ad	2k	arb	dz0	8x
-Reims		1h	ae	2k	aqt	e77	4y
-Amiens		1h	af	2k	asm	e2e	3b
-Mulhouse		1h	ag	2k	amn	egf	4j
-Nancy		1h	ah	2k	ap8	ed8	57
-Metz		1h	ah	2k	aqg	ed6	7f
-Rennes		1h	ab	2k	anm	drd	5o
-Nice		1h	a3	2k	abg	eg7	hl
-Toulouse		1h	ai	2k	ab6	e01	hs
-Limoges		1h	aj	2k	ahb	dzh	43
-Lille		1h	ak	2k	aup	e4k	ho
-Strasbourg		1h	ag	2k	aoy	ehj	9x
-Bordeaux		1h	al	2k	ael	duc	ed
-Marseille		1h	a3	2k	aa9	eay	uh
-Le Havre		1h	ad	2k	ari	dwa	5y
-St.-Denis		1j	am	2m	5c0	i61	4k
-Lyon		1h	a8	2k	ah5	e9f	qc
-Paris		1h	a6	2k	apr	e2h	3tq
-Libreville		1k	an	2n	6z3	ema	er
-Port-Gentil		1k	ao	2n	6w0	eke	35
-Kutaisi		1l	ap	2o	a7d	h6p	51
-Rustavi		1l	aq	2o	a5h	hd5	4d
-Batumi		1l	ar	2o	a5k	h3n	3v
-Tbilisi		1l	as	2o	a5x	hcf	t9
-Mainz		1m	at	2p	asu	eiz	55
-Bielefeld		1m	au	2p	ayj	ejp	8o
-Dortmund		1m	au	2p	ax5	egp	gc
-Duisburg		1m	au	2p	awv	eer	oi
-Wuppertal		1m	au	2p	awd	efx	fn
-Essen		1m	au	2p	awx	efi	w6
-Karlsruhe		1m	av	2p	aq4	ejc	97
-Heidelberg		1m	av	2p	ara	ek6	7x
-Kassel		1m	aw	2p	awi	eme	6q
-Oldenburg		1m	ax	2p	b1l	eiu	4j
-Braunschweig		1m	ax	2p	az5	ep6	6o
-Erfurt		1m	ay	2p	avl	eqn	59
-Augsburg		1m	az	2p	aob	eqa	8l
-Furth		1m	az	2p	arf	eqk	4v
-Chemnitz		1m	b0	2p	av7	evw	7n
-Bonn		1m	au	2p	auw	efo	dt
-M\xFCnster	Munster	1m	au	2p	ayd	eh6	72
-D\xFCsseldorf	Dusseldorf	1m	au	2p	awa	eeu	p6
-Ulm		1m	av	2p	aog	ens	43
-Mannheim		1m	av	2p	ari	ejj	116
-Freiburg		1m	av	2p	anc	ehv	6j
-Wiesbaden		1m	aw	2p	at4	eix	cd
-Bremerhaven		1m	b1	2p	b2r	eju	3k
-Osnabr\xFCck	Osnabruck	1m	ax	2p	az8	eid	5j
-Hannover		1m	ax	2p	azh	en0	h7
-Gottingen		1m	ax	2p	ax4	enk	3n
-Gera		1m	ay	2p	avb	etj	2w
-Jena		1m	ay	2p	avh	es6	2s
-Lubeck		1m	b2	2p	b3n	epn	68
-Kiel		1m	b2	2p	b4x	eo5	6z
-Koblenz		1m	at	2p	atv	eh4	5u
-Saarbrucken		1m	b3	2p	aqt	efd	d5
-Regensburg		1m	az	2p	aq6	eto	43
-Wurzburg		1m	az	2p	asc	enn	47
-Ingolstadt		1m	az	2p	aph	ert	3y
-Potsdam		1m	b4	2p	azk	ewb	52
-Magdeburg		1m	b5	2p	ayt	esa	6b
-Leipzig		1m	b0	2p	awm	euh	ek
-Rostock		1m	b6	2p	b47	etr	5l
-Stuttgart		1m	av	2p	api	elk	1dc
-Bremen		1m	b1	2p	b1g	ekg	ho
-N\xFCrnberg	Nurnberg	1m	az	2p	ard	eqs	h6
-Cologne		1m	au	2p	avh	efb	rc
-Dresden		1m	b0	2p	avt	ey7	fc
-Frankfurt		1m	aw	2p	at6	ek4	1dn
-Hamburg		1m	b7	2p	b2r	ens	1ck
-Munich		1m	az	2p	anp	es5	z8
-Berlin		1m	b8	2p	azw	ex8	2ia
-Tamale		1n	b9	2q	7o4	dto	9j
-Obuasi		1n	ba	2q	7f7	dre	4f
-Cape Coast		1n	9x	2q	7c7	dsj	3v
-Koforidua		1n	bb	2q	7ex	dva	3i
-Tema		1n	bc	2q	7do	dw1	55
-Kumasi		1n	ba	2q	7gl	drh	14t
-Sekondi		1n	bd	2q	7bq	dra	5x
-Accra		1n	bc	2q	7df	dve	1kq
-Gibraltar		1o	be	2r	9qd	dh2	2z
-Pirai\xE9vs	Piraievs	1p	bf	2s	9vf	fpu	8x
-Larissa		1p	bg	2s	a03	fma	3c
-Patra		1p	bh	2s	9w7	fkd	4g
-Iraklio		1p	bi	2s	9o5	ftt	3q
-Thessaloniki		1p	bj	2s	a32	fnl	gf
-Athens		1p	bf	2s	9vi	fpx	1j6
-El Progreso		1q	bk	2t	839	6xy	43
-Escuintla		1q	bl	2t	81q	6vu	2x
-Quetzaltenango		1q	bm	2t	837	6ts	b4
-Guatemala		1q	bn	2t	82m	6wj	s1
-Gueckedou		1r	bo	2u	7lr	d3t	66
-Labe		1r	bp	2u	7tg	cxu	2s
-Boke		1r	bq	2u	7se	csa	38
-Kankan		1r	br	2u	7qv	d65	32
-Nzerekore		1r	bo	2u	7jk	d7h	46
-Conakry		1r	bs	2u	7oh	cu0	15i
-Bissau		1s	bt	2v	7uz	coo	b0
-Georgetown		1t	bu	2w	7gw	9ef	6y
-Les Cayes		1u	bv	2x	8ck	875	3f
-Gonaives		1u	bw	2x	8g1	8a4	3i
-Cap-Haitien		1u	4q	2x	8gw	8bf	5s
-Port-au-Prince		1u	4k	2x	8di	8b2	18w
-La Ceiba		1v	bx	2y	85s	76w	3u
-San Pedro Sula		1v	by	2y	852	73h	g9
-Tegucigalpa		1v	bz	2y	816	75q	oy
-Hong Kong		1w	2f	2z	8ny	mp7	4jb
-Kecskemet		1x	c0	30	aka	feq	34
-Szekesfehervar		1x	c1	30	al3	fb5	3f
-Nyiregyhaza		1x	c2	30	an9	fkc	43
-Pecs		1x	c3	30	ai0	fam	4r
-Gyor		1x	c4	30	ami	f8z	3o
-Miskolc		1x	c5	30	anm	fhq	5u
-Szeged		1x	c6	30	aih	ffz	4w
-Debrecen		1x	c7	30	am1	fk3	62
-Budapest		1x	c8	30	aly	fd0	1an
-Reykjav\xEDk	Reykjavik	1y	c9	31	bw7	c71	3w
-Simla		1z	ca	32	9ce	jud	4u
-Gurugram		1z	cb	32	951	jty	5h
-Sonipat		1z	cb	32	96k	jty	6z
-Rohtak		1z	cb	32	96a	jsq	8t
-Hisar		1z	cb	32	971	jqd	br
-Bhiwani		1z	cb	32	961	jrh	5b
-Ambala		1z	cb	32	9a8	jte	43
-Kalyan		1z	cc	32	8fh	jj8	17t
-Bhusawal		1z	cc	32	8ke	jqn	4y
-Hoshiarpur		1z	cd	32	9dk	jr2	4e
-Ajmer		1z	ce	32	8zh	jnc	fe
-Hathras		1z	cf	32	92o	jwt	3j
-Sitapur		1z	cf	32	92r	k4b	4k
-Pilibhit		1z	cf	32	95k	k1p	3n
-Budaun		1z	cf	32	93v	jzp	4i
-Firozabad		1z	cf	32	91f	jxr	8i
-Mathura		1z	cf	32	92e	jvr	97
-Bulandshahr		1z	cf	32	94x	jw9	5j
-Hapur		1z	cf	32	95u	jw0	6r
-Muzaffarnagar		1z	cf	32	97x	jvu	9q
-Pathankot		1z	ca	32	9fn	jqc	5y
-Sirsa		1z	cb	32	97x	jof	4r
-Panipat		1z	cb	32	97o	jtt	85
-Karnal		1z	cb	32	98g	jtt	69
-Baramula		1z	cg	32	9l0	jmj	3f
-Proddatur		1z	ch	32	82z	jy9	58
-Nandyal		1z	ch	32	854	jy0	4x
-Hindupur		1z	ch	32	80a	jv9	47
-Tirupati		1z	ch	32	7zx	k0m	7h
-Ongole		1z	ch	32	858	k2d	58
-Rajamahendravaram		1z	ch	32	89b	k77	8h
-Machilipatnam		1z	ch	32	870	k5i	5d
-Khammam		1z	ch	32	8a0	k2o	6f
-Chirala		1z	ch	32	862	k36	4q
-Karimnagar		1z	ch	32	8da	jzr	76
-Nizamabad		1z	ch	32	8dv	jwy	9n
-Kollam		1z	ci	32	7mq	jsp	ay
-Alappuzha		1z	ci	32	7oe	js5	4x
-Puri		1z	cj	32	8h2	kim	5l
-Sambalpur		1z	cj	32	8ln	kd9	6l
-Raurkela		1z	cj	32	8nr	kfn	ff
-Mandya		1z	ck	32	7wx	jto	5u
-Kolar		1z	ck	32	7yh	jx1	3s
-Shivamogga		1z	ck	32	80p	jpw	dj
-Raichur		1z	ck	32	871	juw	6p
-Hosapete		1z	ck	32	84g	js6	6q
-Bidar		1z	ck	32	8bs	jvc	70
-Sangli		1z	cc	32	88u	jn6	gp
-Parbhani		1z	cc	32	8fj	jt8	9a
-Malegaon		1z	cc	32	8j4	jn1	fn
-Sri Vijaya Puram		1z	cl	32	7uf	l1m	3c
-Silchar		1z	cm	32	8uv	l1r	48
-Shillong		1z	cn	32	8x1	kz8	a5
-Abohar		1z	cd	32	99o	jmd	3n
-Patiala		1z	cd	32	9a8	js6	95
-Bhilwara		1z	ce	32	8wf	jnc	9y
-Pali		1z	ce	32	8xn	jjp	5t
-Tonk		1z	ce	32	8yn	jqj	4n
-Sikar		1z	ce	32	92p	joq	8v
-Bikaner		1z	ce	32	93v	jjp	di
-Bharatpur		1z	ce	32	91p	jva	6d
-Alwar		1z	ce	32	92j	jss	7v
-Fatehpur		1z	cf	32	8xw	k4g	4m
-Ayodhya		1z	cf	32	90b	k89	49
-Bahraich		1z	cf	32	92q	k6v	52
-Mirzapur		1z	cf	32	8vv	k9d	6o
-Jhansi		1z	cf	32	8wp	jy8	h8
-Shahjahanpur		1z	cf	32	93g	k1z	8w
-Rampur		1z	cf	32	962	jzi	88
-Bareilly		1z	cf	32	94r	k0m	lp
-Etawah		1z	cf	32	90f	jzh	75
-Dehra Dun		1z	co	32	9a8	jwt	hy
-Haora		1z	cp	32	8oq	kpd	29j
-Alipur Duar		1z	cp	32	8zk	kst	3j
-Haldia		1z	cp	32	8n7	kom	5l
-Bhatpara		1z	cp	32	8ph	kpw	df
-Medinipur		1z	cp	32	8o1	km3	4p
-Siliguri		1z	cp	32	908	kpq	ec
-Purnia		1z	cq	32	8xn	kn0	5i
-Muzaffarpur		1z	cq	32	8yk	kh6	99
-Bilaspur		1z	cr	32	8nd	k88	c5
-Burhanpur		1z	cs	32	8l6	jrh	5h
-Ujjain		1z	cs	32	8qf	jqj	dh
-Ratlam		1z	cs	32	8qv	jof	7k
-Sagar		1z	cs	32	8s9	jyr	80
-Vellore		1z	ct	32	7xw	jzv	4x
-Tiruvannamalai		1z	ct	32	7w2	jzq	3u
-Rajapalaiyam		1z	ct	32	7o6	jvi	9f
-Cuddalore		1z	ct	32	7uk	k1l	4f
-Kanchipuram		1z	ct	32	7xn	k1g	4b
-Tirunelveli		1z	ct	32	7m9	jvt	dl
-Nagercoil		1z	ct	32	7kq	jv3	63
-Thanjavur		1z	ct	32	7rx	jzv	64
-Kumbakonam		1z	ct	32	7si	k0k	3v
-Valparai		1z	ct	32	7qo	jtt	2u
-Tiruppur		1z	ct	32	7ss	jut	f7
-Navsari		1z	cu	32	8jx	jik	4j
-Bhuj		1z	cu	32	8ql	j9x	81
-Bhavnagar		1z	cu	32	8mi	jgd	e6
-Gandhinagar		1z	cu	32	8qq	jhs	5g
-Aizawl		1z	cv	32	8rv	l1k	7m
-Agartala		1z	cw	32	8s8	kxk	5n
-Kakinada		1z	ch	32	895	k8g	85
-Warangal		1z	ch	32	8c1	k12	sr
-Brahmapur		1z	cj	32	8fo	kfk	91
-Bijapur		1z	ck	32	88s	jqb	7j
-Bhiwandi		1z	cc	32	8fr	jj5	kv
-Latur		1z	cc	32	8d4	jsp	a2
-Ahmednagar		1z	cc	32	8f3	jnn	aj
-Chandrapur		1z	cc	32	8hh	k0a	cu
-Amravati		1z	cc	32	8k7	jw1	il
-Dhule		1z	cc	32	8k2	jnp	br
-Dibrugarh		1z	cm	32	92c	l7m	40
-Imphal		1z	cx	32	8uw	l4z	6s
-Udaipur		1z	ce	32	8uc	jkt	ce
-Gorakhpur		1z	cf	32	90b	kbm	iq
-Barddhaman		1z	cp	32	8ql	ko2	8e
-Krishnanagar		1z	cp	32	8qy	kpx	42
-Gaya		1z	cq	32	8uw	kg4	bs
-Porbandar		1z	cu	32	8m7	j9j	57
-Nellore		1z	ch	32	824	k27	f1
-Kurnool		1z	ch	32	85z	jwr	9s
-Guntur		1z	ch	32	87d	k3h	er
-Tumakuru		1z	ck	32	7z1	ju6	9t
-Davangere		1z	ck	32	827	jqw	d1
-Ballari		1z	ck	32	843	jto	av
-Belagavi		1z	ck	32	863	jmz	gx
-Tuticorin		1z	ct	32	7mi	jx1	c4
-Dindigul		1z	ct	32	7qu	jwo	5l
-Chandigarh		1z	cy	32	9bc	jta	qb
-Jammu		1z	cg	32	9gv	jnx	hg
-Sholapur		1z	cc	32	8b3	jqu	s1
-Chhatrapati Sambhajinagar		1z	cc	32	8ha	jp8	tl
-Nasik		1z	cc	32	8hk	jky	12d
-Jullundur		1z	cd	32	9d1	jpx	ms
-Prayagraj		1z	cf	32	8wp	k7c	vl
-Moradabad		1z	cf	32	964	jys	ky
-Ghaziabad		1z	cf	32	95m	jv1	za
-Agra		1z	cf	32	91h	jwq	15z
-Aligarh		1z	cf	32	93h	jwu	ln
-Meerut		1z	cf	32	96k	jvu	10f
-Dhanbad		1z	cz	32	8s4	kk2	kd
-Gwalior		1z	cs	32	8yv	jx6	pu
-Vadodara		1z	cu	32	8nz	jja	17z
-Rajkot		1z	cu	32	8nz	jco	ws
-Faridabad		1z	cb	32	94z	jus	12q
-Srinagar		1z	cg	32	9kq	jnu	te
-Vijayawada		1z	ch	32	87w	k3z	ry
-Thiruvananthapuram		1z	ci	32	7lm	jtr	o5
-Kochi		1z	ci	32	7pu	jrq	ti
-Cuttack		1z	cj	32	8iv	kil	g4
-Hubballi		1z	ck	32	84o	jop	nd
-Mangaluru		1z	ck	32	7xu	jnx	gl
-Mysuru		1z	ck	32	7w7	jsy	oe
-Gulbarga		1z	ck	32	8a7	jte	df
-Kolhapur		1z	cc	32	88e	jm6	i8
-Nanded		1z	cc	32	8f9	juq	gb
-Akola		1z	cc	32	8jj	jtx	cy
-Guwahati		1z	cm	32	8yo	kyx	dw
-Ludhiana		1z	cd	32	9bx	jqr	18d
-Kota		1z	ce	32	8vy	jqn	m3
-Jodhpur		1z	ce	32	8z1	jiu	qm
-Lucknow		1z	cf	32	90m	k4r	1zs
-Saharanpur		1z	cf	32	999	jvf	dh
-Ranchi		1z	cz	32	8qx	kh1	q9
-Bhagalpur		1z	cq	32	8w3	klm	a2
-Atal Nagar		1z	cr	32	8kz	k6s	ll
-Jabalpur		1z	cs	32	8qe	k24	w6
-Indore		1z	cs	32	8p4	jqr	1ho
-Pondicherry		1z	d0	32	7v5	k1r	6b
-Salem		1z	ct	32	7uf	jx6	my
-Tiruchirappalli		1z	ct	32	7s1	jyl	nz
-Kozhikode		1z	ci	32	7t9	jqh	jc
-Bhubaneshwar		1z	cj	32	8ib	kif	mb
-Jamshedpur		1z	cz	32	8pb	kjg	qm
-Vishakhapatnam		1z	ch	32	8b9	kbe	100
-Amritsar		1z	cd	32	9dw	jnz	w0
-Varanasi		1z	cf	32	8wd	kak	yy
-Asansol		1z	cp	32	8rs	klm	10w
-Bhilai		1z	cr	32	8ky	k67	uh
-Bhopal		1z	cs	32	8ql	jv1	1a7
-Madurai		1z	ct	32	7pk	jx0	um
-Coimbatore		1z	ct	32	7sk	jtr	10w
-Delhi		1z	d1	32	95n	juj	938
-Hyderabad		1z	ch	32	8ac	jy0	3uj
-Pune		1z	cc	32	8dh	jl5	2xo
-Nagpur		1z	cc	32	8kt	jzp	1t1
-Jaipur		1z	ce	32	90s	jql	266
-Kanpur		1z	cf	32	8zi	k34	2b5
-Patna		1z	cq	32	8x6	kgh	1g7
-Chennai		1z	ct	32	7yd	k30	4fm
-Ahmedabad		1z	cu	32	8pz	jhm	3ib
-Surat		1z	cu	32	8kw	jic	2lk
-New Delhi		1z	d1	32	95g	jug	8u
-Bengaluru		1z	ck	32	7y1	jvg	4l6
-Mumbai		1z	cc	32	8eu	jie	c7v
-Kolkata		1z	cp	32	8oh	kpc	7hp
-Binjai		20	d2	33	782	lhm	b9
-Padangsidempuan		20	d2	33	71v	ljr	54
-Tebingtinggi		20	d2	33	779	ljd	5d
-Bukittinggi		20	d3	33	6x6	lms	8f
-Mataram		20	d4	34	6a6	mum	bd
-Biak		20	d5	35	6us	odx	2w
-Langsa		20	d6	33	7az	lg5	39
-Indramayu		20	d7	33	6ge	m8w	3f
-Sukabumi		20	d7	33	6et	m4y	7o
-Cilacap		20	d8	33	6ck	mau	wn
-Pati		20	d8	33	6fa	mgf	3f
-Pakalongan		20	d8	33	6ew	mcn	7d
-Tegal		20	d8	33	6ex	mb4	6l
-Salatiga		20	d8	33	6dp	mex	4u
-Magelang		20	d8	33	6d9	me2	33
-Serang		20	d9	33	6h1	m2v	4l
-Bekasi		20	da	33	6gq	m55	1i5
-Singkawang		20	db	36	70j	map	4v
-Bandar Lampung	Tanjungkarang-Telubketung	20	dc	33	6iv	m0i	oi
-Singaraja		20	dd	34	6bg	mrp	54
-Banyuwangi		20	de	33	6b8	mpp	3w
-Probolinggo		20	de	33	6ch	mmb	52
-Pasuruan		20	de	33	6ct	mlm	9j
-Mojokerto		20	de	33	6d9	mkb	35
-Madiun		20	de	33	6ct	mhr	56
-Kediri		20	de	33	6cd	mj4	6j
-Blitar		20	de	33	6bl	mjj	3o
-Pinrang		20	df	34	6nh	n4d	53
-Majene		20	dg	34	6o7	n2h	4b
-Tanjungpinang		20	dh	33	70k	ly7	4w
-Palangkaraya		20	di	36	6rv	mof	44
-Bontang		20	dj	34	6yd	mye	2u
-Denpasar		20	dd	34	69z	ms2	ft
-Sorong		20	dk	35	6vm	o0o	3i
-Sibolga		20	d2	33	72v	lig	45
-Pematangsiantar		20	d2	33	768	lj6	7n
-Pekanbaru		20	dl	33	6zk	lpr	jl
-Manado		20	dm	34	724	nit	ch
-Yogyakarta		20	dn	33	6ce	mem	hp
-Kendari		20	do	34	6n0	nck	4l
-Palu		20	dp	34	6vh	n4v	d6
-Lhokseumawe		20	d6	33	7cf	ldu	37
-Samarinda		20	dj	34	6wm	mxf	d6
-Cirebon		20	d7	33	6fb	m9l	72
-Tasikmalaya		20	d7	33	6dn	m8l	7j
-Bogor		20	d7	33	6fr	m4j	nv
-Bengkulu		20	dq	33	6ng	ls3	a8
-Pontianak		20	db	36	6xx	mbo	g3
-Pangkalpinang		20	dr	33	6s8	m2v	2s
-Jember		20	de	33	6bb	mnt	8b
-Martapura		20	ds	34	6oj	mr0	4l
-Jambi		20	dt	33	6tl	lvt	c7
-Ternate		20	du	35	707	nps	41
-Ambon		20	dv	35	6no	ns4	6c
-Raba		20	d4	34	6aj	n1x	2y
-Jayapura		20	d5	35	6qz	oqu	48
-Banda Aceh		20	d6	33	7df	l8s	9k
-Balikpapan		20	dj	34	6uj	mwj	c8
-Surakarta		20	d8	33	6d0	mfv	ff
-Bandar Lampung		20	dc	33	6ix	m0f	m4
-Malang		20	de	33	6bu	mkt	lk
-Kupang		20	dw	34	65q	nfa	7j
-Gorontalo		20	dx	34	6zj	ndv	73
-Padang		20	d3	33	6vc	lms	nk
-Tarakan		20	dj	34	776	myr	41
-Semarang		20	d8	33	6en	meq	11a
-Palembang		20	dy	33	6pq	lyz	18b
-Bandjarmasin		20	ds	34	6or	mqa	gc
-Ujungpandang		20	df	34	6jq	n3r	z2
-Medan		20	d2	33	77y	li1	1hp
-Bandung		20	d7	33	6ep	m6t	1kv
-Surabaya		20	de	33	6dv	ml7	20i
-Jakarta		20	da	33	6gv	m4r	6td
-Shar e Kord		21	dz	37	9fs	ht9	3l
-Marv Dasht		21	e0	37	98s	hyq	3g
-Shahrud		21	e1	37	9r6	i4o	3h
-Varamin		21	e2	37	9o4	hvh	4s
-Masjed Soleyman		21	e3	37	9eu	hoy	3p
-Borujerd		21	e4	37	9k8	hnk	70
-Malayer		21	e5	37	9lc	hnp	4x
-Zanjan		21	e6	37	9rv	hmq	9v
-Sanandaj		21	e7	37	9o2	him	98
-Neyshabur		21	e8	37	9qm	ife	65
-Bojnurd		21	e9	37	9u3	ib8	5k
-Sirjan		21	ea	37	97v	i6t	4r
-Qomsheh		21	eb	37	9ex	hw2	3a
-Kashan		21	eb	37	9ke	hva	6x
-Khomeini Shahr		21	eb	37	9gu	huz	c5
-Fasa		21	e0	37	96h	i13	33
-Gonbad-e Kavus		21	ec	37	9th	i59	42
-Gorgan		21	ec	37	9sb	i3c	7b
-Amol		21	ed	37	9rb	hxg	5v
-Sari		21	ed	37	9rj	hzi	7b
-Semnan		21	e1	37	9or	i09	3a
-Karaj		21	e2	37	9pg	htl	13j
-Dezful		21	e3	37	9fy	hmn	8r
-Khorramabad		21	e4	37	9j0	hmb	9t
-Ilam		21	ee	37	9jf	hgz	43
-Saveh		21	ef	37	9na	hrt	41
-Arak		21	ef	37	9ko	hq2	cv
-Mahabad		21	eg	37	9s5	hf0	49
-Khvoy		21	eg	37	9x1	hcx	59
-Maragheh		21	eh	37	9ty	hge	47
-Quchan		21	e8	37	9t3	iei	3l
-Kashmar		21	e8	37	9nq	ied	3j
-Kerman		21	ea	37	9a6	iak	fh
-Bandar-e Bushehr		21	ei	37	96c	ht7	4n
-Abadan		21	e3	37	9a9	hm4	8r
-Ardabil		21	ej	37	9w9	hm6	bh
-Qom		21	ek	37	9m9	htj	px
-Qazvin		21	el	37	9qr	hqw	b3
-Kermanshah		21	em	37	9li	hiq	n0
-Rasht		21	en	37	9tm	hpv	f5
-Birjand		21	eo	37	9hc	igi	79
-Sabzewar		21	e8	37	9qm	ic3	60
-Zabol		21	ep	37	9c6	ims	4y
-Zahedan		21	ep	37	97y	ikz	fz
-Yazd		21	eq	37	9eo	i31	ck
-Ahvaz		21	e3	37	9cw	hnc	pj
-Bandar-e-Abbas		21	er	37	91k	i8b	bj
-Hamadan		21	e5	37	9mo	hms	7c
-Tabriz		21	eh	37	9vt	hgm	109
-Isfahan		21	eb	37	9gu	hvm	17p
-Shiraz		21	e0	37	98b	hy1	yg
-Mashhad		21	e8	37	9qr	ihh	1se
-Tehran		21	e2	37	9p3	huu	5sp
-Dahuk		22	es	38	9sf	h7g	h9
-Samarra		22	et	38	9kz	h9w	4f
-Az Aubayr		22	eu	38	9af	hkj	5c
-Ad Diwaniyah		22	ev	38	9ev	hcs	9f
-Ash Shatrah		22	ew	38	9da	hga	3e
-Ar Ramadi		22	ex	38	9iu	h8a	7x
-Zakho		22	es	38	9t6	h6l	37
-Tall Afar		22	ey	38	9r2	h5x	40
-Karbala		22	ez	38	9gl	haa	d5
-As Samawah		22	f0	38	9cz	hds	4k
-An Nasiriyah		22	ew	38	9c8	hgj	bu
-Al Amarah		22	f1	38	9eg	hiz	9a
-Al Kut		22	f2	38	9g9	hfb	8u
-As Sulaymaniyah		22	f3	38	9os	he7	i6
-Baqubah		22	f4	38	9jr	hc2	6a
-Al Fallujah		22	ex	38	9in	h9m	5v
-Al Hillah		22	f5	38	9g7	hbe	dc
-Irbil		22	f6	38	9qi	ha9	m4
-Kirkuk		22	f7	38	9oj	hbb	ff
-Mosul		22	ey	38	9qz	h7v	y4
-An Najaf		22	f8	38	9ew	hb6	h1
-Basra		22	eu	38	9ar	hkt	o6
-Baghdad		22	f9	38	9im	hbb	3we
-Cork		23	fa	39	ay6	d8e	4j
-Dublin		23	fb	39	b25	den	s6
-Beer Sheva		24	fc	3a	9ct	gkr	5h
-Haifa		24	fd	3a	9h6	gl6	hr
-Nazareth		24	fe	3a	9gu	gm2	30
-Jerusalem		24	ff	3a	9ea	glt	pf
-Tel Aviv-Yafo		24	fg	3a	9f4	gkl	1ch
-Modena		25	fh	3b	ae1	eqc	4v
-Reggio di Calabria		25	fi	3b	9vv	f3g	4z
-Caserta		25	fj	3b	a42	ezu	4l
-Barletta		25	fk	3b	a4s	f57	2s
-Como		25	fl	3b	ah9	el8	4n
-Udine		25	fm	3b	ahz	ews	2z
-Treviso		25	fn	3b	agv	eu0	3l
-Parma		25	fh	3b	aeh	eoo	4l
-Ravenna		25	fh	3b	ade	ety	3g
-Ferrara		25	fh	3b	ael	es9	3e
-Bologna		25	fh	3b	adm	eri	by
-Cagliari		25	fo	3b	9yy	ela	6c
-Pisa		25	fp	3b	abg	eow	43
-Livorno		25	fp	3b	aaz	eom	41
-Salerno		25	fj	3b	a30	f11	f7
-Bari		25	fk	3b	a47	f6v	bd
-Foggia		25	fk	3b	a56	f38	43
-Lecce		25	fk	3b	a24	faf	3f
-Taranto		25	fk	3b	a2j	f7v	45
-Messina		25	fq	3b	9w4	f37	68
-Siracusa		25	fq	3b	9sz	f2h	3f
-Pescara		25	fr	3b	a7y	ezi	60
-Perugia		25	fs	3b	a9r	euf	3y
-Bergamo		25	fl	3b	agy	emv	4h
-Trieste		25	fm	3b	agt	eyc	5y
-Trento		25	ft	3b	ai0	eqw	2y
-Verona		25	fn	3b	ag8	eqj	8c
-Sassari		25	fo	3b	a35	ejt	2v
-Turin		25	fu	3b	af7	ehb	yz
-Genoa		25	fv	3b	add	ekt	hd
-Florence		25	fp	3b	abm	er9	q0
-Catania		25	fq	3b	9u6	f1w	df
-Venice		25	fn	3b	ag8	eu9	7j
-Palermo		25	fq	3b	9vx	ex3	lc
-Naples		25	fj	3b	a3g	ezl	18z
-Milan		25	fl	3b	agb	ell	1n2
-Rome		25	fw	3b	a6e	euo	1av
-Divo		26	fx	3c	7e8	dh4	3k
-Man		26	fy	3c	7ik	db1	3z
-Gagnoa		26	fz	3c	7f3	dfo	33
-San-Pedro		26	g0	3c	7b9	ddk	5o
-Korhogo		26	g1	3c	7oa	dgc	4t
-Daloa		26	g2	3c	7h5	de3	6j
-Bouake		26	g3	3c	7jd	di1	e7
-Yamoussoukro		26	g4	3c	7gy	dhc	5l
-Abidjan		26	g5	3c	7cs	dks	2p4
-Spanish Town		27	g6	3d	8by	7y9	8a
-Montego Bay		27	g7	3d	8db	7vk	2w
-Kingston		27	g8	3d	8by	7yr	m9
-Okayama		28	g9	3e	9mb	o80	kx
-Shimonoseki		28	ga	3e	9kd	nzr	6k
-Takamatsu		28	gb	3e	9le	o8c	96
-Tokushima		28	gc	3e	9kn	o9r	9w
-Toyama		28	gd	3e	9ry	oh7	95
-Takaoka		28	gd	3e	9rv	ogk	3g
-Otsu		28	ge	3e	9n9	odf	c6
-Maebashi		28	gf	3e	9r3	omb	8q
-Kawasaki		28	gg	3e	9op	oo3	124
-Kawagoe		28	gh	3e	9ps	onh	9e
-Utsunomiya		28	gi	3e	9rj	ooj	fj
-Hachioji		28	gj	3e	9p2	on1	g3
-Koriyama		28	gk	3e	9tx	opy	8f
-Kure		28	gl	3e	9l5	o49	5h
-Matsue		28	gm	3e	9oj	o5n	47
-Tottori		28	gn	3e	9om	o8v	3z
-Sasebo		28	go	3e	9i4	nwc	68
-Kitakyushu		28	gp	3e	9k3	nze	ri
-Kumamoto		28	gq	3e	9h4	nz2	jf
-Oita		28	gr	3e	9ic	o1k	bg
-Gifu		28	gs	3e	9oe	ofw	b9
-Tsu		28	gt	3e	9mg	of8	aw
-Matsumoto		28	gu	3e	9qo	oj9	62
-Shizuoka		28	gv	3e	9n7	okf	j2
-Hamamatsu		28	gv	3e	9mg	oil	on
-Obihiro		28	gw	3e	a99	oxp	4q
-Tomakomai		28	gw	3e	a8h	ot7	4h
-Kitami		28	gw	3e	abt	ozq	2w
-Otaru		28	gw	3e	a9z	orm	3v
-Fukui		28	gx	3e	9q7	oee	6p
-Wakayama		28	gy	3e	9l2	obh	b0
-Mito		28	gz	3e	9r1	oq8	8c
-Kofu		28	h0	3e	9p1	oky	5e
-Iwaki		28	gk	3e	9sy	ord	91
-Nagaoka		28	h1	3e	9u1	olq	58
-Yamagata		28	h2	3e	9wb	ops	7b
-Kagoshima		28	h3	3e	9dr	nyo	ew
-Matsuyama		28	h4	3e	9k1	o4t	el
-Kanazawa		28	h5	3e	9rk	ofk	e1
-Muroran		28	gw	3e	a7n	orm	3i
-Asahikawa		28	gw	3e	abk	ovi	9h
-Kobe		28	h6	3e	9mc	obh	16g
-Yokohama		28	gg	3e	9o4	onq	2uq
-Akita		28	h7	3e	a0b	op5	8d
-Aomori		28	h8	3e	a3f	oqv	7u
-Hirosaki		28	h8	3e	a2p	oq7	4s
-Hachinohe		28	h8	3e	a2j	ot6	6a
-Fukushima		28	gk	3e	9uu	oq7	7r
-Morioka		28	h9	3e	a0c	os1	87
-Niigata		28	h1	3e	9vc	om8	ey
-Fukuoka		28	gp	3e	9jc	ny9	1m4
-Miyazaki		28	ha	3e	9eo	o12	8u
-Naha		28	hb	3e	8yt	nqn	h0
-Kochi		28	hc	3e	9j8	o6y	8z
-Nagoya		28	hd	3e	9nn	ogb	23b
-Nagano		28	gu	3e	9rt	ojt	d9
-Kushiro		28	gw	3e	a9d	p11	5b
-Hakodate		28	gw	3e	a63	oqy	81
-Kyoto		28	he	3e	9nb	od3	19c
-Sendai		28	hf	3e	9wd	orq	19o
-Nagasaki		28	go	3e	9h0	nwt	br
-Hiroshima		28	gl	3e	9lj	o3w	18a
-Sapporo		28	gw	3e	a9n	osm	1p7
-Osaka		28	hg	3e	9mj	oca	5cv
-Tokyo		28	gj	3e	9p5	oo7	gza
-Irbid		29	hh	3f	9gf	gnl	d3
-As Salt		29	hi	3f	9f0	gn9	32
-Az Zarqa		29	hj	3f	9f3	goa	ng
-Amman		29	hk	3f	9er	gnt	tg
-Mangyshlak		2a	hl	3g	abd	hu2	43
-Oostanay		2a	hm	3h	b1u	isr	67
-Kokshetau		2a	hn	3i	b22	j8u	3j
-Temirtau		2a	ho	3i	at3	jio	4n
-Zhezqazghan		2a	ho	3i	amq	j49	2w
-Petropavlovsk		2a	hp	3i	b6g	j8a	5z
-Oral		2a	hq	3j	awf	hul	5p
-Aktobe		2a	hr	3k	ato	iat	78
-Rudny		2a	hm	3h	b13	ird	2w
-Qyzylorda		2a	hs	3h	aeg	ixu	5x
-Atyrau		2a	ht	3l	akv	hw8	4r
-Ekibastuz		2a	hu	3i	axp	jp8	3h
-Pavlodar		2a	hu	3i	aza	jtr	8s
-Semey		2a	hv	3i	au3	k30	8e
-Oskemen		2a	hv	3i	asv	k9h	7w
-Shymkent		2a	hw	3i	a7k	j9c	c8
-Taraz		2a	hx	3i	a96	je8	99
-Astana		2a	hn	3i	aw6	jef	9b
-Qaraghandy		2a	ho	3i	ask	jj4	ai
-Almaty		2a	hy	3i	aac	jto	ug
-Kitale		2b	hz	3m	70v	gl7	35
-Nakuru		2b	hz	3m	6x8	go7	8o
-Kisumu		2b	i0	3m	6xr	gkj	8i
-Eldoret		2b	hz	3m	6zg	glz	7y
-Mombasa		2b	i1	3m	6ms	gy9	nd
-Nairobi		2b	i2	3m	6ug	gqa	280
-Prizren		2c	i3	3n	a7b	fhn	4e
-Pristina		2c	i4	3n	a8j	fit	98
-Hawalli		2d	i5	3o	97h	hlc	4k
-Al Jahra		2d	i6	3o	97i	hke	5e
-Kuwait		2d	i7	3o	97l	hla	ti
-Jalal Abad		2e	i8	3p	a3q	jis	4i
-Osh		2e	i9	3p	a2m	ji7	88
-Bishkek		2e	ia	3p	a93	jn7	mt
-Vientiane		2f	ib	3q	8bx	lt0	ie
-Daugavpils		2g	ic	3r	b98	fxn	32
-Riga		2g	id	3r	bc7	fqy	k4
-Saida		2h	ie	3s	9j8	gm9	4u
-Trablous		2h	if	3s	9lm	gnn	a1
-Beirut		2h	ig	3s	9k3	gmn	1df
-Maseru		2i	ih	3t	4ok	g0c	6o
-Monrovia		2j	ii	3u	7fj	d20	pd
-Al Khums		2k	ij	3v	9gq	ezm	5d
-Az Zawiyah		2k	ik	3v	9h0	evc	5d
-Gharyan		2k	il	3v	9fd	ew6	38
-Al Marj		2k	im	3v	9ga	fhv	3j
-Ajdabiya		2k	in	3v	9bh	fg6	3v
-Surt		2k	io	3v	9cp	f63	33
-Darnah		2k	ip	3v	9h0	fmw	2v
-Tubruq		2k	iq	3v	9f4	fqk	5c
-Misratah		2k	ir	3v	9fy	f1y	8d
-Zuwarah		2k	is	3v	9hh	etk	3g
-Sabha		2k	it	3v	913	f03	2s
-Banghazi		2k	iu	3v	9f8	ffr	oh
-Tripoli		2k	iv	3v	9hd	ewm	xl
-Paneve\u017Eys	Panevezys	2l	iw	3w	b8u	frp	3e
-Siauliai		2l	ix	3w	b9e	fot	3o
-Klaipeda		2l	iy	3w	b8s	fio	5b
-Kaunas		2l	iz	3w	b6n	fqc	a4
-Vilnius		2l	j0	3w	b5w	fuc	el
-Macau		2m	2f	3x	8no	mnf	ft
-Skopje		2n	j1	3y	a6o	fjj	dg
-Antsirabe		2o	j2	3z	5ev	hin	8k
-Toamasina		2o	j3	3z	5ji	hp8	5s
-Fianarantsoa		2o	j4	3z	5ah	his	4w
-Mahajanga		2o	j5	3z	5qh	hgr	41
-Toliara		2o	j6	3z	554	h9d	2y
-Antananarivo		2o	j2	3z	5hg	hk0	16w
-Mzuzu		2p	j7	40	626	gii	32
-Blantyre		2p	j8	40	5q5	gl7	g9
-Lilongwe		2p	j9	40	5v6	ghu	hz
-Shah Alam		2q	ja	41	76j	lq3	de
-Butterworth		2q	jb	41	7d2	lmw	cx
-Sungai Petani		2q	jc	41	7dp	ln4	86
-Alor Setar		2q	jc	41	7ez	lmt	7p
-Muar		2q	jd	41	73n	lsx	4g
-Batu Pahat		2q	jd	41	735	ltx	4y
-Keluang		2q	jd	41	73o	lv0	4j
-Seremban		2q	je	41	75j	lr6	9d
-Kuala Terengganu		2q	jf	41	7ct	lug	8u
-Bintulu		2q	jg	42	76t	mm0	3a
-Miri		2q	jg	42	7a8	mom	64
-Johor Bahru		2q	jd	41	724	lw5	nb
-Kelang		2q	ja	41	76e	lq3	pi
-Taiping		2q	jh	41	7bi	lns	6b
-Ipoh		2q	jh	41	7as	loq	i8
-Kota Baharu		2q	ji	41	7f0	lrz	aw
-Malacca		2q	jj	41	745	ls1	hy
-Kuantan		2q	jk	41	78n	lv0	8w
-Tawau		2q	jl	42	79v	mzi	8a
-Sandakan		2q	jl	42	7e8	n03	9i
-Kota Kinabalu		2q	jl	42	7em	muj	do
-Sibu		2q	jg	42	74e	mio	5l
-George Town		2q	jb	41	7d1	lmp	18q
-Kuching		2q	jg	42	729	meh	ey
-Kuala Lumpur		2q	ja	41	76t	lqi	148
-Male		2r	2f	43	79l	jk6	30
-Koutiala		2s	jm	44	7wf	dgt	2u
-Sikasso		2s	jm	44	7tg	dg8	55
-Segou		2s	jn	44	7zc	dem	30
-Bamako		2s	jo	44	7x5	d9s	12s
-Valletta		2t	2f	45	9pq	f0b	58
-Nema		2u	jp	46	886	dbv	3k
-Saint-Louis		2u	jq	47	86i	cm5	5i
-Nouakchott		2u	jr	46	8c9	cnm	ji
-Curepipe		2v	2f	48	5dk	ibs	5c
-Port Louis		2v	2f	48	5dz	ibq	ac
-Hidalgo del Parral		2w	js	49	90t	5qh	2v
-Gomez Palacio		2w	jt	4a	8x1	5wi	8q
-Ciudad Valles		2w	ju	4b	8n2	68y	34
-Reynosa		2w	jv	4c	8yg	6ay	cr
-Ciudad Madero		2w	jv	4a	8o0	6c8	4l
-Tlaxcala		2w	jw	4b	8fo	6b5	89
-Irapuato		2w	jx	4b	8jf	622	9g
-Celaya		2w	jx	4b	8j1	640	9l
-Chilpancingo		2w	jy	4b	8ar	67m	4u
-Iguala		2w	jy	4b	8d1	67i	33
-Nezahualcoyotl		2w	jz	4b	8fx	68x	pu
-San Juan del Rio		2w	k0	4b	8im	668	3p
-Orizaba		2w	k1	4b	8ed	6e7	6m
-Xalapa		2w	k1	4b	8g9	6es	c7
-San Cristobal de Las Casas		2w	k2	4b	88j	6qp	4e
-Piedras Negras		2w	k3	4c	95r	64r	3t
-Ciudad Obregon		2w	k4	4d	92b	5eo	7l
-Navajoa		2w	k4	4d	918	5fz	38
-Mazatl\xE1n	Mazatlan	2w	k4	4d	96m	5e3	d1
-Zacatecas		2w	k5	4b	8p9	5z2	4x
-Fresnillo		2w	k5	4b	8qd	5ya	2v
-Puerto Vallarta		2w	k6	4b	8jg	5ro	54
-Morelia		2w	k7	4b	8gt	62x	h7
-Lazaro Cardenas		2w	k7	4b	8bw	604	3e
-Zamora		2w	k7	4b	8hi	5zw	4q
-Uruapan		2w	k7	4b	8fy	60h	6z
-Tepic		2w	k8	4e	8lr	5so	8c
-Ciudad del Carmen		2w	k9	4f	8dt	6sy	45
-Tehuacan		2w	ka	4b	8d9	6di	6n
-Teziutlan		2w	ka	4b	8h2	6dk	3g
-Salamanca		2w	jx	4b	8j5	62w	4o
-Pachuca		2w	kb	4b	8i1	69r	8n
-Toluca		2w	jz	4b	8fp	675	sa
-Zumpango		2w	jz	4b	8h1	68p	59
-Minatitlan		2w	k1	4b	8by	6lf	4w
-Coatzacoalcos		2w	k1	4b	8cc	6lq	77
-Poza Rica de Hidalgo		2w	k1	4b	8j3	6d9	5z
-Cordoba		2w	k1	4b	8ek	6es	4x
-Ensenada		2w	kc	4g	9ej	4w2	6n
-Saltillo		2w	k3	4a	8wm	63g	iv
-Ciudad Ju\xE1rez	Ciudad Juarez	2w	js	4h	9e1	5o7	11b
-Delicias		2w	js	49	94c	5qy	31
-Durango		2w	jt	4a	8sr	5t9	co
-Los Mochis		2w	kd	4e	8xn	5h8	6g
-Ciudad Victoria		2w	jv	4a	8rw	68n	7k
-Aguascalientes		2w	ke	4b	8ms	5zv	l8
-Villahermosa		2w	kf	4b	8c0	6py	az
-Cuernavaca		2w	kg	4b	8ek	68c	gg
-Queretaro		2w	k0	4b	8jb	656	lu
-Tapachula		2w	k2	4b	83e	6rp	5u
-Chetumal		2w	kh	4i	8de	72q	40
-Monclova		2w	k3	4a	90q	62a	60
-Mexicali		2w	kc	4g	9gp	4z8	kg
-La Paz		2w	ki	4e	8t2	5dk	51
-Torreon		2w	k3	4a	8x1	5wq	n6
-Culiacan		2w	kd	4e	8uz	5lq	jc
-Hermosillo		2w	k4	4d	96u	5bt	fe
-San Luis Potosi		2w	ju	4b	8nl	63g	n7
-Matamoros		2w	jv	4c	8xw	6d6	cj
-Nuevo Laredo		2w	jv	4c	92e	67h	73
-Colima		2w	kj	4b	8ff	5vw	4v
-Campeche		2w	k9	4f	8h3	6wm	5o
-Oaxaca		2w	kk	4b	89g	6fh	b1
-Leon		2w	jx	4b	8kr	61i	105
-Tijuana		2w	kc	4g	9ga	4us	14p
-Chihuahua		2w	js	49	95k	5pc	kv
-Mazatlan		2w	kd	4e	8qi	5oe	a1
-Tampico		2w	jv	4a	8ny	6c5	g2
-Acapulco		2w	jy	4b	88t	66g	j0
-Veracruz		2w	k1	4b	8fa	6gw	fy
-Tuxtla Gutierrez		2w	k2	4b	88j	6p9	d6
-Cancun		2w	kh	4i	8kt	76t	dl
-Merida		2w	kl	4f	8k9	6z2	nd
-Guadalajara		2w	k6	4b	8jf	5wz	293
-Puebla		2w	ka	4b	8ex	6b8	1du
-Monterrey		2w	km	4a	8xb	65b	1v5
-Mexico City		2w	46	4b	8g0	68n	big
-Balti		2x	kn	4j	amo	g1j	3r
-Tiraspol		2x	ko	4j	ak5	g6c	3t
-Chisinau		2x	kp	4j	akl	g46	ie
-Ulaanbaatar		2y	kq	4k	an4	m50	mz
-Podgorica		2z	kr	4l	a7z	fdj	3x
-Ksar El Kebir		30	ks	4m	9na	dfl	5s
-Larache		30	ks	4m	9ns	dew	37
-Taza		30	kt	4m	9l2	dku	4r
-Kenitra		30	ku	4m	9l7	ddq	cr
-Settat		30	kv	4m	9hp	dau	3w
-Er Rachidia		30	kw	4m	9eq	djn	6c
-Meknes		30	kw	4m	9k6	dgk	ha
-El Jadida		30	kx	4m	9ie	d8d	4k
-Tangier		30	ks	4m	9pb	dft	jz
-Agadir		30	ky	4m	9ak	d5a	kw
-Goulimine		30	kz	4m	96i	d41	2z
-Oujda		30	l0	4m	9md	dqp	bb
-Safi		30	kx	4m	9fs	d6c	8x
-Laayoune		30	l1	4n	91f	cvc	52
-Fez		30	l2	4m	9kl	di4	rb
-Rabat		30	l3	4m	9kj	dd0	1ao
-Marrakesh		30	l4	4m	9dv	d9s	ns
-Casablanca		30	l5	4m	9jc	dau	2fv
-Maxixe		31	l6	4o	53p	gmb	35
-Matola		31	l7	4o	4xv	ge6	dz
-Chimoio		31	l8	4o	5gw	ggz	6r
-Tete		31	l9	4o	5p3	gha	3e
-Pemba		31	la	4o	5xy	h0l	32
-Nampula		31	lb	4o	5ry	gx5	aq
-Xai-Xai		31	lc	4o	50g	ghg	3k
-Quelimane		31	ld	4o	5kc	gqh	4z
-Nacala		31	lb	4o	5to	h14	5w
-Beira		31	le	4o	5ey	gkv	e3
-Maputo		31	l7	4o	4xw	gej	10n
-Taunggyi		32	lf	4p	8jq	ldk	4g
-Myingyan		32	lg	4p	8lm	l8z	49
-Letpadan		32	lh	4p	8be	l9y	30
-Taungoo		32	lh	4p	8en	lbu	2y
-Mudon		32	li	4p	876	lfg	3d
-Mawlamyine		32	li	4p	87u	lfb	b4
-Hinthada		32	lj	4p	8b1	l97	4e
-Pathein		32	lj	4p	88l	l77	60
-Yaynangyoung		32	lk	4p	8iu	l7k	2x
-Pakokku		32	lk	4p	8l9	l85	3h
-Dawei		32	ll	4p	816	lgr	3x
-Bago		32	lh	4p	8a4	lc3	7c
-Pyay		32	lh	4p	8ea	l8h	3h
-Magway		32	lk	4p	8hy	l7o	33
-Myitkyina		32	lm	4p	8wg	lej	37
-Monywa		32	ln	4p	8ne	l8b	5o
-Myeik		32	ll	4p	7wl	lhx	64
-Mandalay		32	lg	4p	8n1	lax	wf
-Sittwe		32	lo	4p	8hy	l20	4y
-Naypyidaw		32	lg	4p	8gx	lb0	fm
-Rangoon		32	lp	4p	88m	lb5	2un
-Windhoek		33	lq	4q	57b	f7g	7d
-Lalitpur		34	lr	4r	92v	kh1	5b
-Hetauda		34	ls	4r	926	kg7	4f
-Birganj		34	ls	4r	910	kfr	3p
-Biratnagar		34	lt	4r	8zk	kmg	52
-Pokhara		34	lu	4r	94i	kd9	5k
-Kathmandu		34	lr	4r	930	kh0	ov
-Arnhem		35	lv	4s	ayf	ecg	3y
-Maastricht		35	lw	4s	av9	ebs	3e
-Zwolle		35	lx	4s	azw	ecy	34
-'s-Hertogenbosch		35	ly	4s	axk	eas	3r
-Eindhoven		35	ly	4s	awv	eba	8g
-Leeuwarden		35	lz	4s	b1x	ec2	31
-Groningen		35	m0	4s	b1u	eea	5j
-Utrecht		35	m1	4s	ayq	ea8	da
-Haarlem		35	m2	4s	azi	e8v	6x
-Rotterdam		35	m3	4s	ay8	e8g	ma
-The Hague		35	m3	4s	ayo	e7v	qi
-Amsterdam		35	m2	4s	azf	e9o	om
-Takapuna		36	m4	4t	43t	rdi	55
-Manukau		36	m4	4t	438	rds	9c
-Hamilton		36	m4	4t	413	rey	34
-Wellington		36	m5	4t	3ra	rdi	88
-Christchurch		36	m6	4t	3l2	r7j	87
-Auckland		36	m4	4t	43n	rdg	l4
-Masaya		37	m7	4u	7v9	78v	3m
-Esteli		37	m8	4u	7yd	784	2u
-Chinandega		37	m9	4u	7x3	75z	3p
-Matagalpa		37	ma	4u	7xw	79c	2z
-Leon		37	mb	4u	7wk	76o	4a
-Managua		37	mc	4u	7vr	78d	pk
-Maradi		38	md	4v	7zh	efq	5i
-Zinder		38	me	4v	80c	eky	5v
-Niamey		38	mf	4v	7zk	e1w	n1
-Agadez		38	mg	4v	898	ei6	2v
-Umuahia		39	mh	4w	7dd	egt	7d
-Uyo		39	mi	4w	7bx	eht	ds
-Owerri		39	mj	4w	7d9	efj	5z
-Damaturu		39	mk	4w	7un	et9	74
-Iwo		39	ml	4w	7j7	e7m	5t
-Aba		39	mh	4w	7c6	egf	oa
-Calabar		39	mm	4w	7bs	ej5	9v
-Jalingo		39	mn	4w	7mq	erk	2w
-Bida		39	mo	4w	7n8	ecp	4t
-Abeokuta		39	mp	4w	7hw	e5b	c9
-Ijebu Ode		39	mp	4w	7gy	e6w	5p
-Akure		39	mq	4w	7i5	eag	bp
-Ikare		39	mq	4w	7ix	ec0	p0
-Owo		39	mq	4w	7i0	ebj	5l
-Ondo		39	mq	4w	7hp	e9g	74
-Ado Ekiti		39	mr	4w	7j7	eai	cf
-Ife		39	ml	4w	7is	e8o	de
-Oshogbo		39	ml	4w	7jl	e8o	bc
-Oyo		39	ms	4w	7jt	e6x	d7
-Awka		39	mt	4w	7f9	efn	b5
-Bauchi		39	mu	4w	7qn	enc	6s
-Gombe		39	mv	4w	7ql	er1	78
-Sapele		39	mw	4w	7ed	ebs	6j
-Nsukka		39	mx	4w	7h3	egi	33
-Funtua		39	my	4w	7u0	egc	4f
-Katsina		39	my	4w	7y3	eh4	c0
-Gusau		39	mz	4w	7vt	eei	56
-Birnin Kebbi		39	n0	4w	7wl	e7o	2u
-Mubi		39	n1	4w	7qj	ewv	5z
-Ilorin		39	n2	4w	7ll	e8n	ji
-Minna		39	mo	4w	7oq	ee7	6x
-Zaria		39	n3	4w	7ss	ehf	kz
-Jos		39	n4	4w	7pl	ekp	kh
-Benin City		39	n5	4w	7fm	ebm	pt
-Maiduguri		39	n6	4w	7ux	ewk	jk
-Port Harcourt		39	n7	4w	7bd	efh	sc
-Makurdi		39	n8	4w	7jh	ejp	6t
-Ibadan		39	ms	4w	7ii	e6x	1pp
-Ogbomosho		39	ms	4w	7kl	e7s	gj
-Warri		39	mw	4w	7dc	ec0	iz
-Kaduna		39	n3	4w	7r8	ego	x3
-Enugu		39	mx	4w	7fx	egu	j5
-Sokoto		39	n9	4w	7ya	eak	i0
-Abuja		39	na	4w	7n8	egx	o5
-Kano		39	nb	4w	7vc	ejo	2f8
-Lagos		39	nc	4w	7fw	e5f	3ni
-Sariwon		3a	nd	4x	9wz	nlc	4b
-Kaesong		3a	ne	4x	9vg	nnk	8h
-Manpo		3a	nf	4x	a4b	nmu	57
-Sunchon		3a	ng	4x	9zi	nlu	b5
-Haeju		3a	nh	4x	9vo	nl7	67
-Kanggye		3a	nf	4x	a3t	nno	73
-Hungnam		3a	ni	4x	a0m	nqi	f9
-Hyeson		3a	nj	4x	a4z	ns3	6b
-Nampo		3a	nk	4x	9xp	nkh	lz
-Chongjin		3a	nl	4x	a62	nwj	dw
-Kimchaek		3a	nl	4x	a2z	nuw	57
-Hamhung		3a	ni	4x	a0v	nqb	gk
-Wonsan		3a	nm	4x	9ys	npz	8y
-Sinuiju		3a	nn	4x	a1d	nhm	4n
-Pyongyang		3a	no	4x	9ye	nlb	28j
-B\xE6rum	Baerum	3b	np	4y	bkf	erj	36
-Stavanger		3b	nq	4y	bht	ebs	3t
-Trondheim		3b	nr	4y	bu6	eoy	40
-Bergen		3b	ns	4y	blr	eas	5k
-Oslo		3b	nt	4y	bkg	epv	jo
-Ibri		3c	nu	4z	8qj	i90	2u
-Salalah		3c	nv	4z	89b	i29	54
-Suhar		3c	nw	4z	8to	i9l	3m
-As Sib		3c	nx	4z	8rs	idm	6m
-Muscat		3c	nx	4z	8rl	ier	id
-Sialkote		3d	cd	50	9gc	jn4	d9
-Sheikhu Pura		3d	cd	50	9e4	jlj	a1
-Gujrat		3d	cd	50	9gi	jls	8e
-Sahiwal		3d	cd	50	9b7	jj3	6k
-Chiniot		3d	cd	50	9e4	jiq	5m
-Rahim Yar Khan	Rahimyar Khan	3d	cd	50	94y	jba	9t
-Kohat		3d	ny	50	9jc	jef	6v
-Abbottabad		3d	ny	50	9kv	jjc	so
-Mardan		3d	ny	50	9l0	jg4	8c
-Gilgit		3d	nz	50	9ps	jme	3g
-Kasur		3d	cd	50	9ch	jmu	83
-Okara		3d	cd	50	9bl	jk1	68
-Jhang		3d	cd	50	9cw	jgw	9h
-Sargodha		3d	cd	50	9f5	jhv	f3
-Dera Ghazi Khan		3d	cd	50	99i	jc8	6k
-Sadiqabad		3d	cd	50	94m	jat	5a
-Nawabshah		3d	o0	50	8yx	j60	6e
-Bannu		3d	ny	50	9hn	jc4	ga
-Turbat		3d	o1	50	8y7	ir7	34
-Faisalabad		3d	cd	50	9d9	jj3	1z6
-Rawalpindi		3d	cd	50	9jc	jiw	1e1
-Bahawalpur		3d	cd	50	97n	jf3	fd
-Mirput Khas		3d	o0	50	8wx	j7p	7y
-Sukkur		3d	o0	50	92z	j79	bm
-Saidu		3d	ny	50	9mj	jgz	1fo
-Gujranwala		3d	cd	50	9fc	jm3	149
-Quetta		3d	o1	50	99y	j26	kv
-Larkana		3d	o0	50	92k	j5h	a4
-Islamabad		3d	o2	50	9jm	jj9	j7
-Multan		3d	cd	50	99w	jei	154
-Hyderabad		3d	o0	50	8wi	j5x	13j
-Peshawar		3d	ny	50	9kh	jeq	z1
-Lahore		3d	cd	50	9do	jmj	4z0
-Karachi		3d	o0	50	8v3	j23	95x
-Al Khalil		3e	2f	51	9dm	gli	64
-Nablus		3e	2f	51	9fi	glx	4t
-Gaza		3e	2f	52	9dl	gjp	d9
-Colon		3f	o3	53	7o1	7q5	4q
-Panama City		3f	o4	53	7mx	7r3	nh
-Lae		3g	o5	54	6fb	p8b	2w
-Port Moresby		3g	9x	54	67q	p8v	7f
-San Lorenzo		3h	o6	55	4zm	9g8	aq
-Encarnacion		3h	o7	55	4u1	9kt	70
-Ciudad del Este		3h	o8	55	4z4	9oa	8x
-Asuncion		3h	o6	55	4zq	9fw	q5
-Sullana		3i	o9	56	6kf	7nw	36
-Puno		3i	oa	56	5q1	8hh	33
-Chincha Alta		3i	ob	56	5wq	80i	3v
-Chiclayo		3i	oc	56	6f8	7q8	gb
-Juliaca		3i	oa	56	5qy	8h6	6i
-Cerro de Pasco		3i	od	56	64b	805	30
-Ayacucho		3i	oe	56	5xe	85u	49
-Callao		3i	of	56	60h	7xr	lu
-Tumbes		3i	og	56	6o3	7oi	2y
-Cajamarca		3i	oh	56	6e5	7tv	3v
-Huanuco		3i	oi	56	66g	808	49
-Piura		3i	o9	56	6jj	7o1	a1
-Arequipa		3i	oj	56	5oe	8db	lk
-Chimbote		3i	ok	56	68t	7tr	99
-Pucallpa		3i	ol	56	6ar	84z	8h
-Iquitos		3i	om	56	6nl	88j	cg
-Huancayo		3i	on	56	60g	834	az
-Cusco		3i	oo	56	5wf	8c3	9d
-Tacna		3i	op	56	5k0	8gv	79
-Trujillo		3i	9e	56	6bg	7si	eh
-Ica		3i	ob	56	5ux	81n	7b
-Lima		3i	of	56	60j	7xz	5p5
-Cadiz		3j	oq	57	7sg	nej	5q
-Pagadian		3j	or	57	7jt	nf3	4g
-Tarlac		3j	os	57	850	n6y	54
-Cabanatuan		3j	ot	57	852	n80	64
-Olongapo		3j	ou	57	837	n64	7e
-Dagupan		3j	ov	57	86l	n6a	4k
-San Pablo		3j	ow	57	813	n90	68
-Quezon City		3j	ox	57	82p	n87	24q
-Pasay City		3j	ox	57	82f	n84	b7
-Iligan		3j	oy	57	7kp	nh2	cx
-Ormac		3j	oz	57	7sq	ni5	3m
-Tacloban		3j	oz	57	7t9	nj8	6j
-Butuan		3j	p0	57	7mv	nkq	5b
-Legazpi		3j	p1	57	7yl	nfr	8w
-Tuguegarao		3j	p2	57	8ax	na5	37
-Bacolod		3j	oq	57	7rj	ndm	kb
-Puerto Princesa		3j	p3	57	7p3	n1u	44
-Naga		3j	p4	57	7zu	ne6	cq
-Angeles		3j	p5	57	843	n6v	8q
-Batangas		3j	p6	57	80a	n86	97
-Cotabato		3j	p7	57	7i2	nh5	6d
-Cagayan de Oro		3j	p8	57	7lh	nid	ny
-Zamboanga		3j	p9	57	7h8	nb4	h3
-Laoag		3j	pa	57	8ck	n6z	4b
-Baguio City		3j	pb	57	87n	n6x	a0
-General Santos		3j	pc	57	7ez	njp	ko
-Cebu		3j	pd	57	7qo	ng6	mf
-Iloilo		3j	pe	57	7rr	ncf	as
-Davao		3j	pf	57	7hr	nkz	10b
-Manila		3j	ox	57	82k	n82	5gx
-Olsztyn		3k	pg	58	b3g	fgw	4z
-Elblag		3k	pg	58	b4j	fdw	3g
-Bytom		3k	ph	58	atv	fcj	bu
-Opole		3k	pi	58	aus	f9t	3m
-Koszalin		3k	pj	58	b4k	f4y	2z
-Gdynia		3k	pk	58	b5g	fbh	7w
-Wroclaw		3k	pl	58	avz	f7b	ha
-Szczecin		3k	pj	58	b2e	f0d	au
-Zielona Gora		3k	pm	58	ayb	f32	36
-Poznan		3k	pn	58	azl	f6y	gl
-Grudziadz		3k	po	58	b2k	fc3	2t
-Bydgoszcz		3k	po	58	b1k	fa1	a6
-Katowice		3k	ph	58	atm	fcu	16f
-Gliwice		3k	ph	58	att	fbv	9t
-Kielce		3k	pp	58	avd	fhe	5w
-Bialystok		3k	pq	58	b1n	fod	81
-Lublin		3k	pr	58	awd	fmp	9y
-Rzeszow		3k	ps	58	at3	fl4	5m
-L\xF3dz	Lodz	3k	pt	58	axt	fe1	l2
-Gdansk		3k	pk	58	b50	fbs	gm
-Krak\xF3w	Krakow	3k	pu	58	at2	ffg	l0
-Warsaw		3k	pv	58	az5	fic	1bd
-Braga		3l	pw	59	a5f	d8m	e0
-Setubal		3l	px	59	9x1	d7a	3a
-Porto		3l	py	59	a4b	d82	m1
-Funchal		3l	pz	5a	9gp	cl4	49
-Lisbon		3l	px	59	9xk	d6m	1a9
-Ponce		3m	2f	5b	8c0	8qy	4c
-Mayaguez		3m	2f	5b	8ck	8pi	55
-San Juan		3m	2f	5b	8d8	8sb	13x
-Doha		3n	q0	5c	8w9	hv5	ub
-Satu Mare		3o	q1	5d	amr	fnl	34
-Rimnicu Vilcea		3o	q2	5d	afb	frq	30
-Piatra-Neamt		3o	q3	5d	ake	fxa	2v
-Braila		3o	q4	5d	aft	g1p	5y
-Drobeta-Turnu Severin		3o	q5	5d	ae1	fmz	2w
-Arad		3o	q6	5d	ai9	fj8	4f
-Oradea		3o	q7	5d	akp	fkw	5u
-Sibiu		3o	q8	5d	ah8	fr2	4a
-Buzau		3o	q9	5d	afg	fyh	3n
-Galati		3o	qa	5d	aga	g1x	8f
-Craiova		3o	qb	5d	ad5	fq7	8d
-Timisoara		3o	qc	5d	ah4	fiy	8m
-Botosani		3o	qd	5d	amn	fy2	35
-Baia Mare		3o	qe	5d	ame	fpi	3r
-Tirgu Mures		3o	qf	5d	ajc	fs8	44
-Pitesti		3o	qg	5d	aem	ft4	4p
-Brasov		3o	qh	5d	agt	fv5	86
-Ploiesti		3o	qi	5d	aev	fwc	6f
-Bacau		3o	qj	5d	aje	fys	56
-Cluj-Napoca		3o	qk	5d	ajz	fpk	8b
-Constanta		3o	ql	5d	acs	g3h	7x
-Iasi		3o	qm	5d	al1	g0l	92
-Bucharest		3o	qn	5d	adf	fwi	1f6
-Maykop		3p	qo	5e	adx	gzg	3z
-Kislovodsk		3p	qp	5e	abz	h6o	3o
-Nevinnomyssk		3p	qp	5e	ady	h4j	3q
-Kolpino		3p	qq	5e	bjx	g95	51
-Arzamas		3p	qr	5e	b7w	h9o	3i
-Yelets		3p	qs	5e	b02	guy	38
-Orekhovo-Zuevo		3p	qt	5e	b92	gwa	3m
-Sergiyev Posad		3p	qt	5e	bah	gu1	2z
-Kolomna		3p	qt	5e	b70	gvq	3m
-Bataysk		3p	qu	5e	aky	gye	2z
-Taganrog		3p	qu	5e	al7	gw4	73
-Novocherkassk		3p	qu	5e	alq	gzc	4f
-Syzran		3p	qv	5f	b1p	hmo	4s
-Novokuybishevsk		3p	qv	5f	b1k	hqo	3o
-Naberezhnyye Chelny		3p	qw	5e	b8q	hxc	ct
-Nefteyugansk		3p	qx	5g	bno	jhy	35
-Leninsk Kuznetsky		3p	qy	5h	b5u	kjd	30
-Cherkessk		3p	qz	5e	ad1	h4u	2t
-Vladikavkaz		3p	r0	5e	a9l	hc3	9h
-Dzerzhinsk		3p	qr	5e	ba9	h8q	6j
-Cherepovets		3p	r1	5e	bia	gtb	7e
-Rybinsk		3p	r2	5e	bf9	gvu	5o
-Kaluga		3p	r3	5e	b5g	gor	8q
-Podolsk		3p	qt	5e	b7u	gs9	6y
-Noginsk		3p	qt	5e	b97	guw	4t
-Serpukhov		3p	qt	5e	b6l	grz	3o
-Shakhty		3p	qu	5e	amk	gzv	5q
-Volzhskiy		3p	r4	5i	apj	hcd	8i
-Starsy Oskol		3p	r5	5e	awi	gt4	5k
-Armavir		3p	r6	5e	af0	h29	5c
-Saransk		3p	r7	5e	b4h	hdi	8f
-Kovrov		3p	r8	5e	bak	h2t	49
-Murom		3p	r8	5e	b8d	h4s	3l
-Salavat		3p	r9	5g	b29	i7d	34
-Neftekamsk		3p	r9	5g	b9s	i2q	3e
-Miass		3p	ra	5g	b6s	iix	45
-Nakhodka		3p	rb	5g	c67	jvc	4g
-Yoshkar Ola		3p	rc	5e	bbc	hkz	8e
-Kamensk Uralskiy		3p	rd	5g	baq	io2	4x
-Tolyatti		3p	qv	5f	b2k	hpl	i1
-Engels		3p	re	5j	ax2	hg4	53
-Almetyevsk		3p	qw	5e	b6i	hxc	3a
-Nizhnekamsk		3p	qw	5e	b8k	hvy	5u
-Dimitrovgrad		3p	rf	5k	b4p	hpo	3d
-Biysk		3p	rg	5l	azx	kgm	5u
-Velikiy Novgorod		3p	rh	5e	bgi	gb1	63
-Severodvinsk		3p	ri	5e	bxd	gyn	52
-Kursk		3p	rj	5e	axq	goj	b3
-Tula		3p	rk	5e	b4k	gsj	db
-Tambov		3p	rl	5e	b0h	h33	88
-Sterlitamak		3p	r9	5g	b2z	i7g	64
-Kurgan		3p	rm	5g	b82	ixi	95
-Noyabrsk		3p	rb	5g	bth	jq2	33
-Syktyvkar		3p	rn	5e	bpa	ht6	6f
-Cheboksary		3p	ro	5e	b9x	hj9	cc
-Orsk		3p	rp	5g	aw9	iev	4f
-Balakovo		3p	re	5j	ayj	hks	4t
-Nizhenvartovsk		3p	qx	5g	bn9	jsq	3s
-Rubtsovsk		3p	rg	5l	ax4	k5l	4f
-Prokopyevsk		3p	qy	5h	b3q	kkv	6r
-Makhachkala		3p	rq	5e	a9e	hjy	em
-Noginsk		3p	rr	5m	bx4	kxf	6e
-Achinsk		3p	rs	5m	bab	kve	35
-Nakhodka		3p	rt	5n	a90	o55	49
-Ussuriysk		3p	rt	5n	abo	o2q	3x
-Komsomolsk na Amure		3p	ru	5n	auf	ogm	7c
-Ivanovo		3p	rv	5e	bcd	h1x	bm
-Kostroma		3p	rw	5e	beh	h1q	75
-Lipetsk		3p	qs	5e	b06	gy4	dy
-Orel		3p	rx	5e	b15	go7	95
-Volgodonsk		3p	qu	5e	alz	h54	3e
-Belgorod		3p	r5	5e	aun	gpo	94
-Novorossiysk		3p	r6	5e	ae9	gsx	6e
-Vladimir		3p	r8	5e	b9x	h09	8q
-Zlatoust		3p	ra	5g	b79	ihp	4w
-Pervouralsk		3p	rd	5g	bc3	iik	3j
-Izhevsk		3p	ry	5f	bbx	hzv	gz
-Elista		3p	rz	5e	aip	hat	2s
-Berezniki		3p	s0	5g	bj2	i9o	49
-Naltchik		3p	s1	5e	aau	h96	82
-Stavropol		3p	qp	5e	af5	h4m	9r
-Kaliningrad		3p	s2	5o	b5y	fgy	b7
-Pskov		3p	s3	5e	ben	g2p	5a
-Bryansk		3p	s4	5e	b1y	gjn	bv
-Smolensk		3p	s5	5e	b66	gd1	8o
-Petrozavodsk		3p	s6	5e	bpt	gj8	6w
-Tver		3p	s7	5e	bby	gnp	am
-Vologda		3p	r1	5e	bih	gyw	70
-Yaroslavl		3p	r2	5e	be2	gyr	fv
-Rostov		3p	qu	5e	al7	gyb	sp
-Sochi		3p	r6	5e	ab3	gyd	93
-Krasnodar		3p	r6	5e	af2	gwc	gp
-Ryazan		3p	s8	5e	b5q	gyc	dy
-Voronezh		3p	s9	5e	axp	gx3	fu
-Magnitogorsk		3p	ra	5g	b2e	ifu	8l
-Chelyabinsk		3p	ra	5g	b77	imo	sb
-Kirov		3p	sa	5p	bgr	hpz	cp
-Nizhny Tagil		3p	rd	5g	bew	iil	ae
-Astrakhan		3p	sb	5q	air	hlh	dp
-Orenburg		3p	rp	5g	axu	i53	er
-Saratov		3p	re	5j	axa	hfv	mn
-Ulyanovsk		3p	rf	5k	b4x	hmh	fw
-Omsk		3p	sc	5r	b6r	jjw	u9
-Tyumen		3p	sd	5g	bcq	iy1	ct
-Novokuznetsk		3p	qy	5h	b3b	klz	eq
-Kemerovo		3p	qy	5h	b7q	kj5	d3
-Groznyy		3p	se	5e	aac	hey	65
-Angarsk		3p	sf	5s	b00	lwo	6g
-Abakan		3p	rs	5m	b36	ky1	4h
-Norilsk		3p	sg	5m	cam	kp2	49
-Kyzyl		3p	sh	5m	axn	l66	2y
-Ulan Ude		3p	si	5s	axy	m6y	9u
-Blagoveshchensk		3p	sj	5t	atn	nq9	5r
-Khabarovsk		3p	ru	5n	aol	obc	fn
-Yuzhno Sakhalinsk		3p	sk	5u	akg	owi	4v
-Tomsk		3p	sl	5v	bax	kg2	d4
-Murmansk		3p	sm	5e	c9l	gfy	7k
-Archangel		3p	ri	5e	bxd	h0n	87
-Nizhny Novgorod		3p	qr	5e	bah	ha8	ym
-Volgograd		3p	r4	5i	apb	hbm	ma
-Ufa		3p	r9	5g	b67	i7o	qx
-Yekaterinburg		3p	rd	5g	bbx	ikc	za
-Samara		3p	qv	5f	b1s	hrb	rp
-Kazan		3p	qw	5e	b8v	hoh	s6
-Surgut		3p	qx	5g	bo6	jjz	9t
-Barnaul		3p	rg	5l	b27	kcn	fu
-Novosibirsk		3p	sn	5w	b6v	kag	xp
-Bratsk		3p	sf	5s	ba0	lqa	3q
-Irkutsk		3p	sf	5s	azc	lxl	fw
-Krasnoyarsk		3p	rs	5m	b9l	l1z	h2
-Chita		3p	so	5x	aym	mn7	85
-Vladivostok		3p	rt	5n	a9t	o2f	gb
-Yakutsk		3p	sp	5t	bqb	nwe	65
-Petropavlovsk Kamchatskiy		3p	sq	5y	b1e	q4m	52
-St. Petersburg		3p	qq	5e	bki	g88	33r
-Moscow		3p	sr	5e	b8v	gsi	82c
-Nyanza		3q	ss	5z	6rh	g6m	69
-Kigali		3q	st	5z	6sl	g7i	mb
-Sakakah		3r	su	60	99c	gzh	3k
-Yanbu al Bahr		3r	sv	60	8sx	gtp	6i
-At Taif		3r	sw	60	8l2	h06	gi
-Najran		3r	sx	60	8an	hal	8q
-Al Hillah		3r	sy	60	8r9	hhw	gj
-Al Mubarraz		3r	8t	60	8wn	hpp	87
-Al-Qatif		3r	8t	60	8zo	hqx	6i
-Buraydah		3r	sz	60	8z9	ha4	az
-Hail		3r	t0	60	92g	h3u	ap
-Arar		3r	t1	60	9c3	h1y	55
-Al Kharj		3r	sy	60	8t4	hjf	8a
-Ad Damman		3r	8t	60	8zf	hr6	138
-Hafar al Batin		3r	8t	60	94z	hfo	6x
-Al Jubayl		3r	8t	60	910	hpx	6j
-Al Hufuf		3r	8t	60	8wf	hpr	ef
-Abha		3r	t2	60	8cn	h62	5s
-Jizan		3r	t3	60	88z	h68	2s
-Medina		3r	sv	60	8u2	gxy	s2
-Tabuk		3r	t4	60	94u	gpj	dy
-Jeddah		3r	sw	60	8ls	gwy	29o
-Makkah		3r	sw	60	8lj	gym	11m
-Riyadh		3r	sy	60	8ug	hhx	3cf
-Diourbel		3s	t5	47	82q	cmw	44
-Thies		3s	t6	47	835	ckz	85
-Ziguinchor		3s	t7	47	7wz	cmr	4w
-Kaolack		3s	t8	47	81b	cna	7q
-Dakar		3s	t9	47	82w	cjh	1yk
-Kragujevac		3t	ta	3n	aca	fi4	4f
-Pec		3t	tb	3n	abx	fgh	3t
-Nis		3t	tc	3n	aad	fku	6e
-Novi Sad		3t	td	3n	afp	ff5	64
-Belgrade		3t	te	3n	aei	fgv	uj
-Kenema		3u	bb	61	7jw	d0x	3q
-Bo		3u	ss	61	7k5	cze	4r
-Freetown		3u	bd	61	7lj	cv9	bo
-Singapore		3v	2f	62	71l	lwi	39p
-Kosice		3w	tf	63	apd	fj1	5u
-Bratislava		3w	tg	63	anr	f7k	b3
-Maribor		3x	th	64	aja	f3h	2u
-Ljubljana		3x	ti	64	ahy	f0b	7x
-Baydhabo		3y	tj	65	76o	h99	3l
-Jamaame		3y	tk	65	6y7	h6r	4d
-Kismaayo		3y	tk	65	6x0	h64	55
-Mogadishu		3y	tl	65	73r	he1	rg
-Ceerigaabo		3z	2f	65	7re	hjh	4l
-Burco		3z	2f	65	7og	hei	2v
-Berbera		3z	2f	65	7r0	hd2	4y
-Hargeysa		3z	2f	65	7ok	haf	a2
-Paarl		40	tm	66	4ce	fco	4g
-Potchefstroom		40	tn	66	4vu	fza	2w
-Springs		40	to	66	4x1	g2z	5v
-Mbombela	Nelspruit	40	tp	66	4z9	ga2	55
-Middelburg		40	tp	66	4yg	g5v	3g
-Uitenhage		40	tq	66	4c8	fuj	62
-Benoni		40	to	66	4xd	g2p	1dw
-Vereeniging		40	to	66	4vz	g1o	li
-Kimberley		40	tr	66	4q5	fst	4a
-Rustenburg		40	tn	66	4yr	fzo	41
-Klerksdorp		40	tn	66	4vc	fxy	4j
-Polokwane		40	ts	66	53n	g5t	4s
-Thohoyandou		40	ts	66	569	g8o	4d
-Vryheid		40	tt	66	4sw	g9j	30
-Pietermaritzburg		40	tt	66	4nr	g8f	h9
-Umtata		40	tq	66	4ia	g3z	30
-Bhisho		40	tq	66	4ep	g03	45
-Worcester		40	tm	66	4ck	fe0	31
-George		40	tm	66	4bp	fmd	40
-Welkom		40	tu	66	4sb	fy9	7r
-East London		40	tq	66	4ef	g1f	9f
-Bloemfontein		40	tu	66	4p4	fwv	cs
-Pretoria		40	to	66	4yl	g2f	116
-Port Elizabeth		40	tq	66	4bn	fv4	n3
-Durban		40	tt	66	4n1	ga2	23t
-Johannesburg		40	to	66	4xb	g1v	23v
-Cape Town		40	tm	66	4bs	fb7	26g
-Cheongju		41	tv	67	9rs	nq6	jz
-Wonju		41	tw	67	9ts	nre	6p
-Chuncheon		41	tw	67	9v7	nqt	62
-Ansan		41	tx	67	9tr	noe	jb
-Iksan		41	ty	67	9pu	non	7a
-Gyeongju		41	tz	67	9pk	nux	45
-Changwon	Masan	41	u0	67	9nu	nt6	u1
-Yeosu		41	u1	67	9mi	nqv	8e
-Andong		41	tz	67	9rl	ntl	3g
-Jeju		41	u2	67	9j3	nng	a1
-Gangneung		41	tw	67	9uw	nu2	4u
-Jeonju		41	ty	67	9pj	np6	iw
-Gunsan		41	ty	67	9py	no0	6s
-Mokpo		41	u1	67	9mp	nn4	7c
-Puch'on		41	tx	67	9u6	no6	o2
-Songnam		41	tx	67	9u0	np6	rf
-Goyang		41	tx	67	9ul	noc	p3
-Suwon		41	tx	67	9ti	not	ty
-Pohang		41	tz	67	9q2	nvd	c3
-Ulsan		41	u3	67	9or	nv8	s4
-Daegu		41	u4	67	9pn	nt9	1wc
-Incheon		41	u5	67	9u4	nns	1yu
-Daejeon		41	u6	67	9qy	npz	14i
-Gwangju		41	u7	67	9np	noj	13o
-Busan		41	u8	67	9ni	nud	2oo
-Seoul		41	u9	67	9ud	nos	7k4
-Yei		42	ua	68	79d	g98	35
-Juba		42	ua	68	7bf	gbq	34
-Malakal		42	ub	68	7oi	gby	4h
-Marbella		43	uc	69	9rg	dig	49
-Algeciras		43	uc	69	9qd	dgt	2z
-Leon		43	ud	69	a8a	dgj	3r
-Mataro		43	ue	69	a5e	e2t	46
-Gijon		43	uf	69	aax	dg9	8g
-Vitoria		43	ug	69	a91	dol	5j
-Almeria		43	uc	69	9sb	dp9	48
-Malaga		43	uc	69	9s0	djq	ez
-Huelva		43	uc	69	9th	dcr	3c
-Albacete		43	uh	69	9yc	dqt	3k
-Santander		43	ui	69	aai	dlg	5g
-Salamanca		43	ud	69	a3t	dg9	4g
-Burgos		43	ud	69	a7n	dls	46
-Tarragona		43	ue	69	a48	dzh	30
-Cartagena		43	uj	69	9ug	dta	4m
-Oviedo		43	uf	69	aaf	dft	68
-Badajoz		43	uk	69	9y0	dcn	38
-Logrono		43	1p	69	a7z	dp9	3g
-San Sebasti\xE1n	San Sebastian	43	ug	69	aac	dqi	7i
-Alicante		43	ul	69	9wj	duo	88
-Castello		43	ul	69	a11	dvv	4w
-Cadiz		43	uc	69	9rh	dep	4a
-Granada		43	uc	69	9t8	dm1	8p
-Murcia		43	uj	69	9vi	dsv	a8
-La Coru\xF1a	La Coruna	43	um	69	aad	d8m	8j
-Ourense		43	um	69	a7l	da5	35
-Pamplona		43	un	69	a8y	drf	6i
-Valladolid		43	ud	69	a5p	dit	8b
-Melilla		43	uo	6a	9o2	dnt	2z
-Palma		43	up	69	9zx	e3d	8w
-Zaragoza		43	uq	69	a5p	dtj	f9
-Santa Cruz de Tenerife		43	2f	6b	953	cmv	7r
-Cordoba		43	uc	69	9v8	dir	8d
-Vigo		43	um	69	a7a	d7r	9c
-Bilbao		43	ug	69	aa5	dnv	h2
-Las Palmas		43	2f	6b	942	cp5	a5
-Seville		43	uc	69	9tx	dfe	qm
-Valencia		43	ul	69	9zp	duw	mf
-Barcelona		43	ue	69	a4y	e22	2ib
-Madrid		43	ur	69	a28	dls	261
-Trincomalee		44	us	6c	7lt	k5n	30
-Batticaloa		44	ut	6c	7jg	k6y	30
-Moratuwa		44	uu	6c	7gu	k1w	59
-Jaffna		44	uv	6c	7ow	k29	4p
-Kandy		44	uw	6c	7i8	k43	34
-Sri Jawewardenepura Kotte		44	uu	6c	7h6	k23	38
-Colombo		44	uu	6c	7h9	k1u	61
-Ad Damazin	Ed Damazin	45	ux	6d	7up	gjf	36
-El Manaqil		45	uy	6d	81l	gfm	3w
-Shendi		45	uz	6d	88c	ggu	3c
-Medani		45	uy	6d	820	gh4	8l
-Gedaref		45	v0	6d	810	gma	5l
-Atbara		45	uz	6d	8b7	gie	3u
-Kosti		45	v1	6d	7yl	geq	7m
-Sennar		45	v2	6d	7zn	ghc	2v
-El Fasher		45	v3	6d	7zv	fuf	65
-Kadugli		45	v4	6d	7sl	g6i	3o
-Geneina		45	v5	6d	7zd	fmc	4h
-Omdurman		45	v6	6d	85e	ge8	1rl
-El Obeid		45	v7	6d	7ym	g7y	97
-Port Sudan		45	v8	6d	8gi	gre	dm
-Niyala		45	v9	6d	7vi	ft5	aw
-Kassala		45	va	6d	84y	gp3	aa
-Khartoum		45	v6	6d	85b	ged	2lg
-Paramaribo		46	vb	6e	7e8	9mr	6n
-Manzini		47	vc	6f	4we	gb7	33
-V\xE4ster\xE5s	Vasteraas	48	vd	6g	bjn	f5y	2s
-Uppsala		48	ve	6g	bka	f90	3m
-G\xF6teborg	Goteborg	48	vf	6g	bef	etc	eh
-Malm\xF6	Malmo	48	vg	6g	b8e	ew7	7d
-Stockholm		48	vh	6g	biv	faa	yz
-Luzern		49	vi	6h	akp	ej0	4k
-Lausanne		49	vj	6h	aj9	eeh	5b
-Basel		49	vk	6h	am6	eh3	dw
-Bern		49	vl	6h	akc	egr	5i
-Z\xFCrich	Zurich	49	vm	6h	alm	ejr	k5
-Geneva		49	vn	6h	aid	ed2	jw
-Dar'a		4a	vo	6i	9gn	gob	3e
-Al Ladhiqiyah		4a	vp	6i	9oq	gne	c8
-Idlib		4a	vq	6i	9pt	gpr	38
-Al Qamishli		4a	vr	6i	9sv	h2j	2w
-Al Hasakah		4a	vr	6i	9rc	h17	2x
-Douma	Duma	4a	vs	6i	9ja	gp4	bb
-Tartus		4a	vt	6i	9mw	gnp	3v
-Ar Raqqah		4a	vu	6i	9pt	gwe	4w
-Hamah		4a	vv	6i	9nn	gq1	c8
-Dayr az Zawr		4a	vw	6i	9o5	gzh	7o
-Hims		4a	vx	6i	9mh	gq0	oq
-Aleppo		4a	vy	6i	9qn	gr9	1oa
-Damascus		4a	vs	6i	9j2	gou	1wi
-Bade		4b	vz	6j	8vc	n8y	4s
-Pingzhen		4b	vz	6j	8va	n8q	5m
-Taoyuan		4b	vz	6j	8vf	n8z	cj
-Yangmei		4b	vz	6j	8v8	n8j	4j
-Yilan		4b	w0	6j	8ur	na7	3f
-Zhubei		4b	w1	6j	8uz	n85	4u
-Douliou		4b	w2	6j	8rv	n6u	2y
-Zhongli		4b	vz	6j	8vd	n8q	rt
-Keelung		4b	w3	6j	8vt	na5	cc
-Nantou		4b	w4	6j	8sg	n78	3q
-Changhua		4b	w5	6j	8sv	n6r	dp
-Chiayi		4b	w6	6j	8r8	n6k	ar
-Hsinchu		4b	w7	6j	8uy	n82	g7
-Miaoli		4b	w8	6j	8u9	n7m	3c
-Pingtung		4b	w9	6j	8p0	n6o	a0
-Hualien		4b	wa	6j	8sm	n9s	6e
-New Taipei		4b	wb	6j	8vh	n9f	26e
-Tainan		4b	wc	6j	8pw	n5w	10n
-Taitung		4b	wd	6j	8p8	n8i	3y
-Taichung		4b	we	6j	8t3	n78	1ez
-Kaohsiung		4b	wf	6j	8ov	n63	1nk
-Taipei		4b	wg	6j	8vk	n9p	3o8
-Qurghonteppa		4c	wh	6k	9v4	j71	58
-Konibodom		4c	wi	6k	a1x	jbn	4b
-Uroteppa		4c	wi	6k	a0w	j7o	2x
-Khujand		4c	wi	6k	a1x	j9e	83
-Dushanbe		4c	wj	6k	9x4	j71	oj
-Kigoma		4d	wk	6l	6kg	g69	4k
-Iringa		4d	wl	6l	6cf	gn5	2v
-Moshi		4d	wm	6l	6oq	grq	cw
-Musoma		4d	wn	6l	6tv	ghw	3j
-Tabora		4d	wo	6l	6k2	gf4	42
-Songea		4d	wp	6l	64c	gn1	3d
-Tanga		4d	wq	6l	6jx	gwl	61
-Mwanza		4d	wr	6l	6r0	gfh	cx
-Morogoro		4d	ws	6l	6f2	gsm	6r
-Dodoma		4d	wt	6l	6gu	gnb	5j
-Arusha		4d	wu	6l	6oo	gpv	97
-Mbeya		4d	wv	6l	69b	ggv	7a
-Zanzibar		4d	ww	6l	6gw	gww	as
-Dar es Salaam		4d	wx	6l	6f4	gx3	266
-Nakhon Pathom		4e	wy	6m	80e	lly	3a
-Trang		4e	wz	6m	7j0	lkp	2w
-Yala		4e	x0	6m	7g7	lpd	3d
-Lampang		4e	x1	6m	8ct	lkc	50
-Phitsanulok		4e	x2	6m	88r	lmj	3q
-Ayutthaya		4e	x3	6m	81w	lnd	36
-Pathum Thani		4e	x4	6m	80y	ln9	4a
-Nonthaburi		4e	x5	6m	80f	ln4	77
-Ratchaburi		4e	x6	6m	7zm	lla	2s
-Samut Prakan		4e	x7	6m	7zt	lnh	at
-Chon Buri		4e	x8	6m	7z8	lok	65
-Udon Thani		4e	x9	6m	8ac	ltj	6n
-Khon Kaen		4e	xa	6m	87m	ltn	5j
-Phuket		4e	xb	6m	7jw	lha	31
-Nakhon Si Thammarat		4e	xc	6m	7lc	llp	4x
-Hat Yai		4e	xd	6m	7hg	ln3	73
-Nakhon Sawan		4e	xe	6m	85m	llz	34
-Ubon Ratchathani		4e	xf	6m	84d	lz7	5i
-Surat Thani		4e	xg	6m	7nf	ljy	3y
-Chiang Mai		4e	xh	6m	8e8	liy	8b
-Nakhon Ratchasima		4e	xi	6m	83o	lrm	7k
-Bangkok		4e	xj	6m	807	ln8	4k0
-Nassau		4f	2f	6n	8vo	7x5	5e
-Brikama		4g	xk	6o	7yw	clq	3s
-Sokode		4h	4s	6p	7mz	dz7	2s
-Lome		4h	xl	6p	7f1	dze	ul
-San Fernando		4i	xm	6q	7qk	95a	4m
-Port-of-Spain		4i	xn	6q	7rl	954	4s
-Zarzis		4j	xo	6r	9j3	equ	3b
-Bizerte		4j	xp	6r	9tl	end	3k
-Nabeul		4j	xq	6r	9ra	ept	37
-Gabes		4j	xr	6r	9k6	eo2	4l
-Gafsa		4j	xs	6r	9lm	eke	2w
-Qairouan		4j	xt	6r	9p4	eo2	3o
-Sfax		4j	xu	6r	9mj	eps	a5
-Sousse		4j	xv	6r	9pj	epj	6u
-Tunis		4j	xw	6r	9s8	eoa	17m
-Sakarya		4k	xx	6s	a39	g8g	7z
-Antioch		4k	xy	6s	9qn	goc	4b
-Tokat		4k	xz	6s	a1z	gpk	3m
-Siirt		4k	y0	6s	9ve	h4h	36
-Aydin		4k	y1	6s	9v5	g1d	51
-Isparta		4k	y2	6s	9ux	g8t	4h
-Kutahya		4k	y3	6s	9zi	g75	4o
-Elazig		4k	y4	6s	9xg	gwz	7j
-Kahramanmaras		4k	y5	6s	9uh	gqn	af
-Icel		4k	y6	6s	9s8	gk6	g1
-Corum		4k	y7	6s	a2k	gl3	4p
-Rize		4k	y8	6s	a3y	h0k	58
-Karabuk		4k	y9	6s	a4g	gek	35
-Nusaybin		4k	ya	6s	9sz	h2i	3d
-Balikesir		4k	yb	6s	a05	g1h	6y
-Edirne		4k	yc	6s	a5r	fxt	36
-Tekirdag		4k	yd	6s	a3v	g0f	30
-Izmit	Kocaeli	4k	ye	6s	a3a	g75	ao
-Afyon		4k	yf	6s	9xn	g8v	48
-Denizli		4k	yg	6s	9ux	g4s	9j
-Manisa		4k	yh	6s	9xb	g08	6m
-Adiyaman		4k	yi	6s	9ux	guc	5f
-Malatya		4k	yj	6s	9wl	gue	ck
-Tarsus		4k	y6	6s	9sk	gkw	fq
-Hatay		4k	xy	6s	9qn	goc	8i
-Iskenderun		4k	xy	6s	9rm	goh	6d
-Ordu		4k	yk	6s	a3w	gt7	3s
-Sivas		4k	yl	6s	a0f	gqv	6u
-Erzurum		4k	ym	6s	a0w	h2p	aw
-Erzincan		4k	yn	6s	a0f	gxp	3e
-Diyarbakir		4k	yo	6s	9vc	gzr	ht
-Zonguldak		4k	y9	6s	a53	gca	3l
-Karaman		4k	yp	6s	9ta	gga	2w
-Usak		4k	yq	6s	9xg	g5q	43
-Kirikkale		4k	yr	6s	a0p	gh5	5t
-Batman		4k	ys	6s	9v9	h2a	7o
-Van		4k	yt	6s	9wy	h8k	92
-Adapazari		4k	xx	6s	a3c	g8i	78
-Trabzon		4k	yu	6s	a3u	gyc	du
-Sanliurfa		4k	yv	6s	9t9	gvr	bz
-Eskisehir		4k	yw	6s	a0j	g8t	dn
-Antalya		4k	yx	6s	9sh	g9a	jj
-Kayseri		4k	yy	6s	9xl	gml	fm
-Gaziantep		4k	yz	6s	9sz	gru	q7
-Izmir		4k	z0	6s	9ws	fzf	1w7
-Bursa		4k	z1	6s	a1o	g4r	13m
-Samsun		4k	z2	6s	a4o	goy	fy
-Konya		4k	z3	6s	9v8	ge8	jz
-Adana		4k	z4	6s	9sr	gm4	yl
-Ankara		4k	z5	6s	a0x	gfa	2pk
-Istanbul		4k	z6	6s	a46	g4l	7pv
-Dasoguz		4l	z7	6t	a68	iik	54
-Turkmenabat		4l	z8	6t	9yn	ism	6g
-Mary		4l	z9	6t	9ug	inr	43
-Ashgabat		4l	za	6t	9vf	ie6	i5
-Jinja		4m	zb	6u	6z8	gg8	5g
-Arua		4m	zc	6u	76e	g9u	4b
-Entebbe		4m	zd	6u	6y6	ge6	3j
-Lira		4m	ze	6u	74a	gfd	3j
-Mbale		4m	zf	6u	711	gix	6v
-Gulu		4m	zg	6u	75q	gdo	40
-Kampala		4m	zh	6u	6yw	gei	12j
-Mykolayiv		4n	zi	6v	akh	gcu	9t
-Chernihiv		4n	zj	6v	ax2	gay	86
-Khmelnytskyy		4n	zk	6v	ara	fz0	8y
-Kamyanets-Podilskyy		4n	zk	6v	ap8	fxu	2z
-Drohobych		4n	zl	6v	ar2	fpa	2u
-Uzhgorod		4n	zm	6w	ap3	flt	3q
-Bila Tserkva		4n	zn	6v	as9	g7p	5c
-Kryvyy Rih		4n	zo	6v	an5	ggm	fw
-Makiyivka		4n	zp	6v	anf	gth	8v
-Horlivka		4n	zp	6v	ao6	gtp	9e
-Kramatorsk		4n	zp	6v	apc	gs9	4z
-Kerch		4n	zq	6x	ag1	gpd	3q
-Simferopol		4n	zq	6x	aev	giq	8i
-Kherson		4n	zq	6v	ajj	gek	7r
-Rivne		4n	zr	6v	aum	fwx	71
-Chernivtsi		4n	zs	6v	ao7	fw0	7f
-Ivano-Frankivsk		4n	zt	6v	apx	fsn	67
-Ternopil		4n	zu	6v	arm	fv2	6o
-Lutsk		4n	zv	6v	auz	fud	5w
-Cherkasy		4n	zw	6v	arb	gd3	7y
-Kirovohrad		4n	zx	6v	aoq	gdm	6s
-Vinnytsya		4n	zy	6v	aqr	g34	9q
-Nikopol		4n	zo	6v	am5	gjl	3b
-Lysychansk		4n	zz	6v	apw	gur	3a
-Luhansk		4n	zz	6v	aox	gx9	bd
-Poltava		4n	100	6v	arp	gk1	8e
-Kremenchuk		4n	100	6v	aqc	ggv	5t
-Melitopol		4n	101	6y	ak4	gma	3s
-Zaporizhzhya		4n	101	6y	amy	glq	gp
-Sumy		4n	102	6v	avg	gkm	82
-Mariupol		4n	zp	6v	aku	gsc	bk
-Lvov		4n	zl	6v	asf	fqr	l5
-Odessa		4n	103	6v	aj5	g9b	nk
-Zhytomyr		4n	104	6v	atl	g3m	7r
-Dnipropetrovsk		4n	zo	6v	aoo	gl8	qd
-Donetsk		4n	zp	6v	anc	gt3	oa
-Kharkiv		4n	105	6v	asw	gop	116
-Sevastapol		4n	zq	6x	adw	ggy	9n
-Kyiv		4n	zn	6v	au3	g8s	1oq
-Sharjah		4o	106	6z	8wh	i5x	qg
-Ras al Khaymah		4o	107	6z	8xn	i7e	3u
-Al Ayn		4o	108	6z	8tb	i6u	9t
-Abu Dhabi		4o	108	6z	8tz	i31	g6
-Dubai		4o	109	6z	8w3	i5k	yy
-Sunderland		4p	10a	70	b6k	ds6	8r
-Southampton		4p	10b	70	ave	ds4	ao
-Bristol		4p	10c	70	awx	dou	do
-Bournemouth		4p	10d	70	aux	dqq	87
-Swansea		4p	10e	70	axf	dl1	6h
-Southend-on-Sea	Southend	4p	10f	70	ax7	dy0	b0
-Reading		4p	10g	70	awz	dta	76
-Leicester		4p	10h	70	b07	dsv	b3
-Bradford		4p	10i	70	b3g	dr5	b2
-Sheffield		4p	10j	70	b29	dru	pn
-Aberdeen		4p	10k	70	bct	dq8	57
-Dundee		4p	10l	70	bav	dno	47
-Middlesbrough		4p	10m	70	b5m	dsl	7r
-Coventry		4p	10n	70	azm	dru	9o
-Exeter		4p	10o	70	auu	dm7	30
-Cambridge		4p	10p	70	az0	dwc	3k
-Kingston upon Hull		4p	10q	70	b3b	dv3	89
-York		4p	10r	70	b3x	dt0	48
-Blackpool		4p	10s	70	b3j	dnj	5s
-Plymouth		4p	10t	70	atz	dkg	6n
-Ipswich		4p	10u	70	ayn	dz9	3v
-Norwich		4p	10v	70	b07	dzm	54
-Brighton		4p	10w	70	av7	dvj	8x
-Oxford		4p	10g	70	axt	dsj	4u
-Luton		4p	10x	70	ay4	duu	5z
-Portsmouth		4p	10y	70	av4	dt0	90
-Peterborough		4p	10z	70	b02	dvb	3w
-Nottingham		4p	110	70	b15	dsr	fq
-Stoke		4p	111	70	b18	dpy	92
-Edinburgh		4p	112	70	b9f	dn2	d2
-Newcastle		4p	10a	70	b6s	drk	ex
-Liverpool		4p	113	70	b2e	dnw	hs
-Cardiff		4p	114	70	ax2	dn1	gs
-Leeds		4p	10i	70	b3j	drm	rk
-Manchester		4p	115	70	b2m	dpr	10h
-Birmingham		4p	10n	70	azr	dqo	19f
-Belfast		4p	116	70	b5o	dfg	a3
-Glasgow		4p	117	70	b97	dk7	ol
-London		4p	118	70	ax2	dvo	662
-Glendale		4q	119	71	9ja	58c	a3
-Mesa		4q	119	71	9iu	59m	l6
-Berkeley		4q	11a	72	9v7	4gd	8a
-National City		4q	11a	72	9gr	4uq	2w
-Riverside		4q	11a	72	9ka	4tw	8a
-San Mateo		4q	11a	72	9uc	4g9	a2
-Vallejo		4q	11a	72	9vv	4ge	3p
-Aurora		4q	11b	73	a0a	5sv	c0
-Greeley		4q	11b	73	a2a	5t2	2y
-Kansas City		4q	11c	74	9yn	6l5	90
-Independence		4q	11d	74	9yl	6lq	3n
-Metairie		4q	11e	74	99a	6xl	7i
-Bryan		4q	11f	74	9b7	6gb	30
-McAllen		4q	11f	74	8ys	6b5	6r
-Pasadena		4q	11f	74	98e	6jp	at
-Arlington	Grand Prairie	4q	11f	74	9gs	6ei	f5
-Stamford		4q	11g	75	a41	87q	c3
-Waterbury		4q	11g	75	a5f	893	4u
-New Bedford		4q	11h	75	a5q	8ey	37
-Springfield		4q	11h	75	a70	8ae	7z
-Salem		4q	11h	75	a84	8f4	59
-Melbourne		4q	11i	75	940	7o3	4r
-Sanford		4q	11i	75	95z	7m8	59
-Miami Beach		4q	11i	75	8xp	7pf	6x
-Coral Springs		4q	11i	75	8yz	7p1	56
-Joliet		4q	11j	74	a5d	739	a3
-Rockford		4q	11j	74	a7f	70l	5o
-Evanston		4q	11j	74	a6t	74e	5w
-Rock Island		4q	11j	74	a59	6wj	2u
-Elgin		4q	11j	74	a6s	72r	6s
-South Bend		4q	11k	76	a5s	78f	4s
-Elkhart		4q	11k	76	a5s	797	2s
-Durham		4q	11l	75	9q0	7ss	75
-Barlett		4q	11m	74	9nu	6yg	4l
-Hampton		4q	11n	75	9sv	7zx	75
-Waukesha		4q	11o	74	a9h	72x	4f
-Appleton		4q	11o	74	acz	72g	3t
-Paterson		4q	11p	75	a3o	85z	47
-Poughkeepsie		4q	11q	75	a5u	86o	2t
-Lancaster		4q	11r	75	a18	801	5t
-Allentown		4q	11r	75	a2s	82a	8d
-Rochester		4q	11s	74	aca	6r5	2u
-Lakeville		4q	11s	74	ae1	6p0	4c
-Everett		4q	11t	72	an8	4gk	84
-Stockton		4q	11a	72	9vg	4j3	dl
-Pasadena		4q	11a	72	9kw	4ru	41
-Visalia		4q	11a	72	9qx	4ok	37
-Santa Rosa		4q	11a	72	9wt	4f6	5d
-Oceanside		4q	11a	72	9ia	4u3	b0
-Modesto		4q	11a	72	9um	4jx	7i
-Irvine		4q	11a	72	9jk	4sp	18r
-Palm Springs		4q	11a	72	9ju	4wb	60
-Fort Collins		4q	11b	73	a2o	5s6	4z
-Pueblo		4q	11b	73	9wc	5td	30
-Boulder		4q	11b	73	a18	5rn	2z
-Ogden		4q	11u	73	a4j	58z	6c
-Fayetteville		4q	11v	74	9q6	6mg	30
-Davenport		4q	11w	74	a5f	6wd	4y
-St. Charles		4q	11d	74	9xq	6wl	5x
-Columbia		4q	11d	74	9y7	6rj	6t
-Norman		4q	11x	74	9nv	6dm	36
-Edinburg		4q	11f	74	8z2	6bc	37
-Killeen		4q	11f	74	9cg	6cj	3c
-Beaumont		4q	11f	74	99l	6mm	2z
-Denton		4q	11f	74	9ia	6e7	3v
-New Haven		4q	11g	75	a4t	89i	jo
-Lowell		4q	11h	75	a8f	8dw	bj
-Worcester		4q	11h	75	a7f	8ck	6g
-Manchester		4q	11y	75	a9g	8di	49
-Tuscaloosa		4q	11z	74	9ib	74u	2t
-Cape Coral		4q	11i	75	8zw	7ka	39
-Naples		4q	11i	75	8ym	7kt	3y
-Fort Pierce		4q	11i	75	929	7ov	3p
-Kissimmee		4q	11i	75	94l	7lv	41
-Fort Lauderdale		4q	11i	75	8ym	7pe	uo
-Macon		4q	120	75	9h9	7fp	2x
-Columbus		4q	120	75	9g7	7by	5m
-Greenville		4q	121	75	9mt	7j5	5n
-Bloomington		4q	11j	74	a2g	70t	2s
-Waukegan		4q	11j	74	a7o	740	41
-Aurora		4q	11j	74	a61	72q	7m
-Gary		4q	11k	74	a5i	75f	9c
-Fort Wayne		4q	11k	76	a44	7bj	7d
-Covington		4q	122	75	9yk	7d9	8p
-Fayetteville		4q	11l	75	9ne	7sw	54
-Asheville		4q	11l	75	9ow	7ip	2y
-Winston-Salem		4q	11l	75	9qb	7p2	6l
-Akron		4q	123	75	a43	7lk	cj
-Murfreesboro		4q	11m	74	9pl	781	2s
-Clarksville		4q	11m	74	9rh	75c	3e
-Alexandria		4q	11n	75	9xu	7xu	3j
-Roanoke		4q	11n	75	9tj	7py	41
-Racine		4q	11o	74	a8p	743	2x
-Wilmington		4q	124	75	a0f	825	38
-Newark		4q	11p	75	a32	85z	7s
-Schenectady		4q	11q	75	a8x	86m	2x
-Niagara Falls		4q	11q	75	a9p	7sg	3a
-York		4q	11r	75	a10	7yv	3l
-Scranton		4q	11r	75	a51	81u	37
-Erie		4q	11r	75	a71	7pk	3v
-Wilkes Barre		4q	11r	75	a4l	818	2s
-Ann Arbor		4q	125	1i	a7i	7fg	5a
-Kalamazoo		4q	125	1i	a7h	7a9	3l
-Flint		4q	125	1i	a9h	7fj	5q
-Grand Rapids		4q	125	1i	a9c	7a1	a2
-Tacoma		4q	11t	72	al5	4fo	cs
-Long Beach		4q	11a	72	9jv	4rs	yp
-Provo		4q	11u	73	a1t	59w	6f
-Little Rock		4q	11v	74	9mi	6rj	6c
-Wichita		4q	11c	74	9us	6dn	aj
-Lafayette		4q	11e	74	99w	6se	3r
-Waco		4q	11f	74	9dn	6e5	3z
-Lubbock		4q	11f	74	9ja	610	5w
-Hartford		4q	11g	75	a61	8a4	ef
-Providence		4q	126	75	a66	8dn	ig
-Birmingham		4q	11z	74	9j5	76u	im
-Mobile		4q	11z	74	9b8	73f	66
-Pensacola		4q	11i	74	9ai	75q	41
-St. Petersburg		4q	11i	75	935	7ic	ej
-Springfield		4q	11j	74	a0m	6yz	3h
-Greensboro		4q	11l	75	9q7	7qc	8m
-Dayton		4q	123	75	a0f	7e4	cy
-Virginia Beach		4q	11n	75	9sd	80y	od
-Madison		4q	11o	74	a9n	6zo	7o
-Green Bay		4q	11o	74	adp	73k	46
-Trenton		4q	11p	75	a1q	84e	6a
-Lansing		4q	125	1i	a8p	7d5	5j
-Bakersfield		4q	11a	72	9o9	4pe	a7
-Oakland		4q	11a	72	9ux	4gi	qh
-Lancaster		4q	11a	72	9me	4ru	6a
-Salinas		4q	11a	72	9rw	4i4	49
-Eugene		4q	127	72	acd	4e2	5f
-Cedar Rapids		4q	11w	74	a6l	6te	45
-Springfield		4q	11d	74	9ta	6os	51
-Lincoln		4q	128	74	a3e	6fg	6s
-Abilene		4q	11f	74	9g5	66z	30
-Brownsville		4q	11f	74	8y0	6d6	4v
-Tyler		4q	11f	74	9fv	6ja	2u
-Huntsville		4q	11z	74	9mg	77f	55
-West Palm Beach		4q	11i	75	90b	7pg	is
-Sarasota		4q	11i	75	91y	7ir	8x
-Daytona Beach		4q	11i	75	975	7my	3x
-Gainesville		4q	11i	75	98d	7jb	4e
-Ft. Myers		4q	11i	75	900	7km	3d
-Augusta		4q	120	75	9iy	7ka	49
-Charleston		4q	121	75	9h3	7pt	72
-Peoria		4q	11j	74	a32	6yx	3z
-Evansville		4q	11k	74	9vh	74s	41
-Louisville		4q	122	77	9w7	79t	gk
-Lexington		4q	122	75	9vp	7da	6t
-Charlotte		4q	11l	75	9ns	7nh	q8
-Youngstown		4q	123	75	a46	7nz	5f
-Canton		4q	123	75	a3c	7ly	4o
-Toledo		4q	123	75	a5r	7fu	as
-Columbus		4q	123	75	a12	7hh	rv
-Chattanooga		4q	11m	75	9nf	7b7	5r
-Albany		4q	11q	75	a8j	86y	dg
-Harrisburg		4q	11r	75	a1v	7yg	81
-Portland		4q	129	75	abb	8gv	2s
-Santa Cruz		4q	11a	72	9sp	4h1	2u
-San Bernardino		4q	11a	72	9ks	4u6	r2
-Bridgeport		4q	11g	75	a4e	88o	g3
-Rochester		4q	11q	75	a9x	7we	df
-St. Paul		4q	11s	74	aeu	6pg	e6
-Billings		4q	12a	73	ah7	5ii	2u
-Fargo		4q	12b	74	ak8	6f5	3j
-Olympia		4q	11t	72	ako	4em	2t
-Spokane		4q	11t	72	amf	4tu	7k
-Vancouver		4q	11t	72	agr	4fc	9k
-Tucson		4q	119	71	9fg	5bz	in
-Santa Barbara		4q	11a	72	9ln	4ng	3r
-Fresno		4q	11a	72	9s3	4nb	f1
-Colorado Springs		4q	11b	73	9xy	5sx	bv
-Reno		4q	12c	72	9zt	4n6	7d
-Albuquerque		4q	12d	73	9ni	5ns	k6
-Salem		4q	127	72	aet	4ea	58
-Topeka		4q	11c	74	9yh	6i9	3j
-Kansas City		4q	11d	74	9yn	6l8	qj
-Tulsa		4q	11x	74	9qc	6hj	il
-Sioux Falls		4q	12e	74	aaz	6fb	44
-Shreveport		4q	11e	74	9ga	6nj	68
-Baton Rouge		4q	11e	74	9am	6uu	8z
-Ft. Worth		4q	11f	74	9gy	6dm	ub
-Corpus Christi		4q	11f	74	932	6dg	6y
-Austin		4q	11f	74	9a3	6ci	pk
-Amarillo		4q	11f	74	9nv	615	4z
-El Paso		4q	11f	73	9ea	5o5	ia
-Laredo		4q	11f	74	92f	67l	8z
-Montgomery		4q	11z	74	9fw	78c	5e
-Tallahassee		4q	11i	75	9al	7dw	57
-Orlando		4q	11i	75	957	7ly	ln
-Jacksonville		4q	11i	75	9a9	7l5	p5
-Savannah		4q	120	75	9ey	7mp	4c
-Columbia		4q	121	75	9kk	7na	75
-Indianapolis		4q	11k	76	a0f	78n	up
-Wilmington		4q	11l	75	9l3	7vh	3j
-Knoxville		4q	11m	75	9px	7ew	bl
-Richmond		4q	11n	75	9ub	7wv	fb
-Baltimore		4q	12f	75	9z6	7z6	13t
-Syracuse		4q	11q	75	a9l	80h	b8
-Boise		4q	12g	78	ab5	4x5	6q
-San Jose		4q	11a	72	9tm	4hj	zl
-Sacramento		4q	11a	72	9x6	4il	ss
-Las Vegas		4q	12c	72	9ql	4zy	vz
-Portland		4q	127	72	agg	4f8	xk
-Salt Lake City		4q	11u	73	a3a	593	fw
-Des Moines		4q	11w	74	a5i	6ny	7z
-Omaha		4q	128	74	a4k	6hb	hv
-Oklahoma City		4q	11x	74	9oj	6d4	ic
-San Antonio		4q	11f	74	97x	6ad	11x
-Jackson		4q	12h	74	9fq	6xi	5y
-Raleigh		4q	11l	75	9pi	7tk	ly
-Cleveland		4q	123	75	a57	7l3	wi
-Cincinnati		4q	123	75	9ys	7de	qz
-Nashville		4q	11m	74	9qh	76y	jk
-Memphis		4q	11m	74	9nk	6y0	ky
-Norfolk		4q	11n	75	9sd	804	hx
-Milwaukee		4q	11o	74	a9l	73s	rc
-Buffalo		4q	11q	75	a94	7sw	i0
-Pittsburgh		4q	11r	75	a2b	7ps	16n
-Minneapolis		4q	11s	74	aey	6oz	15g
-Honolulu		4q	12i	79	8l7	1pi	g3
-Seattle		4q	11t	72	am5	4g6	1em
-Phoenix		4q	119	71	9j6	58p	1vo
-San Diego		4q	11a	72	9h6	4ui	1hv
-St. Louis		4q	11d	74	9xc	6xc	z0
-New Orleans		4q	11e	74	99c	6xw	en
-Dallas		4q	11f	74	9h6	6f0	2bh
-Boston		4q	11h	75	a7l	8el	1y8
-Tampa		4q	11i	75	93n	7iy	10n
-Philadelphia		4q	11r	75	a14	837	2pd
-Detroit		4q	125	1i	a7l	7h8	1y6
-Anchorage		4q	12j	7a	bo2	2bm	70
-San Francisco		4q	11a	72	9uu	4fu	1m3
-Denver		4q	11b	73	a0e	5se	1hn
-Houston		4q	11f	74	98u	6j6	34l
-Miami		4q	11i	75	8xn	7p6	2aw
-Atlanta		4q	120	75	9jz	7dk	1wg
-Chicago		4q	11j	74	a67	749	4kc
-Los Angeles		4q	11a	72	9kf	4rq	68x
-Washington, D.C.		4q	12k	75	9y2	7y3	1vx
-New York		4q	11q	75	a37	86i	afo
-Rivera		4r	12l	7b	4k6	9lo	3o
-Salto		4r	12m	7b	4it	9ez	2v
-Montevideo		4r	12n	7b	496	9jz	l3
-Kattaqorgon		4s	12o	7c	a0u	j02	49
-Denow		4s	12p	7c	9wc	j4l	3z
-Iskandar		4s	12q	7d	a5f	j9k	34
-Chirchiq		4s	12q	7d	a55	j98	4b
-Khiwa		4s	12r	7c	a4z	ijo	2v
-Navoi		4s	12s	7c	a1f	ixj	4s
-Shahrisabz		4s	12t	7c	9yi	j1n	7q
-Qarshi		4s	12t	7c	9xz	iys	8h
-Qoqon		4s	12u	7d	a2m	jd2	7j
-Jizzax		4s	12v	7d	a1e	j4f	5e
-Angren		4s	12q	7d	a3z	jav	4l
-Olmaliq		4s	12q	7d	a3h	j9c	3c
-Termiz		4s	12p	7c	9tf	j2v	4f
-Fargona		4s	12u	7d	a27	jfe	de
-Namangan		4s	12w	7d	a3w	jf3	go
-Urgentch		4s	12r	7c	a5g	ikg	3i
-Bukhara		4s	12x	7c	a0i	iuz	7w
-Nukus		4s	12y	7c	a7z	ihm	6c
-Andijon		4s	12z	7d	a3b	jgy	dj
-Samarqand		4s	12o	7c	a07	j1y	i4
-Tashkent		4s	12q	7d	a4r	j8h	1lt
-Barinas		4t	130	7e	7lw	8gv	79
-Valera		4t	131	7e	7nw	8fu	3y
-Cabimas		4t	131	7e	7qz	8dj	8x
-Carora		4t	132	7e	7qb	8hc	3e
-Guanare		4t	133	7e	7n5	8i9	3o
-Puerto la Cruz		4t	134	7e	7q9	8wc	dw
-Anaco		4t	134	7e	7o8	8wy	2s
-Los Teques		4t	135	7e	7qy	8pu	8f
-Ocumare del Tuy		4t	136	7e	7q4	8qi	3n
-Carupano		4t	6q	7e	7rn	90d	3b
-Puerto Cabello		4t	137	7e	7r3	8mn	4u
-Acarigua		4t	133	7e	7om	8js	5m
-Barcelona		4t	134	7e	7q5	8w8	a1
-El Tigre		4t	134	7e	7mp	8xi	4u
-Maiquetia		4t	138	7e	7rg	8pz	54
-Calabozo		4t	139	7e	7mt	8oo	33
-Porlamar		4t	13a	7e	7sg	8yn	3y
-San Fernando de Apure		4t	13b	7e	7jy	8ol	2t
-Barquisimeto		4t	132	7e	7px	8ji	qr
-Maturin		4t	13c	7e	7p3	90j	9y
-Cumana		4t	6q	7e	7r1	8xq	80
-Coro		4t	13d	7e	7tq	8ig	54
-Punto Fijo		4t	13d	7e	7uk	8gz	53
-Ciudad Bolivar		4t	6y	7e	7ki	8zc	8u
-Maracay		4t	13e	7e	7qh	8o8	rz
-Merida		4t	13f	7e	7lc	8ef	7n
-San Cristobal		4t	13g	7e	7jl	8bb	9j
-Valencia		4t	137	7e	7qf	8n6	17m
-Ciudad Guayana		4t	6y	7e	7l9	922	hm
-Maracaibo		4t	13h	7e	7rt	8cy	1d1
-Caracas		4t	135	7e	7r6	8q4	1uo
-Tay Ninh		4u	13i	7f	7tg	m2v	3i
-Lang Son		4u	13j	7f	8mp	m4k	44
-Thai Binh		4u	13k	7f	8it	m3d	5u
-Thu Dau Mot		4u	13l	7f	7sh	m49	6s
-Cao Lanh		4u	13m	7f	7r3	m1g	46
-Tra Vinh		4u	13n	7f	7pl	m3d	3n
-Vinh Long		4u	13o	7f	7qi	m2c	2v
-Hong Gai		4u	13p	7f	8k8	m5i	4g
-Hoa Binh		4u	13q	7f	8jt	m0m	2u
-Son Tay		4u	13r	7f	8kq	m13	37
-Ninh Binh		4u	13s	7f	8i9	m2e	3n
-Viet Tri		4u	13t	7f	8l9	m0v	8h
-Ha Tinh		4u	13u	7f	8cx	m26	4l
-Buon Me Thuot		4u	13v	7f	7x7	m85	6w
-Da Lat		4u	13w	7f	7v5	m96	5e
-Phan Rang		4u	13x	7f	7u5	maq	3s
-Quang Ngai		4u	13y	7f	843	mab	55
-Vung Tau		4u	13z	7f	7qs	m5g	6d
-Phan Thiet		4u	140	7f	7sd	m8a	6x
-Long Xuyen		4u	141	7f	7qu	m0u	72
-Rach Gia		4u	142	7f	7pu	lzx	71
-Tan An		4u	143	7f	7r9	m3m	2t
-My Tho		4u	144	7f	7qr	m3f	3f
-Bac Lieu		4u	145	7f	7ns	m1o	58
-Ca Mau		4u	146	7f	7ni	m03	7t
-Soc Trang		4u	147	7f	7oo	m2e	6l
-Thai Nguyen		4u	148	7f	8m0	m1z	bj
-Thanh Hoa		4u	149	7f	8h2	m1w	5i
-Nam Dinh		4u	14a	7f	8iq	m30	6r
-Vinh		4u	14b	7f	8dy	m1k	ea
-Dong Hoi		4u	14c	7f	8ak	m44	32
-Play Ku		4u	14d	7f	80u	m80	3l
-Nha Trang		4u	14e	7f	7w1	mb9	9n
-Qui Nhon		4u	14f	7f	80a	mba	f3
-Hue		4u	14g	7f	87r	m6u	hx
-Bien Hoa		4u	14h	7f	7sh	m4r	i5
-Can Tho		4u	14i	7f	7px	m1t	j6
-Haiphong		4u	13p	7f	8jv	m4c	zq
-Da Nang		4u	14j	7f	86m	m8p	q8
-Hanoi		4u	148	7f	8kf	m21	28p
-Ho Chi Minh City		4u	14k	7f	7ry	m4e	3dz
-Dhamar		4v	14l	7g	82g	hbb	5b
-Ibb		4v	14m	7g	80u	hap	6j
-Zabid		4v	14n	7g	81g	h8c	2v
-Hajjah		4v	14o	7g	85l	h94	3i
-Sadah		4v	14p	7g	892	h9t	2y
-Al Hudaydah		4v	14n	7g	834	h7b	hg
-Al Mukalla		4v	14q	7g	82e	hoh	5e
-Taizz		4v	14r	7g	7zs	hac	iz
-Aden		4v	14s	7g	7xi	hd1	lj
-Sanaa		4v	14t	7g	84n	hat	1he
-Kasama		4w	b9	7h	65o	gam	4d
-Chingola		4w	14u	7h	5z6	g1d	4l
-Luanshya		4w	14u	7h	5xj	g2w	3p
-Ndola		4w	14u	7h	5xw	g3l	az
-Kabwe		4w	9x	7h	5tw	g31	59
-Mufulira		4w	14u	7h	5z5	g2i	3t
-Kitwe		4w	14u	7h	5yf	g2e	b7
-Livingstone		4w	ss	7h	5ke	fvu	3t
-Lusaka		4w	14v	7h	5r6	g2k	102
-Gweru		4x	14w	7i	5fz	g6u	4l
-Mutare		4x	14x	7i	5hb	gep	61
-Chitungwiza		4x	14y	7i	5k0	gae	97
-Harare		4x	14y	7i	5ki	ga8	179
-Bulawayo		4x	14z	7i	5dz	g3e	jd
-Copenhagen		14	85	27	b8o	eux	gq
-College Station		4q	11f	74	9b3	6gf	3c`;
+var CITY_HEAD = `Europe/Andorra	Asia/Dubai	Asia/Kabul	America/Antigua	America/Anguilla	Europe/Tirane	Asia/Yerevan	Africa/Luanda	America/Argentina/Buenos_Aires	America/Argentina/Catamarca	America/Argentina/Cordoba	America/Argentina/Jujuy	America/Argentina/Salta	America/Argentina/La_Rioja	America/Argentina/Mendoza	America/Argentina/San_Juan	America/Argentina/San_Luis	America/Argentina/Rio_Gallegos	America/Argentina/Ushuaia	America/Argentina/Tucuman	Pacific/Pago_Pago	Europe/Vienna	Australia/Eucla	Australia/Lord_Howe	Australia/Sydney	Australia/Broken_Hill	Australia/Darwin	Australia/Brisbane	Australia/Lindeman	Australia/Adelaide	Australia/Hobart	Australia/Melbourne	Australia/Perth	America/Aruba	Europe/Mariehamn	Asia/Baku	Europe/Sarajevo	America/Barbados	Asia/Dhaka	Europe/Brussels	Africa/Ouagadougou	Europe/Sofia	Asia/Bahrain	Africa/Bujumbura	Africa/Porto-Novo	America/St_Barthelemy	Atlantic/Bermuda	Asia/Brunei	America/La_Paz	America/Kralendijk	America/Rio_Branco	America/Maceio	America/Belem	America/Manaus	America/Eirunepe	America/Bahia	America/Fortaleza	America/Sao_Paulo	America/Cuiaba	America/Campo_Grande	America/Santarem	America/Recife	America/Noronha	America/Porto_Velho	America/Boa_Vista	America/Araguaina	America/Nassau	Asia/Thimphu	Africa/Gaborone	Europe/Minsk	America/Belize	America/Resolute	America/Edmonton	America/Vancouver	America/Creston	America/Dawson_Creek	America/Fort_Nelson	America/Winnipeg	America/Moncton	America/Goose_Bay	America/St_Johns	America/Inuvik	America/Halifax	America/Glace_Bay	America/Cambridge_Bay	America/Iqaluit	America/Rankin_Inlet	America/Toronto	America/Atikokan	America/Blanc-Sablon	America/Swift_Current	America/Regina	America/Whitehorse	America/Dawson	Indian/Cocos	Africa/Kinshasa	Africa/Lubumbashi	Africa/Bangui	Africa/Brazzaville	Europe/Zurich	Africa/Accra	Africa/Abidjan	Pacific/Rarotonga	America/Santiago	America/Coyhaique	America/Punta_Arenas	Pacific/Easter	Africa/Douala	Asia/Shanghai	Asia/Macau	America/Bogota	America/Costa_Rica	America/Havana	America/New_York	Atlantic/Cape_Verde	America/Curacao	Indian/Christmas	Asia/Famagusta	Asia/Nicosia	Europe/Prague	Europe/Berlin	Europe/Busingen	Africa/Djibouti	Europe/Copenhagen	America/Dominica	America/Santo_Domingo	Africa/Algiers	America/Guayaquil	Pacific/Galapagos	Europe/Tallinn	Africa/Cairo	Africa/El_Aaiun	Africa/Asmara	Europe/Madrid	Atlantic/Canary	Africa/Ceuta	Africa/Addis_Ababa	Europe/Helsinki	Pacific/Fiji	Atlantic/Stanley	Pacific/Chuuk	Pacific/Kosrae	Pacific/Pohnpei	Atlantic/Faroe	Europe/Paris	Africa/Libreville	Europe/London	America/Grenada	Asia/Tbilisi	America/Cayenne	Europe/Guernsey	Europe/Gibraltar	America/Danmarkshavn	America/Scoresbysund	America/Thule	America/Nuuk	Africa/Banjul	Africa/Conakry	America/Guadeloupe	Africa/Malabo	Europe/Athens	America/Guatemala	Pacific/Guam	Africa/Bissau	America/Guyana	Asia/Hong_Kong	America/Tegucigalpa	Europe/Zagreb	America/Port-au-Prince	Europe/Budapest	Asia/Jakarta	Asia/Makassar	Asia/Pontianak	Asia/Jayapura	Europe/Dublin	Asia/Jerusalem	Europe/Isle_of_Man	Asia/Kolkata	Asia/Karachi	Asia/Baghdad	Asia/Tehran	Atlantic/Reykjavik	Europe/Rome	Europe/Jersey	America/Jamaica	Asia/Amman	Asia/Tokyo	Africa/Nairobi	Asia/Bishkek	Asia/Phnom_Penh	Pacific/Kanton	Pacific/Tarawa	Pacific/Kiritimati	Indian/Comoro	America/St_Kitts	Asia/Pyongyang	Asia/Seoul	Asia/Kuwait	America/Cayman	Asia/Almaty	Asia/Aqtobe	Asia/Atyrau	Asia/Qostanay	Asia/Qyzylorda	Asia/Aqtau	Asia/Oral	Asia/Vientiane	Asia/Beirut	America/St_Lucia	Europe/Vaduz	Asia/Colombo	Africa/Monrovia	Africa/Maseru	Europe/Vilnius	Europe/Luxembourg	Europe/Riga	Africa/Tripoli	Africa/Casablanca	Europe/Monaco	Europe/Chisinau	Europe/Podgorica	America/Marigot	Indian/Antananarivo	Pacific/Kwajalein	Pacific/Majuro	Europe/Skopje	Africa/Bamako	Asia/Yangon	Asia/Ulaanbaatar	Asia/Hovd	Pacific/Saipan	America/Martinique	Africa/Nouakchott	America/Montserrat	Europe/Malta	Indian/Mauritius	Indian/Maldives	Africa/Blantyre	America/Mexico_City	America/Tijuana	America/Mazatlan	America/Merida	America/Ojinaga	America/Chihuahua	America/Ciudad_Juarez	America/Monterrey	America/Matamoros	America/Bahia_Banderas	America/Cancun	America/Hermosillo	Asia/Kuala_Lumpur	Asia/Kuching	Africa/Maputo	Africa/Windhoek	Pacific/Noumea	Africa/Niamey	Pacific/Norfolk	Africa/Lagos	America/Managua	Europe/Amsterdam	Europe/Oslo	Asia/Kathmandu	Pacific/Nauru	Pacific/Niue	Pacific/Auckland	Pacific/Chatham	Asia/Muscat	America/Panama	America/Lima	Pacific/Marquesas	Pacific/Gambier	Pacific/Tahiti	Pacific/Bougainville	Pacific/Port_Moresby	Asia/Manila	Europe/Warsaw	America/Miquelon	Pacific/Pitcairn	America/Puerto_Rico	Asia/Gaza	Asia/Hebron	Atlantic/Azores	Europe/Lisbon	Atlantic/Madeira	Pacific/Palau	America/Asuncion	Asia/Qatar	Indian/Reunion	Europe/Bucharest	Europe/Belgrade	Europe/Moscow	Asia/Barnaul	Asia/Yakutsk	Europe/Astrakhan	Asia/Yekaterinburg	Asia/Irkutsk	Asia/Anadyr	Europe/Kaliningrad	Asia/Kamchatka	Asia/Vladivostok	Asia/Krasnoyarsk	Europe/Kirov	Asia/Novokuznetsk	Asia/Magadan	Asia/Novosibirsk	Asia/Omsk	Asia/Khandyga	Asia/Ust-Nera	Asia/Srednekolymsk	Asia/Sakhalin	Europe/Samara	Europe/Saratov	Asia/Tomsk	Europe/Ulyanovsk	Europe/Volgograd	Asia/Chita	Africa/Kigali	Asia/Riyadh	Pacific/Guadalcanal	Indian/Mahe	Africa/Khartoum	Europe/Stockholm	Asia/Singapore	Atlantic/St_Helena	Europe/Ljubljana	Arctic/Longyearbyen	Europe/Bratislava	Africa/Freetown	Europe/San_Marino	Africa/Dakar	Africa/Mogadishu	America/Paramaribo	Africa/Juba	Africa/Sao_Tome	America/El_Salvador	America/Lower_Princes	Asia/Damascus	Africa/Mbabane	America/Grand_Turk	Africa/Ndjamena	Africa/Lome	Asia/Bangkok	Asia/Dushanbe	Pacific/Fakaofo	Asia/Dili	Asia/Ashgabat	Africa/Tunis	Pacific/Tongatapu	Europe/Istanbul	America/Port_of_Spain	Pacific/Funafuti	Asia/Taipei	Africa/Dar_es_Salaam	Europe/Kyiv	Europe/Simferopol	Africa/Kampala	America/Adak	America/Yakutat	America/Chicago	America/Juneau	America/Metlakatla	America/Sitka	America/Nome	America/Anchorage	America/Phoenix	America/Los_Angeles	America/Denver	Pacific/Honolulu	America/Boise	America/Indiana/Marengo	America/Indiana/Indianapolis	America/Indiana/Petersburg	America/Indiana/Tell_City	America/Indiana/Vevay	America/Indiana/Vincennes	America/Indiana/Knox	America/Indiana/Winamac	America/Kentucky/Louisville	America/Kentucky/Monticello	America/Detroit	America/Menominee	America/North_Dakota/Beulah	America/North_Dakota/Center	America/North_Dakota/New_Salem	America/Montevideo	Asia/Tashkent	Asia/Samarkand	Europe/Vatican	America/St_Vincent	America/Caracas	America/Tortola	America/St_Thomas	Asia/Ho_Chi_Minh	Pacific/Efate	Pacific/Wallis	Pacific/Apia	Asia/Aden	Indian/Mayotte	Africa/Johannesburg	Africa/Lusaka	Africa/Harare
+Andorra|AD|AND	United Arab Emirates|AE|ARE	Afghanistan|AF|AFG	Antigua and Barbuda|AG|ATG	Anguilla|AI|AIA	Albania|AL|ALB	Armenia|AM|ARM	Angola|AO|AGO	Argentina|AR|ARG	American Samoa|AS|ASM	Austria|AT|AUT	Australia|AU|AUS	Aruba|AW|ABW	\xC5land|AX|ALA	Azerbaijan|AZ|AZE	Bosnia and Herzegovina|BA|BIH	Barbados|BB|BRB	Bangladesh|BD|BGD	Belgium|BE|BEL	Burkina Faso|BF|BFA	Bulgaria|BG|BGR	Bahrain|BH|BHR	Burundi|BI|BDI	Benin|BJ|BEN	Saint Barth\xE9lemy|BL|BLM	Bermuda|BM|BMU	Brunei|BN|BRN	Bolivia|BO|BOL	Bonaire|BQ|BES	Brazil|BR|BRA	Bahamas|BS|BHS	Bhutan|BT|BTN	Botswana|BW|BWA	Belarus|BY|BLR	Belize|BZ|BLZ	Canada|CA|CAN	Cocos Islands|CC|CCK	DR Congo|CD|COD	Central African Republic|CF|CAF	Republic of the Congo|CG|COG	Switzerland|CH|CHE	Ivory Coast|CI|CIV	Cook Islands|CK|COK	Chile|CL|CHL	Cameroon|CM|CMR	China|CN|CHN	Colombia|CO|COL	Costa Rica|CR|CRI	Cuba|CU|CUB	Cape Verde|CV|CPV	Cura\xE7ao|CW|CUW	Christmas Island|CX|CXR	Cyprus|CY|CYP	Czech Republic|CZ|CZE	Germany|DE|DEU	Djibouti|DJ|DJI	Denmark|DK|DNK	Dominica|DM|DMA	Dominican Republic|DO|DOM	Algeria|DZ|DZA	Ecuador|EC|ECU	Estonia|EE|EST	Egypt|EG|EGY	Western Sahara|EH|ESH	Eritrea|ER|ERI	Spain|ES|ESP	Ethiopia|ET|ETH	Finland|FI|FIN	Fiji|FJ|FJI	Falkland Islands|FK|FLK	Micronesia|FM|FSM	Faroe Islands|FO|FRO	France|FR|FRA	Gabon|GA|GAB	United Kingdom|GB|GBR	Grenada|GD|GRD	Georgia|GE|GEO	French Guiana|GF|GUF	Guernsey|GG|GGY	Ghana|GH|GHA	Gibraltar|GI|GIB	Greenland|GL|GRL	Gambia|GM|GMB	Guinea|GN|GIN	Guadeloupe|GP|GLP	Equatorial Guinea|GQ|GNQ	Greece|GR|GRC	Guatemala|GT|GTM	Guam|GU|GUM	Guinea-Bissau|GW|GNB	Guyana|GY|GUY	Hong Kong|HK|HKG	Honduras|HN|HND	Croatia|HR|HRV	Haiti|HT|HTI	Hungary|HU|HUN	Indonesia|ID|IDN	Ireland|IE|IRL	Israel|IL|ISR	Isle of Man|IM|IMN	India|IN|IND	Iraq|IQ|IRQ	Iran|IR|IRN	Iceland|IS|ISL	Italy|IT|ITA	Jersey|JE|JEY	Jamaica|JM|JAM	Jordan|JO|JOR	Japan|JP|JPN	Kenya|KE|KEN	Kyrgyzstan|KG|KGZ	Cambodia|KH|KHM	Kiribati|KI|KIR	Comoros|KM|COM	Saint Kitts and Nevis|KN|KNA	North Korea|KP|PRK	South Korea|KR|KOR	Kuwait|KW|KWT	Cayman Islands|KY|CYM	Kazakhstan|KZ|KAZ	Laos|LA|LAO	Lebanon|LB|LBN	Saint Lucia|LC|LCA	Liechtenstein|LI|LIE	Sri Lanka|LK|LKA	Liberia|LR|LBR	Lesotho|LS|LSO	Lithuania|LT|LTU	Luxembourg|LU|LUX	Latvia|LV|LVA	Libya|LY|LBY	Morocco|MA|MAR	Monaco|MC|MCO	Moldova|MD|MDA	Montenegro|ME|MNE	Saint Martin|MF|MAF	Madagascar|MG|MDG	Marshall Islands|MH|MHL	North Macedonia|MK|MKD	Mali|ML|MLI	Myanmar|MM|MMR	Mongolia|MN|MNG	Macau|MO|MAC	Northern Mariana Islands|MP|MNP	Martinique|MQ|MTQ	Mauritania|MR|MRT	Montserrat|MS|MSR	Malta|MT|MLT	Mauritius|MU|MUS	Maldives|MV|MDV	Malawi|MW|MWI	Mexico|MX|MEX	Malaysia|MY|MYS	Mozambique|MZ|MOZ	Namibia|NA|NAM	New Caledonia|NC|NCL	Niger|NE|NER	Norfolk Island|NF|NFK	Nigeria|NG|NGA	Nicaragua|NI|NIC	Netherlands|NL|NLD	Norway|NO|NOR	Nepal|NP|NPL	Nauru|NR|NRU	Niue|NU|NIU	New Zealand|NZ|NZL	Oman|OM|OMN	Panama|PA|PAN	Peru|PE|PER	French Polynesia|PF|PYF	Papua New Guinea|PG|PNG	Philippines|PH|PHL	Pakistan|PK|PAK	Poland|PL|POL	Saint Pierre and Miquelon|PM|SPM	Pitcairn|PN|PCN	Puerto Rico|PR|PRI	Palestine|PS|PSE	Portugal|PT|PRT	Palau|PW|PLW	Paraguay|PY|PRY	Qatar|QA|QAT	R\xE9union|RE|REU	Romania|RO|ROU	Serbia|RS|SRB	Russia|RU|RUS	Rwanda|RW|RWA	Saudi Arabia|SA|SAU	Solomon Islands|SB|SLB	Seychelles|SC|SYC	Sudan|SD|SDN	Sweden|SE|SWE	Singapore|SG|SGP	Saint Helena|SH|SHN	Slovenia|SI|SVN	Svalbard|SJ|SJM	Slovakia|SK|SVK	Sierra Leone|SL|SLE	San Marino|SM|SMR	Senegal|SN|SEN	Somalia|SO|SOM	Suriname|SR|SUR	South Sudan|SS|SSD	S\xE3o Tom\xE9 and Pr\xEDncipe|ST|STP	El Salvador|SV|SLV	Sint Maarten|SX|SXM	Syria|SY|SYR	Eswatini|SZ|SWZ	Turks and Caicos Islands|TC|TCA	Chad|TD|TCD	Togo|TG|TGO	Thailand|TH|THA	Tajikistan|TJ|TJK	Tokelau|TK|TKL	East Timor|TL|TLS	Turkmenistan|TM|TKM	Tunisia|TN|TUN	Tonga|TO|TON	Turkey|TR|TUR	Trinidad and Tobago|TT|TTO	Tuvalu|TV|TUV	Taiwan|TW|TWN	Tanzania|TZ|TZA	Ukraine|UA|UKR	Uganda|UG|UGA	United States|US|USA	Uruguay|UY|URY	Uzbekistan|UZ|UZB	Vatican City|VA|VAT	Saint Vincent and the Grenadines|VC|VCT	Venezuela|VE|VEN	British Virgin Islands|VG|VGB	US Virgin Islands|VI|VIR	Vietnam|VN|VNM	Vanuatu|VU|VUT	Wallis and Futuna|WF|WLF	Samoa|WS|WSM	Kosovo|XK|XKX	Yemen|YE|YEM	Mayotte|YT|MYT	South Africa|ZA|ZAF	Zambia|ZM|ZMB	Zimbabwe|ZW|ZWE
+Andorra la Vella	Abu Dhabi	Ajman	Dubai	Fujairah	Ras Al Khaimah	Sharjah	Baghlan	Balkh	Ghazni	Herat	Kabul	Kandahar	Kunduz	Nangarhar	Paktia	Parwan	Saint John Parish	The Valley	Durr\xEBs County	Elbasan County	Fier County	Tirana	Vlor\xEB County	Shirak	Yerevan	Bengo	Benguela	B\xEDe	Cabinda	Cuanza Norte	Cubango	Cunene	Huambo	Hu\xEDla	Kwanza Sul	Luanda	Luanda Norte	Lunda Sul	Malanje	Moxico	Namibe	U\xEDge	Zaire	Buenos Aires	Buenos Aires F.D.	Catamarca	Chaco	Chubut	Cordoba	Corrientes	Entre Rios	Formosa	Jujuy	La Pampa	La Rioja	Mendoza	Misiones	Neuquen	Salta	San Juan	San Luis	Santa Cruz	Santa Fe	Santiago del Estero	Tierra del Fuego	Tucuman	Eastern District	Carinthia	Salzburg	Styria	Tyrol	Upper Austria	Vienna		Australian Capital Territory	New South Wales	Northern Territory	Queensland	South Australia	Tasmania	Victoria	Western Australia	Mariehamn	Ab\u015Feron	Baki	G\u01DDnc\u01DD	Mingacevir City	Sumqayit	Yevlax City	Federation of B&H	Srpska	Saint Michael	Barisal Division	Chittagong	Dhaka Division	Khulna Division	Mymensingh Division	Rajshahi Division	Rangpur Division	Sylhet Division	Brussels Capital	Flanders	Wallonia	Cascades Region	Centre	Centre-Nord	Centre-Ouest	Hauts-Bassins	Nord	Burgas	Plovdiv	Ruse	Sofia-Capital	Stara Zagora	Varna	Manama	Muharraq	Northern	Southern Governorate	Bujumbura Mairie	Gitega	Atlantique	Borgou	Littoral	Ou\xE9m\xE9	Zou	Hamilton city	Belait	Brunei-Muara District	Beni Department	Chuquisaca Department	Cochabamba	La Paz Department	Oruro	Potos\xED Department	Santa Cruz Department	Tarija Department	Bonaire	Acre	Alagoas	Amap\xE1	Amazonas	Bahia	Cear\xE1	Esp\xEDrito Santo	Federal District	Goi\xE1s	Maranh\xE3o	Mato Grosso	Mato Grosso do Sul	Minas Gerais	Paran\xE1	Para\xEDba	Par\xE1	Pernambuco	Piau\xED	Rio Grande do Norte	Rio Grande do Sul	Rio de Janeiro	Rond\xF4nia	Roraima	Santa Catarina	Sergipe	S\xE3o Paulo	Tocantins	New Providence	Thimphu District	City of Francistown	Gaborone	Brest	Grodnenskaya	Homyel\u2019 Voblasc\u2019	Minsk	Minsk City	Mogilev	Vitebsk	Belize District	Cayo District	Alberta	British Columbia	Manitoba	New Brunswick	Newfoundland and Labrador	Northwest Territories	Nova Scotia	Nunavut	Ontario	Quebec	Saskatchewan	Yukon	Bas-Congo	East Kasai	Haut-Katanga	Haut-Lomami	Haut-Uele	Ituri	Kasai	Kasai-Central	Kinshasa	Kwilu	Lomami	Lualaba	Maniema	Mongala	North Kivu	South Kivu	Sud-Ubangi	Tanganyika	Tshopo	\xC9quateur	Bangui	Mamb\xE9r\xE9	Mamb\xE9r\xE9-Kad\xE9\xEF	Ombella-M'Poko	Bouenza	Brazzaville	Niari	Pointe-Noire	Basel-City	Bern	Geneva	Vaud	Zurich	Abidjan Autonomous District	Bas-Sassandra District	Como\xE9 District	Goh-Djiboua	Lacs District	Lagunes District	Montagnes	Sassandra-Marahoue	Savanes District	Vall\xE9e du Bandama District	Woroba	Zanzan District	Rarotonga	Antofagasta	Araucania	Arica y Parinacota Region	Atacama	Ays\xE9n	Biobio	Coquimbo Region	Los Lagos Region	Los R\xEDos Region	Maule Region	O'Higgins Region	Region of Magallanes	Santiago Metropolitan	Tarapac\xE1	Valparaiso	\xD1uble	Adamaoua	East	Far North	North-West	South	South-West	West	Anhui	Beijing	Chongqing	Fujian	Gansu	Guangdong	Guangxi	Guizhou	Hainan	Hebei	Heilongjiang	Henan	Hubei	Hunan	Inner Mongolia	Jiangsu	Jiangxi	Jilin	Liaoning	Ningxia	Qinghai	Shaanxi	Shandong	Shanghai	Shanxi	Sichuan	Tianjin	Tibet	Xinjiang	Yunnan	Zhejiang	Antioquia	Atl\xE1ntico	Bogota D.C.	Bol\xEDvar	Boyac\xE1	Caldas Department	Caquet\xE1	Casanare Department	Cauca Department	Cesar Department	Choc\xF3	Cundinamarca	C\xF3rdoba	Huila Department	La Guajira Department	Magdalena Department	Meta Department	Nari\xF1o	Norte de Santander Department	Quind\xEDo Department	Risaralda Department	Santander Department	Sucre Department	Tolima Department	Valle del Cauca Department	Alajuela Province	San Jos\xE9	Camag\xFCey	Ciego de \xC1vila Province	Cienfuegos Province	Granma Province	Guant\xE1namo Province	Havana	Holgu\xEDn Province	Las Tunas Province	Matanzas Province	Pinar del R\xEDo	Sancti Sp\xEDritus Province	Santiago de Cuba Province	Villa Clara Province	Praia	Ammochostos	Limassol	Nicosia	Pafos	Liberec Region	Moravian-Silesian Region	Plze\u0148 Region	Prague	South Moravian	Baden-Wurttemberg	Bavaria	Brandenburg	Bremen	Hamburg	Hesse	Lower Saxony	Mecklenburg-Vorpommern	North Rhine-Westphalia	Rheinland-Pfalz	Saarland	Saxony	Saxony-Anhalt	Schleswig-Holstein	State of Berlin	Thuringia	Djibouti	Capital Region	Central Jutland	North Denmark	South Denmark	Saint George Parish	Duarte Province	Hato Mayor Province	La Altagracia Province	La Romana	La Vega	Nacional	Puerto Plata	San Crist\xF3bal	San Pedro de Macor\xEDs	Santiago Province	Santo Domingo Province	Algiers	Annaba	Batna	Biskra	Blida	Bordj Bou Arr\xE9ridj	B\xE9char	B\xE9ja\xEFa	Chlef	Constantine	Djelfa	El Oued	Ghardaia	Guelma	Jijel	Khenchela	Laghouat	M'Sila	Mascara	Medea	Mostaganem	Oran	Ouargla	Oum el Bouaghi	Relizane	Saida	Sidi Bel Abb\xE8s	Skikda	Souk Ahras	S\xE9tif	Tiaret	Tizi Ouzou	Tlemcen	Touggourt	T\xE9bessa	Azuay	Chimborazo Province	Cotopaxi	El Oro	Esmeraldas	Gal\xE1pagos	Guayas	Imbabura	Loja	Los R\xEDos	Manab\xED	Pichincha	Santo Domingo de los Ts\xE1chilas	Tungurahua Province	Harjumaa	Alexandria	Aswan	Asyut	Beheira	Beni Suweif	Cairo	Dakahlia	Damietta	Faiyum	Gharbia	Giza	Ismailia	Kafr el-Sheikh	Luxor	Matruh	Minya	Monufia	North Sinai	Port Said	Qalyubia	Qena	Red Sea	Sharqia	Sohag	Suez	Maekel	Andalusia	Aragon	Asturias	Balearic Islands	Basque Country	Canary Islands	Cantabria	Castille and Le\xF3n	Castille-La Mancha	Catalonia	Ceuta	Extremadura	Galicia	Madrid	Melilla	Murcia	Navarre	Valencia	Addis Ababa	Amhara	Central Ethiopia Regional State	Dire Dawa	Harari	Oromiya	Sidama Region	Somali	South Ethiopia Regional State	Tigray	Central Finland	North Ostrobothnia	North Savo	Paijat-Hame	Pirkanmaa	Southwest Finland	Uusimaa	Central	Chuuk	Kosrae	Pohnpei State	Streymoy	Auvergne-Rh\xF4ne-Alpes	Bourgogne-Franche-Comt\xE9	Brittany	Centre-Val de Loire	Grand Est	Hauts-de-France	New Aquitaine	Normandy	Occitanie	Pays de la Loire	Provence-Alpes-C\xF4te d'Azur	\xCEle-de-France	Estuaire	Haut-Ogoou\xE9	Ogoou\xE9-Maritime	England	Northern Ireland	Scotland	Wales	Adjara	Imereti	Kvemo Kartli	Tbilisi	Guyane	St Peter Port	Ashanti	Eastern	Greater Accra	Volta	Western	Sermersooq	Banjul	Bok\xE9 Region	Conakry	Faranah	Kankan Region	Kindia	Lab\xE9 Region	Nz\xE9r\xE9kor\xE9 Region	Guadeloupe	Bioko Norte	Djibloho	Litoral	Attica	Central Macedonia	Crete	Thessaly	West Greece	Alta Verapaz	Chiquimula	Escuintla	Guatemala	Izabal Department	Jalapa	Jutiapa	Quetzaltenango	Quich\xE9	Sacatep\xE9quez	Totonicap\xE1n	Hagatna	Bissau	Demerara-Mahaica	Central and Western	Islands	Kowloon City	Kwai Tsing District	North District	Sai Kung District	Sha Tin	Sham Shui Po District	Southern District	Tai Po	Tsuen Wan	Tuen Mun	Wan Chai	Wong Tai Sin District	Yuen Long	Atl\xE1ntida Department	Col\xF3n Department	Comayagua Department	Cort\xE9s Department	El Para\xEDso Department	Francisco Moraz\xE1n Department	Olancho Department	Yoro Department	Primorje-Gorski Kotar	Split-Dalmatia	Zagreb	Artibonite	Nord-Ouest	Ouest	Sud	Sud-Est	Baranya	Borsod-Aba\xFAj-Zempl\xE9n	Budapest	B\xE1cs-Kiskun	Csongr\xE1d	Fej\xE9r	Gy\u0151r-Moson-Sopron	Hajd\xFA-Bihar	Szabolcs-Szatm\xE1r-Bereg	Aceh	Bali	Bangka\u2013Belitung Islands	Banten	Bengkulu	Central Java	Central Kalimantan	Central Papua	Central Sulawesi	East Java	East Kalimantan	East Nusa Tenggara	Gorontalo	Jakarta	Jambi	Lampung	Maluku	North Kalimantan	North Maluku	North Sulawesi	North Sumatra	Papua	Riau	Riau Islands	South Kalimantan	South Papua	South Sulawesi	South Sumatra	Southeast Sulawesi	Southwest Papua	West Java	West Kalimantan	West Nusa Tenggara	West Papua	West Sumatra	Yogyakarta	Leinster	Munster	Central District	Haifa	Jerusalem	Northern District	Tel Aviv	Douglas	Andaman and Nicobar	Andhra Pradesh	Assam	Bihar	Chandigarh	Chhattisgarh	Delhi	Goa	Gujarat	Haryana	Himachal Pradesh	Jammu and Kashmir	Jharkhand	Karnataka	Kerala	Madhya Pradesh	Maharashtra	Manipur	Meghalaya	Mizoram	Nagaland	Odisha	Puducherry	Punjab	Rajasthan	Sikkim	Tamil Nadu	Telangana	Tripura	Uttar Pradesh	Uttarakhand	West Bengal	Al-Qadisiyah	Anbar	Babil	Baghdad	Basra	Dhi Qar	Diyala	Duhok	Erbil	Karbala	Kirkuk	Maysan	Muthanna	Najaf	Nineveh	Salah ad Din	Sulaymaniyah	Wasit	Alborz Province	Ardabil Province	Bushehr	Chaharmahal and Bakhtiari	East Azerbaijan	Fars	Gilan Province	Golestan	Hamadan Province	Hormozgan	Ilam Province	Isfahan	Kerman	Kermanshah Province	Khuzestan	Kurdistan Province	Lorestan Province	Markazi	M\u0101zandar\u0101n	North Khorasan	Qazvin Province	Qom Province	Razavi Khorasan	Semnan	Sistan and Baluchestan	South Khorasan Province	Tehran	West Azerbaijan	Yazd Province	Zanjan	Northeast	Abruzzo	Apulia	Calabria	Campania	Emilia-Romagna	Friuli Venezia Giulia	Lazio	Liguria	Lombardy	Piedmont	Sardinia	Sicily	Trentino-Alto Adige	Tuscany	Umbria	Veneto	St Helier	Kingston	Saint Andrew Parish	Saint Catherine Parish	Ajloun	Amman	Balqa	Irbid	Zarqa	Aichi	Akita	Aomori	Chiba	Ehime	Fukui	Fukuoka	Fukushima	Gifu	Gunma	Hiroshima	Hokkaido	Hy\u014Dgo	Ibaraki	Ishikawa	Iwate	Kagawa	Kagoshima	Kanagawa	Kochi	Kumamoto	Kyoto	Mie	Miyagi	Miyazaki	Nagano	Nagasaki	Nara	Niigata	Oita	Okayama	Okinawa	Osaka	Saga	Saitama	Shiga	Shimane	Shizuoka	Tochigi	Tokushima	Tokyo	Tottori	Toyama	Wakayama	Yamagata	Yamaguchi	Yamanashi	Garissa County	Kajiado County	Kakamega County	Kiambu County	Kilifi County	Kisii County	Kisumu County	Kwale County	Machakos County	Mandera County	Mombasa County	Murang'A	Nairobi County	Nakuru County	Trans Nzoia	Uasin Gishu County	Bishkek	Jalal-Abad Region	Osh Region	Battambang	Phnom Penh	Preah Sihanouk	Siem Reap	Takeo	Gilbert Islands	Line Islands	Grande Comore	Saint George Basseterre	Chagang	Kaesong	Kangw\u014Fn-do	Nampo	North Hamgyong	North Hwanghae	P'y\u014Fngan-bukto	Pyongyang	South Hamgyong	South Hwanghae	South Pyongan	Yanggang-do	Busan	Chungcheongnam-do	Daegu	Daejeon	Gangwon-do	Gwangju	Gyeonggi-do	Gyeongsangbuk-do	Gyeongsangnam-do	Incheon	Jeju-do	Jeollabuk-do	Jeollanam-do	North Chungcheong	Sejong-si	Seoul	Ulsan	Al Asimah	Al A\u1E29mad\u012B	Hawalli	Mub\u0101rak al Kab\u012Br	George Town	Abai Region	Aktobe	Almaty	Aqmola	Astana	Atyrau Oblisi	East Kazakhstan	Karaganda	Kostanay	Kyzylorda	Mangystau	North Kazakhstan	Pavlodar Region	Shymkent	Turkistan	Ulytau Region	West Kazakhstan	Zhambyl	Zhetysu Region	Luang Prabang Province	Savannakhet Province	Vientiane Prefecture	Beirut	Mount Lebanon	Nabatieh	North Lebanon	South Governorate	Castries	Soufri\xE8re	Vaduz	Central Province	Eastern Province	Northern Province	Western Province	Montserrado County	Maseru District	Kaunas	Klaip\u0117da County	Vilnius	Luxembourg	Riga	Al Butnan	Al Jabal al Akhdar	Al Jafarah	Al Marqab	Al Wahat	An Nuqat al Khams	Az Zawiyah	Banghazi	Darnah	Misratah	Sabha District	Surt	Tripoli	Beni Mellal-Khenifra	Casablanca-Settat	Dakhla-Oued Ed-Dahab	Dr\xE2a-Tafilalet	Fes-Meknes	Guelmim-Oued Noun	Marrakesh-Safi	Oriental	Rabat-Sal\xE9-K\xE9nitra	Souss-Massa	Tanger-Tetouan-Al Hoceima	Municipality of Monaco	Bender Municipality	B\u0103l\u0163i	Chi\u0219in\u0103u Municipality	Transnistria	Budva	Herceg Novi	Podgorica	Analamanga	Atsimo-Andrefana	Atsinanana	Boeny	Diana	Upper Matsiatra	Vakinankaratra	Kwajalein Atoll	Majuro Atoll	Grad Skopje	Bamako	Gao	Kayes	Koulikoro	Mopti	Sikasso	S\xE9gou	Ayeyarwady	Bago Region	Magway	Mandalay Region	Mon	Nay Pyi Taw	Rakhine	Sagaing Region	Shan State	Tanintharyi Region	Yangon	Ulaanbaatar	Uvs Province	Our Lady of Carmo	Saipan	Martinique	Dakhlet Nouadhibou	Saint Peter	Moka	Plaines Wilhems	Port Louis	Kaafu Atoll	Central Region	Northern Region	Southern Region	Aguascalientes	Baja California	Baja California Sur	Campeche	Chiapas	Chihuahua	Coahuila	Colima	Durango	Guanajuato	Guerrero	Hidalgo	Jalisco	Mexico City	Michoac\xE1n	Morelos	M\xE9xico	Nayarit	Nuevo Le\xF3n	Oaxaca	Puebla	Quer\xE9taro	Quintana Roo	San Luis Potos\xED	Sinaloa	Sonora	Tabasco	Tamaulipas	Veracruz	Yucat\xE1n	Zacatecas	Johor	Kedah	Kelantan	Kuala Lumpur	Melaka	Negeri Sembilan	Pahang	Penang	Perak	Sabah	Sarawak	Selangor	Terengganu	Cabo Delgado Province	Gaza Province	Inhambane Province	Manica	Maputo City	Maputo Province	Nampula	Niassa Province	Sofala	Tete	Zambezia Province	Khomas Region	South Province	Agadez	Maradi Region	Niamey	Tahoua Region	Zinder Region	Abia State	Adamawa	Akwa Ibom State	Anambra	Bauchi	Bayelsa State	Benue State	Borno State	Cross River State	Delta	Ebonyi State	Edo State	Ekiti State	Enugu State	FCT	Gombe State	Imo State	Jigawa State	Kaduna State	Kano State	Katsina State	Kebbi	Kogi State	Kwara State	Lagos	Nasarawa State	Niger State	Ogun State	Ondo State	Osun State	Oyo State	Plateau State	Rivers State	Sokoto	Taraba State	Yobe State	Zamfara State	Chinandega Department	Granada Department	Le\xF3n Department	Managua Department	Masaya Department	Matagalpa Department	Flevoland	Friesland	Gelderland	Groningen	Limburg	North Brabant	North Holland	Overijssel	South Holland	Utrecht	Agder	Buskerud	Oslo	Rogaland	Tr\xF8ndelag	Vestland	Bagmati Province	Gandaki Pradesh	Karnali Pradesh	Koshi	Lumbini Province	Madhesh	Sudurpashchim Pradesh	Yaren District	Auckland	Bay of Plenty	Canterbury	Chatham Islands	Otago	Waikato Region	Wellington Region	Ad Dhahirah	Al Batinah North	Al Batinah South	Dhofar	Muscat	Southeastern Governorate	Panam\xE1	Ancash	Arequipa	Ayacucho	Cajamarca Department	Callao	Cuzco Department	Hu\xE1nuco Department	Ica	Junin	La Libertad	Lambayeque	Lima Province	Lima region	Loreto	Piura	Puno	Tacna	Ucayali	Marquesas Islands	Tuamotu-Gambier Islands	\xCEles du Vent	Bougainville	National Capital	Autonomous Region in Muslim Mindanao	Bicol Region	Cagayan Valley	Calabarzon	Caraga	Central Luzon	Central Visayas	Cordillera	Davao Region	Eastern Visayas	Ilocos	Mimaropa	National Capital Region	Northern Mindanao	Soccsksargen	Western Visayas	Zamboanga Peninsula	Azad Kashmir	Balochistan	Gilgit-Baltistan	Islamabad	Khyber Pakhtunkhwa	Sindh	Greater Poland	Kujawsko-Pomorskie	Lesser Poland	Lower Silesia	Lublin	Lubusz	Mazovia	Opole Voivodeship	Podlasie	Pomerania	Silesia	Subcarpathia	Warmia-Masuria	West Pomerania	\u0141\xF3d\u017A Voivodeship	\u015Awi\u0119tokrzyskie	Miquelon-Langlade	Saint-Pierre	Bayam\xF3n	Carolina	Ponce	Gaza Strip	West Bank	Azores	Braga	Coimbra	Leiria	Lisbon	Madeira	Porto	Set\xFAbal	Viana do Castelo	Vila Real	Viseu	Melekeok	Alto Paran\xE1 Department	Asuncion	Central Department	Misiones Department	Al Daayen	Baladiyat ad Dawhah	Baladiyat ar Rayyan	Reunion	Arad County	Arges	Bac\u0103u County	Bihor County	Bra\u0219ov County	Br\u0103ila County	Bucharest	Buz\u0103u County	Cluj County	Constan\u021Ba County	Dolj	Gala\u021Bi County	Ia\u0219i County	Maramure\u015F	Mure\u0219 County	Neam\u021B County	Prahova	Satu Mare County	Sibiu County	Timi\u0219 County	Central Serbia	Vojvodina	Adygeya Republic	Altai Krai	Amur Oblast	Arkhangelskaya	Astrakhan Oblast	Bashkortostan Republic	Belgorod Oblast	Bryansk Oblast	Buryatiya Republic	Chechnya	Chelyabinsk	Chukotka	Chuvash Republic	Dagestan	Ingushetiya Republic	Irkutsk Oblast	Ivanovo Oblast	Kabardino-Balkariya Republic	Kaliningrad Oblast	Kalmykiya Republic	Kaluga Oblast	Kamchatka	Karachayevo-Cherkesiya Republic	Karelia	Khabarovsk	Khakasiya Republic	Khanty-Mansia	Kirov Oblast	Komi	Kostroma Oblast	Krasnodar Krai	Krasnoyarsk Krai	Kurgan Oblast	Kursk Oblast	Kuzbass	Leningradskaya Oblast'	Lipetsk Oblast	Magadan Oblast	Mariy-El Republic	Mordoviya Republic	Moscow	Moscow Oblast	Murmansk	Nizhny Novgorod Oblast	North Ossetia\u2013Alania	Novgorod Oblast	Novosibirsk Oblast	Omsk Oblast	Orenburg Oblast	Oryol oblast	Penza Oblast	Perm Krai	Primorye	Pskov Oblast	Republic of Tyva	Rostov	Ryazan Oblast	Sakha	Sakhalin Oblast	Samara Oblast	Saratov Oblast	Smolensk Oblast	St. Petersburg	Stavropol Kray	Sverdlovsk Oblast	Tambov Oblast	Tatarstan Republic	Tomsk Oblast	Tula Oblast	Tver Oblast	Tyumen Oblast	Udmurtiya Republic	Ulyanovsk	Vladimir Oblast	Volgograd Oblast	Vologda Oblast	Voronezh Oblast	Yamalo-Nenets	Yaroslavl Oblast	Zabaykalskiy (Transbaikal) Kray	Kigali	'Asir Region	Al Jawf Region	Al-Qassim Region	Ha'il Region	Jazan Region	Mecca Region	Medina Region	Najran Region	Northern Borders Region	Riyadh Region	Tabuk Region	Honiara	La Rivi\xE8re Anglaise	Al Jazirah	Al Qa\u1E11\u0101rif	Blue Nile	Eastern Darfur	Kassala	Khartoum	North Kordofan	Northern Darfur	River Nile	Sennar	Southern Darfur	West Kordofan	Western Darfur	White Nile	J\xF6nk\xF6ping	Sk\xE5ne	Stockholm	Uppsala	V\xE4sterbotten	V\xE4sternorrland	V\xE4stmanland	V\xE4stra G\xF6taland	\xD6rebro	\xD6sterg\xF6tland	Saint Helena	Ljubljana	Svalbard	Bratislava Region	Ko\u0161ice Region	Southern Province	Western Area	San Marino	Dakar	Diourbel Region	Kaolack	Kolda	Louga	Saint-Louis	Tambacounda	Thies	Ziguinchor	Awdal	Banaadir	Bari	Bay	Galguduud	Lower Juba	Lower Shabeelle	Woqooyi Galbeed	Paramaribo District	Central Equatoria	Northern Bahr al Ghazal	Upper Nile	Western Bahr al Ghazal	S\xE3o Tom\xE9 Island	La Libertad Department	San Miguel Department	San Salvador Department	Santa Ana Department	Al-Hasakah	Aleppo	Damascus Governorate	Deir ez-Zor	Hama	Homs	Idlib	Latakia	Raqqa	Rif-dimashq	Tartus	Hhohho Region	Manzini Region	Logone Occidental	Moyen-Chari	N\u2019Djam\xE9na	Ouada\xEF	Centrale	Kara	Maritime	Bangkok	Chanthaburi	Chiang Mai	Chon Buri	Khon Kaen	Lampang	Nakhon Pathom	Nakhon Ratchasima	Nakhon Si Thammarat	Nonthaburi	Pathum Thani	Prachin Buri	Prachuap Khiri Khan	Ratchaburi	Rayong	Samut Prakan	Songkhla	Surat Thani	Ubon Ratchathani	Udon Thani	Dushanbe	Khatlon Province	Sughd	Atafu	Dili Municipality	Ashgabat	Dasoguz	Lebap	Mary	Ariana Governorate	Ben Arous Governorate	Bizerte Governorate	Gab\xE8s Governorate	Kairouan	Nabeul Governorate	Sfax Governorate	Sousse Governorate	Tunis Governorate	Tongatapu	Adana	Ad\u0131yaman Province	Afyonkarahisar Province	Aksaray	Amasya	Ankara	Antalya	Ayd\u0131n	A\u011Fr\u0131	Bal\u0131kesir	Batman	Bing\xF6l	Bolu	Bursa Province	Canakkale	Denizli	Diyarbak\u0131r Province	D\xFCzce	Edirne	Elaz\u0131\u011F	Erzincan	Erzurum	Eski\u015Fehir	Gaziantep	Giresun	Hakk\xE2ri	Hatay	Isparta	Istanbul	I\u011Fd\u0131r	Kahramanmara\u015F	Karab\xFCk Province	Karaman	Kastamonu	Kayseri	Kilis	Kocaeli	Konya	K\xFCtahya	K\u0131r\u0131kkale	K\u0131r\u015Fehir	Malatya	Manisa	Mardin	Mersin	Ordu	Osmaniye	Rize Province	Sakarya	Samsun	Siirt	Sivas	Tekirda\u011F	Tokat Province	Trabzon	U\u015Fak	Van	Zonguldak Province	\xC7orum	\u0130zmir Province	\u015Eanl\u0131urfa	\u015E\u0131rnak	Port of Spain	Funafuti	Taipei	Taiwan	Takao	Arusha	Dar es Salaam Region	Dodoma	Geita	Iringa	Kagera	Katavi	Kigoma	Kilimanjaro	Mara	Mbeya	Morogoro	Mtwara	Mwanza	Njombe	Pwani	Rukwa	Ruvuma	Shinyanga	Simiyu	Singida	Songwe	Tabora	Tanga	Zanzibar Urban/West	Cherkasy	Chernihiv Oblast	Chernivtsi	Crimea	Dnipropetrovsk	Donetsk	Ivano-Frankivsk	Kharkiv	Khmelnytskyi	Kirovohrad	Kyiv City	Kyiv Oblast	Luhansk	Lviv	Mykolaiv	Odesa	Poltava	Rivne Oblast	Sevastopol City	Sumy	Ternopil	Vinnytsia	Volyn	Zakarpattia	Zaporizhzhia	Zhytomyr Oblast	Eastern Region	Western Region	Alabama	Alaska	Arizona	Arkansas	California	Colorado	Connecticut	District of Columbia	Florida	Georgia	Hawaii	Idaho	Illinois	Indiana	Iowa	Kansas	Kentucky	Louisiana	Maryland	Massachusetts	Michigan	Minnesota	Mississippi	Missouri	Montana	Nebraska	Nevada	New Hampshire	New Jersey	New Mexico	New York	North Carolina	North Dakota	Ohio	Oklahoma	Oregon	Pennsylvania	Rhode Island	South Carolina	South Dakota	Tennessee	Texas	Utah	Virginia	Washington	Wisconsin	Canelones	Flores Department	Maldonado	Montevideo Department	Salto Department	Andijan Region	Bukhara	Fergana	Jizzakh Region	Karakalpakstan	Namangan	Navoiy Region	Qashqadaryo	Samarqand Region	Surxondaryo Region	Tashkent	Tashkent Region	Xorazm Region	Anzo\xE1tegui	Apure	Aragua	Barinas	Carabobo	Cojedes	Delta Amacuro	Distrito Federal	Falc\xF3n	Gu\xE1rico	Lara	Miranda	Monagas	M\xE9rida	Nueva Esparta	Portuguesa	Sucre	Trujillo	T\xE1chira	Vargas	Yaracuy	Zulia	Saint Thomas Island	An Giang	Bac Ninh	Ca Mau	Can Tho City	Da Nang City	Dak Lak	Dong Nai	Dong Thap	Gia Lai	Hai Phong	Hanoi	Ho Chi Minh City (HCMC)	H\xE0 T\u0129nh Province	H\u01B0ng Y\xEAn Province	Khanh Hoa	Lam Dong	Lao Cai	L\u1EA1ng S\u01A1n Province	Ngh\u1EC7 An Province	Ninh Binh	Phu Tho	Quang Ngai	Quang Tri	Qu\u1EA3ng Ninh	S\u01A1n La Province	Tay Ninh	Thai Nguyen	Thanh H\xF3a Province	Th\u1EEBa Thi\xEAn Hu\u1EBF Province	Tuyen Quang	Vinh Long	Shefa	Uvea	Tuamasaga	Mitrovica	Pristina	Prizren	Aden	Al Hudaydah	Amanat Alasimah	Dham\u0101r	Ibb Governorate	Muhafazat Hadramaout	Ta\u2018izz	Mamoudzou	Eastern Cape	Free State	Gauteng	KwaZulu-Natal	Limpopo	Mpumalanga	North West	Northern Cape	Western Cape	Copperbelt	Luapula Province	Lusaka Province	North-Western	Bulawayo	Harare	Manicaland	Mashonaland West	Midlands Province	Delaware	Maine	Vermont	West Virginia	Wyoming
+Andorra la Vella	Al Ain City	Abu Dhabi	Musaffah	Ajman	War\u012Bs\u0101n	Dubai	Dayrah	International City	Dubai Marina	Dubai Investments Park	Jebel Ali	Business Bay	Fujairah	Ras Al Khaimah	Sharjah	Al Majaz	Baghl\u0101n	Maz\u0101r-e Shar\u012Bf	Balkh	Ghazni	Her\u0101t	Kabul	Kandah\u0101r	Kunduz	Jal\u0101l\u0101b\u0101d	Gardez	Bagr\u0101m	Saint John\u2019s	The Valley	Durr\xEBs	Elbasan	Patos	Tirana	Vlor\xEB	Gyumri	Yerevan	Erebuni	Nor Nork	Ajapnyak	Malatia-Sebastia	Kentron	Shengavit	Arabkir	Calumbo	Pangu\xEDla	Lobito	Bocoio	Benguela	Balombo	Ba\xEDa Farta	Navegantes	Cu\xEDto	Cabinda	N'dalatando	Menongue	Ondjiva	Catchiungo	Huambo	Ca\xE1la	Lubango	Sumbe	Gabela	Viana	Maianga	Luanda	Benfica	Cacuaco	Cazenga	Golfe	Camama	Talatona	Kikolo	Mulenvos	Kilamba	Ingombota	Nova Vida	Zango	Vila Flor	Rangel	Samba	Sambizanga	Kima Kieza	Ramiros	Hoji ya Henda	Lucapa	Dundo	Chitato	Saurimo	Malanje	Luena	Mossamedes	U\xEDge	Soyo	Mbanza Kongo	Tandil	San Justo	Quilmes	Merlo	Mar del Plata	Lomas de Zamora	La Plata	Lan\xFAs	Laferrere	Isidro Casanova	Ezeiza	Castelar	Berazategui	San Nicol\xE1s de los Arroyos	Bah\xEDa Blanca	Avellaneda	San Miguel	Moreno	Jos\xE9 C. Paz	Villa Lugano	Palermo	Buenos Aires	Belgrano	Balvanera	Catamarca	Resistencia	Comodoro Rivadavia	R\xEDo Cuarto	C\xF3rdoba	Santo Tom\xE9	Santa Luc\xEDa	Ituzaing\xF3	Corrientes	Concordia	Paran\xE1	Formosa	San Salvador de Jujuy	Santa Rosa	La Rioja	San Rafael	Mendoza	Ciudad de Las Heras	Posadas	Neuqu\xE9n	Salta	Santa Luc\xEDa	San Juan	Rawson	San Luis	R\xEDo Gallegos	Santo Tom\xE9	Santa Fe	Rosario	Santiago del Estero	Ushuaia	San Miguel de Tucum\xE1n	Pago Pago	Klagenfurt am W\xF6rthersee	Salzburg	Graz	Innsbruck	Linz	Vienna	Simmering	Ottakring	Floridsdorf	Favoriten	Donaustadt	Eucla	Lord Howe	Canberra	Sydney	Newcastle	Wollongong	Broken Hill	Bathurst	Central Coast	Adamstown	Darwin	Townsville	Toowoomba	Gold Coast	Cairns	Brisbane	Logan City	Whitsundays	Sunshine Coast	Jamestown	Adelaide	Hobart	Melbourne	Geelong	Bendigo	Ballarat	City of Port Phillip	Perth	Mandurah	San Nicolas	Oranjestad	Mariehamn	Khirdalan	Baku	Ganja	Mingachevir	Sumgayit	Yevlakh	Zenica	Tuzla	Sarajevo	Mostar	Banja Luka	Bridgetown	Barishal	Comilla	Maijdi	Chattogram	Ch\u0101ndpur	Ashuganj City	Cox\u2019s B\u0101z\u0101r	Rangamati	Br\u0101hmanb\u0101ria	H\u0101thaz\u0101ri	Karnaphuli	Tungi	Narsingdi	Narayanganj	N\u0101garpur	Ramna Maidan	Dhaka	Bhairab B\u0101z\u0101r	Tungipara	Son\u0101rgaon	Nagar Nalu\u0101kot	K\u0101sipur	Kafrul	Gazipur	Far\u012Bdpur	Bhatara	Tangail	Savar	Pallabi	Demra	Sr\u012Bpur	Kaliakair	Paltan	Mirpur Model Thana	Gulshan	Motijheel	S\u0101tkhira	Kushtia	Bagerhat	Khulna	Jessore	Jam\u0101lpur	Mymensingh	Sherpur	Shibganj	Sirajganj	Sh\u0101hz\u0101dpur	Rajshahi	P\u0101r Naogaon	Mohammadpur	P\u0101bna	Bogura	Naw\u0101bganj	Puthia	Natore	Th\u0101kurgaon	Rangpur	Dinajpur	Saidpur	Sylhet	Schaerbeek	Brussels	Anderlecht	Leuven	Gent	Brugge	Antwerp	Namur	Li\xE8ge	Charleroi	Banfora	Saaba	Ouagadougou	Kaya	Koudougou	Bobo-Dioulasso	Ouahigouya	Burgas	Plovdiv	Ruse	Sofia	Stara Zagora	Varna	Manama	Al Muharraq	Mad\u012Bnat \u1E28amad	Ar Rif\u0101\u2018	Bujumbura	Gitega	Godom\xE8	Abomey-Calavi	Parakou	Cotonou	Porto-Novo	Abomey	Gustavia	Hamilton	Seria	Bandar Seri Begawan	Trinidad	San Borja	Sucre	Sacaba	Quillacollo	Cochabamba	La Paz	El Alto	Oruro	Potos\xED	Santa Cruz de la Sierra	Tarija	Kralendijk	Rio Branco	S\xE3o Sebasti\xE3o	Macei\xF3	Arapiraca	Santana	Mazag\xE3o	Macap\xE1	Parintins	Itacoatiara	Manaus	Manacapuru	Eirunep\xE9	Benjamin Constant	Barcelos	Paulo Afonso	Juazeiro	Vit\xF3ria da Conquista	Santo Ant\xF4nio de Jesus	Salvador	Porto Seguro	Nazar\xE9	Jequi\xE9	Itabuna	Ilh\xE9us	Feira de Santana	Eun\xE1polis	Cama\xE7ari	Barreiras	Barra	Alagoinhas	Lauro de Freitas	Sim\xF5es Filho	Teixeira de Freitas	Luis Eduardo Magalh\xE3es	Sobral	Maranguape	Maracana\xFA	Juazeiro do Norte	Itapipoca	Fortaleza	Crato	Caucaia	Vit\xF3ria	Vila Velha	Serra	S\xE3o Mateus	Linhares	Guarapari	Colatina	Cariacica	Cachoeiro de Itapemirim	Guar\xE1	Gama	Ceil\xE2ndia	Bras\xEDlia	Taguatinga	P\xF4r do Sol	Planaltina	Santa Maria	Riacho Fundo II	Samambaia	\xC1guas Claras	S\xE3o Sebasti\xE3o	Recanto das Emas	Plano Piloto	Trindade	Senador Canedo	Rio Verde	Planaltina	Luzi\xE2nia	Jata\xED	Itumbiara	Goi\xE2nia	Formosa	Catal\xE3o	An\xE1polis	\xC1guas Lindas de Goi\xE1s	Aparecida de Goi\xE2nia	Novo Gama	Valpara\xEDso de Goi\xE1s	Timon	S\xE3o Lu\xEDs	S\xE3o Jos\xE9 de Ribamar	Imperatriz	Cod\xF3	Caxias	Balsas	Bacabal	A\xE7ail\xE2ndia	Pa\xE7o do Lumiar	V\xE1rzea Grande	Rondon\xF3polis	Cuiab\xE1	Comodoro	Sinop	Sorriso	Tangar\xE1 da Serra	Tr\xEAs Lagoas	Dourados	Campo Grande	Vespasiano	Varginha	Uberl\xE2ndia	Uberaba	Ub\xE1	Te\xF3filo Otoni	Sete Lagoas	S\xE3o Louren\xE7o	Santa Luzia	Sabar\xE1	Ribeir\xE3o das Neves	Pouso Alegre	Po\xE7os de Caldas	Patos de Minas	Passos	Nova Serrana	Nova Lima	Muria\xE9	Montes Claros	Lavras	Juiz de Fora	Ituiutaba	Itapecerica	Itabira	Ipatinga	Ibirit\xE9	Governador Valadares	Divin\xF3polis	Coronel Fabriciano	Contagem	Conselheiro Lafaiete	Betim	Belo Horizonte	Barbacena	Arax\xE1	Araguari	Umuarama	Toledo	Sarandi	S\xE3o Jos\xE9 dos Pinhais	Ponta Grossa	Piraquara	Paranagu\xE1	Maring\xE1	Londrina	Guarapuava	Francisco Beltr\xE3o	Foz do Igua\xE7u	Curitiba	Colombo	Cascavel	Campo Mour\xE3o	Campo Largo	Camb\xE9	Arauc\xE1ria	Arapongas	Apucarana	Almirante Tamandar\xE9	Fazenda Rio Grande	Pinhais	Santa Rita	Patos	Mari	Jo\xE3o Pessoa	Campina Grande	Tucuru\xED	S\xE3o F\xE9lix do Xingu	Santar\xE9m	Paragominas	Marab\xE1	Itaituba	Chaves	Castanhal	Camet\xE1	Breves	Bragan\xE7a	Bel\xE9m	Barcarena	Ananindeua	Altamira	Abaetetuba	Marituba	Parauapebas	Vit\xF3ria de Santo Ant\xE3o	Vila dos Rem\xE9dios	Tamandar\xE9	S\xE3o Louren\xE7o da Mata	Santa Cruz do Capibaribe	Recife	Petrolina	Paulista	Olinda	Ipojuca	Igarassu	Garanhuns	Caruaru	Camaragibe	Cabo de Santo Agostinho	Abreu e Lima	Jaboat\xE3o dos Guararapes	Teresina	Parna\xEDba	S\xE3o Gon\xE7alo do Amarante	Parnamirim	Natal	Mossor\xF3	Viam\xE3o	Uruguaiana	Sapucaia do Sul	S\xE3o Leopoldo	Santa Maria	Santa Cruz do Sul	Rio Grande	Porto Alegre	Pelotas	Passo Fundo	Alvorada	Novo Hamburgo	Lajeado	Gravata\xED	Caxias do Sul	Canoas	Cachoeirinha	Bento Gon\xE7alves	Bag\xE9	Volta Redonda	Teres\xF3polis	Sapucaia	S\xE3o Pedro da Aldeia	S\xE3o Jo\xE3o de Meriti	S\xE3o Gon\xE7alo	Rio de Janeiro	Rio das Ostras	Resende	Queimados	Petr\xF3polis	Nova Igua\xE7u	Nova Friburgo	Niter\xF3i	Nil\xF3polis	Maric\xE1	Mag\xE9	Maca\xE9	Japeri	Itaperuna	Itagua\xED	Itabora\xED	Duque de Caxias	Campos dos Goytacazes	Cabo Frio	Belford Roxo	Barra Mansa	Barra do Pira\xED	Araruama	Angra dos Reis	Copacabana	Barra da Tijuca	Santa Teresa	Taquara	Porto Velho	Vilhena	Ji Paran\xE1	Boa Vista	Tubar\xE3o	S\xE3o Jos\xE9	S\xE3o Jos\xE9	Palho\xE7a	Lages	Joinville	Jaragu\xE1 do Sul	Itaja\xED	Florian\xF3polis	Crici\xFAma	Chapec\xF3	Cambori\xFA	Brusque	Blumenau	Balne\xE1rio Cambori\xFA	S\xE3o Crist\xF3v\xE3o	Nossa Senhora do Socorro	Lagarto	Itabaiana	Aracaju	Votuporanga	Votorantim	Vila Mariana	Vila Maria	V\xE1rzea Paulista	Valinhos	Tucuruvi	Taubat\xE9	Tatu\xED	Tabo\xE3o da Serra	Suzano	Sumar\xE9	Sorocaba	Socorro	Sert\xE3ozinho	S\xE3o Vicente	S\xE3o Sebasti\xE3o	S\xE3o Paulo	S\xE3o Jos\xE9 dos Campos	S\xE3o Jos\xE9 do Rio Preto	S\xE3o Carlos	S\xE3o Caetano do Sul	S\xE3o Bernardo do Campo	Santos	Santo Andr\xE9	Santana de Parna\xEDba	Santa Isabel	Santa B\xE1rbara d'Oeste	Salto	Rio Claro	Ribeir\xE3o Preto	Ribeir\xE3o Pires	Presidente Prudente	Praia Grande	Po\xE1	Piracicaba	Pindamonhangaba	Paul\xEDnia	Parelheiros	Ourinhos	Osasco	Freguesia do \xD3	Mogi Gua\xE7u	Mogi das Cruzes	Mau\xE1	Mar\xEDlia	Mairipor\xE3	Limeira	Leme	Jundia\xED	Ja\xFA	Jaragu\xE1	Jandira	Jacare\xED	Itu	Itatiba	Itaquera	Itaquaquecetuba	Itapevi	Itapetininga	Itapecerica da Serra	Itanha\xE9m	Ipiranga	Indaiatuba	Hortol\xE2ndia	Guarulhos	Guaruj\xE1	Guaratinguet\xE1	Guaianases	Franco da Rocha	Francisco Morato	Franca	Ferraz de Vasconcelos	Embu das Artes	Diadema	Cubat\xE3o	Cotia	Catanduva	Carapicu\xEDba	Caraguatatuba	Campo Limpo	Campinas	Caieiras	Ca\xE7apava	Bragan\xE7a Paulista	Botucatu	Birigui	Bauru	Barueri	Barretos	Atibaia	Assis	Araras	Araraquara	Ara\xE7atuba	Americana	Ermelino Matarazzo	Itaim Paulista	Jardim Presidente Dutra	S\xE3o Mateus	Sapopemba	Pirituba	Santana	Itaim Bibi	Graja\xFA	Artur Alvim	Cidade Dutra	Capao Redondo	Iguatemi	Sao Lucas	Rio Pequeno	Cidade Lider	Lajeado	Jabaquara	Jose Bonifacio	Cidade Ademar	Brasilandia	Butanta	Campo Grande	Cangaiba	Cursino	Vila Prudente	Pedreira	Mandaqui	Cachoeirinha	Jardim Angela	Vila Jacui	Vila Matilde	Vila Medeiros	Perdizes	Raposo Tavares	Cidade Tiradentes	Jardim Helena	Jardim Sao Luis	Sacom\xE3	Sao Rafael	Vila Andrade	Vila Curuca	Bosque Sa\xFAde	Bairro da Penha	Aragua\xEDna	Palmas	Nassau	Thimphu	Francistown	Gaborone	Pinsk	Brest	Baranovichi	Lida	Hrodna	Mazyr	Homyel'	Barysaw	Minsk	Mahilio\u016D	Bobruysk	Viciebsk	Orsha	Belize City	San Ignacio	Belmopan	Resolute	Calgary	Edmonton	Lethbridge	Red Deer	Abbotsford	Burnaby	Chilliwack	Coquitlam	Creston	Dawson Creek	Delta	Fort Nelson	Fort St. John	Kamloops	Kelowna	Langley	Newton	Richmond	Saanich	Surrey	Vancouver	Victoria	Whalley	Winnipeg	Fort Garry	Moncton	Bathurst	Happy Valley-Goose Bay	St. John's	Inuvik	Dartmouth	Glace Bay	Halifax	Sydney	Cambridge Bay	Iqaluit	Rankin Inlet	Ajax	Atikokan	Barrie	Brampton	Brantford	Burlington	Cambridge	Etobicoke	Gloucester	Greater Sudbury	Guelph	Hamilton	Kingston	Kitchener	London	Markham	Milton	Mississauga	Nepean	Niagara Falls	Oakville	Oshawa	Ottawa	Ottawa South	Port Stanley	Richmond Hill	St. Catharines	Thornhill	Thunder Bay	Toronto	Vaughan	Waterloo	Whitby	Windsor	Orl\xE9ans	Ahuntsic-Cartierville	Cartierville	Gatineau	Laval	Longueuil	Montr\xE9al	Saguenay	Saint-Augustin	Saint-Louis-de-Terrebonne	Sherbrooke	Terrebonne	Trois-Rivi\xE8res	Sainte-Foy	Qu\xE9bec	L\xE9vis	Saint-Georges	Le Plateau-Mont-Royal	Ville-Marie	Mercier\u2013Hochelaga-Maisonneuve	Rivi\xE8re-des-Prairies\u2013Pointe-aux-Trembles	Rosemont\u2013La Petite-Patrie	Villeray\u2013Saint-Michel\u2013Parc-Extension	Le Vieux-Longueuil	La Cit\xE9-Limoilou	Sainte-Foy\u2013Sillery\u2013Cap-Rouge	North Battleford	Regina	Saskatoon	Swift Current	Whitehorse	Dawson City	West Island	Moanda	Mbanza-Ngungu	Matadi	Inkisi	Boma	Mbuji-Mayi	Lubumbashi	Likasi	Kipushi	Kambove	Kamina	Bukama	Isiro	Bakwa	Bunia	Tshikapa	Ilebo	Kananga	Kinshasa	Masina	Kikwit	Bandundu Province	Mwene-Ditu	Kabinda	Gandajika	Tshilenge	Kolwezi	Mwene	Kindu	Lisala	Bumba	Butembo	Beni	Uvira	Bukavu	Gemena	Kalemie	Kisangani	Mbandaka	Bangui	Carnot	Berb\xE9rati	Bimbo	B\xE9goua	Nkayi	Brazzaville	Dolisie	Pointe-Noire	Basel	Bern	Geneva	Lausanne	Z\xFCrich	Winterthur	Kobadukrom	Koumassi	Anyama	Abobo	Abidjan	Marcory	San-P\xE9dro	Soubr\xE9	Abengourou	Oum\xE9	Gagnoa	Divo	Yamoussoukro	Daoukro	Dabou	Man	Duekou\xE9	Daloa	Bouafl\xE9	Bonon	Korhogo	Bouak\xE9	S\xE9gu\xE9la	Sinfra	Bondoukou	Avarua	Calama	Antofagasta	Temuco	Arica	Copiap\xF3	Coyhaique	Talcahuano	Los \xC1ngeles	Coronel	Concepci\xF3n	San Pedro de la Paz	Villa Mercedes	La Serena	Coquimbo	Puerto Montt	Osorno	Valdivia	Talca	Curic\xF3	Rancagua	Punta Arenas	Santiago	San Bernardo	Renca	Quilicura	Puente Alto	Pe\xF1alol\xE9n	\xD1u\xF1oa	Maip\xFA	Lampa	Colina	La Pintana	Lo Prado	Iquique	Alto Hospicio	Vi\xF1a del Mar	Valpara\xEDso	Quilpu\xE9	Hanga Roa	Chill\xE1n	Ngaound\xE9r\xE9	Yaound\xE9	Bertoua	Maroua	Kouss\xE9ri	Nkongsamba	Ed\xE9a	Douala	Kumbo	Bamenda	\xC9bolowa	Limbe	Kumba	Buea	Foumban	Dschang	Bafoussam	Xuancheng	Wuhu	Huangshan	Tongling	Taozhou	Suzhou	Mingguang	Ma\u2019anshan	Lu\u2019an	Jieshou	Huainan	Huaibei	Hefei	Fuyang	Chuzhou	Chizhou	Chaohu	Bozhou	Bengbu	Anqing	Tongzhou	Mentougou	Daxing	Beijing	Shunyi	Zitong	Zhonghe	Yongchuan	Yong\u2019an	Yanjia	Wushan	Wanxian	Wansheng	Nanbin	Longshui	Jijiang	Hechuan	Hanjia	Hanfeng	Gunan	Guixi	Fuling	Chongqing	Changyuan	Bishan	Beibei	Baisha	Bachuan	Banan	Taibai	Pailou	Sanhe	Qianjiang	Lizhi	Fengcheng	Huixing	Yangcheng	Nanjin	Shenglilu	Nanchuan	Wanzhou	Shuanglonghu	Liangping	Zhangzhou	Xiamen	Fuding	Songcheng	Shaowu	Sanming	Quanzhou	Jinjiang	Putian	Nanping	Longyan	Ningde	Fu\u2019an	Fuzhou	Wuyishan	Jiuquan	Jiayuguan	Dunhuang	Zhangye	Tianshui	Pingliang	Linxia Chengguanzhen	Wuwei	Lanzhou	Jinchang	Gangu Chengguanzhen	Dingxi	Baiyin	Qingyang	Zhaoqing	Zhanjiang	Yunfu	Heyuan	Sanshui	Zhuhai	Taishan	Shuizhai	Shiqiao	Shiqi	Shilong	Shenzhen	Shaping	Shaoguan	Shanwei	Shantou	Shajing	Changsha	Jieyang	Qingyuan	Pingshan	Meizhou	Wuchuan	Maoming	Maba	Luoyang	Longgang	Puning	Licheng	Lianjiang	Lecheng	Jing\u2019an	Jieshi	Jiazi	Jiangmen	Yangjiang	Humen	Huizhou	Huicheng	Dasha	Huanggang	Huacheng	Hepo	Haimen	Guangzhou	Gaozhou	Foshan	Encheng	Xinyi	Donghai	Dongguan	Danshui	Daliang	Yangchun	Chenghua	Chaozhou	Anliu	Anbu	Nanhai	Nantou	Tanzhou	Shijie	Hedong	Gongheyong	Tantou	Zhongshan	Xingning	Bao'an	Bao'an Centre	Luohu District	Nossa Senhora de F\xE1tima	Santo Ant\xF3nio	S\xE3o Louren\xE7o	Yulin	Yangshuo	Wuzhou	Qinzhou	Yizhou	Pingxiang	Nanning	Liuzhou	Beiliu	Hepu	Laibin	Guilin	Guigang	Dongxing	Baise	Beihai	Hezhou	Chongzuo	Fangchenggang	Hechi	Zunyi	Kaili	Xingyi	Guiyang	Duyun	Bijie	Anshun	Liupanshui	Liuzhi	Xiuying	Wenchang	Wanning	Sanya	Nada	Qionghai	Haikou	Basuo	Wuzhishan	Zhengding	Xinji	Xingtai	Tangshan	Shijiazhuang	Shahecheng	Sanhe	Qinhuangdao	Luancheng	Linxi	Linshui	Langfang	Jizhou	Hengshui	Hecun	Handan	Dingzhou	Cangzhou	Baoding	Zhangjiakou	Xuanhua	Shanhaiguan	Chengde	Zhaozhou	Zhaodong	Yichun	Wangkui	Tieli	Suihua	Suifenhe	Shuangyashan	Shuangcheng	Shangzhi	Fendou	Qitaihe	Qiqihar	Nehe	Lianhe	Mudanjiang	Longjiang	Longfeng	Jixi	Jiamusi	Hulan Ergi	Hulan	Honggang	Hengshan	Heihe	Hegang	Harbin	Hailun	Hailin	Didao	Daqing	Bei\u2019an	Baoshan	Anda	Aihui	Acheng	Daxing\u2019anling	Zhumadian	Zhoukou	Zhenping	Zhengzhou	Anyang	Yima	Xuchang	Xinyang	Xinxiang	Tanghe	Shangqiu	Sanmenxia	Puyang Chengguanzhen	Pingdingshan	Nanyang	Luoyang	Luohe	Kaifeng	Jiyuan	Jiaozuo	Hebi	Dengzhou	Puyang	Zhicheng	Zaoyang	Qianjiang	Zhongxiang	Chengzhong	Yichang	Yezhou	Xiulin	Xindi	Xiaogan	Xiantao	Xianning	Xiangyang	Wuxue	Wuhan	Wuchang	Suizhou	Shiyan	Puqi	Zhijiang	Macheng	Lichuan	Laohekou	Jingzhou	Jingmen	Jingling	Huangzhou	Huangshi	Guangshui	Ezhou	Enshi	Daye	Buhe	E\u2019zhou	Huanggang	Zhuzhou	Yongzhou	Xiangxiang	Xiangtan	Changde	Wugang	Shaoshan	Loudi	Guankou	Lengshuijiang	Leiyang	Jishou	Huaihua	Hongjiang	Heshan	Hengyang	Zhangjiajie	Chenzhou	Changsha	Shaoyang	Yueyang	Fenghuang	Wuhai	Wuda	Dongsheng	Zhalantun	Yakeshi	Xilin Hot	W\u016Bd\u0101n	Ulanhot	Tongliao	Salaqi	Jining	Jalai Nur	Jiagedaqi	Hohhot	Hailar	Donghe	Chifeng	Baotou	Hondlon	Qingshan	Xilinhot	Ulanqab	Ordos	Bayan Nur	Hulunbuir	Zhenzhou	Zhenjiang	Xinghua	Kunshan	Pizhou	Yixing	Yangzhou	Zhangjiagang	Yancheng	Tongshan	Xinyi	Wuxi	Taizhou	Taicang	Suqian	Suicheng	Huai'an	Peicheng	Nantong	Nanjing	Jiawang	Fengcheng	Dongtai	Datun	Jiangyin	Changzhou	Suzhou	Changshu	Xuzhou	Lianyungang	Rugao	Yunlong	Yingtan	Yichun	Shangrao	Xinyu	Jinfeng	Qincheng	Pingxiang	Pengze	Nanchang	Jiujiang	Jingdezhen	Jianchang	Ji\u2019an	Ganzhou	Fuzhou	Bashan	Yushu	Yanji	Tonghua	Taonan	Siping	Songyuan	Longjing	Longshan	Jiutai	Jishu	Jilin	Jiaohe	Huadian	Gongzhuling	Fuyu	Dunhua	Dehui	Changchun	Baicheng	Baishan	Zhuanghe	Wafangdian	Pulandian	Jinzhou	Dalian	Yingkou	Xinmin	Tieling	Sujiatun	Shenyang	Panshan	Nanpiao	Lingyuan	Liaozhong	Liaoyang	Kaiyuan	Jiupu	Jinzhou	Lianshan	Huludao	Huanren	Haicheng	Beining	Fuxin	Fushun	Fengcheng	Dongling	Dandong	Chaoyang	Benxi	Beipiao	Anshan	Panjin	Zhongwei	Yinchuan	Xigang	Wuzhong	Huinong	Guyuan	Dawukou	Shizuishan	Yushu	Xining	Tongren	Qiaotou	Nianbo	Yan\u2019an	Xixiang	Ankang	Xianyang	Xi\u2019an	Weinan	Wayaobu	Tongchuanshi	Shangluo	Huayin	Hanzhong	Hancheng	Chenggu	Tongchuan	Baoji	Yintai	Zoucheng	Zhucheng	Zhoucun	Zhaoyuan	Zibo	Zaozhuang	Yishui	Qingzhou	Yanzhou	Yantai	Xinzhai	Xintai	Feicheng	Xiazhen	Tianfu	Weihai	Weifang	Chengtangcun	Tai\u2019an	Sishui	Laixi	Shouguang	Qingdao	Pingyin	Pingdu	Nancun	Mingshui	Linyi	Linqu	Qingnian	Liaocheng	Laizhou	Laiyang	Laiwu	Jining	Jingzhi	Jinan	Jiaozhou	Heze	Gaomi	Dongying	Dongcun	Dezhou	Changyi	Changle	Boshan	Binzhou	Anqiu	Zhu Cheng City	Rizhao	Yidu	Zhujing	Zhabei	Yuepu	Yangpu	Yanghang	Xuhui	Xinqiao	Songnan	Songjiang	Shanghai	Qingpu	Qibao	Putuo	Pudong	Pengpu	Nanqiao	Minhang	Luodian	Jing\u2019an	Jiading	Hongkou	Gucun	Dachang	Chengqiao	Changning	Baoshan	Gaojing	Changzheng	Xiayang	Huangpu	Puxi	Jinshan	Fengxiang	Chongming	Yongji	Yuncheng	Yuci	Yuanping	Yangquan	Xinzhou	Taiyuan	Shuozhou	Linfen	Jincheng	Jiexiu	Changzhi	Changzhi	Datong	Jinzhong	L\xFCliang	Ziyang	Zigong	Yibin	Ya'an	Xuyong	Xunchang	Xichang	Suining	Guang\u2019an	Neijiang	Nanchong	Mianyang	Meishan	Luzhou	Luojiang	Kangding	Leshan	Guangyuan	Hejiang	Gulin	Gaoping	Fuji	Deyang	Dazhou	Chengdu	Jiangyou	Panzhihua	Bazhong	Mianzhu, Deyang, Sichuan	Pingwu County	Tianjin	Tanggu	Hangu	Sino-Singapore Tianjin Eco-city	Lhasa	Doilungd\xEAq\xEAn	Lhoka	Nyingchi	Ch\xE9nggu\u0101n Q\u016B	Shache	Kashgar	Gujangbagh	Artux	Xinyuan	Wujiaqu	\xDCr\xFCmqi	Turpan	Tacheng	Shihezi	Xincheng	Korla	Karamay	Ghulja	Hami	Changji	\u0100l\u0101'\u0115r	Jinshanlu	Aqsu	Bole	Huocheng	Tumxuk	Tengyue	Mengmao	Baoshan	Yuxi	Zhaotong	Yunjinghong	Xiangcheng	Pu'er	Qujing	Ning\u2019er	Majie	Lincang	Anning	Kunming	Kaiyuan	Haikou	Gejiu	Lijiang	Dali	Chuxiong	Shuifu	Shangri-La	Wenshan City	Jianshui	Menghuan	Longling County	Mengzi	Lushui	Zhuji	Yuyao	Dongyang	Wenzhou	Shaoxing	Rui\u2019an	Quzhou	Puyang	Ningbo	Lishui	Jinhua	Jiaxing	Huzhou	Cixi	Hangzhou	Jiaojiang	Guli	Yiwu	Ch\xF3ngf\xFA	Shangyu	Zhoushan	Lianghu	Jiashan	Taizhou	Venecia	Rionegro	Medell\xEDn	Itag\xFC\xED	Envigado	Bello	Soledad	Santa Luc\xEDa	Sabanalarga	Malambo	Barranquilla	Bogot\xE1	Kennedy	Magangu\xE9	Cartagena	Tunja	Sogamoso	Manizales	Florencia	Yopal	Popay\xE1n	Valledupar	Quibd\xF3	Zipaquir\xE1	Soacha	Mosquera	Madrid	Girardot City	Funza	Facatativ\xE1	Ch\xEDa	Monter\xEDa	Pitalito	Neiva	Riohacha	Maicao	Santa Marta	Villavicencio	Pasto	Oca\xF1a	C\xFAcuta	Armenia	Pereira	Dosquebradas	Socorro	Piedecuesta	Gir\xF3n	Floridablanca	Bucaramanga	Barrancabermeja	Sincelejo	L\xE9rida	Ibagu\xE9	Tulu\xE1	Palmira	Cartago	Cali	Guadalajara de Buga	Buenaventura	Buenaventura	Alajuela	San Jos\xE9	Camag\xFCey	Ciego de \xC1vila	Cienfuegos	Manzanillo	Bayamo	Guant\xE1namo	Naval Station Guantanamo Bay	Vedado	San Miguel del Padr\xF3n	Marianao	Mantilla	Havana	Guanabacoa	Fontanar	Cerro	Balc\xF3n de la Lisa	Arroyo Naranjo	Almendares	Alamar	Ciudad Camilo Cienfuegos	Centro Habana	Boyeros	Diez de Octubre	Plaza de la Revoluci\xF3n	Holgu\xEDn	Las Tunas	Matanzas	Pinar del R\xEDo	Trinidad	Sancti Sp\xEDritus	Santiago de Cuba	Palma Soriano	Santa Clara	Praia	Willemstad	Flying Fish Cove	Famagusta	Limassol	Nicosia	Paphos	Liberec	Ostrava	Pilsen	Prague	Brno	Ulm	Stuttgart	Reutlingen	Pforzheim	Mannheim	Karlsruhe	Heilbronn	Heidelberg	Freiburg	B\xFCsingen	W\xFCrzburg	Valley	Regensburg	Nuremberg	Munich	Ingolstadt	F\xFCrth	Erlangen	Augsburg	Potsdam	Bremerhaven	Bremen	Harburg	Wandsbek	Marienthal	Hamburg-Mitte	Eimsb\xFCttel	Altona	Hamburg	Bergedorf	Hamburg-Nord	Wiesbaden	Offenbach	Kassel	Gr\xFCnberg	Gie\xDFen	Frankfurt am Main	Darmstadt	Wolfsburg	Salzgitter	Osnabr\xFCck	Oldenburg	Hildesheim	Hannover	G\xF6ttingen	Braunschweig	Rostock	Wuppertal	Solingen	Siegen	Sankt Augustin	Remscheid	Recklinghausen	Porz am Rhein	Paderborn	Oberhausen	Nippes	Neuss	M\xFCnster	M\xFClheim	M\xF6nchengladbach	Moers	Leverkusen	Krefeld	K\xF6ln	Herne	Hamm	Hagen	Gelsenkirchen	Essen	D\xFCsseldorf	Duisburg	Dortmund	Bottrop	Bonn	Bochum	Bielefeld	Bergisch Gladbach	Aachen	Rodenkirchen	Trier	Neustadt an der Weinstra\xDFe	Mainz	Ludwigshafen am Rhein	Koblenz	Saarbr\xFCcken	Leipzig	Dresden	Chemnitz	Neue Neustadt	Magdeburg	Halle (Saale)	L\xFCbeck	Kiel	Wilmersdorf	Sch\xF6neberg	Prenzlauer Berg	Neuk\xF6lln	Marzahn	Kreuzberg	Friedrichshain	Charlottenburg	Berlin	Mitte	Jena	Gera	Erfurt	Djibouti	Balbala	Copenhagen	\xC5rhus	Aalborg	Odense	Roseau	San Francisco de Macor\xEDs	El Valle	Salvale\xF3n de Hig\xFCey	Punta Cana	La Romana	La Vega	Santo Domingo	Bella Vista	Puerto Plata	San Crist\xF3bal	San Pedro de Macor\xEDs	Santiago de los Caballeros	Santo Domingo Oeste	Santo Domingo Este	Rouiba	Bordj el Kiffan	Baraki	Bab Ezzouar	Algiers	Annaba	Batna	Biskra	Blida	El Achir	Bordj Bou Arreridj	B\xE9char	B\xE9ja\xEFa	Chlef	Constantine	Djelfa	El Oued	Gharda\xEFa	Guelma	Jijel	Khenchela	Laghouat	M'Sila	Bou Sa\xE2da	Mascara	M\xE9d\xE9a	Mostaganem	Oran	Ouargla	A\xEFn Be\xEFda	Relizane	Sa\xEFda	Sidi Bel Abbes	Skikda	Souk Ahras	S\xE9tif	El Eulma	Tiaret	Tizi Ouzou	Tlemcen	Touggourt	T\xE9bessa	Cuenca	Riobamba	Latacunga	Machala	Esmeraldas	Puerto Ayora	Santa Luc\xEDa	Milagro	Guayaquil	Eloy Alfaro	Daule	Ibarra	Loja	Quevedo	Portoviejo	Manta	Quito	Santo Domingo de los Colorados	Ambato	Tallinn	Lasnam\xE4e	Al Q\u0101hirah al Jad\u012Bdah	Alexandria	Kom Ombo	Asw\u0101n	Manfal\u016B\u0163	Dayr\u016B\u0163	Assiut	Al Q\u016B\u015F\u012Byah	Ab\u016B T\u012Bj	Abn\u016Bb	Rosetta	Kafr ad Daww\u0101r	Idk\u016B	Damanhur	B\u016Bsh	Ban\u012B Suwayf	Al Fashn	Heliopolis	Mad\u012Bnat an Na\u015Fr	\u1E28alw\u0101n	\u1E28ad\u0101\u2019iq al Qubbah	Cairo	New Cairo	\u0162alkh\u0101	M\u012Bt Ghamr	Dikirnis	Bilq\u0101s	As Sinbill\u0101wayn	Al Ma\u0163ar\u012Byah	Al Manzalah	Al Mansurah	Al Jamm\u0101l\u012Byah	Damietta	Sinn\u016Bris	Al Fayyum	Zefta	Tanta	Al Ma\u1E29allah al Kubr\xE1	6th of October City	Kird\u0101sah	Giza	Al \u1E28aw\u0101mid\u012Byah	Ismailia	Kafr ash Shaykh	Dis\u016Bq	Luxor	Mars\xE1 Ma\u0163r\u016B\u1E29	Sam\u0101l\u016B\u0163	Mallaw\u012B	Magh\u0101ghah	Ban\u012B Maz\u0101r	Minya	Shib\u012Bn al Kawm	Mun\u016Bf	Ashm\u016Bn	Ar\u012Bsh	Port Said	A\u1E0D-\u1E0Caw\u0101\u1E25y	Az-Zuh\u016Br	Shubr\u0101 al Khaymah	Qalyub	Banh\u0101	Al Khu\u015F\u016B\u015F	Al-'Ub\u016Br	Qina	Esna	Hurghada	Al \u2018\u0100shir min Rama\u1E11\u0101n	F\u0101q\u016Bs	Bilbeis	Zagazig	Ab\u016B Kab\u012Br	\u0162im\u0101	\u0162ah\u0163\u0101	Sohag	Girga	Akhm\u012Bm	Suez	Laayoune	Dakhla	Asmara	Sevilla	Marbella	M\xE1laga	Jerez de la Frontera	Ja\xE9n	Huelva	Granada	Dos Hermanas	C\xF3rdoba	Cadiz	Almer\xEDa	Algeciras	Zaragoza	Delicias	Oviedo	Gij\xF3n	Palma	Gasteiz / Vitoria	Barakaldo	Donostia / San Sebasti\xE1n	Bilbao	Telde	Santa Luc\xEDa	Santa Cruz de Tenerife	La Laguna	Las Palmas de Gran Canaria	Santander	Valladolid	Salamanca	Le\xF3n	Burgos	Albacete	Terrassa	Tarragona	Santa Coloma de Gramenet	Sant Andreu	Sabadell	Reus	Matar\xF3	Lleida	L'Hospitalet de Llobregat	Gr\xE0cia	Girona	Barcelona	Badalona	Nou Barris	Eixample	Sarri\xE0-Sant Gervasi	Horta-Guinard\xF3	Sants-Montju\xEFc	Sant Mart\xED	Ciutat Vella	Ceuta	Badajoz	Plasencia	Vigo	Santiago de Compostela	Ourense	A Coru\xF1a	Logro\xF1o	Villaverde	Torrej\xF3n de Ardoz	Tetu\xE1n de las Victorias	Puente de Vallecas	Parla	M\xF3stoles	Moratalaz	Madrid	Legan\xE9s	Hortaleza	Getafe	Fuenlabrada	Fuencarral	Ciudad Lineal	Chamart\xEDn	Alcorc\xF3n	Alcobendas	Alcal\xE1 de Henares	Moncloa-Aravaca	Arganzuela	San Blas-Canillejas	Latina	Usera	Salamanca	Chamber\xED	Carabanchel	Madrid Centro	Retiro	Fuencarral-El Pardo	Melilla	Murcia	Cartagena	Pamplona	Vila-real	Valencia	Orihuela	Elche	Castell\xF3 de la Plana	Alicante	Addis Ababa	Weldiya	Lalibela	Kombolcha	Gonder	Dessie	Debre Tabor	Debre Mark\u2019os	Debre Birhan	Bahir Dar	Hosa\u2019ina	Dire Dawa	Harar	Shashamane	Sebeta	Nek\u2019emt\u0113	Nazr\u0113t	Jimma	H\u0101gere Hiywet	Bishoftu	\u0100sela	Burayu	Awasa	Warder	Jijiga	\u0100rab\u012B	D\u012Bla	Bako	Arba Minch	Sodo	Mek'ele	Inda Silas\u0113	\u0100d\u012Bgrat	Jyv\xE4skyl\xE4	Oulu	Kuopio	Lahti	Tampere	Turku	Vantaa	Helsinki	Espoo	East Helsinki	Suva	Stanley	Weno	Tofol	Palikir	T\xF3rshavn	Villeurbanne	Saint-\xC9tienne	Lyon	Grenoble	Clermont-Ferrand	Lyon 03	Dijon	Besan\xE7on	Rennes	Brest	Tours	Orl\xE9ans	Strasbourg	Reims	Nancy	Mulhouse	Metz	Roubaix	Lille	Amiens	Limoges	Bordeaux	Rouen	Le Havre	Caen	Toulouse	Perpignan	N\xEEmes	Montpellier	Nantes	Le Mans	Angers	Toulon	Nice	Marseille	La Valette-du-Var	Aix-en-Provence	Vincennes	Paris 15 Vaugirard	Paris 12 Reuilly	Paris 11 Popincourt	Paris 16 Passy	Paris	Paris 14 Observatoire	Montreuil	Paris 20 M\xE9nilmontant	Paris 13 Gobelins	Paris 19 Buttes-Chaumont	Paris 18 Buttes-Montmartre	Boulogne-Billancourt	Paris 17 Batignolles-Monceau	Argenteuil	Saint-Quentin-en-Yvelines	Cergy-Pontoise	Marne La Vall\xE9e	Paris 11e Arrondissement	Paris 12e Arrondissement	Paris 13e Arrondissement	Libreville	Franceville	Port-Gentil	Dhekelia	York	Worthing	Worcester	Wolverhampton	Woking	Wigan	City of Westminster	West Bromwich	Watford	Warrington	Walthamstow	Walsall	Wakefield	Tottenham	Swindon	Sutton Coldfield	Sutton	Sunderland	Stoke-on-Trent	Stockport	Southend-on-Sea	Southampton	Solihull	Slough	Sheffield	Salford	Saint Peters	St Helens	Rotherham	Reading	Preston	Portsmouth	Poole	Plymouth	Peterborough	Oxford	Oldham	Nottingham	Norwich	Northampton	Newcastle upon Tyne	Newcastle under Lyme	Milton Keynes	Middlesbrough	Mansfield	Manchester	Maidstone	Luton	London	Liverpool	Lincoln	Leicester	Leeds	Kingston upon Hull	Islington	Ipswich	Ilford	Huddersfield	High Wycombe	Harrow	Gloucester	Gillingham	Exeter	Enfield Town	Eastbourne	Dudley	Doncaster	Derby	Dagenham	Croydon	Crawley	Coventry	Colchester	Chesterfield	Cheltenham	Chelmsford	Cambridge	Burton upon Trent	Burnley	Bristol	Brighton	Brent	Bradford	Bournemouth	Bolton	Blackpool	Blackburn	Birmingham	Birkenhead	Bexley	Bedford	Bath	Basingstoke	Basildon	Barking	Telford	Becontree	Mendip	Stanley	Archway	Belfast	Glasgow	Edinburgh	Dundee	Aberdeen	Valley	Swansea	Newport	Cardiff	Saint George's	Batumi	Kutaisi	Rustavi	Tbilisi	Cayenne	Saint Peter Port	Obuase	Kumasi	Twifu Praso	Cape Coast	Koforidua	Teshi Old Town	Tema	Medina Estates	Ashaiman	Amanfrom	Atsiaman	Accra	Tamale	Ho	Takoradi	Sekondi-Takoradi	Sekondi	Gibraltar	Danmarkshavn	Scoresbysund	Thule	Nuuk	Serekunda	Banjul	Kamsar	Dixinn	Conakry	Camayenne	Kissidougou	Siguiri	Kankan	Man\xE9ah	Kindia	Dubr\xE9ka	Lab\xE9	Nz\xE9r\xE9kor\xE9	Basse-Terre	Malabo	Ciudad de la Paz	Bata	Piraeus	Perist\xE9ri	Kallith\xE9a	Athens	Thessalon\xEDki	Ir\xE1kleion	L\xE1risa	P\xE1tra	Cob\xE1n	Chiquimula	Santa Luc\xEDa Cotzumalguapa	Escuintla	Villa Nueva	Villa Canales	San Juan Sacatep\xE9quez	Petapa	Mixco	Guatemala City	Chinautla	Puerto Barrios	Jalapa	Jutiapa	Quetzaltenango	Coatepeque	Chichicastenango	Antigua Guatemala	Totonicap\xE1n	Hag\xE5t\xF1a	Bissau	Georgetown	Kowloon	Hong Kong	New Territories	Hong Kong Island	Victoria	San Tung Chung Hang	Tung Chung	Kowloon City	Kowloon City Centre	Tsing Yi Town	Kwai Chung	Fanling	Tseung Kwan O	Sha Tin	Ma On Shan	Sham Shui Po	Aberdeen	Chek Chue	Tai Po	Tsuen Wan	Tuen Mun	Wan Chai	Wong Tai Sin	Yuen Long San Hui	Yuen Long Kau Hui	Yuen Long	Tin Shui Wai	La Ceiba	La Ceiba	Tocoa	Siguatepeque	Puerto Cortez	San Pedro Sula	Choloma	Danl\xED	Tegucigalpa	Catacamas	Olanchito	El Progreso	Rijeka	Split	Zagreb	Saint-Marc	Dessalines	Cap-Ha\xEFtien	Port-de-Paix	Port-au-Prince	Tigwav	P\xE9tionville	L\xE9og\xE2ne	Delmas	Croix-des-Bouquets	Arcahaie	Cit\xE9 Soleil	Carrefour	Les Cayes	Jacmel	P\xE9cs	Miskolc	Zugl\xF3	\xDAjpest	Pest	Budapest	Buda	Budapest XI. ker\xFClet	Budapest XIII. ker\xFClet	Budapest III. ker\xFClet	Kecskem\xE9t	Szeged	Sz\xE9kesfeh\xE9rv\xE1r	Gy\u0151r	Debrecen	Ny\xEDregyh\xE1za	Lhokseumawe	Langsa	Banda Aceh	Subulussalam	Singaraja	Negara	Klungkung	Denpasar	Sukawati	Tanjung Pandan	Sungailiat	Pangkalpinang	Tangerang	Serang	Rangkasbitung	Curug	Cilegon	South Tangerang	Bengkulu	Ungaran	Tegal	Surakarta	Semarang	Salatiga	Purwokerto	Purwodadi	Pemalang	Pekalongan	Pati	Magelang	Klaten	Kedungwuni	Jepara	Grogol	Cilacap	Batang	Adiwerna	Sampit	Pangkalanbuun	Palangkaraya	Timika	Nabire	Toli-Toli	Palu	Surabaya	Situbondo	Singosari	Sidoarjo	Probolinggo	Pasuruan	Pare	Mojokerto	Malang	Madiun	Lumajang	Lawang	Kediri	Jombang	Jember	Blitar	Batu	Banyuwangi	Samarinda	Loa Janan	Bontang	Balikpapan	Nusantara	Labuan Bajo	Kupang	Gorontalo	Jakarta	Sungai Penuh	Jambi City	Bandar Lampung	Metro	Ambon	Tarakan	Ternate	Manado	Kotamobagu	Bitung	Tebingtinggi	Tanjungbalai	Sunggal	Rantauprapat	Percut	Perbaungan	Pematangsiantar	Padangsidempuan	Medan	Kisaran	Gunungsitoli	Binjai	Belawan	Jayapura	Pekanbaru	Dumai	Batam	Tanjung Pinang	Martapura	Banjarmasin	Banjarbaru	Merauke	Watampone	Makassar	Parepare	Palopo	Prabumulih	Palembang	Lubuklinggau	Baturaja	Kendari	Baubau	Sorong	Weru	Tasikmalaya	Sumedang Utara	Sumedang	Sukabumi	Subang	Soreang	Sepatan	Sawangan	Rengasdengklok	Purwakarta	Plumbon	Pelabuhanratu	Paseh	Pasarkemis	Parung	Pamulang	Pamanukan	Lembang	Kuningan	Kresek	Karawang	Indramayu	Garut	Depok	Citeureup	Cirebon	Ciputat	Cimahi	Cileunyi	Cileungsi	Cikarang	Cikampek	Cibinong	Cianjur	Ciamis	Ciampea	Bogor	Bekasi	Banjaran	Banjar	Bandung	Astanajapura	Arjawinangun	Padalarang	Cikupa	Teluknaga	Singkawang	Pontianak	Mataram	Bima	Manokwari	Payakumbuh	Padang	Bukittinggi	Yogyakarta	Depok	Dublin	South Dublin	Limerick	Douglas	Cork	Rishon LeTsiyyon	Re\u1E96ovot	Peta\u1E96 Tiqva	Netanya	Haifa	Hadera	Jerusalem	Bet Shemesh	West Jerusalem	Y\u0101f\u0101	Beersheba	Ashkelon	Ashdod	Jaffa	Tel Aviv	Ramat Gan	H\u0331olon	Herzliya	Bnei Brak	Bat Yam	Douglas	Port Blair	Vizianagaram	Visakhapatnam	Vijayawada	Tirupati	Thenali	Tadpatri	Tadepalligudem	Srikakulam	Rasap\u016Bdipalem	Rajamahendravaram	Proddat\u016Br	Ongole	Nellore	Narasaraopet	Nandy\u0101l	Mangalagiri	Madanapalle	Machil\u012Bpatnam	Kurnool	K\u0101kin\u0101da	Hindupur	Guntur	Guntakal	Gudiv\u0101da	Eluru	Dharmavaram	Kadapa	Chittoor	Chilakal\u016Brupet	Bhimavaram	Anantapur	Adoni	Gajuwaka	Amaravati	Tinsukia	Silchar	Nagaon	Jorhat	Guwahati	Dibrugarh	Siw\u0101n	Sasar\u0101m	Saharsa	Purnia	Patna	Muzaffarpur	Munger	Moth\u012Bh\u0101ri	Luckeesarai	Kishanganj	Katihar	Jam\u0101lpur	Jah\u0101n\u0101b\u0101d	H\u0101j\u012Bpur	Gaya	Darbhanga	Dinapore	Ch\u0101pra	Buxar	Bih\u0101r Shar\u012Bf	Bh\u0101galpur	Bettiah	Begusarai	Bagaha	Aurang\u0101b\u0101d	Arrah	Madhurampur Dehri	Dinapur Nizamat	Chandigarh	R\u0101j-N\u0101ndgaon	Raipur	Raigarh	Korba	Jagdalpur	Durg	Dhamtari	Bil\u0101spur	Bhilai	Ambik\u0101pur	Chirmiri	New Delhi	Narela	N\u0101ngloi J\u0101t	Najafgarh	Karol B\u0101gh	Delhi Cantonment	Delhi	Bur\u0101ri	Hashts\u0101l	Kir\u0101ri Sulem\u0101nnagar	Bh\u0101lswa Jahangirpur	Deoli	Kar\u0101walnagar	Mustaf\u0101b\u0101d	Gokalpur	Mandoli	Dal\u016Bpura	Rohini	Sultan Pur Majra	Vasco da Gama	Mormugao	Ver\u0101val	Vejalpur	Vals\u0101d	Vadodara	Surendranagar	Surat	R\u0101jkot	Porbandar	P\u0101tan	P\u0101lanpur	Navsari	Nadi\u0101d	Morvi	Mahes\u0101na	Kalol	J\u016Bn\u0101gadh	Jetpur	Jamnagar	Gondal	Godhra	Gandhinagar	G\u0101ndh\u012Bdh\u0101m	Deesa	Dohad	Botad	Bilimora	Bhuj	Bhavnagar	Bhar\u016Bch	Anand	Amreli	Ahmedabad	Vapi	Yamuna Nagar	Th\u0101nesar	Son\u012Bpat	Sirsa	Rohtak	Rew\u0101ri	Panipat	Palwal	Karn\u0101l	Kaithal	J\u012Bnd	Jag\u0101dhri	Hisar	Gurugram	Faridabad	Bhiw\u0101ni	Bahadurgarh	Amb\u0101la	Panchkula	Ambala Sadar	Shimla	Srinagar	Jammu	Anantnag	Soy\u012Bbug	Hanjishart	Abbaspur	Hanjishart	Ranchi	Jamshedpur	Haz\u0101rib\u0101gh	Giridih	Dhanbad	Deoghar	Chas	Bok\u0101ro	Bhetia	Phusro	Mango	Yelahanka	Udupi	Tumk\u016Br	Shivamogga	Robertsonpet	Ranebennur	R\u0101ich\u016Br	Mysuru	Mangaluru	Mandya	Kol\u0101r	Hubballi	Hosapete	Hassan	Kalaburagi	Gangavati	Gadag	Davangere	Chitradurga	Chikmagal\u016Br	Vijayapura	Bidar	Bhadr\u0101vati	Ballari	Belagavi	Bengaluru	Bagalkot	Gadag-Betageri	Thiruvananthapuram	Thrissur	Kollam	Ponn\u0101ni	Palakkad	Malappuram	Kozhikode	Kanhangad	Kochi	Chitt\u016Br	Alappuzha	Kanayannur	Vidisha	Ujjain	Shivpuri	Seoni	Sehore	Satna	Saugor	Rewa	Ratl\u0101m	Pun\u0101sa	Nagda	Murw\u0101ra	Morena	Mandsaur	Khargone	Khandwa	Jabalpur	It\u0101rsi	Indore	Narmadapuram	Gwalior	Guna	Dewas	Dep\u0101lpur	Datia	Damoh	Chhindw\u0101ra	Chhatarpur	Burh\u0101npur	Bhopal	Bhind	Bet\u016Bl	Pithampur	Singrauli	Yavatm\u0101l	Wardha	Vir\u0101r	Ulhasnagar	Udg\u012Br	Th\u0101ne	Sop\u0101ra	Sinnar	Sholapur	Satara	S\u0101ngli	Pune	Pimpri	Parbhani	Panvel	Dharashiv	Nashik	Nandurbar	Nanded	Nagpur	Malegaon	Latur	Kolh\u0101pur	Kaly\u0101n	J\u0101lna	Jalgaon	Ichalkaranji	Hingangh\u0101t	Gondi\u0101	Dombivali	Dhule	Dh\u0101r\u0101vi	Ch\u0101nda	Borivli	Mumbai	Beed	Bhusawal	Bhiwandi	Bhayandar	Barshi	Badlapur	Aurangabad	Amravati	Ambarnath	Akola	Ahmadpur	Ahilyanagar	Achalpur	Navi Mumbai	Shivaji Nagar	Airoli	Pimpri-Chinchwad	Shahuwadi	Imphal	Shillong	Aizawl	Dim\u0101pur	Sambalpur	Rourkela	Puri	Nowrangapur	Cuttack	Brahmapur	Bhubaneswar	Bhadrak	Barip\u0101da	Balasore	Raurkela Industrial Township	Puducherry	Gundup\u0101laiyam	Phagw\u0101ra	Pati\u0101la	Path\u0101nkot	Muktsar	Moga	M\u0101ler Kotla	Ludhiana	Khanna	Jalandhar	Hoshi\u0101rpur	Firozpur	Bathinda	Bat\u0101la	Barn\u0101la	Amritsar	Abohar	Mohali	Udaipur	Tonk	S\u016Bj\u0101ngarh	S\u012Bkar	Sawai Madhopur	P\u0101li	N\u0101gaur	Kota	Kishangarh	Jodhpur	Jhunjhun\u016Bn	Jaipur	Hindaun	Hanum\u0101ngarh	Gang\u0101pur	Sri Ganganagar	Dhaulpur	Ch\u016Bru	Chittorgarh	B\u016Bndi	Bikaner	Bhilwara	Bharatpur	Be\u0101war	B\u0101r\u0101n	B\u0101nsw\u0101ra	Alwar	Ajmer	Bhiwadi	Nimach	Gangtok	Vellore	Ooty	Tiruvottiy\u016Br	Tiruvannamalai	Tiruppur	Tirunelveli	Tiruchirappalli	Thanjavur	Tambaram	Sivakasi	Salem	R\u0101nipet	Rajapalayam	Pudukkottai	Pall\u0101varam	Neyveli	N\u0101gercoil	Nagapattinam	Madurai	Chennai	Kumbakonam	Karur	K\u0101raikkudi	Kanchipuram	Hos\u016Br	Erode	Dindigul	Cuddalore	Coimbatore	Avadi	Ambur	Ambattur	Alandur	Madhavaram	Kumarapalayam	Thoothukudi	Kurichchi	Kallakurichi	Warangal	Uppal Kalan	Suri\u0101pet	Secunderabad	R\u0101mgundam	Niz\u0101m\u0101b\u0101d	Nalgonda	Miryalaguda	Mahb\u016Bbnagar	Kukatpally	Khammam	Kar\u012Bmnagar	Jagti\u0101l	Hyderabad	\u0100dil\u0101b\u0101d	Lal Bahadur Nagar	Malkajgiri	Quthbullapur	Serilingampalle	Ramagundam	R\u0101niganj	Mulugu	Agartala	Varanasi	Unn\u0101o	Sult\u0101npur	S\u012Bt\u0101pur	Shikoh\u0101b\u0101d	Sh\u0101hj\u0101npur	Sambhal	Sah\u0101ranpur	R\u0101mpur	Raebareli	P\u012Blibh\u012Bt	Orai	Muzaffarnagar	Pandit Deen Dayal Upadhyaya Nagar	Mor\u0101d\u0101b\u0101d	Mirz\u0101pur	Meerut	Mau	Mathura	Lucknow	Loni	Lalitpur	Lakh\u012Bmpur	Khurja	Kanpur	Jh\u0101nsi	Jaunpur	H\u0101thras	Hardo\u012B	H\u0101pur	Gy\u0101npur	Gorakhpur	Gond\u0101 City	Ghaz\u012Bpur	Gh\u0101zi\u0101b\u0101d	Gauriganj	F\u012Broz\u0101b\u0101d	Fatehpur	Farrukh\u0101b\u0101d	Fyz\u0101b\u0101d	Et\u0101wah	Etah	Deoria	Chanduasi	Bulandshahr	Budaun	Bast\u012B	Bareilly	B\u0101nda	Bahraigh	Azamgarh	Amroha	Prayagraj	Al\u012Bgarh	Agra	Greater Noida	Noida	Mod\u012Bnagar	J\u0101jmau	Kushinagar	Kanpur Cantonment	Roorkee	Kashipur	Haridwar	Haldwani	Dehradun	Rudrapur	Uluberiya	Tit\u0101garh	Rajpur Sonarpur	Shyamnagar	Shr\u012Br\u0101mpur	Siliguri	Sh\u0101ntipur	Rishra	R\u0101n\u012Bganj	R\u0101iganj	Puruliya	P\u0101nih\u0101ti	Navadw\u012Bp	Naih\u0101ti	Medin\u012Bpur	Madhyamgram	Kulti	Krishnanagar	Khardah	Kharagpur	K\u0101m\u0101rh\u0101ti	K\u0101nchr\u0101p\u0101ra	J\u0101muria	Jalp\u0101iguri	Malda	Hugli	Howrah	H\u0101l\u012Bsahar	H\u0101bra	Durgapur	Dam Dam	D\u0101rjiling	Chandannagar	Kolkata	Bh\u0101tp\u0101ra	Bhadreswar	Basirhat City	Barddham\u0101n	B\u0101r\u0101sat	Baranagar	B\u0101r\u0101kpur	B\u0101nsb\u0101ria	B\u0101nkura	Bangaon	B\u0101lurgh\u0101t	B\u0101li	Baidyab\u0101ti	Baharampur	\u0100sansol	Haldia	Maheshtala	Jaigaon	Ashoknagar Kalyangarh	Al Diwaniyah	Ramadi	Al Fall\u016Bjah	Al-Musayab	N\u0101\u1E29iyat al Iskandar\u012Byah	Al Hillah	Abu Gharaq	Baghdad	Al Ma\u1E29m\u016Bd\u012Byah	Ab\u016B Ghurayb	Sadr City	Umm Qa\u015Fr	Az Zubayr	Al Qurnah	Al Mad\u012Bnah	Al F\u0101w	Basrah	Ab\u016B al-Kah\u1E63\u012Bb	Qal\u2018at Sukkar	Ash Sha\u0163rah	Nasiriyah	Kh\u0101naq\u012Bn	Baqubah	Al Miqd\u0101d\u012Byah	Zaxo	Sumayl	S\u012Bnah	Dihok	Simele	Erbil	Ba\u1E25arkah	Khasnahz\u0101n	Karbala	Al Hind\u012Byah	Kirkuk	Al \u2018Am\u0101rah	As Samawah	Najaf	Kufa	Al Maw\u015Fil al Jad\u012Bdah	Mosul	'\u0100kra	\u0162\u016Bz Kh\u016Brm\u0101t\u016B	Ash Sharq\u0101t	S\u0101marr\u0101\u2019	Bayj\u012B	R\u0101nyah	Qe\u0142adiz\xEA	Kelar	Sulaymaniyah	An Nu\u2018m\u0101n\u012Byah	Al-Kut	Kam\u0101lshahr	Naz\u0327ar\u0101b\u0101d	Karaj	Mo\u1E29ammad Shahr	P\u0101rs\u0101b\u0101d	Ardab\u012Bl	Bushehr	Bor\u0101zj\u0101n	Shahr-e Kord	Tabriz	M\u012B\u0101neh	Marand	Mar\u0101gheh	Ahar	Shiraz	Marvdasht	K\u0101zer\u016Bn	Jahrom	Shahr-e \u1E62adr\u0101	Rasht	L\u0101h\u012Bj\u0101n	Bandar-e Anzal\u012B	Gorg\u0101n	Gonbad-e K\u0101v\u016Bs	Mal\u0101yer	Hamad\u0101n	Bandar Abbas	\u012Al\u0101m	Kashan	Sh\u0101h\u012Bn Shahr	Shahre\u1E95\u0101	Najaf\u0101b\u0101d	Khomeyn\u012B Shahr	Isfahan	Bah\u0101rest\u0101n	K\u0101sh\u0101n	Sirjan	Rafsanj\u0101n	Kerman	J\u012Broft	Kermanshah	Sh\u016Bshtar	Masjed Soleym\u0101n	Khorramshahr	\u012A\u1E95eh	Dezful	Behbah\u0101n	Bandar-e M\u0101hshahr	And\u012Bmeshk	Ahvaz	Abadan	Saqqez	Sanandaj	Mar\u012Bv\u0101n	B\u0101neh	Khorramabad	Dor\u016Bd	Bor\u016Bjerd	S\u0101veh	Ar\u0101k	Sari	Q\u0101\u2019em Shahr	Ch\u0101l\u016Bs	B\u0101bol	\u0100mol	Bojn\u016Brd	Qazvin	Qom	Shahrak-e Pard\u012Bs\u0101n	Torbat-e \u1E28eydar\u012Byeh	Sabzevar	Q\u016Bch\u0101n	Neysh\u0101b\u016Br	Mashhad	Mar\u0101gheh	K\u0101shmar	Torbat-e J\u0101m	Semnan	Shahrud	Z\u0101bol	Zahedan	Iranshahr	B\u012Brjand	Qarchak	Golest\u0101n	Shahre Jadide Andisheh	Var\u0101m\u012Bn	Tehran	Rob\u0101\u0163 Kar\u012Bm	Qods	Shahr\u012B\u0101r	Eslamshahr	Fard\u012Bs	Nas\u012Bm Shahr	Pard\u012Bs	P\u0101kdasht	And\u012Bsheh	Nasimshahr	Piranshahr	Or\u016Bm\u012Byeh	M\u012B\u0101ndo\u0101b	Mah\u0101b\u0101d	Kh\u016By	B\u016Bk\u0101n	Yazd	Zanjan	Reykjav\xEDk	Akureyri	Pescara	Taranto	Foggia	Bari	Andria	Reggio Calabria	Sorrento	Salerno	Naples	Rimini	Reggio nell'Emilia	Piacenza	Parma	Modena	Forl\xEC	Ferrara	Bologna	Udine	Trieste	Rome	Acilia-Castel Fusano-Ostia Antica	Genoa	Quarto Oggiaro	Monza	Milan	Brescia	Bergamo	Turin	Novara	Circoiscrizione II	Circoiscrizione III	Circoiscrizione V	Circoiscrizione VI	Circoiscrizione VIII	Cagliari	Siracusa	Palermo	Messina	Catania	Augusta	Trento	Bolzano	Prato	Pisa	Livorno	Forte dei Marmi	Florence	Arezzo	Terni	Perugia	Vicenza	Verona	Venice	Padua	Mestre	Saint Helier	Kingston	New Kingston	Spanish Town	Portmore	\u2018Ajl\u016Bn	W\u0101d\u012B as S\u012Br	Khuraybat as S\u016Bq	\u1E28ayy Khild\u0101	Amman	As Sal\u0163	\u1E62uwayli\u1E25	Irbid	Ar Ramth\u0101	Zarqa	Russeifa	Toyota	Toyokawa	Toyohashi	Seto	Okazaki	Nishio	Nagoya	Komaki	Kasugai	Kariya	Inazawa	Ichinomiya	Handa	Anj\u014D	T\u014Dkai	Akita	Hirosaki	Hachinohe	Aomori	Urayasu	Noda	Nagareyama	Matsudo	Kisarazu	Kashiwa	Honch\u014D	Sakura	Narita	Ichihara	Chiba	Abiko	Inzai	Yachiyo	Kamagaya	Narashino	Ichikawa	Shinagawa	Niihama	Saij\u014D	Matsuyama	Imabari	Fukui-shi	\u014Cmuta	Kurume	Kitakyushu	Iizuka	Fukuoka	Chikushino-shi	\u014Cnoj\u014D	Kasuga	K\u014Driyama	Iwaki	Fukushima	Aizu-Wakamatsu	Tajimi	\u014Cgaki	Kakamigahara	Gifu	Kani	Takasaki	\u014Cta	Maebashi	Kiry\u016B	Isesaki	Onomichi	Kure	Hiroshima	Hatsukaichi	Fukuyama	Higashihiroshima	Tomakomai	Sapporo	Otaru	Obihiro	Kushiro	Kitami	Hakodate	Ebetsu	Asahikawa	Akashi	Takarazuka	Sandach\u014D	Nishinomiya	Kobe	Kawanishi	Kakogawach\u014D-honmachi	Itami	Himeji	Amagasaki	Koga	Tsukuba	Toride	Mito	Katsuta	Hitachi	Hitachi-Naka	Chikusei	Tsuchiura	Suginami	Matsut\u014D	Komatsu	Kanazawa	Morioka	Ichinoseki	\u014Csh\u016B	Takamatsu	Marugame	Kanoya	Kagoshima	Kirishima	Atsugi	Zama	Yokosuka	Yokohama	Odawara	Minamirinkan	Kawasaki	Kamakura	Isehara	Hiratsuka	Hadano	Fujisawa	Chigasaki	Aihara	Ebina	Yamato	Sagamihara	Bunkyo	Kochi	Honmachi	Kumamoto	Kot\u014D	Uji	Kyoto	Yokkaichi	Tsu	Suzuka	Ise	Kuwana	Matsusaka	Sendai	Ishinomaki	\u014Csaki	Nobeoka	Miyazaki	Miyakonoj\u014D	Ueda	Nagano	Matsumoto	Iida	Sasebo	Nagasaki	Isahaya	Nara-shi	Kashiwara	Kashihara-shi	Ikoma	Niigata	Nagaoka	J\u014Detsu	\u014Cita	Beppu	Tsuyama	Okayama	Kurashiki	Naha	Ginowan	Okinawa	Urasoe	Uruma	Yao	Toyonaka	Tondabayashich\u014D	Takatsuki	Suita	Sakai	Osaka	Moriguchi	Minoh	Matsubara	Kishiwada	Kashihara	Kadoma	Izumisano	Izumi	Ikeda	Ibaraki	Hirakata	Higashiosaka	Dait\u014D	Neyagawa	Habikino	Kawachi-Nagano	Saga	Karatsu	Yono	Tokorozawa	S\u014Dka	Sakado	Kumagaya	Kukich\u016B\u014D	Koshigaya	K\u014Dnosu	Kazo	Kawaguchi	Kawagoe	Kasukabe	Iwatsuki	Fukayach\u014D	Ageo	Sayama	Asaka	Shimotoda	Misato, Saitama	Niiza	Fujimino	Iruma	Saitama	Youkaichi	\u014Ctsu	Nagahama	Kusatsu	Hikone	Matsue	Izumo	Yaizu	Shizuoka	Numazu	Mishima	Kakegawa	Iwata	Hamamatsu	Fujinomiya	Fujieda	Fuji	Utsunomiya	Tochigi	Sano	Oyama	Ashikaga	Nasushiobara	Tokushima	Tokyo	Nishi-Tokyo-shi	Sumida	\u014Cme	Musashino	Machida	Kokubunji	Kamirenjaku	Itabashi	Hino	Hachi\u014Dji	Ch\u014Dfu	Tama	Akishima	Higashimurayama	Katsushika	Kita	\u014Cta	Toshima	Nakano	Arakawa	Adachi	Edogawe	Tachikawa	Higashikurume	Fuch\u016B	Kodaira	Koganei	Setagaya	Shinjuku	Taito	Meguro	Shibuya	Ch\u016B\u014D	Minato City	Yonago	Tottori-shi	Toyama	Takaoka	Minato	Wakayama	Tsuruoka	Sakata	Yamagata	Yamaguchi	Ube	Tokuyama	Shimonoseki	Iwakuni	H\u014Dfu	Sh\u016Bnan	Kofu	Garissa	Ngong	Ongata Rongai	Kitengela	Khwisero	Kakamega	Ruiru	Limuru	Kikuyu	Kiambu	Karuri	Juja	Malindi	Kisii	Kisumu	Matuga	Mwala	Mlolongo	Mandera	Mombasa	Jomvu	Karuri	Thika	Nairobi	Lang'ata	Nakuru	Naivasha	Kitale	Eldoret	Bishkek	Manas	Osh	Battambang	Phnom Penh	Sihanoukville	Siem Reap	Takeo	Kanton	Tarawa	Tabwakea Village	Moroni	Basseterre	Manp\u2019o	Kanggye	Kaes\u014Fng	W\u014Fnsan	Namp\u2019o	Hwas\u014Fng	Chongjin	My\u014Fnggan-dong	Songnim-ni	Sariw\u014Fn-si	Sin\u016Diju	Pyongyang	Man\u2019gy\u014Fngdae-ri	H\u016Dngnam	Hamh\u016Dng	Sinp\u2019o	Changam-ch\u2019on	\u016Cllyul	Sinch\u2019\u014Fn-\u016Dp	Paech\u2019\u014Fn-\u016Dp	Kangny\u014Fng	Haeju	Ch\u2019\u014Fngdan-\u016Dp	T\u014Fkch\u2019\u014Fn	Sunch\u2019\u014Fn	P\u2019y\u014Fngs\u014Fng	Kangs\u014Fn	Kaech\u2019\u014Fn	Chaery\u014Fng-ni	Paek'ak	Hyesan	Busan	Gijang	Cheonan	Daegu	Daejeon	W\u014Fnju	Gangneung	Chuncheon	Donghae City	Masan	Gwangju	Yeoju	Yangju	Uijeongbu-si	Suwon	Pyeongtaek	Bucheon-si	Osan	Paju	Guri-si	Gunpo	Goyang-si	Gimpo-si	Icheon-si	Hwaseong-si	Anyang-si	Ansan-si	Seongnam-si	Hanam	Hwado	Gwangmyeong	Sangju	Pohang	Gyeongsan-si	Gyeongju	Gumi	Gimcheon	Andong	Yangsan	Kimhae	Chinju	Changwon	Geoje	Incheon	Jeju City	Seogwipo	Gunsan	Iksan	Jeonju	Jeongeup	Suncheon	Mokpo	Yeosu	Gwangyang	Chungju	Cheongju-si	Sejong	Seoul	Siheungdong	Ulsan	Kuwait City	Al A\u1E29mad\u012B	\u1E28awall\u012B	As S\u0101lim\u012Byah	\u015Eab\u0101\u1E29 as S\u0101lim	George Town	Semey	Aktobe	Almaty	Kokshetau	Astana	Atyrau	Altay	\xD6skemen	Karagandy	Temirtau	Rudnyy	Kostanay	Qyzylorda	Aral	Zhanaozen	Aktau	Petropavl	Pavlodar	Ekibastuz	Shymkent	Turkistan	Zhezqazghan	Oral	Taraz	Taldykorgan	Luang Prabang	Savannakhet	Vientiane	Ra\u2019s Bayr\u016Bt	Beirut	Aley	Nabat\xEEy\xE9 et Tahta	Tripoli	Tyre	Sidon	Castries	Soufri\xE8re	Vaduz	Kandy	Trincomalee	Kalmunai	Jaffna	Pita Kotte	Negombo	Dehiwala-Mount Lavinia	Moratuwa	Maharagama	Sri Jayewardenepura Kotte	Colombo	Monrovia	Maseru	Kaunas	Klaip\u0117da	Vilnius	Luxembourg	Riga	Tobruk	Al Bay\u1E11\u0101\u2019	Janz\u016Br	Al Khums	Ajdabiya	Al Ajaylat	Al Jumayl	Zawiya	Az Z\u0101w\u012Byah	Benghazi	Darnah	Zliten	Misratah	Sabha	Al Jad\u012Bd	Sirte	Tripoli	T\u0101j\u016Br\u0101\u2019	Qa\u015Fr Bin Ghash\u012Br	Oued Zem	Khouribga	Khenifra	Al Fqih Ben \xC7alah	Beni Mellal	Settat	Mohammedia	El Jadida	Dar Bouazza	Casablanca	Bouskoura	Berrechid	Imlili	Errachidia	Taza	Meknes	F\xE8s al Bali	Fes	Guelmim	Safi	Marrakesh	El Kelaa des Srarhna	Taourirt	Oujda	Nador	Berkane	Temara	Sidi Slimane	Sal\xE9	Rabat	Kenitra	Khemisset	Sal\xE9 Al Jadida	Inezgane	Agadir	Dchira El Jihadia	Ait Melloul	T\xE9touan	Tangier	Larache	Ksar El Kebir	Al Hoce\xEFma	Monaco	Bender	B\u0103l\u0163i	R\xEE\u015Fcani	Ciocana	Chisinau	Buiucani	Sectorul Botanica	Tiraspol	Budva	Herceg Novi	Podgorica	Marigot	Antananarivo	Toliara	Toamasina	Mahajanga	Antsiranana	Fianarantsoa	Antsirabe	Ebaye	Majuro	Skopje	Kalaban-Koro	Bamako	Gao	Kayes	Kati	Mopti	Sikasso	Koutiala	Zambla	S\xE9gou	San	Hinthada	Pathein	Waw	Taungoo	Pyay	Bago	Yenangyaung	Pakokku	Myingyan	Meiktila	Pyin Oo Lwin	Mandalay	Amarapura	Thaton	Mawlamyine	Nay Pyi Taw	Sittwe	Thandwe	Kyaukpyu	Ann	Monywa	Kalemyo	Longwa	Yawnghwe	Taunggyi	Mu-se	M\xF6ng Yang	Lashio	K\u0113ng Tung	Dawei	Myeik	Yangon	Mingaladon	Kyauktan	Kyimyindine	Insein	San Chaung	Set Ka Lay	Hlaingthaya	Mingala Tangnyunt	Ulan Bator	Ulaangom	H\xF6htolgoy	Macau	Taipa	Saipan	Fort-de-France	Nouakchott	Nouadhibou	Brades	Valletta	Saint Pierre	Vacoas	Beau Bassin-Rose Hill	Port Louis	Male	Lilongwe	Mzuzu	Zomba	Blantyre	Aguascalientes	Progreso	Santa Isabel	Tijuana	Rosarito	Mexicali	Ensenada	Cabo San Lucas	San Jos\xE9 del Cabo	La Paz	Ciudad del Carmen	Campeche	Tuxtla	Tapachula de C\xF3rdova y Ord\xF3\xF1ez	San Crist\xF3bal de las Casas	Comit\xE1n	Ojinaga	Hidalgo del Parral	Cuauht\xE9moc	Ciudad Ju\xE1rez	Ciudad Delicias	Chihuahua	Torre\xF3n	Saltillo	Piedras Negras	Monclova	Ciudad Acu\xF1a	Ciudad de Villa de \xC1lvarez	Manzanillo	Colima	G\xF3mez Palacio	Victoria de Durango	San Miguel de Allende	Salamanca	Le\xF3n de los Aldama	Irapuato	Celaya	Iguala de la Independencia	Chilpancingo	Acapulco de Ju\xE1rez	Tulancingo	Pachuca de Soto	Zapopan	Tonal\xE1	Tlaquepaque	Puerto Vallarta	Guadalajara	Ciudad Guzm\xE1n	Xochimilco	\xC1lvaro Obreg\xF3n	Gustavo Adolfo Madero	Tlalpan	Tl\xE1huac	Magdalena Contreras	Iztapalapa	Iztacalco	Delegaci\xF3n Cuajimalpa de Morelos	Coyoac\xE1n	Mexico City	Azcapotzalco	Benito Juarez	Venustiano Carranza	Miguel Hidalgo	Cuauht\xE9moc	Benito Ju\xE1rez	Colonia del Valle	Zamora de Hidalgo	Uruapan	Morelia	Apatzing\xE1n	Ciudad L\xE1zaro C\xE1rdenas	Yautepec	Jiutepec	Cuernavaca	Cuautla	Progreso	Zumpango	Xico	Toluca	Tlalnepantla	Texcoco de Mora	Cuautitl\xE1n Izcalli	San Pablo de las Salinas	Villa Nicol\xE1s Romero	Naucalpan de Ju\xE1rez	Ixtapaluca	Ecatepec de Morelos	Cuautitl\xE1n	San Francisco Coacalco	Ciudad Nezahualcoyotl	Chicoloapan de Ju\xE1rez	Chalco de D\xEDaz Covarrubias	Ciudad L\xF3pez Mateos	Tepexpan	Huixquilucan	Ojo de Agua	Buenavista	Colonia Lindavista	Santa Teresa	Tepic	San Jos\xE9 del Valle	Santa Catarina	San Nicol\xE1s de los Garza	Monterrey	Ciudad Benito Ju\xE1rez	Guadalupe	Ciudad General Escobedo	San Pedro Garza Garc\xEDa	Ciudad Apodaca	Tuxtepec	Oaxaca	Teziutlan	Tehuac\xE1n	San Martin Texmelucan de Labastida	Puebla	Cholula	San Juan del R\xEDo	Santiago de Quer\xE9taro	Playa del Carmen	Chetumal	Canc\xFAn	Ciudad Valles	Soledad de Graciano S\xE1nchez	San Luis Potos\xED	Mazatl\xE1n	Los Mochis	Culiac\xE1n	San Luis R\xEDo Colorado	Navojoa	Nogales	Hermosillo	Heroica Guaymas	Ciudad Obreg\xF3n	Villahermosa	Tampico	Reynosa	Nuevo Laredo	Miramar	Heroica Matamoros	Ciudad Victoria	Ciudad Madero	Veracruz	Poza Rica de Hidalgo	Orizaba	Minatitl\xE1n	Xalapa de Enr\xEDquez	C\xF3rdoba	Coatzacoalcos	Progreso	M\xE9rida	Zacatecas	Guadalupe	Fresnillo	Batu Pahat	Kampung Pasir Gudang Baru	Pasir Gudang	Kampung Larkin Lama	Skudai	Pelentong	Masai	Johor Bahru	Kluang	Muar	Kampung Kangkar Teberau	Iskandar Puteri	Perling	Mukim Pulai	Bandar Seri Alam	Kulim	Sungai Petani	Alor Setar	Kota Kuala Muda	Pasir Puteh	Kuala Krai	Pasir Mas	Kota Bharu	Kuala Lumpur	Ampang	Sentul	Cheras	Bukit Bintang	Taman Petaling	Wangsa Maju	Titiwangsa	Bandar Utama	Bukit Jalil	Malacca	Seremban	Port Dickson	Maran	Kuantan	Butterworth	Bukit Mertajam	Tasek Glugor	Bayan Lepas	George Town	Kampung Sungai Glugur	Kampung Sungai Ara	Paya Terubong	Taiping	Ipoh	Sitiawan	Teluk Intan	Bercham	Seri Manjung	Kota Kinabalu	Putatan	Lahad Datu	Sandakan	Tawau	Kuching	Sibu	Bintulu	Miri	Kuala Kubu Baharu	Kapar	Shah Alam	Klang	Sepang	Rawang	Sungai Buloh	Petaling Jaya	Setapak	Batu Caves	Seri Kembangan	Puchong	Ijok	Kampung Baru Subang	Kampong Baharu Cheras Batu Sebelas	Selayang Baru Utara	Subang Jaya	Kajang	Bandar Sunway	Kota Damansara	Bandar Mahkota Cheras	Setia Alam	Bandar Bukit Raja	Bukit Rahman Putra	Bandar Tasik Puteri	Kuala Terengganu	Pemba	Xai-Xai	Maxixe	Chimoio	Maputo	Ressano Garcia	Matola	Nampula	Nacala	Angoche	Mandimba	Lichinga	Beira	Tete	Mocuba	Quelimane	Gur\xFA\xE8	Windhoek	Noum\xE9a	Arlit	Agadez	Maradi	Niamey	Tahoua	Zinder	Kingston	Umuahia	Amaigbo	Aba	Yola	Mubi	Jimeta	Uyo	Ikot Ekpene	Esuk Oron	Onitsha	Nnewi	Nkpor	Awka	Atani	Bauchi	Azare	Yenagoa	Ogbia	Makurdi	Gboko	Maiduguri	Bama	Ugep	Calabar	Warri	Sapele	Abakaliki	Uromi	Benin City	Ise-Ekiti	Ikere-Ekiti	Ijero-Ekiti	Efon-Alaaye	Ado-Ekiti	Nsukka	Enugu	Gwagwalada	Abuja	Pindiga	Gombe	Owerri	Okigwe	Hadejia	Chakwama	Zaria	Kaduna	Kano	Katsina	Funtua	Birnin Kebbi	Okene	Offa	Lafiagi	Ilorin	Surulere	Shomolu	Oshodi	Mushin	Lagos	Irewe	Ikeja	Ebute Ikorodu	Aliayabiagba	Alasia	Agege	Obalende	Ajegunle	Alimosho	Akowonjo	Lekki	Lafia	Suleja	Minna	Bida	Shagamu	Ota	Ijebu Ode	Ijebu-Igbo	Abeokuta	Owo	Ondo	Ikare	Akure	Osogbo	Modakeke	Iwo	Inisa	Ilobu	Ilesa	Ila Orangun	Ikirun	Ikire	Ile-Ife	Gbongan	Ejigbo	Ede	Saki	Oyo	Ogbomoso	Kisi	Iseyin	Igboho	Ibadan	Jos	Port Harcourt	Okrika	Buguma	Sokoto	Jalingo	Nguru	Gashua	Gusau	Chinandega	Granada	Le\xF3n	Managua	Masaya	Matagalpa	Almere Stad	Leeuwarden	Nijmegen	Arnhem	Apeldoorn	Groningen	Venlo	Maastricht	Tilburg	's-Hertogenbosch	Eindhoven	Breda	Zaanstad	Hoofddorp	Haarlem	Amsterdam	Noord	Amsterdam Nieuw-West	Amsterdam-Oost	Amsterdam-Zuid	Amsterdam-West	Zwolle	Enschede	Zoetermeer	The Hague	Rotterdam	Leiden	Dordrecht	Woerden	Utrecht	Amersfoort	Kristiansand	Drammen	Oslo	Stavanger	Trondheim	Bergen	P\u0101tan	Kathmandu	Hetauda	Bharatpur	Madhyapur Thimi	Pokhara	Birendranagar	Dhar\u0101n	Biratnagar	Butw\u0101l	Nepalgunj	Lah\u0101n	Janakpur	Birga\xF1j	Dhanga\u1E0Dhi\u0307\u0304	Yaren	Alofi	North Shore	Manukau City	Auckland	Tauranga	Christchurch	Waitangi	Dunedin	Hamilton	Wellington	Lower Hutt	\u2018Ibr\u012B	Sohar	\u015Ea\u1E29am	As Suwayq	Rustaq	\u015Eal\u0101lah	Muscat	Bawshar	Seeb	Sur	San Miguelito	Panama City	Juan D\xEDaz	Huaraz	Chimbote	Arequipa	Ayacucho	Cajamarca	Callao	Cusco	Hu\xE1nuco	Ica	Chincha Alta	Huancayo	Trujillo	Chiclayo	Lima	Santiago de Surco	Miraflores	Santa Anita - Los Ficus	San Francisco De Borja	Iquitos	Sullana	Piura	San Martin	Puno	Juliaca	Tacna	Pucallpa	Atuona	Rikitea	Papeete	Faaa	Arawa	Port Moresby	Sultan Kudarat	Marawi City	Jolo	Dinaig	Cotabato	Budta	Sorsogon	Naga	Legaspi	Iriga City	Tuguegarao	Santiago	Ilagan	Taytay	Tayabas	Silang	Santa Rosa	Santa Cruz	San Pedro	San Pablo	San Mateo	Rosario	Pulong Santa Cruz	Muntinlupa	Rodriguez	Lucena	Los Ba\xF1os	Lipa City	Imus	Dasmari\xF1as	Cavite City	Carmona	Candelaria	Calamba	Cainta	Cabuyao	Binangonan	Bi\xF1an	Batangas	Bacoor	Antipolo	Angono	San Juan	Libertad	Butuan	Bislig	Bayugan	Tarlac City	Santol	San Jose del Monte	San Fernando	Pulilan	Plaridel	Paniqui	Pandi	Olongapo	Norzagaray	Meycauayan	Mariveles	Malolos	Mabalacat City	Hagonoy	Guyong	Guiguinto	Gerona	Gapan	Concepcion	Capas	Calumpit	Cabanatuan City	Bulaon	Baliuag	Apalit	Angeles City	Toledo	Talisay	Naga	Mandaue City	Lapu-Lapu City	Dumaguete	Cebu City	Bayawan	La Trinidad	Baguio	Tabuk	Magugpo Poblacion	Panabo	Mati	Malita	Digos	Davao	Tacloban	Panalanoy	Ormoc	Catbalogan	Urdaneta	San Nicolas	Laoag	Dagupan	Calasiao	Bayambang	San Jose	Puerto Princesa	Valenzuela	Tanza	Taguig	Santa Cruz	San Juan	Quezon City	Putatan	Pasay	Paranaque City	Navotas	Marikina City	Manila	Mandaluyong City	Malabon	Makati City	Las Pi\xF1as	Caloocan	Commonwealth	Bagong Silangan	Pasig City	Poblacion	Bagong Silang	Mandaluyong	Valencia	Quezon	Maramag	Mantampay	Manolo Fortich	Iligan	Gingoog	Cagayan de Oro	Tacurong	Midsayap	Koronadal	Isulan	Iligan City	General Santos	Malingao	Talisay	Roxas City	Mansilingan	Kabankalan	Iloilo	Himamaylan	Cadiz	Bago City	Bacolod City	Pandan	Zamboanga	Pagadian	Muricay	New Mirpur City	Muzaffar\u0101b\u0101d	Dhirkot	Quetta	Pishin	Kuchlagh	Khuzdar	Chaman	Dera Murad Jamali	Arif Wala	Hub	Skardu	Gilgit	Islamabad	Tordher	Shabqadar	Peshawar	Mingora	Mardan	Kohat	Dera Ismail Khan	Charsadda	Battagram	Bannu	Abbottabad	Kabal	Wazirabad	Vihari	Toba Tek Singh	Taunsa	Sialkot	Shujaabad	Shekhupura	Shakargarh	Shahkot	Sargodha	Sangla Hill	Sambrial	Sahiwal	Sahiwal	Saddiqabad	Renala Khurd	Rawalpindi	Raja Jang	Rahim Yar Khan	Qadirpur Ran	Pindi Bhattian	Pattoki	Pasrur	Pakpattan	Okara	Narowal	Nankana Sahib	Muzaffargarh	Muridke	Multan	Model Town	Mianwali	Mian Channun	Mandi Bahauddin	Mailsi	Lodhran	Layyah	Lahore	Kot Radha Kishan	Kot Addu	Khush\u0101b	Kharian	Khanpur	Kasur	Kamoke	Kamalia	Chak Jhumra	Jhelum	Jhang Sadr	Jauharabad	Jaranwala	Jampur	Jalalpur Pirwala	Jalalpur Jattan	Haveli Lakha	Hasilpur	Harunabad	Hafizabad	Gujrat	Gujranwala	Gojra	Faisalabad	Eminabad	Dipalpur	Dera Ghazi Khan	Daska	Dajal	Chunian	Chishtian	Chiniot	Chichawatni	Chakwal	Burewala	Bhawana	Bhakkar	Phool Nagar	Bahawalpur	Bahawalnagar	Attock City	Arifwala	Ahmadpur East	Bahawalnagar	Wah Cantt	Khairpur Mir\u2019s	Umarkot	Tando Muhammad Khan	Tando Bago	Tando Allahyar	Tando Adam	Talhar	Sukkur	Sinjhoro	Shikarpur	Shahdadpur	Shahdad Kot	Pano Aqil	Nawabshah	Moro	Mirpur Khas	Manjhand	Malir Cantonment	Larkana	Kunri	Kotri	Garhi Khairo	Karachi	Jacobabad	Hyderabad	Ghotki	Dokri	Digri	Daur	Dadu	Badin	Pozna\u0144	Kalisz	W\u0142oc\u0142awek	Toru\u0144	Bydgoszcz	Tarn\xF3w	Krak\xF3w	Wroc\u0142aw	Wa\u0142brzych	Legnica	Lublin	Zielona G\xF3ra	\u015Awiebodzin	Gorz\xF3w Wielkopolski	Wola	Warsaw	Targ\xF3wek	\u015Ar\xF3dmie\u015Bcie	Radom	Mokot\xF3w	Bielany	Bia\u0142o\u0142eka	Bemowo	P\u0142ock	Ursyn\xF3w	Praga Po\u0142udnie	Opole	Bia\u0142ystok	Gdynia	Gda\u0144sk	Zabrze	Tychy	Sosnowiec	Rybnik	Ruda \u015Al\u0105ska	Katowice	Gliwice	D\u0105browa G\xF3rnicza	Cz\u0119stochowa	Chorz\xF3w	Bytom	Bielsko-Biala	Rzesz\xF3w	Olsztyn	Elbl\u0105g	Szczecin	Koszalin	\u0141\xF3d\u017A	Kielce	Miquelon	Saint-Pierre	Adamstown	Bayam\xF3n	Carolina	Ponce	San Juan	Rafa\u1E29	Kh\u0101n Y\u016Bnis	Jab\u0101ly\u0101	Gaza	Ramallah	Nablus	Hebron	East Jerusalem	Ponta Delgada	Guimar\xE3es	Braga	Barcelos	Coimbra	Nazar\xE9	Leiria	Queluz	Lisbon	Amadora	Funchal	Porto	Matosinhos	Set\xFAbal	Viana do Castelo	Vila Real	Chaves	Viseu	Ngerulmud	Ciudad del Este	Asunci\xF3n	San Lorenzo	Lambar\xE9	Fernando de la Mora	Capiat\xE1	San Juan Bautista	Lusail	Doha	Ar Rayy\u0101n	Saint-Pierre	Saint-Paul	Saint-Denis	Arad	Pite\u015Fti	Bac\u0103u	Oradea	Bra\u015Fov	Br\u0103ila	Bucharest	Sector 1	Sector 2	Sector 3	Sector 4	Sector 5	Sector 6	Buz\u0103u	Cluj-Napoca	Constan\u0163a	Craiova	Gala\u0163i	Ia\u015Fi	Baia Mare	T\xE2rgu Mure\u015F	Piatra Neam\u0163	Ploie\u015Fti	Satu Mare	Sibiu	Timi\u015Foara	Zemun	Novi Beograd	Ni\u0161	Kragujevac	\u010Ca\u010Dak	Belgrade	Subotica	Novi Sad	Maykop	Rubtsovsk	Biysk	Barnaul	Blagoveshchensk	Severodvinsk	Arkhangel\u2019sk	Astrakhan	Ufa	Sterlitamak	Salavat	Oktyabrsky	Neftekamsk	Staryy Oskol	Belgorod	Bryansk	Ulan-Ude	Grozny	Zlatoust	Magnitogorsk	Miass	Chelyabinsk	Anadyr	Novocheboksarsk	Cheboksary	Makhachkala	Khasavyurt	Derbent	Nazran	Ust\u2019-Ilimsk	Irkutsk	Angarsk	Bratsk	Ivanovo	Nalchik	Kaliningrad	Elista	Obninsk	Kaluga	Petropavlovsk-Kamchatsky	Cherkessk	Petrozavodsk	Komsomolsk-on-Amur	Khabarovsk	Abakan	Surgut	Nizhnevartovsk	Nefteyugansk	Khanty-Mansiysk	Kirov	Ukhta	Syktyvkar	Kostroma	Sochi	Novorossiysk	Krasnodar	Armavir	Norilsk	Krasnoyarsk	Kansk	Achinsk	Kurgan	Kursk	Prokop\u2019yevsk	Novokuznetsk	Mezhdurechensk	Leninsk-Kuznetsky	Kisel\xEBvsk	Kemerovo	Akademicheskoe	Yelets	Lipetsk	Magadan	Yoshkar-Ola	Saransk	Zyuzino	Zyablikovo	Zhulebino	Zelenograd	Yasenevo	Vykhino-Zhulebino	Veshnyaki	Tropar\xEBvo	Tyoply Stan	Tekstil\u2019shchiki	Taganskiy	Strogino	Solntsevo	Shchukino	Severnyy	Ramenki	Ryazanskiy	Novo-Peredelkino	Orekhovo-Borisovo Severnoye	Ochakovo-Matveyevskoye	Novyye Kuz\u2019minki	Novyye Cher\xEBmushki	Moscow	Mar\u2019ino	Lyublino	Tsaritsyno	Kuz\u2019minki	Kuntsevo	Presnenskiy	Khorosh\xEBvo-Mnevniki	Izmaylovo	Ivanovskoye	Gol\u2019yanovo	Cher\xEBmushki	Brateyevo	Bogorodskoye	Biryul\xEBvo	Bibirevo	Chertanovo Yuzhnoye	Orekhovo-Borisovo	Zheleznodorozhnyy	Shchyolkovo	Serpukhov	Sergiyev Posad	Pushkino	Podolsk	Orekhovo-Zuyevo	Odintsovo	Noginsk	Mytishchi	Lyubertsy	Kolomna	Khimki	Korolev	Elektrostal\u2019	Balashikha	Alekseyevka	Port-Vladimir	Murmansk	Nizhniy Novgorod	Dzerzhinsk	Arzamas	Vladikavkaz	Velikiy Novgorod	Novosibirsk	Omsk	Orsk	Orenburg	Novotroitsk	Or\xEBl	Penza	Solikamsk	Perm	Berezniki	Vladivostok	Ussuriysk	Nakhodka	Art\xEBm	Velikiye Luki	Pskov	Kyzyl	Volgodonsk	Taganrog	Shakhty	Rostov-on-Don	Novocherkassk	Bataysk	Ryazan\u2019	Yakutsk	Khandyga	Ust-Nera	Srednekolymsk	Cherskiy	Yuzhno-Sakhalinsk	Tolyatti	Syzran	Samara	Novokuybyshevsk	Alekseyevka	Saratov	Engels	Balakovo	Smolensk	Saint Petersburg	Kronstadt	Kolpino	Petrogradka	Vasyl'evsky Ostrov	Kalininskiy	Krasnogvargeisky	Admiralteisky	Centralniy	Stavropol	Pyatigorsk	Nevinnomyssk	Kislovodsk	Pervouralsk	Nizhny Tagil	Yekaterinburg	Kamensk-Ural\u2019skiy	Tambov	Zelenodolsk	Nizhnekamsk	Naberezhnyye Chelny	Kazan	Al\u2019met\u2019yevsk	Tomsk	Seversk	Tula	Novomoskovsk	Tver	Tyumen	Tobolsk	Izhevsk	Glazov	Ulyanovsk	Dimitrovgrad	Vladimir	Murom	Kovrov	Volzhsky	Volgograd	Kamyshin	Vologda	Cherepovets	Voronezh	Noyabrsk	Yaroslavl	Rybinsk	Chita	Nyagatare	Kigali	Musanze	Gisenyi	B\u012Bshah	Khamis Mushait	Abha	Sabt Alalayah	Sakakah	Qurayyat	Unaizah	Buraydah	Hafar Al-Batin	Dhahran	Thuqbah	Al Mubarraz	Khobar	Al Jubayl	Al Huf\u016Bf	Dammam	Ha'il	\u015Eaby\u0101	Jizan	Makkah	Jeddah	Ta\u2019if	Yanbu	Sul\u0163\u0101nah	Madinah	Najr\u0101n	Arar	Az Zulf\u012B	Riyadh	Al Kharj	Tabuk	Honiara	Victoria	Wad Medani	Al Man\u0101qil	Al Qadarif	Ad-Damazin	El Daein	Kassala	Omdurman	Khartoum North	Khartoum	El Obeid	El Fasher	Port Sudan	Atbara	Ad-Damir	Singa	Sennar	Nyala	Gereida	An Nuh\u016Bd	El Geneina Fort	Al-Junaynah	Rabak	Kosti	J\xF6nk\xF6ping	Malm\xF6	Helsingborg	Stockholm	Sollentuna	S\xF6dermalm	Uppsala	Ume\xE5	Vi	V\xE4ster\xE5s	Gothenburg	\xD6rebro	Link\xF6ping	Ulu Bedok	Toa Payoh New Town	Tampines Estate	Singapore	Serangoon	Sembawang Estate	Punggol	Kampong Pasir Ris	Kembangan	Kallang	Geylang	Bukit Merah Estate	Bukit Batok New Town	Hougang New Town	Jurong Town	Jurong West	Serangoon New Town	Tampines New Town	Yishun New Town	Woodlands	Ang Mo Kio New Town	Bukit Panjang New Town	Bedok New Town	Queenstown Estate	Choa Chu Kang New Town	Sengkang New Town	Sentosa	Jamestown	Ljubljana	Longyearbyen	Petr\u017Ealka	Bratislava	Ko\u0161ice	Koidu	Kenema	Bo	Freetown	San Marino	Rufisque	Pikine	Dakar	Gu\xE9diawaye	Rufisque est	Touba	Ti\xE9bo	Mbak\xE9	Diourbel	Kaolack	Kolda	Louga	Saint-Louis	Tambacounda	Tivaouane	Thi\xE8s Nones	Thi\xE8s	Mbour	Ziguinchor	Ruqi	Borama	Mogadishu	El Dibir	Baidoa	Cabudwaaq	Kismayo	Marka	Hargeysa	Berbera	Paramaribo	Yei	Juba	Winejok	Malakal	Wau	S\xE3o Tom\xE9	Santa Tecla	San Miguel	Soyapango	San Salvador	Mejicanos	Apopa	Santa Ana	Philipsburg	Al Q\u0101mishl\u012B	Al \u1E28asakah	Aleppo	Al B\u0101b	al-Yarm\u016Bk	Damascus	Deir ez-Zor	\u1E28am\u0101h	Homs	Idlib	Latakia	Ar Raqqah	Jaram\u0101n\u0101	D\u016Bm\u0101	\u0162ar\u0163\u016Bs	Mbabane	Manzini	Cockburn Town	Moundou	Sarh	N'Djamena	Ab\xE9ch\xE9	Sokod\xE9	Kara	Lom\xE9	Thon Buri	Taling Chan	Phasi Charoen	Nong Khaem	Nong Chok	Bangkok	Dusit	Ban Samae Dam	Ban Khlong Prawet	Bangkok Noi	Bang Khun Thian	Bang Kapi	Din Daeng	Bang Sue	Khlong Toei	Lat Krabang	Bang Khae	Bueng Kum	Chatuchak	Chom Thong	Lak Si	Lat Phrao	Sai Mai	Suan Luang	Thung Khru	Wang Thonglang	Watthana	Bang Bon	Latkrabang	Khlong Sam Wa	Chanthaburi	Chiang Mai	Si Racha	Chon Buri	Pattaya	Khon Kaen	Lampang	Nakhon Pathom	Nakhon Ratchasima	Nakhon Si Thammarat	Pak Kret	Mueang Nonthaburi	Khlong Luang	Si Maha Phot	Kabin Buri	Hua Hin	Ban I Chang	Rayong	Samut Prakan	Phra Pradaeng	Hat Yai	Surat Thani	Ubon Ratchathani	Udon Thani	Dushanbe	Bokhtar	K\u016Dlob	Istaravshan	Khujand	Konibodom	Isfara	Atafu Village	Dili	Ashgabat	Da\u015Foguz	T\xFCrkmenabat	Mary	Sukrah	Aryanah	El Mourouj	Bizerte	Gab\xE8s	Kairouan	Hammamet	Sakiet ez Zit	Sakiet ed Daier	Sfax	Sousse	Tunis	S\u012Bd\u012B \u1E24usayn	Nuku\u2018alofa	Adana	Ad\u0131yaman	Afyonkarahisar	Aksaray	Amasya	G\xF6lba\u015F\u0131	Ankara	Batikent	\xC7ankaya	Antalya	Alanya	Muratpa\u015Fa	Nazilli	Ayd\u0131n	A\u011Fr\u0131	Bal\u0131kesir	Band\u0131rma	Batman	Bing\xF6l	Bolu	\u0130negol	Bursa	Nil\xFCfer	\xC7anakkale	\xC7an	Denizli	Merkezefendi	Diyarbak\u0131r	D\xFCzce	Edirne	Elaz\u0131\u011F	Erzincan	Erzurum	Eski\u015Fehir	Gaziantep	Giresun	\xC7ey	Arsuz	Samanda\u011F	\u0130skenderun	Antakya	Isparta	Zeytinburnu	\xDCsk\xFCdar	\xDCmraniye	\u015Ei\u015Fli	Maltepe	K\xFC\xE7\xFCk\xE7ekmece	Istanbul	Fatih	Esenyurt	Esenler	Beykoz	Ba\u011Fc\u0131lar	Arnavutk\xF6y	Ata\u015Fehir	Ba\u015Fak\u015Fehir	Beylikd\xFCz\xFC	B\xFCy\xFCk\xE7ekmece	Bah\xE7elievler	Sultangazi	Sultanbeyli	Sancaktepe	I\u011Fd\u0131r	Kahramanmara\u015F	Karab\xFCk	Karaman	Kastamonu	Kayseri	Kilis	\u0130zmit	Gebze	Derince	Konya	Ere\u011Fli	K\xFCtahya	K\u0131r\u0131kkale	K\u0131r\u015Fehir	Malatya	Turgutlu	Salihli	Manisa	Mardin	K\u0131z\u0131ltepe	Tarsus	Silifke	Mersin	Ordu	Osmaniye	Rize	Adapazar\u0131	Samsun	Siirt	Sivas	Tekirda\u011F	\xC7orlu	Turhal	Tokat	Trabzon	U\u015Fak	Van	Zonguldak	\xC7orum	Konak	Kar\u015F\u0131yaka	\u0130zmir	\xC7i\u011Fli	Bornova	Karaba\u011Flar	Viran\u015Fehir	\u015Eanl\u0131urfa	Suru\xE7	Siverek	Silopi	Cizre	Port of Spain	Funafuti	Danshui	Shulin	Banqiao	Sanxia	Xizhi	New Taipei City	Douliu	Yongkang	Yuanlin	Toufen	Taitung	Taipei	Tainan	Taichung	Bade	Neili	Neihu	Nantou	Hsinchu	Zhubei	Keelung	Chiayi City	Chang-hua	Changhua	Taoyuan	Fengshan	Kaohsiung	Arusha	Dar es Salaam	Dodoma	Geita	Iringa	Bukoba	Mpanda	Kigoma	Kasulu	Moshi	Tarime	Musoma	Bunda	Mbeya	Katumba	Morogoro	Ifakara	Mtwara	Sengerema	Mwanza	Makumbako	Kibaha	Sumbawanga	Songea	Shinyanga	Kahama	Bariadi	Singida	Tunduma	Tabora	Nzega	Tanga	Maramba	Handeni	Zanzibar	Cherkasy	Chernihiv	Desnyanskyi	Novozavodskyi	Chernivtsi	Yevpatoriya	Simferopol	Kerch	Pavlohrad	Nyzhnodniprovsk	Nikopol	Kryvyy Rih	Dnipro	Kamyanske	Mariupol	Makiyivka	Horlivka	Donetsk	Oleksandrivka	Oleksandrivka	Kalynivskyi	Kyivskyi	Rutchenkivskyi	Oleksandrivskyi	Chumakivskyi	Pravyi Bereh	Smolyanskyi	Hirnytskyi	Tsentralno-Miskyi	Kindrativskyi	Ivano-Frankivsk	Kharkiv	Saltivka	Oleksiyivka	Kharkiv Tractor Plant Microdistrict	Khmelnytskyi	Kamyanets-Podilskyi	Oleksandrivka	Kropyvnytskyi	Fortechnyi	Vyhurivshchyna-Troyeshchyna	Kyiv	Obolon	Borshchahivka	Pechersk	Dniprovskyi	Desna	Shevchenkivskyi	Pozniaky	Darnytsya	Mykilska Borshchahivka	Brovary	Bila Tserkva	Luhansk	Alchevsk	Verhunskyi	Vilkhivskyi	Skhidni Kvartaly	Sykhiv	Lviv	Mykolayiv	Oleksandrivka	Odesa	Bilhorod-Dnistrovskyi	Oleksandrivka	Cheremushky	Poltava	Kremenchuk	Kyivskyi	Shevchenko	Rivne	Sevastopol	Sumy	Kovpakivskyi	Zarichnyi	Ternopil	Vinnytsya	Kalynivka	Lutsk	Uzhhorod	Zaporizhzhya	Melitopol	Berdyansk	Zhytomyr	Bohuniya	Korolyov	Njeru	Mukono	Mubende	Mityana	Masaka	Lugazi	Kira	Katabi	Kasangati	Kampala	Kajansi	Entebbe	Bunamwaya	Kyengera	Nansana	Mbale	Lira	Gulu	Mbarara	Masindi	Kasese	Ibanda	Hoima	Adak	Yakutat	Birmingham	Huntsville	Mobile	Montgomery	Tuscaloosa	Valley	Juneau	Metlakatla	Sitka	Nome	Unalaska	Anchorage	Chandler	Deer Valley	Gilbert	Glendale	Maryvale	Mesa	Peoria	Phoenix	Scottsdale	Surprise	Tempe	Tempe Junction	Tucson	Alhambra	Little Rock	Monticello	Alhambra	Anaheim	Antioch	Bakersfield	Berkeley	Burbank	Carlsbad	Chico	Chinatown	Chula Vista	Clovis	Concord	Corona	Costa Mesa	Daly City	Downey	East Los Angeles	El Cajon	El Monte	Elk Grove	Escondido	Fairfield	Fontana	Fremont	Fresno	Fullerton	Garden Grove	Glendale	Hayward	Hollywood	Huntington Beach	Inglewood	Irvine	Jamestown	Koreatown	Lancaster	Long Beach	Los Angeles	Modesto	Moreno Valley	Murrieta	Norwalk	Oakland	Oceanside	Ontario	Orange	Oxnard	Palmdale	Pasadena	Pomona	Rancho Cucamonga	Rialto	Richmond	Riverside	Roseville	Sacramento	Salinas	San Bernardino	San Diego	San Francisco	San Jose	San Marino	San Mateo	Santa Ana	Santa Clara	Santa Clarita	Santa Maria	Santa Rosa	Simi Valley	Stockton	Sunnyvale	Temecula	Thousand Oaks	Torrance	Universal City	Valencia	Vallejo	Van Nuys	Victorville	Visalia	Vista	West Covina	Arvada	Aurora	Centennial	Center	Colorado Springs	Denver	Lakewood	Pueblo	Thornton	Westminster	Boulder	Fort Collins	Greeley	Hartford	New Haven	North Stamford	Stamford	Waterbury	Bridgeport	Washington	Brandon	Cape Coral	Clearwater	Clermont	Coral Springs	Davie	Fort Lauderdale	Gainesville	Hialeah	Hollywood	Jacksonville	Lakeland	Miami	Miami Gardens	Miramar	Orlando	Palm Bay	Pembroke Pines	Pompano Beach	Port Saint Lucie	St. Petersburg	Tallahassee	Tampa	West Palm Beach	Athens	Atlanta	Augusta	Columbus	Dawson	Sandy Springs	Savannah	South Fulton	Honolulu	Boise	Springfield	Aurora	Chicago	Elgin	Joliet	Monticello	Naperville	North Peoria	Peoria	Rockford	English	Evansville	Indianapolis	Petersburg	Tell City	Vevay	Vincennes	Fort Wayne	Knox	South Bend	Winamac	Cedar Rapids	Creston	Davenport	Des Moines	Kansas City	Olathe	Overland Park	Topeka	Wichita	Jamestown	Lexington	Lexington-Fayette	Louisville	Meads	Monticello	Baton Rouge	Lafayette	Metairie	Metairie Terrace	New Orleans	Shreveport	Adamstown	Baltimore	Columbia	Boston	Cambridge	Lowell	New Bedford	Newton	South Boston	Springfield	Worcester	Ann Arbor	Clinton Township	Detroit	Grand Rapids	Lansing	Menominee	Sterling Heights	Warren	Dawson	Minneapolis	Monticello	Rochester	Saint Paul	Jackson	Columbia	East Independence	Independence	Kansas City	St. Louis	Springfield	Billings	Philipsburg	Lincoln	Omaha	Valley	Enterprise	Henderson	Las Vegas	North Las Vegas	Paradise	Reno	Spring Valley	Sunrise Manor	Manchester	Pleasantville	Edison	Elizabeth	Jersey City	Newark	Paterson	Albuquerque	Las Cruces	Albany	Amherst	Astoria	Borough Park	The Bronx	Brooklyn	Buffalo	Bushwick	Corona	East Flatbush	East New York	Elmhurst	Gravesend	Harlem	Jamaica	Jamestown	Manhattan	Monticello	New York City	Queens	Rochester	Sheepshead Bay	Staten Island	Syracuse	Upper West Side	Washington Heights	Yonkers	East Harlem	Sunset Park	Cary	Charlotte	Durham	Fayetteville	Greensboro	High Point	Jamestown	Raleigh	Stanley	West Raleigh	Wilmington	Winston-Salem	Fargo	Jamestown	Beulah	Center	Mandan	Stanley	Cincinnati	Columbus	Dayton	Jamestown	Akron	Brunswick	Cleveland	Toledo	Broken Arrow	Norman	Oklahoma City	Tulsa	Eugene	Gresham	Hillsboro	Portland	Salem	Philadelphia	Adamstown	Allentown	Philipsburg	Pittsburgh	Jamestown	Providence	Charleston	Columbia	North Charleston	Sioux Falls	Chattanooga	Clarksville	East Chattanooga	Jamestown	Knoxville	Memphis	Murfreesboro	Nashville	New South Memphis	Abilene	Arlington	Austin	Beaumont	Brownsville	Carrollton	Center	Center	College Station	Corpus Christi	Cypress	Dallas	Denton	Fort Worth	Frisco	Garland	Grand Prairie	Houston	Irving	Killeen	Klein	Laredo	Lewisville	McAllen	McKinney	Mesquite	Pasadena	Pearland	Plano	Richardson	Round Rock	San Antonio	Tyler	Waco	Wichita Falls	Amarillo	El Paso	Lubbock	Midland	Odessa	San Angelo	Socorro	Provo	Salt Lake City	West Jordan	West Valley City	Alexandria	Arlington	Chesapeake	East Hampton	Hampton	Newport News	Norfolk	Richmond	Roanoke	Stanley	Virginia Beach	Bellevue	Everett	Kent	Renton	Seattle	Spokane	Tacoma	Vancouver	Tri-Cities	Green Bay	Kenosha	Madison	Milwaukee	Stanley	Santa Luc\xEDa	Progreso	Trinidad	Maldonado	Montevideo	Salto	Andijon	Bukhara	Qo\u2018qon	Marg\u2018ilon	Fergana	Jizzax	Nukus	Namangan	Chust	Navoiy	Shahrisabz	Qarshi	Samarkand	Tirmiz	Yunusobod	Tashkent	Chilanzar	Sergeli	Olmaliq	Chirchiq	Angren	Urganch	Xiva	Vatican City	Kingstown	Puerto Ayacucho	Anaco	Puerto La Cruz	El Tigre	Barcelona	San Fernando de Apure	Villa de Cura	Turmero	Palo Negro	Maracay	La Victoria	El Lim\xF3n	Cagua	Alto Barinas	Barinas	Upata	Ciudad Guayana	Ciudad Bol\xEDvar	Valencia	Puerto Cabello	Montalb\xE1n	Mariara	Guacara	Tinaquillo	San Carlos	Tucupita	Caracas	Punto Fijo	Punta Card\xF3n	Coro	Valle de La Pascua	San Juan de los Morros	Calabozo	Los Rastrojos	Carora	Cabudare	Barquisimeto	Santa Teresa del Tuy	Petare	Ocumare del Tuy	Los Teques	Lander	Guatire	Guarenas	C\xFAa	Charallave	Baruta	Matur\xEDn	M\xE9rida	El Vig\xEDa	Ejido	San Juan Bautista	Porlamar	Guanare	Araure	Acarigua	Cuman\xE1	Car\xFApano	Valera	T\xE1riba	San Crist\xF3bal	Catia La Mar	Yaritagua	San Felipe	San Carlos del Zulia	Maracaibo	Machiques	La Concepci\xF3n	Ciudad Ojeda	Cabimas	Los Puertos de Altagracia	Road Town	Charlotte Amalie	Qu\u1EADn \u0110\u1EE9c Th\u1ECBnh	T\u1ECBnh Bi\xEAn	T\xE2n Ch\xE2u	R\u1EA1ch Gi\xE1	Long Xuy\xEAn	H\xE0 Ti\xEAn	Phu Quoc	Ph\xFA Qu\u1ED1c	Vi\u1EC7t Y\xEAn	Thu\u1EADn Thanh	Ch\u0169	B\u1EAFc Ninh	B\u1EAFc Giang	Gi\xE1 Rai	C\xE0 Mau	B\u1EA1c Li\xEAu	V\u0129nh Ch\xE2u	Th\u1ED1t N\u1ED1t	Th\u1EDBi Lai	S\xF3c Tr\u0103ng	\xD4 M\xF4n	C\u1EDD \u0110\u1ECF	C\u1EA7n Th\u01A1	B\xECnh Th\u1EE7y	Ng\xE3 B\u1EA3y	Tam K\u1EF3	H\u1EA3i Ch\xE2u	\u0110i\u1EC7n B\xE0n	Da Nang	Thanh Kh\xEA	H\xF2a C\u01B0\u1EDDng	Ho\xE0ng Sa	Ho\xE0ng Sa	Tuy H\xF2a	Bu\xF4n Ma Thu\u1ED9t	Bu\xF4n H\u1ED3	Xu\xE2n L\u1ED9c	\u0110\u1ED3ng Xo\xE0i	Ch\u01A1n Th\xE0nh	Bi\xEAn H\xF2a	Long Kh\xE1nh	Sa Dec	M\u1EF9 Tho	H\u1ED3ng Ng\u1EF1	Cao L\xE3nh	Cai L\u1EADy	Qui Nhon	Pleiku	An Nh\u01A1n	Ki\u1EBFn An	Haiphong	H\u1EA3i D\u01B0\u01A1ng	Ch\xED Linh	Long Bien	T\xE2y H\u1ED3	S\u01A1n T\xE2y	Hanoi	Ba V\xEC	Ba Dinh	C\u1EA7u Gi\u1EA5y	Thanh Xu\xE2n	\u0110\u1ED1ng \u0110a	Ho\xE0n Ki\u1EBFm	Hai B\xE0 Tr\u01B0ng	Gia L\xE2m	B\u1EAFc T\u1EEB Li\xEAm	B\u1ED3 \u0110\u1EC1	T\u01B0\u01A1ng Mai	V\u0169ng T\xE0u	Th\u1EE7 \u0110\u1EE9c	Th\u1EE7 D\u1EA7u M\u1ED9t	Ho Chi Minh City	Ph\xFA M\u1EF9	G\xF2 V\u1EA5p	D\u0129 An	Ch\u1EE3 L\u1EDBn	B\u1EBFn C\xE1t	B\xECnh Th\u1EA1nh	Th\xE0nh Ph\u1ED1 B\xE0 R\u1ECBa	Qu\u1EADn B\u1ED1n	Qu\u1EADn S\xE1u	Qu\u1EADn N\u0103m	Qu\u1EADn M\u01B0\u1EDDi M\u1ED9t	Qu\u1EADn M\u01B0\u1EDDi	Qu\u1EADn Ba	Thu\u1EADn An	K\u1EF3 Anh	H\xE0 T\u0129nh	M\u1EF9 H\xE0o	H\u01B0ng Y\xEAn	Phan Rang-Th\xE1p Ch\xE0m	Ninh H\xF2a	Nha Trang	Cam Ranh	Phan Thi\u1EBFt	La Gi	\u0110\u01B0c Tr\u1ECDng	\xD0\xE0 L\u1EA1t	B\u1EA3o L\u1ED9c	Huy\u1EC7n L\xE2m H\xE0	Y\xEAn B\xE1i	L\xE0o Cai	L\u1EA1ng S\u01A1n	Y\xEAn Vinh	Vinh	Ho\xE0ng Mai	Ph\u1EE7 L\xFD	Hoa L\u01B0	Nam \u0110\u1ECBnh	V\u0129nh Y\xEAn	Vi\u1EC7t Tr\xEC	Ph\xFAc Y\xEAn	H\xF2a B\xECnh	Qu\u1EA3ng Ng\xE3i	Kon Tum	\u0110\u1EE9c Ph\u1ED5	Ba \u0110\u1ED3n	\u0110\u1ED3ng H\u1EDBi	\xD0\xF4ng H\xE0	M\xF3ng C\xE1i	H\u1EA1 Long	Th\u1ECB Tr\u1EA5n \u0110\xF4ng Tri\u1EC1u	C\u1EA9m Ph\u1EA3 Mines	C\u1EA9m Ph\u1EA3	S\u01A1n La	Th\u1ECB Tr\u1EA5n Thu\u1EADn Ch\xE2u	Tr\u1EA3ng B\xE0ng	T\xE2y Ninh	T\xE2n An	C\u1EA7n Giu\u1ED9c	H\xF2a Th\xE0nh	Th\xE1i Nguy\xEAn	Th\u1ECB Tr\u1EA5n \u0110\u1EA1i T\u1EEB	Th\xE0nh ph\u1ED1 S\xF4ng C\xF4ng	Ph\u1ED5 Y\xEAn	Thanh H\xF3a	S\u1EA7m S\u01A1n	Nghi S\u01A1n	Phong \u0110i\u1EC1n	Hu\u1EBF	Tuy\xEAn Quang	B\u1EAFc Quang	V\u0129nh Long	Tr\xE0 Vinh	B\u1EBFn Tre	Port-Vila	Mata-Utu	Apia	Mitrovic\xEB	Pristina	Prizren	Aden	Al \u1E28udaydah	Sanaa	Dham\u0101r	Ibb	Mukalla	Taiz	Mamoudzou	Mthatha	Kariega	Queenstown	Gqeberha	Mdantsane	East London	Bhisho	Bathurst	Motherwell	Welkom	Virginia	Sasolburg	Kroonstad	Botshabelo	Bloemfontein	Roodepoort	Westonaria	Vereeniging	Vanderbijlpark	Tokoza	Thembisa	Springs	Soweto	Soshanguve	Sandton	Randfontein	Randburg	Pretoria	Nigel	Mabopane	Krugersdorp	Johannesburg	Germiston	Evaton	Carletonville	Brakpan	Boksburg	Benoni	Alexandra	Alberton	Centurion	Diepsloot	Etwatwa	Ivory Park	Vryheid	KwaDukuza	Richards Bay	Pinetown	Pietermaritzburg	Newcastle	Mpumalanga	Ladysmith	Durban	Ntuzuma	Thohoyandou	Mokopane	Polokwane	Phalaborwa	Emalahleni	Standerton	Mbombela	Middelburg	Ermelo	eMbalenhle	Somaroboro	Rustenburg	Potchefstroom	Orkney	Klerksdorp	Hammanskraal	Brits	Kimberley	George	Worcester	Paarl	Cape Town	Athlone	Somerset West	Kabwe	Ndola	Mufulira	Luanshya	Kitwe	Kalulushi	Chingola	Chililabombwe	Chipata	Mansa	Lusaka	Kafue	Chunga	Solwezi	Kasama	Mazabuka	Livingstone	Mongu	Bulawayo	Harare	Epworth	Chitungwiza	Mutare	Kadoma	Kwekwe	Gweru
+	al ain city|al ain																																																																																																																																				la rioja|rioja																	san miguel de tucuman|tucuman		klagenfurt am worthersee|klagenfurt am woerthersee|klagenfurt																								gold coast|gold			logan city|logan																																																																												par naogaon|naogaon																	brugge|bruges																			al muharraq|muharraq																									santa cruz de la sierra|santa cruz																																																																																																																																	governador valadares|valadares																																																																																																																																																							balneario camboriu|camboriu																									sao jose do rio preto|rio preto											ribeirao preto|ribeirao																																																																																																																																	belize city|belize																																																		greater sudbury|sudbury																																																								dawson city|dawson																							bandundu province|bandundu																															zurich|zuerich																																																																																																																																																																									linxia chengguanzhen|linxia																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																		luliang|lueliang																																														urumqi|ueruemqi																																																																							itagui|itaguei																								girardot city|girardot																																			camaguey|camagueey						naval station guantanamo bay|guantanamo bay																																																	wurzburg|wuerzburg						furth|fuerth										eimsbuttel|eimsbuettel										frankfurt am main|frankfurt				osnabruck|osnabrueck				gottingen|goettingen						-								munster|muenster	mulheim|muelheim	monchengladbach|moenchengladbach				koln|koeln|cologne						dusseldorf|duesseldorf											neustadt		ludwigshafen am rhein|ludwigshafen		saarbrucken|saarbruecken						halle saale|halle	lubeck|luebeck			schoneberg|schoeneberg	prenzlauer berg|prenzlauer berg bezirk	neukolln|neukoelln			friedrichshain|friedrichshain bezirk																salvaleon de higuey|salvaleon de higueey|higuey									santiago de los caballeros|santiago																																																																	lasnamae|lasnamaee																																			al fayyum|fayyum																																																		jerez de la frontera|jerez														gasteiz vitoria|gasteiz|vitoria		donostia san sebastian|san sebastian|donostia				santa cruz de tenerife|tenerife		las palmas de gran canaria|las palmas|palmas de gran canaria															lhospitalet de llobregat|lhospitalet							sarria sant gervasi|sarria|sant gervasi									santiago de compostela|compostela		a coruna|coruna				tetuan de las victorias|tetuan																																																																						jyvaskyla|jyvaeskylae																																																			-															paris 17 batignolles monceau|paris 17																																																				newcastle upon tyne|newcastle													kingston upon hull|hull										enfield town|enfield																																																																				sekondi takoradi|sekondi																																										guatemala city|guatemala								antigua guatemala|antigua								hong kong island|hong kong						tsing yi town|tsing yi								-																																															budapest xi kerulet|budapest xi keruelet	budapest xiii kerulet|budapest xiii keruelet	budapest iii kerulet|budapest iii keruelet																																																																															jambi city|jambi																																																																																																																							ramat gan|gan																																																																																																										vasco da gama|vasco																																																																																																			bengaluru|bangalore																																																																																																																																																																																																																																																																																																									rajpur sonarpur|rajpur|sonarpur																																																					al fallujah|fallujah			al hillah|hillah																														al amarah|amarah	as samawah|samawah															al kut|kut																																																																																																																							reggio nellemilia|reggio																																																							as salt|salt																																																																																																																																																															nara shi|nara																																																																																																																											minato city|minato		tottori shi|tottori																																																																			sariwon si|sariwon																																			uijeongbu si|uijeongbu			bucheon si|bucheon			guri si|guri		goyang si|goyang	gimpo si|gimpo	icheon si|icheon	hwaseong si|hwaseong	anyang si|anyang	ansan si|ansan	seongnam si|seongnam						gyeongsan si|gyeongsan											jeju city|jeju											cheongju si|cheongju					kuwait city|kuwait													oskemen|oeskemen															oral|uralsk																						dehiwala mount lavinia|mount lavinia			sri jayewardenepura kotte|kotte							luxembourg|luxembourg city										az zawiyah|zawiyah																												fes|fez																																																																																					mong yang|moeng yang														ulan bator|ulaanbaatar																																	tapachula de cordova y ordonez|tapachula	san cristobal de las casas|san cristobal			hidalgo del parral|parral		ciudad juarez|juarez	ciudad delicias|delicias						ciudad acuna|acuna					victoria de durango|durango			leon de los aldama|leon					acapulco de juarez|acapulco		pachuca de soto|pachuca															delegacion cuajimalpa de morelos|cuajimalpa de morelos		mexico city|mexico							colonia del valle|del valle	zamora de hidalgo|zamora				ciudad lazaro cardenas|lazaro cardenas										texcoco de mora|texcoco	cuautitlan izcalli|izcalli			naucalpan de juarez|naucalpan		ecatepec de morelos|ecatepec		san francisco coacalco|coacalco	ciudad nezahualcoyotl|nezahualcoyotl								colonia lindavista|lindavista									ciudad general escobedo|general escobedo	san pedro garza garcia|garza garcia|san pedro	ciudad apodaca|apodaca					san martin texmelucan de labastida|san martin texmelucan																		heroica guaymas|guaymas							heroica matamoros|matamoros				poza rica de hidalgo|poza rica			xalapa de enriquez|xalapa																						bandar seri alam|seri alam																																															kuala kubu baharu|kuala kubu															selayang baru utara|selayang							bandar bukit raja|bukit raja		bandar tasik puteri|tasik puteri																																																																																																																																																		almere stad|almere																								the hague|hague																															manukau city|manukau																				panama city|panama																																											iriga city|iriga													pulong santa cruz|santa cruz					lipa city|lipa			cavite city|cavite																	tarlac city|tarlac													mabalacat city|mabalacat									cabanatuan city|cabanatuan											cebu city|cebu																												quezon city|quezon					marikina city|marikina		mandaluyong city|mandaluyong		makati city|makati					pasig city|pasig																										bago city|bago	bacolod city|bacolod					new mirpur city|mirpur																																																																										jhang sadr|jhang																																			khairpur mirs|khairpur																																																																																																																																													cluj napoca|cluj																																																																																																																																																														velikiy novgorod|novgorod																																								saint petersburg|petersburg																																																																																																											jonkoping|joenkoeping	malmo|malmoe				sodermalm|soedermalm				vasteras|vaesteras		orebro|oerebro	linkoping|linkoeping			tampines estate|tampines					kampong pasir ris|pasir ris						hougang new town|hougang												sengkang new town|sengkang																																																				san salvador|salvador						al hasakah|hasakah																																																																	mueang nonthaburi|nonthaburi																				atafu village|atafu				turkmenabat|tuerkmenabat																					golbasi|goelbasi													bingol|bingoel				nilufer|niluefer						duzce|duezce															uskudar|ueskuedar	umraniye|uemraniye			kucukcekmece|kuecuekcekmece							arnavutkoy|arnavutkoey			beylikduzu|beylikduezue	buyukcekmece|bueyuekcekmece							karabuk|karabuek										kutahya|kuetahya																																															new taipei city|new taipei																																																																																																																							odesa|odessa																																																																																																																																																																																		washington|washington dc																																																																																																																			las vegas|vegas							-												the bronx|bronx														new york city|new york																																																																																																													salt lake city|salt lake		west valley city|west valley																																																							vatican city|vatican							san fernando de apure|san fernando												ciudad bolivar|bolivar																						ocumare del tuy|ocumare																																		quan duc thinh|quan gjuc thinh																					co do|co gjo						dien ban|gjien ban										dong xoai|gjong xoai																								dong da|gjong gja					bo de|bo gje			thu duc|thu gjuc		ho chi minh city|ho chi minh							thanh pho ba ria|ba ria												phan rang thap cham|phan rang						duc trong|gjuc trong			huyen lam ha|lam ha									nam dinh|nam gjinh							duc pho|gjuc pho	ba don|ba gjon	dong hoi|gjong hoi				thi tran dong trieu|thi tran gjong trieu											thi tran dai tu|thi tran gjai tu	thanh pho song cong|song cong					phong dien|phong gjien																																																																																																																												
+andorra a velha|andorre la vieille	al ayn	abou dabi|abu dabi|abu dhabi island and internal islands city	musaffah city	adschman|ajman city|ajma|ujman		dubai city	deira	dubai international city	marina de dubai				al fujairah city|fudschaira	ras al khaimah city|ras el khaimah|ras el kheima|ras al chaima|khaimah	charjah|sarja|schardscha|sharja|sharjah city		baglan	masar e scharif|mazar e charif|mazar i sharif|mazari sharif|mazar e sarif	balch|balj|balx	gazna|gazni		cabul|kaboul|kobul	qandahor	konduz|kondoz|kundus|qunduz	dschalalabad|jalolobod	gardiz			el valle|valley	durazzo|durresi	elbasani		tirane	avlon|avlona|avlonya|valona|vlora	gjumri|gumri	erevan|jerevan|jerewan	erebouni|erebuni varchakan shrjan	nor nork varchakan shrjan|nor norq|nor norq varchakan shrjan	ajapnyak varchakan shrjan	bangladesh|malatia sebastia varchakan shrjan	kentron district|kentron varchakan shrjan	shengavit varchakan shrjan								farta	administracao municipal dos navegantes	kuito					cachiungo															quicolo		kilamba kiaxi								quima quieza									mocamedes			mbanza congo									gregorio de laferrere		jose maria ezeiza			san nicolas								ciudad autonoma de buenos aires			san fernando del valle de catamarca	ciudad de resistencia	comodoro	ciudad de rio cuarto	ciudad de cordoba|cordova|~kordoba				ciudad de corrientes|taragui			ciudad de formosa	jujuy	ciudad de santa rosa|santa rosa de toay	ciudad de la rioja		ciudad de mendoza			ciudad de neuquen	ciudad de salta		ciudad de san juan		ciudad de san luis	gallegos		ciudad de santa fe		ciudad de santiago del estero			pagopago	celovac|celovec|celovec na vrbskem jezeru	salisburgo|salzbourg|salzburgo	gradec|grac			bec|becs|dunaj|viena|vienne|wien|~viden								camberra	syd|sydney city|sidney					costa central		port darwin			costa dorada		brisbane city	citta di logan				adelaida		greater melbourne|melbourne city								playa		xirdalan	bacu|bakou|baki|~bako	gandja|ganca|gnc	mingacevir|mingcevir	sumqayit	gnc					bania luka			kumilla		chittagong|chottogram		ashuganj						tongi				ramna	daca|dacca|dakka	bhairab			nogor noluakot							sabhar|savar upazila													jashore							rampur boalia		muhammadpur			chapainawabganj		nator		rangpur city				schaarbeek|schaerbeekschaarbeek	bruselas|brussel|bruxelas|bruxelles|citta di bruxelles|city of brussels	brussel anderlecht|bruxelles anderlecht	louvain|lovaina|lovanio|lowen	gand|gante|ghent	brujas	amberes|antuerpia|antwerpen|anvers|anversa	namen	liegi|lieja|luik|luttich				uagadugu					bourgas|burgaz	filibe|filippopoli|plowdiw	rousse|russe|ruscuk	sofya	eski zagra|stara sagora	warna			hamad town	riffa|rifa	buyumbura					cotonu		abomei|palacios reais de abomei							chuqichaka|sukri	sakawa	killaqullu	kuchawampa|quchapampa	chukiyawu|chuqi yapu|chuqiyapu|ciudad la paz		uru uru|ururu	putusi	santa cruz da serra	tarixa				macelo							manaos							conquista		salvador de bahia					sao jorge dos ilheos	feira													juazeiro																			aris por do sol			ii																							ribamar										culaba					lagoas													neves			patos													gov valadares				lafaiete		bh|belo hte|bhte															foz de iguazu				mourao						tamandare									sao felix																	vitoria			sao lourenco	capibaribe|santa cruz										cabo					sao goncalo						sapucaia			santa cruz		puerto alegre							caxias					v redonda				meriti		rio						nueva friburgo										caxias							angra		barra			velho										jaragua	itajahy	floripa						balneario		socorro																					sampa|san paolo|sao paulo capital	sjcampos|vale paraiba|vale do paraiba				sbcampo|sao bernardo	baixada santista		parnaiba																nossa senhora do o																			itapecerica													embu arte						caragua		campinas e regiao|regiao de campinas			braganca				tambore			assis sp																																																			nasau	thimbu|thimphou|timbu					baranavichy|baranawitschy|baranovitchi		goradnia|grodno	masyr|mozyr	gomel|homel|homiel	borisov		maguilov|mahiljou|mahilyow|mahileu|mogilev|mogiljow|moguilev	babruisk|babruysk	vicebsk|vitebsk|vitsyebsk|witebsk|wizebsk	orscha|orsza	ciudad de belice	san ignaciosanta elena																		ciudad de langley|langley city	surrey newton				vancover			winnipeg city					saint jean|saint jean de terre neuve|san juan de terranova						ikaluktutiak|iqaluktutiaak												gran sudbury|grand sudbury										cataratas del niagara|chutes niagara			otava|atavaa				sainte catharine									ahuntsic|cartierville					montreal city								quebec city										limoilou								isla oeste					mboma										bunya				kinsasa|quinxassa			mkoa wa bandundu|provincia de bandundu|provincia di bandundu|provinz bandundu																								braza	dolizi		basilea|basileia|bale	berna|berne|bundesstadt	genebra|genevra|genf|geneve|ginebra|ginevra	lausana|losanna	turitg|zurigo|zurique	eulachstadt|winterthour	kofibadukurom				abiyan								yamusukro										segu									coihaique		ciudad de los anjeles|angeles							port montt							santiago de chile|santiago del cile|santiago do chile|santiago du chili																			ngaundere	yaunde						duala							foumbam|fumban	chang|dchang|djang|tchang	bafousam|bafusam|befoussam			huangshan city										hozfeiz		chuju shehiri					anking				baekging|bak ging|bak ping|pechino|peking|pekin|pequim					fengjie														chongqing chongqing shi									fengdu xian												jyangju shehiri	amoy				senming shehiri	chuenju shehiri		putyen shehiri	nenping shehiri	longyen shehiri			fucheu|fuzcouh	ciudad de wuyishan			dunxuang shehiri						lanzcouh		gangu									chu hoi|chyu hoy|juxey shehiri|zyu hoi						sam zan|sham chan|sham chun				ciu san|san tau|santau								chaozhou			district de longgang|longgang district								kongmoon			xuyjo shehiri							canton|cantao|gvangjcouh|gwong zau|kwong chau|~kanton		fak san|fuk shan|fut shan				dongwen shehiri		shunde													jongshen shehiri|xiangshan					freguesia de nossa senhora de fatima			yoglinz		ngouzcouh	ginhcouh			namzningz	liuchow			leizbingz	gveilinz	gveigangj	dunghhingh	baise city|baksaek	baekhaij	hohcouh							gveiyangz		prefecture de bijie							senya shehiri	danzhou		haijgouj|xeyko shehir							swzgyahcuengh			chinxuangdaw shehiri											bawding shehiri|prefettura di baoding																																											juko shehiri		cwngcouh									puyang	tekshi choqqiliq tagh shehiri	nenyang shehiri			kai feng|keyfeng shehiri											~i chang							xiangfan		vujhan																						lingling														xengyang shehiri			cangzsah																jagdaqi	kokxot shehiri			tschifong										chinkiang		~kunsan			yangjo shehiri			xuzhou		vuzsiz	teyju shehiri						nentung shehiri	nanchino|nankin|nanking|nanquim|nanzging																					nanzcangh															liaoyuan			ciudad de jilin|jilin city							cangzcenh|tschangtung								newchwang				swnjyangh																									yinzconh								shining shehiri|sihningz|sining			haidong					hsi an																													tengzhou												linqing							cijnanz																								schanghai|seung hoi|shangai|sheung hoi|xangai																															daiyienz																																		cwngzduh|tin fu|~tianfu						tientsin				lassa|lhassa			linzhi|nyingtri		yarkand|yarkant|yeken|ykn	kachgar|kaschgar|kasgar|kxkr|qeshqer|qeshqer shehiri	ciudad de jotan|hotan|hotn|khotan|xoten	atush	kuns		urumchi|urumtschi	tourfan|turfan	chochek|qqk	shixenze|xihnz	koutcha|kucha|kuqa|yengisheher		kelamayi	ghulja shehiri|yining	kumul	sanji|sanji shehiri	aral	altay	aksou|aksu|aqsu shehiri|ciudad de aksu		huocheng county	tumushuke						jinghong								gvwnhmingz				cidade antiga de lijiang					wenshan									wenju shehiri	shawshin shehiri			pujiang							hangzcouh												medelim								barranquilha|killa|la arenosa|quilla				cartagena das indias|cartagena de indias|carthagene|carthagene des indes																				rio de la hacha									dos quebradas						barracana bermeja							santiago de cali	buga																havanna|lavana|la habana|la havane				la lisa			reparto alamar							victoria de las tunas|tunas					santiago di cuba|santiago			cidade da praia|municipio da praia		the settlement	ammochostos|famagosta|famagouste|gazimagusa|magusa	lemesos|limasol|limisso	lefkosia|lefkosa|nicosia lefkosia|nicosie|nikosia	baf|pafo|pafos	reichenberg	mahrisch ostrau	plzen	prag|praga|praha	brunn	ulma	estugarda|stoccarda						edelberga|heidelberga	freiburg im breisgau|fribourg en brisgau|friburgo de brisgovia|friburgo in brisgovia	busingen am hochrhein	wurtzbourg|wurtzburgo|wurzburgo		ratisbona|ratisbonne|regensburgo	norimberga|nuremberga|nurnberg	monaco di baviera|muenchen|munique|munchen				augsbourg|augsburg innenstadt|augsburgo|augusta		kreisfreie stadt bremerhaven	brema|breme	bezirk harburg|distretto di harburg|hambourg harburg|hamburg harburg|hamburgo harburgo		hamburg marienthal	arrondissement de hambourg mitte|bezirk hamburg mitte|distretto di hamburg mitte	bezirk eimsbuttel|distretto di eimsbuttel|hambourg eimsbuttel|hamburg eimsbuttel	arrondissement daltona|bezirk altona|distretto di altona|hamburgo altona	amburgo|hambourg|hamburgo	bezirk bergedorf|distretto di bergedorf|hambourg bergedorf|hamburg bergedorf	arrondissement de hambourg nord|bezirk hamburg nord|distretto di hamburg nord		frankfurt offenbach|offenbach am main	cassel			francfort|francfort sur le main|francoforte|francoforte sul meno|frankfurtmain|francfort del meno		wolfsbourg|wolfsburgo			oldemburgo|oldenbourg|oldenburg oldenburg|oldenburgo		hanover|hanovre	gotinga|gottinga	brunswick					saint augustin			koln porz|porz					munster nordrhein westf	muelheim an der ruhr|mulheim ruhr|mulheim an der ruhr					colonia							duisbourg|duisburgo			bona				aix la chapelle|aquisgrana|aquisgrano|aquisgran|aquisgrao|kreisfreie stadt aachen		treviri|treves|treveris		magonza|maguncia|mayence|moguncia	ludwigshafen sul reno	coblence|coblenza|coblenca	sarrebruck	lipsia	dresda|dresde			magdebourg|magdeburgo	halle sachsen anhalt|halle an der saale|halle sul saale	lubeca|lubecca					berlin neukolln	berlin marzahn	berlin kreuzberg	berlin friedrichshain		berlim|berlino	berlin mitte	iena			dschibuti|gibuti|jabuuti|yibuti		copenaghen|copenhaga|copenhague|keypmannahavn|kopenhagen|kobenhavn	aarhus	alborg	ottensee						romana	concepcion de la vega	saint domingue|santo domingo city		san felipe de puerto plata										alger|algeri|algier|argel		batna city						bidschaya|bijaya|bougie|bugia	ech cheliff|asch schalif|ash shalif	constantina					yiyel	jenchela	lagouat			muaskar			orano|ora	uargla		relizan			sukaikida	souq ahras|suk aharas				tizi uzu	tremecen											guaiaquil	duran|alfaro							san francisco de quito|~kuito	santo domingo		tallin|tallinna linn	arrondissement de lasnamae		alejandria|alessandria degitto|alexandrie|~al iskandariyah		assouan|assuan|assuao|asuan			asyut				roseta|rosette						al faschn|fashn	eliopoli		helwan		el cairo|il cairo|kairo|le caire									al mansura|el mansura|mansourah|mansurah	al jamaliyah	damieta|damiette		el fayum|fayoum|fayun					kerdasa	gizeh|gize|guiza		el ismalia|ismalia			louxor	mersa matruh|matruh							menouf|minuf		al arish|al arisch|alarixe|el arish|el arich	porto said|puerto said	al dawahi	al zohur								hurgada	10th of ramadan city|cidade do ramadao|citta del decimo ramadan|ciudad del ramadon 10|stadt des 10 ramadan|ville de 10 ramadan								jirja		sues	aaiun|el aaiun|el ayun	dajla|villa cisneros	asmera	sevilha|seville|siviglia			xeres	xaen		grenada|grenade		cordoue|cordova|cordoa|kordoba	cadice|cadis|cadix|cai|la tacita de plata		algecires|algesires|algesiras|alxeciras	saragossa|saragosse|saragozza|saragoca|zaragosa			kixoi|xixon	ciutat de mallorca|palma mallorcakoa|palma de maiorca|palma de malhorca|palma de mallorca|palma di maiorca	bittorixa|vitoria gasteiz	baracaldo|done bikendi|san bizente|san bizenti barakaldo|san vicente de baracaldo|sanbi	donosti|la bella easo|saint sebastien|sanse|sant sebastia|sao sebastiao	bilbau|bilbo|el bocho			santa cruz tenerifekoa|teneriffa|santa cruz	san cristobal de la laguna	kanaria handiko las palmas|las palmas de gc|les palmes de gran canaria|palmas	sanandere	pincia|pucela|valhadolid	salamanka|salamanque	lleo				tarragone	santa coloma	distrito sant andreu|sant andreu de palomar				lheida|lerida	hospitalet de llobregat	districte de gracia|distrito de gracia|vila de gracia	gerona|gerone	barcellona|barcelone|bartzelona		distrito nou barris|distrito de nou barris	districte de leixample|distrito del ensanche|eixample de barcelona		distrito de horta guinardo	district de sants montjuic|distrito de sants montjuic	districte de sant marti|distrito de sant marti	ciutat vella de barcelona|distrito de ciutat vella|vieille ville de barcelone					compostelako donejakue|saint jacques de compostelle|santiago de compostella|santiago di compostela|santiago	orense	a cruna|corunha|corunya|corunako|la corogne|la coronha|la coruna	logronh|logronyo								los madriles|madril			xetafe							compluto	moncloa								madrid city center	districte de retiro		ciudad autonoma de melilla|ciudad de melilla	ciutat de murcia|murcie	cartaxena|carthagene	iruinea|iruna|irunea|pampalona|pampelune		valence|valentzia|valenza	oriola	elig|elx	castellon|castellon castello de la plana|castellon de la plana|castello	alacant|alacante	addis abeba|adis abeba	ualdia	laalibalaa		gondar	dese			debre berhan	bahar dar|baher dar			harar jugol	shashemene			adama	gimma|jima					awassa		djidjiga|dschidschiga|jigjiga						macalle				uleaborg		lahtis	tammerfors	abo	vanda	helsingfors|helsinquia|stadi	esbo	ita helsinki|ostra helsingfors		port stanley|puerto argentino|puerto stanley				thorshavn		sainte|sant esteve|sant etieve	lion|lione|liyon|lio	grenoblo	clarmont|clarmont dalvernia|clarmont ferrand|cllarmont ferrand|clermont	lyon 3|lyon 3e|lyon 3eme	digione	besanzone|besanzon|besancao|bisanz|vesancao	roazhon|renes		teurgn|tors	orleaes	estrasborg|estrasburg|estrasburgo|strasburgo|strasburgu|strasborg|strassburg	rems		mulhausen			lila|lilla	amians	lemojez|lemotges|limotges|llemotges	bordele|bordeus|bordeu|bordox|bourdel|burdeos	erruan|roan|rouan|ruan|ruao	an havr nevez|el havre|havre	can	tolosa|tolosa okzitania|tolosa de francia|tolosa de llenguadoc|toloza	perpignan la catalane|perpignano|perpinhan|perpinha|perpinya|perpinya la catalana|perpinan		montpelhier|montpeller|montpelyier	naoned	ar mans|lo mans	angieus|anje	tolon|tolone|tolo	nisa|niza|nizza|nica	marseglia|marseilla|marselha|marsella|marselye|marsiglia|marsiho|marsilha	la valeta|la valette	ais de provenca|aquae sextiae|aix		vaugirard	reuilly	popincourt	paris 16|passy	paname|parighji|parigi|pariz|ville lumiere	observatoire	montreuil sous bois	menilmontant	gobelins	buttes chaumont	montmartre	boulogne e billancourt|billancourt|boulogne	batignolles|batignolles monceau		communaute dagglomeration de saint quentin en yvelines										eabhraig|efrog		caerwrangon|city of worcester				westminster									royal sutton coldfield	london borough of sutton		stoke		southend															oxonia|rhydychen|ath nan damh					an caisteal nuadh|newcastle on tyne					manceinion			llundain|londra|londres|lunnainn	lerpwl|poll a ghruthain		caerlyr			district londonien dislington				wycombe		caerloyw		caerwysg							croydon grants|croydon london							caergrawnt	burton on trent		bryste		london borough of brent						brum	penbedw	london borough of bexley		caerfaddon			barking town						belfast city|belffast|beul feirste	glaschu	caeredin|dun eideann|edimburgo|edimbourg	dun de|dun deagh	obar dheathain		abertawe	casnewydd	caerdydd		batoumi|batum	koutaissi|kutaissi	roustavi|rustawi	tbilissi|tiblissi|tiflis	caiena|caienna|cayena	saint pierre port	obuasi					teshie			ashiaman	amanfro	achiaman	acra|nkran			takoradze			gibilterra				godthab|nuuk godthab	serrekunda	bathurst			conacri											ciudad de malabo|santa isabel	cidade da paz		el pireo|il pireo|le piree|pireo|pireu|piraus			atenas|atene|athen|athenes|athinai	ftohomana|i protevoussa ton prosfigon|salonicco|salonica|tesalonica|thessalonique	candia|heracliao|heraclion|heraklion|iraklio|iraclio	larissa	patras|patrasso|patrai			santa lucia							cidade da guatemala|citta del guatemala|ciudad guatemala|ciudad de guatemala|guate|guatemala stadt|new guatemala|nueva guatemala|nueva guatemala de la asuncion|santiago de guatimala								muy noble y muy leal ciudad de santiago de los caballeros|santiago de los caballeros de guatemala		agana	bisau			heung gong|hongkong|victoria	new territory hong kong			tung chung|tung chung hang		kowloon						shatin				stanley|~port stanley			tuenmen	wanchai		yuen long				ceiba				puerto cortes	san pedro						progreso	fiume	spalato	zagabria		desalin	cabo haitiano|kap ayisyen|okap	porto da paz|podepe|podpe	porto principe|puerto principe|potoprens	petit goave	petyon vil	leyogan	delma	kwadebouke	akaye|lakaye	site soley	kafou	los cayos|okay|cayes	jakmel|yaquimo	cinquechiese|funfkirchen		14e arrondissement de budapest|budapest xiv kerulet|lerchenfeld		peste	budapeste	altofen|ofen	11th district of budapest|ujbuda	xiii	3rd district of budapest|obuda bekasmegyer|iii		seghedino|szegedin	albareale|fehervar|stuhlweissenburg	javarin|raab			kota lhokseumawe		banda achem|banda atjeh|kota banda aceh|kutha banda aceh					dempassar|kota denpasar|kutha denpasar		pandan			kota tangerang|kutha tangerang	kabupaten serang				tangerang selatan	kutha bengkulu		kota tegal|kutha tegal	kota surakarta|kutha surakarta	kota semarang|kutha semarang		kota purwokerto	purwodadi grobogan		kota pekalongan		kota magelang|kutha magelang	kabupaten klaten|klathen									kota palangka raya			tolitoli	kabupaten poso|kota palu	kota surabaya|kutha surabaya|soerabaja|surabaia				kota probolinggo	kota pasuruan|pasoeroean		kota mojokerto	kabupaten malang|kota malang|kutha malang	kota madiun	kabupaten lumajang		kota kediri|kutha kedhiri	kabupaten jombang		kota blitar	kota batu		kota samarinda|kutha samarinda		kota bontang	kota balikpapan|kutha balikpapan	ikn nusantara|ibu kota negara nusantara|nusantara capital city	labuanbajo	kota kupang|kutha kupang		big durian|djakarta|giacarta|new york van java|yakarta|~sakata			bandarlampung|kota bandar lampung	kota metro	ambon city|kota ambon|kutha ambon	kota tarakan|kutha tarakan	kota ternate	kota manado|kutha manado		kota bitung									kota medan|kutha medan			kota binjai		kota jayapura|port numbay	kota pekanbaru|kutha pekanbaru|pakanbaru	kota dumai	kota batam|kutha batam	kota tanjungpinang|kutha tanjungpinang			bandjarbaru			kota makassar|macassar				kota palembang|kutha palembang|palimbao	kota lubuklinggau		kota kendari|kutha kendhari	bau bau	kota sorong		kota tasikmalaya|tasikmalaya kutha			kota sukabumi|kutha sukabumi						kota purwakarta														depok kutha|kota depok		cirebon kutha|kota cirebon|kutha cirebon		cimahi kutha|kota cimahi						kabupaten de cianjur|kabupaten cianjur			kota bogor|kutha bogor	kota bekasi|kutha bekasi			kota bandung|kutha bandhung							kota pontianak|kutha pontianak	kota mataram|kutha mataram		kutha manokwari	kota payakumbuh	kota padang|kutha padang	kota bukittinggi|kutha bukittinggi	di yogyakarta|daerah istimewa yogyakarta|jogjakarta|kota yogyakarta|kutha ngayogyakarta|special region of yogyakarta		baile atha cliath|dublin city|dublino	comte de dublin sud|condado de dublin sur|condado de south dublin|contae atha cliath theas|contea di south dublin|dublin south	limerick city|luimneach		corcaigh|cork city	ayun kara|le tsiyon|richon le sion|rischon lezion|rishon le zion|rishon lezion|rishon leziyyon|rishon letsiyon|rishon lsiyon|rishon le siyon|rishon le ziyon|uyun qara	khirbet deiran|rechovot|rehovoth|rejovot|rhovot|ruhaybah	mulebbis|petach tikva|petach tikwa|petah tikva|petah tikwah|petah tiqwa|petaj tikva|pethah tiqva|tigrah	natanya|nathanya|netanja|ntanya	caiffa|heifa|hefa	chadera|el khudeira|haderah|hadeyra|hedora|hudeira|khederah	al quds|al kuds|ariel|bayt al maqdis|bayt al muqaddas|city of david|el kuds|el quds esh sherif|gerusalemme|ir david|ir ha qdoosha|ir ha qodesh|jerusalen|kouds|yerushalayim|yirushalayim|zion|al balat|al quds as sarif	beit shemesh|bet schemesch|maabarat hartuv	jerusalem west|westjerusalem		beyr sheva|beer sheva|beerseba|bersabee|berseba|beer scheva|bir el saba|bir es sab|bir es sabe|bir as sab	al majdal|ashqelon|ashquelon|el majdal|el medjdel|majdal|majdal asqalan|migdal ascalon|migdal ashqelon|migdal gad	aschdod|asdod|asdode|ashdod yam|ashdod on the sea|ukreir	giaffa|iope|jafa|jophe|joppe|yafah|yaffa|yaffo|yafo|yafa|yapo	tel aviv yaffo|tel aviv yafo|tell abib|tell afif		cholon|jolon	herseliya|hertsliyah|hertsliyya|hervlia|hervlia b|herzlia|herzlia b|herzliyah|herzliyya	benai beraq|bene beraq|benei beraq|beney beraq|bene berak|bnei berak|bne beraq	bat jam	doolish	sri vijaya puram		vishakhapatnam		tirumala tirupati						rajahmundry								masulipatao										chittur											gauhati																					bihar							dehri											bhilai nagar			neu delhi|nova deli|nueva delhi|nuova delhi		nangloi				deli																				surate																												yamunanagar													gurgaon					panchkula urban estate												hazaribag					bokaro steel city						tumakuru		robertson pet	ranibennur		mysore	kodial|mangalore						gulbarga|kalaburgi|kalburgi					chikkamagaluru|chikmanglur	bijapur						bagalakote		city of lord anantha	trichur	coulao|quilon				city of spices		cochim|cochin|ernakulam																							hoshangabad																							solapur		turmeric city	poona																		dombivli			chandrapur	borivali								chhatrapati sambhajinagar							nova bombaim							aizol								bhubaneshwar			baleswar		pondicherry|pondichery|territoire de pondichery																																		ganganagar																velur	ootacamund|udagamandalam|udhagai|udhagamandalam			tirupur		tiruchchirappalli	tanjavur			selam			puducotai			nagarkovil						karaikudi			irodu	dindukkal	gondelour						madavaram	komarapalayam	tuticorin				uppal						miryalguda																benares|kashi					shahjahanpur				rae bareli							merath		matura	lakhnau							jawnpur						gonda		gaziabade					faizabad						badaun		bareli		bahraich			allahabad												haldwani kathgodam|haldwani cum kathgodam					sonarpur rajpur		serampore	shiliguri							nabadwip						khardaha						english bazar		haora				dum dum	darjeeling	chandernagor	calcuta|calcutta			basirhat	bardhaman|bordhoman																ad diwaniyah|diwaniya|diwaniyya|diwaniye	remadi	falloujah|falludscha|falluja|faluja|faluya|feluce		al iskandariyah	hilla|hille		bagdad|bagda|beghdad|bexda		abou ghraib|abu ghraib|abu ghuraib	sadr			qurnah			basora|basra|bassora|bassorah|bacora|besre				nasiriya	xaneqin	bakouba|baquba		zaxu	sumel|semel	sine	dahuk|dihuk|duhok		arbil|hawler|hewler	behirke	kesnezan tehsin|kesnezan i ismail	kerbala|kerbela		kerkuk|kirkouk	amara	samawa	an najaf|nadjaf|nadschaf|nayaf	cufa|koufa		mossoul|mossul|musil	biyuk	tuz khurmatu district|tuz xurmatu|tuzkhurmatu|tuz	sharqat			raniye			silemani|slemani|solimania|souleimaniye|sulaimaniyya					karadsch|kerec				bandar bushehr|buschehr|bushire			tewrez|tabris					chiraz|schiras|xiraz|siraz				sadra	rascht|rest		bandar anzali					bender ebbas						three castles	esfahan|ispahan|isfehan			saidabad|sirdschan				kermanschah|kirmasan			chorramschahr|jorramchar		dezfoul		mahshahr		ahwas|ehvaz		seqiz	sanandadsch|sanandij|sine													bojnourd	qazwen	qum			sabzawar		nichapur|nischapur|nishapur	maschhad|mashad|mexed|meshed					emamshahr				birdschand					teera|teerao|teheran				eslamchahr|eslamschahr							khaneh|piranschahr|piransar	ourmia|urmia|urmiye		mehabad	khoy		jasd	zandschan	reikiavik|reiquiavique|reykjavikur	akureyrar|akureyrarbaer		tarde|tarent|tarente|tarento				reggio de calabre|reggio de calabria|reggio di calabria|regio de calabria	sorrent|sorrente	salern|salerne	napoli|neapel|neapelj|napols|napoles		reggio emilia|reggio demilie	placencia|plaisance|plasencia	parme	modene		ferrare	bologne|bolonha|bolonia|bolonya	videm|viden	tergeste|triest|trst	rim|rom|roma		genova|genua|genes	oggiaro		mailand|milano|mila|milao		bergame|bergam	torino|torinu|tori|turim|turinu	novare	ii	iii		vi	viii	casteddu|caller	sirakuze|syracuse|syrakus	palerm|palerme|palermu	mesina|messana|messine	catane		trente|trient	bolzanu|bozen	pratu	pise	leghorn|liorna|livornu|livourne		firence|firenze|florencia|florenz|florenca			perusa|perouse	vicence	verone	benetke|venecia|venedig|veneza|venezia|venise	padoa|padoue|padova	mestre bei venedig						adjlun|ajloun	wadi al seer		khilda	aman|ama				ramtha	zarka				toyohashi shi				nagoia|nagoya city|nagoya shi					owari ichinomiya				akita shi					noda shi					funabashi											shinagawa city			matsuyama shi		fukui					fukuoka shi|fukuokashi	chikushino										gifu city									hiroshima shi|hiroshimashi|hiroxima					sapporo shi|sapporoshi			kushiro shi											kakogawa													suginami city							takamatsu shi|takamatsushi											kawasaki city											bunkyo city	kochi shi|kochishi		kumamoto shi	koto city		kioto|kyoto shi|quioto											miyazaki shi|miyazakishi							nagasaki shi|nagasakishi|nangasaque				kashihara					oita shi|oitashi												tondabayashi				osaka shi																	saga shi																				misato					yokaichi shi													hamamatsu city|hamamatsu shi											tokio|toquio		sumida city	oume					tabashi city							katsushika city|katsushika ku	kita ku	ota ku	toshima city	nakano city	arakawa city	adachi city	edogawa city						setagaya city		taito city	meguro city	shibuya city	chuo city				toyama shi|toyamashi																											melinde							mombaca										bichkek|bischkek|biskek|bisqueque	djalalabad|dschalalabat|jalal abad|jalolobod|zalalabad	och|osch|os	ciudad de battambang	nom pen|phnum penh|phon phen|pnom pene|pnom penh	ciudad de sihanoukville|kampong saom	ciudad de siem riep|siemreab			south tarawa|sud tarawa|tarawa sud|tarawa do sul												songnim			pyongyang si|pionguiangue|pionyang|pjongjang	mangyongdae						sinchon	paechon			chongdan									busan si|pusan			daegu si	daejeon si				donghae		gwangju si				suwon si	pyeongtaek si																								gimhae	jinju			incheon si|inchon			kunsan				sunchon	mogpo					sejong special self governing city	seoul si|seul		ulsan si	al kuwait|ciudad de kuwait|koweit|kuwait stadt|madinat al kuwait	ahmadi		salimiyah	sabah al salem		semei|semej	aktioube|aqtobe		kokchetaou|kokschetau|koksetaw		atyraou		ust kamenogorsk	karaganda|qaraghandy|qaragandi	temirtaou		kostanai|qostanai|qostanay	kyzylorda|qysylorda|qizilorda		schangaosen|zhangaozen	aktaou|aqtau	petropavlovsk|petropawl	pawlodar	ekibastouz|ekibastus	chymkent|schymkent|simkent	turkestan|turquistao	jezkazgan|schesqasghan	oural	taras	taldykourgan|taldyqorghan|taldiqorgan	louangphabang|muang louangphabang		viangchan|vienciana|vientian		beirute|beyrouth	alayh			tiro|tyr|tyros|sur	sidone					trinquemalay				negumbo				new capital territory|sri jayawardenepura|sri jayawardenepura kotte				kowno	klajpeda	vilna|vilniaus miestas|wilno	ciudad de luxemburgo|lussemburgo|luxemburg|luxemburgo|letzebuerg|stad letzebuerg|stadt luxemburg|ville de luxembourg	ryga	tobrouk|tobruch	bayda		al jums|al chums|qabilat al khums|khums	adjdabia|adschdabiya|ajdabiyah					banghazi|bengasi	darna|derna		misrata	sebha		syrte	tripolis					jenifra		beni melal			el yadida|mazagao						al rashidiyya|er rachidia					kulmim	safim	marrakech|marrakesch|marraquexe	kelaa|kelaa des srarhna		ujda		berkan												tetuan|tetuao	tanger|tangeri	laraxe		alhucemas|villa alhucemas|villa sanjurjo		tighina	municipalite de balti			kisinev	pretura buiucani	pretura botanica	tiraspoli	budua	castelnuovo di cattaro			tananarive	tulear	tamatave		diego suarez			epja		escopia|shkupi|uskup	kalabankr	bamak	gawo	kayi		moti|mputi	sikaso	kucala		segu		henzada			taungu	prome|pye	pegu|pegou									mawlamyaing|moulmein	naipidau|naypyidaw|naypyitaw				ann town		kalaymyo								tavoy	mergui	rangoun|rangum|rangun									oulan bator|ulaan baatar|ula bator			cidade do santo nome de deus de macau|macao	nossa senhora do carmo			nuakchot	nouadibou|nuadibu|port etienne		la valeta|la valette|la valletta|valeta			villes soeurs|beau bassin	puerto louis		lilongue				aguascalientes city				rosario|rosarito beach baja			san lucas		paz	cd carmen|cd del carmen|carmen	san francisco de campeche	tuxtla gtz|tuxtla gutierrez			comitan de dominguez						chihuahua city			piedrasnegras			villa de alvarez							leon guanajuato			iguala	chilpancingo de los bravo		tulancingo de bravo					pto vallarta		cd guzman	delegacion xochimilco		delegacion gustavo a madero|gustavo a madero	delegacion tlalpan	delegacion tlahuac		delegacion iztapalapa|delegazione iztapalapa		cuajimalpa		cidade do mexico|citta del messico|ciudad de mejico|ciudad de mexico|mexico df|mexiko stadt|mexico distrito federal|valle de mexico				delegacion miguel hidalgo			col del valle						yautepec de zaragoza					zumpango de ocampo		toluca de lerdo	tlalnepantla de baz|tlanepantla de baz			salinas|san pablo	ciudad nicolas romero|nicolas romero	municipio naucalpan de juarez	iztapaluca	morelos		coacalco de berriozaval	cd neza|cd nezahualcoyotl|ciudad neza|neza	san vicente chicoloapan|chicoloapan	chalco	adolfo lopez mateos|lopez mateos					col lindavista				ciudad santa catarina	san nicolas de los garzas	monterrei|monterrey city	juarez	ciudad guadalupe	gral escobedo			san juan bautista|san juan bautista tuxtepec|san juan bautista tuxtla	oaxaca city|oaxaca de juarez			san martin|texmelucan	heroica puebla de zaragoza|puebla city|puebla de zaragoza	cholula de rivadavia|san pedro cholula		queretaro city|queretaro			ciudad cancun	valles		san luis potosi city|san luis	ciudad mazatlan	mochis		san luis		heroica nogales|los nogales			cd obregon|obregon	villa hermosa			novo laredo			cd victoria|victoria	cd madero					jalapa|jalapa enriquez		puerto mexico			zacatecas city				kampung pasir gudang		larkin				johor		muar town	kangkar teberau|teberau	nusajaya		pulai	seri alam city			alor star					kota bahru|bharu	kl	ampang jaya			star hill|starhill		wangsa				malaca|malaka|malakka|melaka	cirampan|soghomban						tasek gelugor		georgetown|penang				bandar taiping			teluk anson	taman bercham aman		kinabalu								bandar miri	kuala kubu bharu			kelang							serdang			subang	cheras				sunway city|sunway						puteri lake city	bandar kuala terengganu									cidade de nacala|nacala porto					vila de santiago maior				vinduque	numea																	onicha		mkpor	avka|oka																benim|benin stadt|ciudad de benin|ilu benin|benin	ise	ikere	ijero	efon	ado		enugwu		abuya			owerre				zariya														eko			ikorodu													sagamu									oshogbo						ila			ife					oio							ugwu ocha															ljouwert	nimega|nimegue|nimwegen|nymwegen	arnheim|arnhemia|arnhim	apeldoarn	grins|groninga|groningue	fenlo	mastrique	tilburch|tilburgo	bois le duc|bolduque|boscoducale|de bosk|den bosch|herzogenbusch|oeteldonk|hertogenbosch					haarlim	amesterda|amesterdao|amsterda|mokum		new west				swol	enskede|ynskedee		a haia|de haach|den haag|laia|la haya|la haye	roterdao|roterdam	leida|leien|leyde	doardt|dordreque		utert|utreque		kristiansand s				troandin	bergen hordaland|birgon	lalitpur	catmandu|kathmandou|katmandou|katmandu			thimi		birendranagara						janakpur dham	birgunj		yaren district				tamaki makau rau	tauranga moana	otautahi		otepoti	kirikiriroa	te whanga nui a tara	awakairangi|te awakairangi		as suhar|suhar		suwayq		salala	mascate|maskat					ciudad de panama|panama stadt		waras	chimputi	arikipa|ariqipa	ayaquchu|wamanqa	kashamarka|qajamarka|qashamarka	el callao|kallao|kallaw	ciudad del cuzco|cuzco|qusqu	wanuku	ika	hanan chincha|chincha	wankayu	truhillu	chiklayu	limaq	surco	san borja			ikitus		piwra		punu	hullaqa	taqna	pukallpa		riitea				pot mosbi|puerto moresby		islamic city of marawi|marawi			cotabato city|dakbayan sa cotabato		sorsogon city	dakbayan sa naga|lungsod ng naga|naga lakanbalen|syudad nin naga	legaspi city|legazpi|legazpi city		lungsod ng tuguegarao|tuguegarao city				lungsod ng tayabas		santa rosa city|santa rosa lakanbalen							city of muntinlupa	montalban	dakbayan sa lucena|lucena city|lucena lakanbalen|lungsod ng lucena|siudad ti lucena		ciudad ti lipa	imus lakanbalen|lungsod ng imus	dasmarinas lakanbalen	cavite lakanbalen|ciudad ti cavite|dakbayan sa cavite|lungsod ng kabite|siyudad na cavite|syudad han cavite			calamba city|calamba lakanbalen		cabuyao city|lungsod ng cabuyao		binyang|binan city|ciudad nin binan|lungsod ng binan		bacoor lakanbalen|bakoor|lungsod ng bacoor	antipolo city				butuan city|butuan lakanbalen|city of butuan|dakbayan sa butuan|lungsod ng butuan|syudad nin butuan	bislig city|bislig lakanbalen|dakbayan sa bislig|lungsod ng bislig	dakbayan sa bayugan|lungsod ng bayugan			lungsod ng san jose del monte|san jose del monte city|san jose del monte lakanbalen	dakbayan sa san fernando|lungsod ng san fernando|san fernando city|san fernando lakanbalen|santo rosario|siyudad na san fernando					ciudad ti olongapo|dakbayan sa olongapo|lungsod ng olongapo|olongapo city|olongapo lakanbalen|siyudad na olongapo	bayan ng norzagaray|norzugaray	meycauayan city		dakbayan sa malolos|lungsod ng malolos|malolos city|malolos lakanbalen|syudad nin malolos		hagony|hagunoy					conception	capaz		ciudad ti cabanatuan|lakanbalen ning cabanatuan|lungsod ng cabanatuan|siudad ti cabanatuan|siyudad na cabanatuan		baliwag		angeles	ciudad ti toledo|dakbayan sa talisay|dakbayan sa toledo|lungsod ng toledo|toledo city	ciudad ti talisay|talisay city	lungsod ng naga|naga city	lungsod ng mandaue|mandaue	dakbayan sa lapu lapu|siudad ti lapu lapu|lapu lapu	dumaguete city|dumaguette	cidade de cebu|city of cebu|ciudad de cebu|dakbayan sa sugbo	dakbayan sa bayawan	trinidad	baguio city|baguio lakanbalen|ciudad ti baguio|dakbayan sa baguio|lungsod ng baguio|siyudad na baguio|syudad nin baguio		tagum|tagum city|magugpo	panabo city	mati city		digos city|digos lakanbalen	ciudad ti davao|dakbayan sa davao|davao city|davao lakanbalen|lungsod ng dabaw|syudad han davao	ciudad ti tacloban|dakbayan sa tacloban|lungsod ng tacloban|syudad han tacloban|syudad nin tacloban|tacloban city|tacloban lakanbalen		ciudad ti ormoc|dakbayan sa ormoc|lungsod ng ormoc|ormoc city|ormoc lakanbalen|syudad han ormoc	catbalogan city|lungsod ng catbalogan	urdaneta lakanbalen|urdaneta de pangasinan		dakbayan sa laoag|laoag lakanbalen|lungsod ng laoag|siyudad na laoag|syudad nin laoag	dagupan lakanbalen|dakbayan sa dagupan|lungsod ng dagupan|siyudad na dagupan	colasiao			dakbayan sa puerto princesa|lungsod ng puerto princesa|puerto princesa city|puerto princesa lakanbalen|syudad han puerto princesa|syudad nin puerto princesa			city of taguig		san juan city	ciudad quezon|lungsod quezon|quezon stadt			paranaque	lungsod ng navotas		city of manila|dakbayan sa manila|lungsod ng maynila|manila city|manille|maynila|menila					caloocan city|kalookan							dakbayan sa valencia|lungsod ng valencia|valencia city|valencia lakanbalen				maluko	dakbayan sa iligan|iligan lakanbalen|lungsod ng iligan	dakbayan sa gingoog	cagayan de oro lakanbalen|dakbayan sa cagayan de oro|lungsod ng cagayan de oro	tacurong city|tacurong lakanbalen		koronadal city|koronadal lakanbalen		iligan	dakbayan sa general santos|general santos lakanbalen|heneral santos|siyudad na heneral santos		dakbayan sa talisay	roxas			iloilo city		cadiz viejo		ciudad ti bacolod|dakbayan sa bacolod|lungsod ng bacolod|syudad han bacolod		ciudad ti zamboanga|dakbayan sa zamboanga|lungsod ng zamboanga|syudad han zamboanga|zamboanga city|zamboanga lakanbalen	lungsod ng pagad															islamabade			peschawar|pexauar	mingaora					battagram city					vehari														renala			rahimyar khan										muridike				mian channu	bahauddin													jhumra	alessandria bucefala|jhelam	jhang sadar				jalalpur	jalalpur	haveli						gorja			depalpur														bahawalpur	attock		ahmedpur east|ahmedpur sharqia|ahmadpur		wah																							carachi|karanchi|karatschi	khangarh								posen|posnania	kalisch		thorn	bromberg		cracovia|cracovie|krakau	breslavia		liegnitz	lublino	grunberg	comuna de swiebodzin|gmina swiebodzin			varsavia|varsovia|varsovie|warschau|warszawa											oppeln		gdingen	danzica|danzig		tichau			ruda	kattowitz	gleiwitz		czenstochau			bielitz biala|biala			elbing	estetino|stettin|stettino		litzmannstadt				adams town		caroline				jan yunis	jabalia	gaza city	ramala	naplouse|shechem|sichem|siquem	hebrom	gerusalemme est|jerusalem oriental|jerusalen este|jerusalem est|ostjerusalem									lisboa|lisbona|lisbonne|lissabon			oporto	matosinhos municipality			bila rial					assuncao|paraguay				kapiata				al rayyan						bako	gran varadino|grosswardein|nagyvarad	brasso|kronstadt	brajla	bucarest|bucareste|bucuresti|bukarest	sectorul 1	sectorul 2	sectorul 3	sectorul 4	sectorul 5	sectorul 6	bodzavasar	clausenburg|klausenburg|kolozsvar|napoca	constanza|constanca|costanza|konstanca|konstanza		galac|galatz	jassy|jaszvasar	frauenbach|nagybanya|neustadt	marosvasarhely|neumarkt|neumarkt am mieresch|vasarhely	karacsonko		sathmar|szathmar|szatmar|szatmar nemeti|szatmarnemeti	hermannstadt|harmeschtat|nagyszeben|szeben	freidorf|josephs stadt|temeschburg|temeschwar|temesvar|temeswar	zimony	new belgrade|nova belgrado|novi belgrade				belgrad|belgrado|beograd|nandorfehervar	maria theresiopel|subotiza|szabadka	ujvidek	maikop	roubtsovsk|rubcovsk|rubzowsk	bijsk	barnaoul	blagovechtchensk|blagoveschensk|blagovescensk|blagoweschtschensk	sewerodwinsk	arcangelo|archangelsk|arcangel	astrachan|astracan|astraca|ca	oufa	ce	salawat	oktjabrski		stary oskol	bilhorod dnistrovskyi	briansk|brjansk	oulan oude	grosny|grozni|groznyy	slatoust|zlatooust			cheliabinsk|tcheliabinsk|tscheljabinsk|celjabinsk		nowotscheboksarsk|cee	tcheboksary|tscheboksary|ceboksary	machatschkala|machackala|mahackala|majachkala|makhatchkala	chassawjurt	derbente	nasran		irkoutsk			iwanowo	naltschik	caliningrado|kaliningrado|konigsberg			kalouga	petropavlovsk kamchatski|petropavlovsk kamchatskiy|petropavlovsk kamtchatski|petropavlovsk kamcatskij|petropawlowsk kamtschatski|petropavlovsk	tcherkessk|tscherkessk	petrosawodsk	komsomolsk am amur|komsomolsk del amur|komsomolsk sur lamour|komsomolsk	chabarovsk|chabarowsk|habarovsk|jabarovsk		sourgout	nijnevartovsk|nischnewartowsk|niznevartovsk	neftejugansk	chanty mansijsk|janty mansisk|khanty mansiisk	kirow	oukhta|uchta|ujta	syktywkar		sotchi|sotschi	novorossijsk|noworossijsk		armawir		krasnojarsk|krasnoiarsk		atchinsk|atschinsk|acinsk	kourgan	koursk	prokopjewsk	novokouznetsk|novokuzneck|nowokusnezk	mejdouretchensk|mejdurechensk|meschduretschensk|mezdurecensk	leninsk kouznetski|leninsk kusnezki|leninsk kuzneckij|leninsk kuznetski	kiselyovsk|kisseljowsk	kemerowo		elec|ielets|jelez	lipeck|lipezk		iochkar ola|joschkar ola					selenograd		vykhino												peredelkino	orekhovo	ochakovo			mosca|moscou|moscovo|moscu|moskau					kuncevo|kuntsevo district		khoroshevo												schtscholkowo	serpuchow	sergijew possad|sergiyev	pouchkino|puschkino|puskino		orechovo zuevo|orechowo sujewo|orekhovo zouievo|orejovo zuyevo|orekhovo	odincovo|odinzowo	noguinsk	mitischi|mytichtchi|mytischtschi|mytisci	lioubertsy|liubertsi|liubertsy|ljubercy|ljuberzy		chimki|jimki	koroliov|korolyov		balachikha|balaschicha|balasicha		vladimir	mourmansk	nijni novgorod|nischni nowgorod|nizhni novgorod|nizhny novgorod	dserschinsk|dzerjinsk|dzerzinsk	arsamas	vladicaucaso|wladikawkas	veliki novgorod|velikij novgorod|veliky novgorod|weliki nowgorod	novossibirsk|nowosibirsk|ce cee			oremburgo|orenbourg	novotroick|nowotroizk	orjol|oryol	pensa			beresniki	wladiwostok	ussurijsk	nachodka|nahodka|najodka	artiom|artjom|artyom	welikije luki	pleskau|pskow	kysyl	wolgodonsk		chakhty|schachty|shajty|sachty	rostov del don|rostov do don|rostov sul don|rostov sur le don|rostow am don|rostov	novotcherkassk|novocerkassk|nowotscherkassk	bataisk	riazan|rjasan	iakoutsk|jakutsk	chandyga|khandiga	oust nera|nera	srednekolimsk		ioujno sakhalinsk|iujno sakhalinsk|juschno sachalinsk|juzno sachalinsk|yuzhno sajalinsk	togliatti|togliattigrad|toliatti|toljatti	sysran		novokouibychevsk|novokujbysevsk|novokuibyshevsk|nowokuibyschewsk		saratow		balakowo		peterburg|saint petersbourg|san petersburgo|san pietroburgo|sankt petersburg|sankt peterburg|sao petersburgo									stawropol	pjatigorsk	newinnomyssk	kislowodsk	perwouralsk		ekaterimburgo|ekaterinbourg|ekaterinburg|ekaterinburgo|jekaterinburg	kamensk uralski|kamensk uralsky|kamensk	tambow	selenodolsk	nijnekamsk|nischnekamsk|niznekamsk|tubn kama	naberejnye chelny|nabereschnyje tschelny|naberezhnye chelny|yar calli	caza|kasan	almetjewsk|lmt		sewersk	toula	nowomoskowsk	twer	tioumen|tiumen|tjumen		ijevsk|ischewsk|izevsk	glasow	oulianovsk|uljanovsk|ulianovsk|uljanowsk|ee	dimitrowgrad	wladimir	mourom	kowrow	wolschski	volgogrado|wolgograd	kamychine|kamyschin|kamysin	wologda	tcherepovets|tscherepowez|cerepovec	voronej|voronez|woronesch	nojabrsk	iaroslavl|jaroslavl|jaroslawl		tchita|tschita			ruhengeri		bisha	chamis muschait		sabt al alaya	sakaka	al qurayyat|gurayat		buraidah	hafar					al jubail|al dschubail|jubail|jubayl	al hofuf|hofuf|hufuf				gazan|gizan|jazan|qizan	la meca|la mecca|la mecque|makkah al mukarramah|meca|mecca|mekka	djeddah|dschidda|jedda|jida|yida|yidda	at taif|taef	yambo|yanbu al bahr|yenbo		al madinah al munawwarah|medina|medine				riad|riade|riyad	al khardj				wad madani|medani	manaqil	gadaref|gadarif|gedaref	damazin	ad duayn|ad duain|ed daein		omdourman	bahri|jartum norte|khartoum nord|khartum nord	cartum|jartum|khartum	al ubayyid	al faschir|al fashir	bur sudan|port soudan|porto sudan|porto sudao|puerto sudan		al damir|ed damer	sindscha	sannar|sinnar	niala		an nahud|en nahud	el geneina|geneina fort	al dschunaina|el geneina|geneina		kusti				estocolmo|stoccolma|stockholbma|tukholma		katarina sofia|maria gamla stan|maria gamlastan|sofia gamla stan	upsala	ubmi|uumaja			goteborg|gotemburgo|gothembourg				toa payoh		singapour|singapur|singapura		sembawang					geylang serai|geylang serai village		bukit batok		jurong		serangoon	tampines	yishun		ang mo kio	bukit panjang	pitok|bedok	queenstown	choa chu kang				liubliana|lubiana		bratislava mestska cast petrzalka|pozsonyligetfalu	pozsony|presbourg|pressburg|presporok	kassa					citta di san marino|city of san marino|ciudad de san marino|saint marin|stadt san marino|sao marino|ville de saint marin	tengeej		dacar|ndakaaru			tuubaa		mbacke	jurbel												boorama	mogadischu|mogadiscio|muqdisho		baydhabo		chisimayu|kismaayo	merca	hargeisa				djouba|dschuba			waw	santo tome								filipsburg	kamischli|kamishlie|qamichli|qamischli|qamislo	al hasaka|hasaka|hassake|heseke|hesice	alep|alepo|heleb	bab	jarmuk|yarmouk|yarmouk camp	damas|damasco|damaskus|sam	dayr al zawr|dayr az zawr|deir azzor|deir al zour|deir el zor|deir es sor|der ezzor|derezor	hama	hims|hums		laodicea|lataquia|lattaquie|laziqiye	raqqa|reqa|raqqah	djaramana|dscharamana	douma	tartous	embabane					indschamina|yamena										bancoque|banguecoque|the city of angels		samae dam										ban bueng kum|ban cum									vadhana					chiangmai								nakhon si tammarat						amphoe hua hin|ban hua hin|king amphoe ban hua hin|king amphoe hua hin	i chang		mueang samut prakan|samut	amphoe phra pradaeng			ubon	udon	douchanbe|duschanbe	kurgan tyube		istaravchan|istaravsan|istarawschan|istarawshan	chudschand|khodjent			aldeia de atafu|dorf atafu|pueblo de atafu|village datafu		achgabat|aschgabat|asgabate|ashkabad|ashkhabad|ashxobod|asjabad|asgabat	dashoguz|toshhovuz	charjou|turkmanobod	mari		ariana		biserta|bizert|bizerta		cairuao|kairuan|qairawan|qayrawan					susa	tunes|tunez|tunisi			edene	semsur	afyon	aqserayiye	amasia		ancara|angora|anqara|enqere			antalia				tralleis|tralli	agiri|qerekose			elih						canaqqala|canaxqele				amed|diyarbekir|diyarbkir		adrianopoli|dirn	eleziz	erzincam|erzinca|erzingan|ezirgan|rzincan	erzirom|rzurum	eskiseher|skishr	dilok|qazianteb|qaziantep		chay|chey|daglik|gunde ce|gunde ciye|cay koyu|ceyi|ciyayi		samandagi	alejandreta	antioche|antiochia am orontes|antiochia di siria|antioquia			scutari|skutari					estambul|istambul															idir	gurgum|qhrmanmaras	qarabuk|qerebuk	qereman	castamena|castamonu|qestamonu	cesarea in cappadocia		nicomedia|nicomedie|nikomedia			iconio|qonya|qonye	heraclea		qirixqele	kirshr|qirseher	meletiye|meleti				merdin		tarse|tarso|tersus	silifka	myrte|icel		kinikan|osmaniy	riz			sert	sewas	rodoscuk|tekfur dagh|tekfur dagi|tekfurdag|tkirdag			provincia de tokat|tokat province	trapisonda|trebisonda|trebizonda		wan	zonquldak			cordaleo	esmirna|smirne					riha|urfa|edesse					port despagne|puerto espana	fongafale|fongafale atolon de funafuti		chhiu na khu|shulin district|su na khi	banciao|banciao district|banqiao district	sam kiap khu|sanxia district|sam hiap khi	hsichih|sek chi khu|sip chu khi|xizhi district	neu taipeh|nouveau taipei|nova taipe|nueva taipei|nuova taipei|xinbei city	tau lak chhi|teu liuk su	yongkang district|yun khong khi|eng khong khu		toufen township		taipeh|taipe	tainan city|thoi nam su|tai lam chhi	thoi chung su|tai tiong chhi	bade district|pat tek khu|pat tet khi		distretto di neihu|district de neihu|lai o khu|neihu district|nui fu khi	lam tau chhi|nantou city|nam theu su	sin tek chhi|sin chuk su	tsuk pet su	chilung|ke lang chhi|ki lung su	jiayi shi|chiayi			taoyuan district	fongshan district|fung san khi|hong soa khu	gaoxiong|kaohsiung city		dar es salam|daressalam						kigoma ujiji								mkoa wa morogoro																			sansibar stadt	cserkaszi|czerkasy|tcherkassy|tcherkassi|tscherkassy|cerkasy	chernigov|csernyihiv|czernihow|tchernihiv|tschernihiw|cernihiv	desnianskyi|desnianskyi raion|desnyanskyi rayon	novozavodskyi raion|novozavodskyi rayon	cernovizza|csernyivci|czerniowce|czernowitz|tchernivtsi|tschernowitz|cernivci	eupatoria|jevpatorija|jewpatorija|yevpatoria	simferopoli|sinferopoli|symferopol|szimferopol	kercs|kercz|kertch|kertsch|kerc	pawlohrad	nyzhnodniprovsk vuzol	nyikopol	krivij rih|kryvy rig|kryvyi rih|kryvyj rih|krywyj rih|krzywy rog	dniepr|dnyipro	dnieprodzierzynsk|dniprodzerzynsk|dnyiprodzerzsinszk|kamjanske|kamianske|kamienskie|kamjanszke	marioupol	makiejewka|makiivka|makijivka	gorlowka|gorlovka|horliwka	donbas siti|doneck|donetske|donezk|donieck|kalhorod|kalok|misto miliona troiand|misto milyona troyand|shakhtarska stolytsia|shakhtarska stolytsya|solovianenkove|solovyanenkove|~oleksandrivka			kalynivka|kalynivskyi rayon	kyivskyi rayon	rutchenkivskyi district|rutchenkivskyi rayon|rutchenkove	oleksandrivka|oleksandrivskyi rayon	chumakivskyi rayon|chumakove	pravyy bereh	smolianskyi|smolianskyi raion|smolianskyi rayon|smolianskyy|smolianskyy raion|smolianskyy rayon|smolyanskyi raion|smolyanskyi rayon|smolyanskyy|smolyanskyy raion|smolyanskyy rayon	hirnytskyi rayon	tsentralno miskyi rayon	kindrativskyi district|kindrativskyi rayon	ivano frankivszk|iwano frankiwsk	carcovia|charkiv|charkiw|charkow|jarkov	saltivskyi masyv	alekseyevka	khtz district|khtz settlement	chmelnyckyj|chmelnyzkyj|chmielnicki|khmelnytskyy	kamianets podilskyi|kamieniec podolski|kamjanec podilskyj|kamjanez podilskyj		kropywnycki|kropywnyzkyj		troieshchyna|vygurivshchyna troieshchyna|vygurivshchyna troyeshchyna|vyhurivshchyna troieshchyna	kiev|kiew|kijev|kijow|kyiw|kyjiw	obolonskyi raion|obolonskyi rayon|obolonskyy raion|obolonskyy rayon|obolonszkij kerulet		pecherskyi rayon|pecserszkij kerulet	dnyiprovszkij kerulet	desznai kerulet	sevcsenkivszkij kerulet	poznyaky	darnickiji kerulet|darnytsia|darnytskyi raion|darnytskyi rayon|darnytskyy raion|darnytskyy rayon		browary	belaya tserkov|biala cerkiew|bila cerkva|bila zerkwa	louhansk|luhanszk|lugansk	alcsevszk	verhunskyi rayon	vilkhivskyi rayon	skhid		leopoli|leopolo|leopolis|lwiw|lwow	mikolajow|mykolaiv		odesa mama|odessza				poltawa	kremenciuk|kremencsuk|krementchouk|krementschuk|kremencuk|krzemienczuk	kyivskyi rayon	shevchenkivskyi rayon	riwne|rowne	sebastopol|sebastopoli|sewastopol|szevasztopol	soumy|szumi	kovpakivskyi rayon	zarichnyi rayon	tarnopol	vinnicja|vinniza|vinnycja|vinnytsia|winnica|winnyzja		loutsk|luck|luzk	oujhorod|ungvar|uschhorod|uzhgorod|uzhorod	saporischschja|zaporiggia|zaporijjia|zaporiyia|zaporizhzhia|zaporizzsja|zaporizzja|zaporoye|zaporozhye|zaporoze		berdiansk|berdjansk	jytomyr|schytomyr|zsitomir|zytomierz|zytomyr	bohunia|bohuniia|bohunskyi|bohunskyi rayon	koroliovskyi raion|korolyovskyi rayon										campala																							new metlakatla			isola di unalaska									peniki																						costa mesa orange county			este de los angeles		monte											tinseltown								el pueblo de nuestra senora de los angeles de porciuncula|la								orange kalifornien					cucamonga					kakalameko				frisco|kapalakiko|sao francisco									simi																		colorado spgs									halakepoka						district of columbia|washington d c		cabo coral																	pompano		saint pete																kikako																														lexington								nova orleaes|nueva orleans			baltimora		pokekona									charter township of clinton								mineapoli|mineapolis									san luis		billings metropolitan area														~adamstown						alburquerque|duke city|methville|the duke city						borough of bronx	borough of brooklyn	bufalo										nyc		big apple|nova iorque|nueva york|the big apple	borough of queens|comte de queens|condado de queens|queens county			borough of staten island	siracusa				harlem del este													winston																	okla city|oklahoma							filadelfia|philadelphie|philly				pitsburgo												menfis																																																												virginian bch																			montevideu		andijan	boukhara|bucara|buchara|bujara|buxoro	kokand	margilan	fargona|farghona|ferghana	djizak|djizaks|dschizak|jizzak|jizzakh	noukous	namanga		navoi	chakhrisabz	karchi	samarcanda|samarcande|samarkanda|samarqand	termez|termiz		tachkent|taschkent|taskent|toshkent|toshkent shahri			almalyk	tchirtchik		ourguentch|urgench	jiva|khiva	citta del vaticano|ciudad del vaticano|staat vatikanstadt|staat der vatikanstadt|vatican city state|vaticano|vatikanstadt|etat de la cite du vatican				puerto cruz|puerto de la cruz														cidade guaiana|guayana										santiago de leon de caracas		cardon					rastrojos				santa teresa									nuestra senora del rosario de baruta																		del zulia|san carlos						altagracia		carlota amalia	duc thinh sa dec						koh trol		distretto di viet yen|viet yen district							thanh pho bac lieu												vinh dien	danang		binh thuan			thanh pho tuy hoa													quy nhon	plei cu|play cu			hai phong	thanh pho hai duong					ha noi							hai batrung					cap saint jacques			cidade de ho chi minh|ciudad ho chi minh|hcmv|ho chi minh stadt|ho chi minh ville|tphcm|thanh pho ho chi minh																ha thin									lien nghia			lam ha district		laos	thanh pho lang son				thanh pho phu ly	ninh binh	thanh pho nam dinh	yen			thanh pho hoa binh	thanh pho quang ngai							thanh pho ha long	dong trieu	cam pha		thanh pho son la	thuan chau						thanh pho thai nguyen	dai tu							thanh pho hue	thanh pho tuyen quang			thanh pho tra vinh		vila	matautu		kosovska mitrovica|mitrovica	prishtina|prishtine	prizreni|perzeren	adem	hudaydah		damar		al mukalla|mukala	taez	mamoutzou|mamudzu		uitenhage	ekomani	ibhayi|port elizabeth|porto elizabeth|puerto elizabeth|die baai		buffalo city|emonti|kugompo city	bisho								ebloemfontein|ibloemfontein|mangaung	rodipoto												e pitoli|ipitoli|pitori				egoli|igoli|ijohannesburg|joanna|joanesburgo|johannesbourg|johannesburgo	germinston|kwadukathole																mokokotlofo		epumalanga		ethekwini|itheku|thekong				pietersburg				naspoti					rustemburgo										cidade do cabo|citta del capo|ciudad del cabo|el cabo|ikapa|kaapstad|kapstadt|le cap		somerset wes															arcidiocesi di kasama		maramba									
+0	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	2	2	2	2	2	2	2	2	2	2	2	3	4	5	5	5	5	5	6	6	6	6	6	6	6	6	6	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	9	a	a	a	a	a	a	a	a	a	a	a	b	b	b	b	b	b	b	b	b	b	b	b	b	b	b	b	b	b	b	b	b	b	b	b	b	b	b	b	b	c	c	d	e	e	e	e	e	e	f	f	f	f	f	g	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	h	i	i	i	i	i	i	i	i	i	i	j	j	j	j	j	j	j	k	k	k	k	k	k	l	l	l	l	m	m	n	n	n	n	n	n	o	p	q	q	r	r	r	r	r	r	r	r	r	r	r	r	s	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	t	u	v	w	w	x	x	x	x	x	x	x	x	x	x	x	x	x	y	y	y	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	z	10	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	11	12	12	12	12	12	13	13	13	13	14	14	14	14	14	14	15	15	15	15	15	15	15	15	15	15	15	15	15	15	15	15	15	15	15	15	15	15	15	15	15	16	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	17	18	18	18	18	18	18	18	18	18	18	18	18	18	18	18	18	18	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	19	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1a	1b	1b	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1d	1e	1f	1g	1g	1g	1g	1h	1h	1h	1h	1h	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1i	1j	1j	1k	1k	1k	1k	1l	1m	1m	1m	1m	1m	1m	1m	1m	1m	1m	1m	1m	1m	1m	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1n	1o	1o	1o	1o	1o	1o	1o	1o	1o	1o	1o	1o	1o	1o	1o	1o	1o	1o	1o	1p	1p	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1q	1r	1r	1s	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1t	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1u	1v	1v	1v	1v	1v	1v	1v	1v	1v	1v	1w	1x	1y	1y	1y	1z	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	20	21	21	21	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	23	24	24	24	24	25	26	27	27	27	27	27	27	27	27	27	27	27	27	27	27	27	27	27	28	29	29	29	29	2a	2a	2b	2b	2b	2b	2b	2b	2b	2b	2b	2b	2b	2b	2c	2d	2d	2d	2e	2e	2e	2e	2e	2e	2e	2e	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2g	2h	2i	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2j	2k	2k	2k	2k	2k	2k	2k	2k	2k	2k	2k	2k	2l	2l	2l	2m	2m	2m	2m	2m	2m	2m	2m	2m	2m	2m	2m	2m	2m	2m	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2p	2p	2p	2p	2p	2q	2q	2q	2q	2q	2q	2q	2q	2q	2q	2q	2q	2q	2q	2q	2q	2q	2q	2q	2q	2r	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2u	2v	2v	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2w	2x	2y	2y	2y	2y	2z	2z	2z	2z	2z	2z	2z	2z	2z	2z	2z	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	31	31	31	31	31	31	31	31	31	31	31	31	31	31	31	31	31	31	31	31	31	31	31	31	31	31	31	31	31	32	32	32	33	33	33	33	33	34	34	34	35	36	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	37	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	38	39	39	39	39	39	3a	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3b	3c	3c	3c	3d	3d	3d	3d	3d	3d	3d	3e	3e	3f	3g	3g	3g	3g	3g	3g	3g	3g	3g	3g	3g	3h	3i	3j	3j	3j	3k	3l	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3n	3o	3p	3p	3p	3p	3p	3p	3p	3p	3q	3q	3q	3r	3s	3s	3s	3s	3s	3s	3s	3t	3t	3u	3v	3v	3v	3v	3v	3v	3v	3v	3v	3v	3v	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3w	3x	3x	3x	3y	3y	3z	40	41	41	42	43	44	44	44	44	45	46	46	46	46	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	49	49	49	49	49	49	49	49	49	49	49	49	49	49	49	49	49	4a	4b	4c	4c	4c	4c	4c	4c	4d	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4f	4f	4f	4f	4f	4f	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4g	4h	4h	4h	4h	4h	4h	4i	4i	4i	4i	4i	4i	4i	4i	4i	4i	4i	4i	4i	4i	4i	4j	4k	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4m	4m	4m	4m	4m	4m	4m	4m	4m	4m	4n	4n	4n	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4p	4p	4p	4p	4q	4q	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4r	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4s	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4t	4u	4u	4v	4w	4w	4w	4w	4x	4x	4x	4x	4x	4x	4x	4x	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4z	50	50	50	50	50	50	50	51	51	51	52	52	52	53	53	53	53	53	53	53	53	53	53	53	53	53	53	53	53	53	53	53	53	53	53	53	53	53	53	54	54	54	54	54	54	54	54	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	55	56	56	56	56	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	58	59	5a	5a	5a	5a	5a	5a	5a	5a	5a	5a	5a	5a	5a	5a	5a	5a	5a	5a	5a	5a	5a	5a	5a	5b	5b	5b	5b	5b	5b	5b	5b	5b	5b	5b	5b	5b	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5c	5d	5e	5f	5g	5g	5g	5h	5h	5h	5h	5i	5j	5j	5j	5j	5j	5j	5j	5j	5j	5j	5j	5j	5j	5j	5j	5j	5j	5j	5j	5k	5k	5k	5k	5k	5k	5k	5k	5k	5k	5l	5m	5m	5m	5m	5m	5n	5o	5o	5o	5o	5o	5o	5o	5p	5q	5q	5q	5q	5q	5q	5q	5q	5q	5q	5q	5q	5q	5q	5q	5r	5r	5s	5t	5t	5t	5t	5u	5u	5u	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5v	5w	5w	5w	5w	5w	5w	5w	5x	5y	5z	5z	5z	5z	60	60	60	60	60	60	60	60	60	60	60	60	60	61	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	62	63	64	65	65	65	65	65	65	65	65	65	65	65	65	65	65	65	65	65	65	65	65	65	65	65	65	65	65	65	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	66	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	67	68	68	68	68	68	68	68	68	68	68	68	68	68	68	68	68	68	68	68	68	68	68	68	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	69	6a	6a	6a	6a	6a	6a	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6c	6d	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6e	6f	6g	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6h	6i	6j	6k	6l	6l	6l	6m	6m	6m	6m	6m	6m	6m	6n	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6o	6p	6p	6p	6p	6p	6p	6p	6p	6p	6p	6p	6p	6p	6p	6p	6p	6p	6p	6q	6q	6q	6q	6q	6q	6q	6q
+0	1	1	1	2	3	3	3	3	3	3	3	3	4	5	6	6	7	8	8	9	a	b	c	d	e	f	g	h	i	j	k	l	m	n	o	p	p	p	p	p	p	p	p	q	q	r	r	r	r	r	r	s	t	u	v	w	x	x	x	y	z	z	10	10	10	10	10	10	10	10	10	10	10	10	10	10	10	10	10	10	10	10	10	10	11	11	11	12	13	14	15	16	17	17	18	18	18	18	18	18	18	18	18	18	18	18	18	18	18	18	18	18	18	19	19	19	19	19	1a	1b	1c	1d	1d	1e	1e	1e	1e	1f	1f	1g	1h	1i	1j	1k	1k	1k	1l	1m	1n	1o	1o	1o	1p	1q	1r	1r	1r	1s	1t	1u	1v	1w	1x	1y	1z	20	21	21	21	21	21	21	22	22	23	24	24	24	24	24	24	24	25	26	26	26	26	26	26	26	26	27	27	28	29	29	29	29	29	2a	2a	22	22	2b	2c	2d	2e	2f	2g	2h	2i	2i	2i	2i	2j	2k	2l	2m	2m	2m	2m	2m	2m	2m	2m	2m	2m	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2n	2o	2o	2o	2o	2o	2p	2p	2p	2q	2q	2q	2q	2q	2q	2q	2q	2q	2q	2q	2r	2r	2r	2r	2s	2t	2t	2t	2u	2u	2u	2u	2v	2v	2v	2w	2x	2x	2y	2z	30	31	32	33	34	35	36	37	38	39	3a	3b	3c	3d	3e	3e	3f	3g	3h	3i	22	3j	3k	3l	3m	3m	3n	3o	3o	3o	3p	3p	3q	3r	3s	3t	3u	3v	3w	3w	3w	3x	3x	3x	3y	3y	3y	3y	3y	3y	3y	3z	3z	3z	3z	3z	3z	3z	3z	3z	3z	3z	3z	3z	3z	3z	3z	3z	3z	3z	3z	40	40	40	40	40	40	40	40	41	41	41	41	41	41	41	41	41	42	42	42	42	42	42	42	42	42	42	42	42	42	42	43	43	43	43	43	43	43	43	43	43	43	43	43	43	43	44	44	44	44	44	44	44	44	44	44	45	45	45	45	45	45	45	46	46	46	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	47	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	48	49	49	49	49	49	4a	4a	4a	4a	4a	4a	4a	4a	4a	4a	4a	4a	4a	4a	4a	4a	4a	4a	4b	4b	4b	4b	4b	4b	4b	4b	4b	4b	4b	4b	4b	4b	4b	4b	4b	4c	4c	4d	4d	4d	4d	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4e	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4f	4g	4g	4g	4h	4i	4i	4i	4i	4i	4i	4i	4i	4i	4i	4i	4i	4i	4i	4i	4j	4j	4j	4j	4j	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4k	4l	4l	4m	4n	4o	4p	4q	4q	4q	4r	4r	4s	4s	4t	4u	4v	4v	4w	4w	4x	4y	4y	22	4z	4z	4z	4z	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	51	51	52	52	53	53	54	55	55	55	55	56	56	56	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	58	58	58	58	58	58	58	58	58	58	58	58	58	58	58	58	58	58	58	58	58	58	58	58	58	59	59	59	59	5a	5a	22	5b	5b	5b	5b	5b	5c	5d	5d	5d	5d	5e	5e	5f	5f	5g	5h	5h	5i	5j	5j	5k	5k	5l	5l	5l	5m	5m	5m	5n	5o	5o	5p	5p	5q	5q	5r	5s	5t	5u	5v	5w	5x	5y	5y	5z	60	61	62	63	64	65	66	67	67	22	68	68	68	68	68	69	69	6a	6b	6b	6b	6c	6c	6d	6e	6e	6f	6f	6f	6g	6h	6i	6j	6j	6k	6l	6l	6m	6n	6o	6p	6q	6q	6q	6q	6q	6q	6r	6r	6s	6s	6t	6u	6u	6v	6w	6x	6x	6x	6x	6x	6x	6x	6x	6x	6x	6x	6x	6y	6y	6z	6z	6z	6z	70	71	2x	72	73	73	3g	3g	3g	74	74	75	76	76	76	77	77	77	78	78	78	78	78	78	78	78	78	78	78	78	78	78	78	78	78	78	78	78	79	79	79	79	79	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7a	7b	7b	7b	7b	7b	7b	7b	7b	7b	7b	7b	7b	7b	7b	7b	7c	7c	7c	7c	7c	7c	7c	7c	7c	7c	7c	7c	7c	7c	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7d	7e	7e	7e	7e	7e	7e	7e	7e	7e	7e	7e	7e	7e	7e	7e	7e	7e	7e	7e	7e	7f	7f	7f	7f	7f	7f	7f	7f	7f	7g	7g	7g	7g	7g	7g	7g	7g	7g	7h	7h	7h	7h	7h	7h	7h	7h	7h	7h	7h	7h	7h	7h	7h	7h	7h	7h	7h	7h	7h	7h	7h	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7i	7j	7j	7j	7j	7j	7j	7j	7j	7j	7j	7j	7j	7j	7j	7j	7j	7j	7j	7j	7j	7j	7j	7j	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7k	7l	7l	7l	7l	7l	7l	7l	7l	7l	7l	7l	7l	7l	7l	7l	7l	7l	7l	7l	7l	7l	7l	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7o	7o	7o	7o	7o	7o	7o	7o	7o	7o	7o	7o	7o	7o	7o	7o	7p	7p	7p	7p	7p	7p	7p	7p	7p	7p	7p	7p	7p	7p	7p	7p	7p	7p	7p	7p	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7q	7r	7r	7r	7r	7r	7r	7r	7r	7s	7s	7s	7s	7s	7t	7t	7t	7t	7t	7t	7t	7t	7t	7t	7t	7t	7t	7t	7t	7t	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7u	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7v	7w	7w	7w	7w	7w	7w	7w	7w	7w	7w	7w	7w	7w	7w	7w	7w	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7x	7y	7y	7y	7y	7z	7z	7z	7z	7z	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	81	81	81	81	81	81	81	81	81	81	81	81	81	81	81	81	81	81	81	81	81	81	81	81	81	81	81	81	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	83	83	83	83	83	83	84	84	84	84	84	85	85	86	86	87	87	88	89	8a	8b	8c	8d	8e	8e	8e	8e	8e	8e	8e	8e	8f	8g	8g	8h	8h	8i	8j	8k	8l	8l	8m	8n	8n	8o	8o	8o	8o	8o	8o	8p	8q	8q	8r	8r	8r	8r	8r	8r	8r	8s	8t	8u	8v	8w	8x	8x	8y	8y	8z	8z	8z	8z	8z	8z	8z	8z	8z	8z	8z	8z	8z	8z	8z	8z	8z	90	91	92	93	94	94	95	95	96	97	22	22	98	99	9a	9b	9c	9d	9e	9f	9g	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9i	9i	9i	9i	9i	9i	9i	9i	9i	9j	9k	9k	9l	9l	9l	9l	9l	9l	9l	9l	9l	9m	9m	9m	9m	9m	9m	9m	9n	9n	9n	9n	9n	9n	9n	9n	9o	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9p	9q	9q	9q	9q	9q	9r	9s	9s	9s	9t	9t	9t	9u	9u	9v	9v	9v	9v	9v	9v	9v	9v	9v	9v	9w	9w	9w	9x	9x	9y	9z	a0	a1	a2	a3	a4	a5	a5	a6	a7	a8	a8	a9	aa	ab	ac	ad	ad	ae	ae	ae	ae	ae	af	ag	ah	ai	aj	aj	ak	al	am	an	ao	ap	aq	ar	as	at	au	av	av	aw	ax	ay	az	b0	b1	b2	b3	b4	b5	b6	b7	b7	b8	b9	ba	bb	bc	bd	be	bf	bg	bh	bi	bj	bj	bj	bj	bj	bk	bl	bm	bn	bn	bo	bp	bq	br	br	22	bs	bt	bt	bu	bu	bu	bu	bu	bu	bv	bv	bv	bv	bw	bw	bw	bx	bx	bx	bx	bx	bx	by	by	by	by	by	by	by	by	by	bz	c0	c0	c1	c1	c1	c2	c2	c2	c2	c3	c4	c4	c5	c6	c7	c7	c7	c7	c7	c8	c8	c8	c9	ca	ca	ca	cb	cb	cb	cb	cb	cc	cc	cd	ce	ce	ce	ce	ce	cf	cf	cf	cf	cf	cg	22	22	ch	ci	ci	ci	ci	ci	ci	ci	ci	ci	ci	ci	ci	cj	cj	ck	ck	cl	cm	cm	cm	cm	cn	cn	cn	cn	cn	co	cp	cp	cp	cp	cq	cr	cr	cr	cr	cr	cr	cr	cr	cr	cr	cr	cr	cr	cr	cr	cr	cr	cr	cr	cr	cs	ct	ct	cu	cu	cu	cu	1j	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cv	cw	cx	cx	cy	cz	cz	cz	cz	cz	cz	d0	d1	d1	d1	d1	d1	d1	d1	d1	d1	d2	d3	d4	d5	d5	d5	d5	d5	d5	d5	d5	d5	d6	d7	d7	d7	d8	d8	d8	d8	d9	d9	d9	da	db	dc	dd	de	df	dg	dg	dg	dg	dh	22	di	dj	dk	dl	dm	dm	dm	dm	dm	dm	dn	dn	do	do	dp	dp	dq	dq	dq	dq	dq	dr	dr	dr	ds	ds	dt	dt	dt	du	du	du	du	dv	dv	dv	dw	dw	dw	dw	dw	dx	dx	dx	dx	dx	dx	dx	dx	dx	dx	dx	dx	dx	dx	dx	dx	dx	dx	dx	dx	dx	dy	dz	e0	22	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e1	e2	e3	e3	e3	e3	e4	e4	e4	e4	a2	e5	e6	e7	e8	e9	ea	eb	eb	dh	dh	ec	ed	ed	ed	ed	ed	ed	ed	3a	ee	ef	ef	ef	22	22	22	22	eg	eh	eh	ei	ej	ej	ej	ek	el	el	em	em	em	en	eo	ep	eq	er	es	et	et	et	et	eu	ev	ew	ex	ey	ez	f0	f0	f1	f1	f1	f1	f1	f1	f1	f2	f3	f4	f5	f5	f6	f7	f8	f9	fa	fb	22	22	22	22	fc	fd	fd	fe	fe	ff	ff	fg	fh	fi	fi	fj	fk	fk	fl	fm	fn	fo	fp	fq	fq	fq	fq	fr	fr	fs	ft	fu	fu	fu	fv	fw	fx	fy	fy	fz	g0	g1	g2	g2	31	g3	g4	g4	g4	g4	g4	g4	g4	g4	g4	g5	g6	g7	g8	g9	g9	g9	g9	g9	g9	g9	g9	ga	gb	gc	gd	ge	gf	gg	gg	gg	gg	gh	gh	gh	gh	gh	gi	gi	gi	gj	gj	gj	gj	gj	gj	gk	gl	gl	gl	gl	gl	gl	gl	gl	gl	gl	gl	gl	gl	gl	gl	gl	gl	gl	gm	gm	gm	gn	gn	go	go	gp	gp	gp	gp	gp	gp	gp	gp	gp	gp	gp	gp	gp	gp	gp	gp	gp	gp	gq	gq	gq	gq	gq	gr	gr	gs	gt	gu	gu	gv	gv	gw	gx	gy	gz	gz	gz	h0	h0	h0	h0	h0	h0	h0	h0	h0	h0	h0	h0	h0	h1	h2	h2	h2	h3	h4	h4	h4	h5	h6	h6	h6	h6	h7	h7	h7	h7	h8	h8	h9	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	ha	hb	hb	hc	hc	hd	he	he	he	hf	hf	hg	hg	hh	hh	hh	hi	hi	hi	hi	hj	hj	hk	hk	hk	hl	fk	fk	fk	hm	hm	hm	hm	hm	hm	hm	hn	ho	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hp	hq	hq	hq	hq	hq	hq	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hr	hs	ht	ht	ht	ht	ht	ht	ht	ht	ht	ht	ht	hu	hu	hu	hu	hu	hu	hu	hu	hu	hu	hu	hu	hu	hu	hu	hu	hu	hu	hu	hv	hv	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hw	hx	hx	hx	hx	hx	hx	hx	hx	hx	hx	hx	hx	hx	hx	hx	hx	hx	hx	hx	hx	hy	hz	hz	hz	hz	hz	hz	hz	i0	i0	i0	i0	i0	i0	i0	i0	i0	i0	i0	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i1	i2	i2	i2	i2	i2	i2	i2	i2	i2	i2	i2	i2	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i3	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i4	i5	i6	i7	i8	i9	i9	i9	i9	i9	i9	i9	i9	i9	i9	i9	ia	ia	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	ic	id	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	ie	if	if	if	if	if	if	if	if	if	if	if	if	if	if	if	if	if	if	if	if	if	if	ig	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ih	ii	ii	ii	ii	ii	ii	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ij	ik	il	il	im	im	im	im	in	in	in	in	io	io	io	io	io	io	io	ip	ip	ip	iq	iq	iq	ir	ir	ir	ir	ir	is	is	is	it	it	iu	iv	iw	ix	ix	iy	iy	iy	iz	iz	iz	iz	j0	j0	j0	j0	j1	j1	j2	j2	j2	j2	j3	j3	j4	j4	j5	j6	j6	j6	j6	j6	j7	j7	j7	j7	j7	j8	j8	j8	j9	j9	ja	ja	jb	jc	jd	jd	jd	jd	jd	jd	jd	jd	je	je	je	je	jf	jg	jg	jg	jg	jg	jg	jg	jg	jg	jg	jh	jh	jh	jh	ji	ji	ji	jj	jj	jk	jk	jk	jk	jk	jl	jm	jn	jn	jo	jo	jo	jo	jo	jo	jo	jo	jp	jp	jq	jq	jq	jr	js	js	js	js	js	js	js	js	js	js	js	js	js	js	js	jt	jt	jt	jt	jt	jt	ju	jv	9y	jw	jx	jy	jy	jy	jy	jz	k0	k0	k0	k1	k1	k1	k1	k1	k1	k1	k1	k2	k2	k3	k3	k4	k5	k5	k5	k5	k5	k6	k6	k6	k6	k6	k6	k6	k7	k8	k8	k8	k8	k8	k9	k9	ka	ka	ka	ka	ka	ka	kb	kb	kc	kc	kc	kc	kc	kd	ke	kf	kg	kg	kh	ki	ki	ki	ki	kj	kj	kk	kk	kl	kl	km	km	km	km	km	km	km	km	km	km	km	km	km	km	km	kn	ko	ko	ko	kp	kp	kp	kp	kp	kp	kp	kp	kp	kp	kp	kp	kp	kp	kp	kp	kp	kq	kq	kq	kq	kq	kr	ks	ks	ks	ks	ks	ks	ks	ks	kt	kt	kt	kt	ku	ku	ku	ku	ku	kv	kv	kv	kv	kv	kw	kw	kw	kw	kw	kw	kx	kx	kx	kx	kx	kx	kx	kx	kx	ky	ky	ky	ky	ky	ky	ky	ky	ky	ky	kz	kz	kz	kz	kz	kz	kz	kz	kz	kz	l0	l0	l0	l1	l1	l1	l2	l2	l3	l3	l3	l4	l4	l4	l4	l4	l4	l4	l4	l4	l4	l4	l4	l4	l4	l4	l4	l4	l4	l5	l6	l6	l6	l7	l7	l8	l8	l8	l8	l8	l8	l9	l9	l9	la	la	la	lb	lb	lb	lb	lc	lc	lc	ld	ld	ld	ld	le	le	le	lf	lf	lg	lg	lg	lh	lh	lh	lh	lh	li	li	li	li	li	li	li	li	li	li	li	li	li	li	li	li	li	li	li	li	li	li	li	lj	lj	lk	lk	lk	lk	lk	lk	lk	lk	lk	lk	lk	lk	lk	lk	lk	lk	lk	lk	lk	lk	lk	lk	lk	ll	ll	ll	ll	ll	lm	lm	ln	ln	ln	ln	ln	ln	ln	ln	ln	ln	lo	lo	lo	lo	lo	lo	lp	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lq	lr	lr	ls	ls	lt	lt	lu	lu	lu	lv	lv	lv	lv	lv	lv	lv	lw	lx	ly	ly	ly	lz	lz	m0	m0	m0	m0	m0	m0	m1	m2	m3	m4	m5	m5	m6	m7	m7	m8	m9	m9	m9	ma	ma	mb	mc	md	me	mf	mg	mh	mi	mj	mk	22	ml	mm	mn	mo	mp	mp	mq	mr	ms	mt	mt	mt	mu	mu	mv	mw	mw	mx	mx	mx	mx	my	my	my	my	my	my	mz	mz	mz	mz	mz	mz	mz	n0	n1	n1	n2	n3	n4	n5	n5	n5	n5	n6	n6	n7	n7	n7	n7	n7	n7	n7	n7	n7	n7	n7	n7	n7	n7	n7	n7	n7	n7	n7	n7	n8	n8	n8	n8	n8	n8	n8	n9	n9	n9	n9	n9	na	nb	nb	nc	nc	nc	nc	nd	nd	nd	nd	ne	ne	nf	ng	ng	nh	ni	nj	nk	nk	nl	nm	nn	no	np	nq	nr	ns	nt	nt	nu	nu	nv	nv	nw	nw	nx	nx	ny	nz	nz	o0	o1	o2	o3	o4	o5	o6	o7	o8	o9	o9	oa	ob	oc	od	od	oe	of	og	oh	oi	oi	oj	ok	ok	ok	ok	ok	ok	ok	ol	om	on	oo	op	oq	or	os	ot	ou	ov	ow	ox	ox	oy	oy	oz	p0	p1	p1	p2	p2	p3	p4	p4	p4	p5	p5	p5	p5	p5	p6	p6	p6	p6	p6	p6	p6	p7	p8	p9	p9	p9	p9	pa	pb	pb	pb	pc	pc	pc	pc	pd	pd	pd	pd	pd	pd	pd	pe	pe	pe	pe	pf	pf	pf	pf	pf	pg	ph	pi	pj	pj	pj	pj	pj	pk	pl	pm	pn	22	po	pp	pq	pr	ps	pt	pu	pv	pw	px	py	py	pz	q0	q1	q2	q3	q3	q3	q4	q4	q5	q5	q6	q6	q6	q6	q7	q7	q8	q8	q8	q8	q8	q9	q9	qa	qb	qb	qb	qb	qc	qc	qc	qd	qd	qd	qd	qd	qd	qe	qe	qf	qf	qf	qf	qf	qf	qf	qf	qf	qg	qh	qh	22	qi	qj	qk	22	ql	qm	22	qn	qo	qo	qp	qq	qr	qs	qt	qt	qu	qv	qv	qv	qv	qv	qv	qw	qw	qw	qx	qx	qy	qy	qy	qy	qz	qz	qz	qz	qz	qz	r0	r0	r0	r0	r0	r1	r1	r1	r2	r2	r3	r3	r3	r3	r3	r4	r4	r4	r5	r5	r6	r6	r6	r6	r6	r6	r7	r7	r7	r7	r7	r7	r7	r7	r7	r7	r7	r7	r7	r7	r7	r7	r7	r7	r8	r8	r8	r8	r8	r9	r9	r9	r9	r9	ra	ra	ra	ra	ra	ra	ra	ra	ra	ra	ra	ra	ra	ra	ra	ra	ra	ra	ra	ra	ra	ra	ra	rb	rb	rc	rc	rc	rc	rc	rc	rc	rc	rd	rd	re	re	re	re	re	rf	rf	rg	rg	rg	rh	rh	rh	ri	ri	ri	rj	rj	rj	rj	rj	rj	rk	rl	rl	rl	rl	rl	rl	rl	rm	rm	rm	rm	rm	rm	rm	rn	rn	ro	ro	ro	rp	rp	rp	rp	rp	rp	rp	rp	rp	rp	rp	rp	rp	rp	rp	rq	rq	rq	rq	rr	rr	rr	rr	rs	rs	rs	rs	rs	rs	rs	rs	rs	rs	rt	ru	ru	rv	rv	rw	rw	rw	rw	rw	rw	rw	rw	rx	rx	rx	rx	rx	rx	ry	ry	ry	ry	ry	rz	rz	rz	rz	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s0	s1	s2	s3	s4	s5	s6	s7	s7	s8	s8	s8	s9	s9	sa	sb	sc	sc	sc	sd	se	sf	sf	sg	sh	si	sj	22	sk	sk	sk	sl	sl	sl	sm	sm	sm	sn	sn	sn	sn	sn	so	so	sp	sp	sq	sq	sr	sr	ss	ss	st	st	su	sv	sv	sw	sw	sw	sw	sw	sx	sx	sy	sy	sz	sz	t0	t0	t1	t1	t2	t2	t3	t4	t4	t5	t6	t7	t7	t7	t8	t8	t8	t8	t8	t8	t8	t8	t8	t8	t8	t8	t8	t8	t8	t8	t9	ta	ta	ta	tb	tb	tb	tb	tb	tc	tc	tc	tc	td	td	td	td	td	td	td	td	td	td	td	td	td	te	te	te	te	te	te	te	tf	tg	tg	tg	th	ti	tj	tj	tk	tl	tm	tn	to	tp	tq	tr	ts	tt	tt	tt	tu	tv	tv	tw	tw	tw	tw	tx	tx	tx	tx	tx	tx	tx	tx	tx	ty	ty	tz	tz	tz	tz	tz	u0	u0	u0	u1	u2	u3	u4	u5	u6	u7	u7	u7	u7	u7	u8	u9	ua	ua	ub	ub	uc	uc	uc	ud	ue	22	uf	uf	uf	ug	uh	ui	uj	uk	ul	ul	um	un	un	un	uo	up	uq	uq	uq	ur	us	us	us	ut	ut	uu	uv	uw	ux	uy	uz	v0	v0	v1	v2	v3	v4	v5	v5	v5	v5	v6	v7	v7	v7	v8	v8	v9	va	vb	vc	vd	vd	ve	vf	vg	vg	vg	vg	vg	vg	vh	vh	vh	vh	vi	vi	vi	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vj	vk	vk	vk	vk	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vl	vm	vm	vm	vm	vm	vm	vm	vm	vn	vn	vn	vo	vo	vo	vo	vo	vo	vp	vp	vp	vp	vq	vq	vq	vq	vq	vq	vr	vr	vs	vs	vs	vs	vs	vs	vs	vs	vs	vs	vs	vs	vs	vs	vs	vs	vs	vs	vs	vs	vs	vs	vs	vt	vt	vt	vt	vt	vt	vt	vt	vu	vu	vu	vu	vu	vu	vu	vv	vv	vv	vv	vv	vv	vv	vv	vv	vv	vw	vw	vw	vx	vx	vx	vy	vy	vy	vy	vy	vy	vy	vy	vz	vz	w0	w1	w1	w1	w1	w1	w1	w1	w1	w1	w1	w1	w1	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	ib	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w2	w3	w3	w4	w4	w4	w5	w5	w6	w6	w6	w7	w8	w8	w8	w9	w9	w9	w9	w9	w9	w9	w9	w9	w9	w9	w9	wa	wb	wc	wc	wd	wd	wd	wd	wd	wd	wd	wd	wd	wd	wd	wd	we	wf	wf	wg	wg	wh	wi	wj	wk	22	wl	wm	wn	1o	wo	wo	wo	wo	wp	wp	wp	wp	wq	wr	wr	wr	ws	wt	wt	wu	wu	wu	wv	ww	ww	wx	wy	wz	wz	x0	x1	x2	x3	x4	x4	x4	x4	x5	x6	x7	x8	x9	x9	x9	xa	xb	xc	xd	xe	xf	xg	xg	xg	xg	xg	xg	xg	xh	xi	xj	xk	xl	xm	xn	xo	xp	xq	xr	xs	xt	xu	xu	xu	xu	xu	xu	xv	xv	xw	xx	xx	xx	xy	xz	xz	y0	y1	y1	y1	y1	y1	y2	y2	y3	y4	y5	y6	y6	y6	y6	y7	y8	y8	y9	y9	y9	ya	yb	yb	yb	yb	yc	yd	ye	yf	yg	yg	yh	yi	yj	yk	yk	yl	ym	ym	ym	ym	yn	yo	yo	yp	yq	yq	yq	yq	yr	yr	yr	yr	ys	yt	yu	yu	yu	yu	yu	yu	yv	yw	yw	yx	yy	yz	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z0	z1	z1	z1	z1	z1	z1	z1	z1	z1	z1	z1	z1	z1	z1	z1	z1	z1	z2	z2	z3	z3	z3	z4	z5	z6	z7	z8	z8	z8	z9	za	zb	zb	zb	zc	zc	zc	zc	zd	zd	ze	zf	zf	zf	zf	zf	zf	zg	zh	zh	zh	zh	zh	zi	zj	zj	zj	zj	zj	zk	zk	zk	zl	zm	zm	zm	zm	zm	zm	zm	zm	zm	zn	zn	zn	zn	zo	zo	zo	zo	zp	zq	zq	zq	zq	zq	zr	zr	zs	zs	zt	zu	zu	zv	zv	zw	zw	zx	zx	zx	zy	zy	zy	zz	zz	100	101	102	102	103	oi	104	oj	ok	105	105	105	105	106	106	107	107	oi	oi	oi	oi	oi	oi	oi	oi	108	109	109	10a	10a	10a	10b	10b	10b	10c	10d	10e	10e	10e	10f	10g	10h	10i	10i	10j	10k	10l	10m	10n	10n	10n	10o	10p	cd	10q	10q	10r	10r	10s	10s	10t	10u	10u	10v	10v	10w	10x	10x	10y	10y	10y	10z	110	111	112	113	114	115	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	22	116	117	118	119	119	11a	oi	oi	11b	11c	11d	11e	11e	11e	11e	11e	11f	11f	11f	11f	11g	11h	11i	11j	11k	11l	11l	11l	11l	11m	11n	11n	11o	11p	11q	11r	11s	11t	11u	11u	11v	11w	11w	11x	11y	11z	120	121	122	123	123	123	123	124	22	125	125	126	126	127	127	128	129	12a	12b	12c	12d	12e	12e	12f	12g	12h	22	12i	12j	12k	12l	12m	12n	12o	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12p	12q	12r	12s	12s	12s	12t	12u	12v	12w	12x	12y	12y	12z	130	130	131	132	133	134	134	135	136	137	138	139	13a	13a	13b	13b	13b	13b	13c	13d	13e	13f	13g	13h	13i	13i	13j	13k	13l	13m	13n	13o	13o	13o	13p	13q	13q	13r	13s	13t	13u	13v	13w	13x	13x	13x	13x	13y	13y	13y	13z	13z	140	141	141	142	143	144	145	145	145	146	146	147	147	148	149	14a	14b	14c	14d	14e	14f	14g	14h	14i	14i	14i	14i	14j	14k	14k	14k	14k	14k	14k	14k	14k	14k	14k	14k	14k	14k	14k	14k	14k	14k	14k	14k	14k	14k	14l	14m	14n	14o	14p	14q	14r	14s	14s	14s	14t	14t	14u	14v	14w	14x	14y	14y	14y	14z	14z	150	150	150	151	152	153	154	155	156	157	158	158	159	159	15a	15b	15c	15d	15e	15f	15f	15f	15f	15f	15f	15g	15g	15g	15g	15h	15h	15i	15j	15k	15k	15k	15k	15k	15k	15l	15l	15l	15l	15l	15l	15l	15l	15l	15l	15l	15l	15l	15l	15l	15l	15l	15l	15l	15m	15m	15n	15o	15p	15q	15r	15s	15t	15u	15u	15v	15w	15w	15w	15x	15x	15y	15y	15z	160	160	161	162	163	164	165	165	166	167	168	169	169	16a	16a	16a	16b	16c	16d	16d	16d	16e	16f	16f	16f	16g	16g	16g	16g	16g	16g	16h	16h	16h	16h	16h	16h	16h	16h	16h	16h	16h	16h	16h	16h	16h	16h	16i	16j	16j	16j	16j	16k	16k	16l	16l	16l	16m	16m	16m	16m	16m	16m	16m	16m	16m	16m	16m	16n	16n	16o	16o	16o	16o	16o	16p	16p	16q	16q	16r	16r	16r	16r	16s	16s	16s	16s	16t	16u	16v	16v	16v	16w	16x	16x	16y	16z	170	170	170	171	171	171	qr	qr	qr	qr	qr	qr	qr	qr	qr	qr	qr	qr	qr	qr	qr	172	qs	qs	173	173	173	173	173	22	22	174	174	174	174	174	174	175	175	175	175	175	175	176	176	176	176	176	176	176	176	176	176	176	176	176	176	177	177	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	178	179	179	179	179	179	179	179	179	179	179	179	179	179	17a	17a	17a	17a	17a	17a	17b	17c	17c	17c	17c	17c	17c	17c	17c	17c	17c	17c	17c	17c	17c	17c	17c	17c	17c	17c	17c	17c	17c	17c	17c	17d	17d	17d	17d	17d	17d	17d	17d	17e	17f	17g	17g	17g	17g	17g	17g	17g	17g	17g	17g	17h	17h	17h	17h	17h	17h	17h	17h	17h	17h	17h	17i	17i	17i	17i	17j	17j	17j	17j	17j	17k	17k	17k	17k	17k	17k	17l	17l	17l	17l	17l	17l	17m	17m	17m	17n	17n	17n	17n	17n	17n	17n	17n	17o	17o	17o	17o	17o	17o	17o	17o	17p	17p	17p	17p	17p	17q	17r	17r	17r	17r	17r	17r	17s	17s	17t	17t	17t	17u	17u	17u	17u	17u	17u	17u	17u	17v	17w	17w	17w	17w	17w	17w	17x	17x	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17y	17z	17z	17z	17z	17z	17z	17z	17z	17z	17z	17z	17z	180	180	180	180	180	180	181	181	181	181	181	181	181	181	182	182	182	182	183	183	183	183	183	184	184	184	184	184	185	185	186	186	186	187	188	188	188	188	188	188	188	188	188	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	189	18a	18a	18a	18a	18b	18b	18b	18b	18b	18b	18b	18b	18b	18b	18b	18c	18c	18c	18c	18c	18c	18c	18c	18c	18d	18d	18d	18d	18d	18e	18e	18f	18g	18h	18i	18j	18k	18l	18l	18l	18m	18n	18o	18o	18p	18q	18q	18r	18s	18t	18t	18t	18t	18u	18u	18u	18v	18v	22	a2	3y	18w	18w	18w	18w	18x	18y	18y	18y	18y	18y	18y	18y	18z	18z	86	86	86	190	190	190	190	190	191	191	192	193	194	194	194	195	195	195	196	196	196	196	197	197	197	197	197	197	197	197	197	197	198	199	199	199	19a	19a	19b	19b	19b	19c	19c	19d	19e	19e	19f	19g	19g	19h	19h	19h	19h	19h	19h	19h	22	19i	22	19j	19j	19j	19j	19j	19j	19j	19k	19k	19k	19k	19k	19l	19l	19l	19m	19m	19m	19m	19m	19m	19m	19m	19m	19n	19n	19n	19n	19n	19n	19n	19n	19o	19o	19o	19p	19p	19p	19p	19p	19q	19q	19q	19q	19q	19r	19r	19r	19s	19s	19s	19s	19t	19t	19t	19t	19t	19t	19t	19t	19t	19t	19t	19t	19t	19t	19t	19u	19u	19u	19u	19u	19u	19u	19u	19u	19u	19u	19u	19u	19u	19u	19u	19u	19u	19v	19v	19w	19w	19x	19x	19x	19x	19y	19y	19y	19y	19y	19y	19z	19z	1a0	1a1	1a1	1a1	1a2	1a2	1a2	1a3	1a3	1a3	1a3	1a4	1a4	1a4	1a5	1a5	1a5	1a6	1a6	1a6	1a6	1a6	1a7	1a7	1a8	1a8	1a8	1a8	1a8	1a9	1a9	1a9	1a9	1aa	1aa	1aa	1ab	1ab	1ac	1ac	1ad	1ad	1ad	1ae	1af	1ag	1ah	1ai	1aj	1ak	1al	1am	1an	1ao	1ap	1aq	1ar	1as	1as	1as	1as	1as	1as	1as	1as	1as	1at	1at	1at	1at	1at	1at	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1au	1av	1av	1av	1av	1av	1av	1av	1av	1av	1av	1aw	1aw	1aw	1aw	1ax	1ax	1ax	1ax	1ax	1ax	1ax	1ay	1ay	1ay	1ay	1ay	1ay	1az	1b0	1b0	1b0	1b0	1b0	1b0	oh	1b1	1b1	1b1	1b1	1b1	1b1	1b1	oi	1b2	1b3	1b3	1b3	1b4	oj	11b	11b	ok	1b5	1b6	1b6	1b6	1b7	1b8	1b9	1b9
+0	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	2	2	2	2	2	2	2	2	2	2	2	3	4	5	5	5	5	5	6	6	6	6	6	6	6	6	6	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	7	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	8	9	a	9	a	a	a	a	a	a	a	a	a	b	c	d	e	e	e	a	c	c	f	f	f	g	h	a	a	a	a	i	j	k	l	l	l	l	l	l	l	l	l	l	l	m	n	o	o	o	o	p	o	o	o	q	r	r	r	r	r	r	s	r	t	t	u	v	v	v	v	v	w	w	x	x	y	z	z	z	z	z	z	10	10	10	10	10	11	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	12	13	13	13	13	13	13	13	13	13	13	14	14	14	14	14	14	14	15	15	15	15	15	15	16	16	16	16	17	17	18	18	18	18	18	18	19	1a	1b	1b	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1c	1d	1e	1f	1f	1f	1g	1g	1g	1h	1h	1h	1h	1i	1i	1h	1j	1j	1j	1j	1j	1j	1j	1j	1j	1j	1j	1j	1j	1j	1j	1j	1j	1j	1j	1j	1k	1k	1k	1k	1k	1k	1k	1k	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1k	1k	1k	1k	1k	1k	1k	1k	1k	1k	1m	1m	1m	1m	1m	1m	1m	1n	1n	1n	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1k	1k	1k	1k	1k	1g	1g	1o	1g	1g	1o	1g	1g	1g	1g	1g	1g	1g	1g	1o	1g	1g	1g	1p	1q	1p	1p	1p	1p	1p	1p	1p	1p	1p	1p	1p	1p	1p	1p	1p	1k	1k	1k	1k	1k	1k	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1r	1r	1r	1s	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1f	1f	1f	1f	1f	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1l	1t	1t	1u	1v	1w	1w	1x	1x	1x	1x	1x	1x	1x	1x	1x	1x	1x	1x	1x	1y	1y	1y	1z	20	20	20	20	21	21	21	21	22	23	21	24	23	21	21	21	21	21	21	21	21	21	21	25	25	26	26	27	28	29	2a	2b	2a	2b	2c	2d	2e	2f	2g	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2h	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2f	2i	2j	2j	2i	2k	2l	2m	2n	2n	2n	2n	2n	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2o	2n	2n	2n	2n	2o	2o	2o	2o	2o	2o	2o	2n	2n	2o	2o	2o	2o	2n	2o	2o	2n	2p	2p	2p	2p	2p	2q	2q	2q	2q	2r	2r	2r	2r	2r	2r	2s	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2t	2u	2v	2v	2v	2v	2v	2w	2v	2v	2v	2v	2v	2v	2v	2v	2v	2v	2v	2v	2v	2v	2x	2v	2v	2v	2v	2v	2v	2v	2v	2v	2v	2v	2v	2v	2v	2v	2v	2v	2y	2v	2z	2z	2z	2z	2z	2z	2z	2z	2z	2z	2z	2z	2z	2z	2z	2z	2z	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	31	31	31	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	30	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	32	33	33	34	34	34	34	34	34	35	34	34	34	34	34	34	34	34	34	34	34	34	34	34	34	34	34	34	34	34	34	34	34	34	34	34	36	37	38	39	3a	3a	3a	3b	3b	3b	3b	3b	3c	3c	3c	3c	3c	3c	3c	3c	3c	3d	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3c	3e	3e	3f	3f	3f	3f	3g	3h	3h	3h	3h	3h	3h	3h	3h	3h	3h	3h	3h	3h	3h	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3i	3j	3j	3j	3j	3j	3k	3j	3j	3j	3j	3j	3j	3j	3j	3j	3j	3j	3j	3j	3l	3l	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3m	3n	3n	3o	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3q	3q	3q	3q	3q	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3r	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3p	3r	3p	3p	3p	3p	3p	3p	3p	3p	3p	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3s	3t	3t	3t	3t	3t	3t	3t	3t	3t	3t	3u	3v	3w	3x	3y	3z	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	40	41	41	41	3a	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	42	43	44	44	44	44	45	46	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	2s	47	48	49	4a	4b	4c	4c	4d	4d	4d	4d	4d	4d	4d	4d	4d	4d	4d	4d	4e	4f	4f	4f	4g	4g	4g	4g	4g	4g	4g	4g	4h	4h	4h	4h	4h	4h	4h	4h	4h	4h	4h	4h	4h	4h	4h	4h	4h	4h	4h	4i	4j	4k	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4l	4m	4m	4m	4m	4m	4m	4m	4m	4m	4m	4m	4m	4n	4n	4n	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4o	4p	4p	4p	4p	4p	4p	4p	4p	4p	4p	4p	4p	4p	4p	4p	4p	4q	4q	4q	4q	4r	4r	4r	4r	4r	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4s	4s	4s	4t	4t	4r	4r	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4r	4r	4r	4r	4r	4r	4r	4r	4q	4q	4q	4q	4q	4t	4r	4t	4r	4r	4r	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4t	4q	4q	4q	4q	4r	4r	4r	4t	4r	4r	4r	4r	4q	4q	4q	4q	4r	4r	4t	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4q	4s	4s	4r	4r	4t	4q	4q	4q	4q	4q	4u	4u	4u	4u	4u	4v	4v	4v	4v	4v	4v	4v	4v	4v	4v	4v	4v	4v	4v	4v	4v	4v	4v	4v	4v	4w	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4y	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4x	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	4z	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	50	51	51	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	52	53	54	54	54	54	55	55	55	55	55	55	55	55	55	55	55	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	56	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	57	58	58	58	59	59	59	59	59	5a	5b	5c	5d	5e	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5f	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5g	5h	5h	5h	5h	5h	5i	5j	5k	5j	5j	5j	5l	5j	5j	5j	5j	5m	5m	5n	5n	5o	5o	5j	5j	5j	5j	5j	5j	5p	5j	5j	5q	5q	5q	5r	5r	5r	5r	5r	5r	5r	5s	5s	5t	5u	5u	5u	5u	5u	5u	5u	5u	5u	5u	5u	5v	5w	5x	5x	5x	5y	5z	60	60	60	60	60	60	60	60	60	60	60	60	60	60	60	60	60	60	60	61	61	61	61	61	61	61	61	61	61	61	61	3n	61	61	61	61	61	61	61	61	61	61	61	61	61	61	61	61	61	61	61	61	61	61	61	61	61	61	61	61	61	62	63	63	63	63	63	63	63	63	64	64	64	65	66	66	66	66	66	66	66	67	68	69	6a	6a	6a	6a	6a	6a	6a	6a	2t	6a	6a	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	4x	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6b	6c	6d	6d	31	31	6e	6f	6g	6g	6h	6i	6j	6j	6j	6j	6k	6l	6l	6l	6l	6m	6n	6n	6n	6n	6n	6n	6o	6o	6o	6p	6p	6m	6m	6m	6m	6q	6r	6r	6s	6r	6r	6t	6t	6u	6t	6u	6m	6m	6m	6t	6t	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6m	6o	6v	6t	6t	6t	6t	6t	6t	6t	6t	6m	6m	6m	6m	6m	6m	6m	6m	6m	6w	6w	6w	6m	6m	6m	6o	6o	6o	6x	6x	6x	6x	6x	6x	6m	6t	6u	6u	6t	6u	6t	6t	6m	6m	6m	6m	6m	6m	6m	6p	6p	6m	6m	6m	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6z	6z	6z	6z	6z	6z	6z	6z	6z	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	6y	70	70	70	70	70	70	70	70	70	70	70	70	70	70	70	70	70	71	72	73	73	73	73	73	73	74	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	75	76	76	76	76	76	76	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	77	78	78	78	78	78	78	79	79	79	79	79	79	79	79	79	79	79	79	79	79	79	7a	7b	7c	7c	7c	7c	7c	7d	7c	7c	7c	7c	7e	7e	7e	7e	7e	7e	7e	7e	7e	7e	7f	7f	7f	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7g	7h	7i	7j	7j	7k	7l	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	7m	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	4y	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7n	7o	7o	7p	7q	7q	7q	7q	7r	7r	7r	7r	7s	7s	7s	7s	7t	7u	7u	7u	7u	7u	7u	7u	7u	7u	7v	7u	7u	7u	7u	7u	7u	7u	7w	7x	7x	7x	7x	7x	7x	7x	7y	7y	7y	7z	7z	7z	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	80	81	81	81	81	81	81	81	81	82	83	83	83	84	82	82	85	86	86	86	86	86	82	82	82	87	82	86	86	86	86	88	82	82	82	82	82	82	87	87	87	87	82	82	89	82	82	82	8a	82	82	8b	8b	8c	86	86	86	86	8d	82	82	82	82	82	82	82	8c	8c	8c	8c	86	82	8e	8e	8e	8e	8e	8e	82	82	82	8f	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	82	8g	8h	86	86	86	82	82	86	86	86	8b	8b	8b	8b	82	82	8c	82	82	82	82	82	82	82	84	8i	8j	8k	8k	8l	8m	8m	8m	8m	8m	8n	8n	8n	82	82	82	82	82	82	82	82	82	82	82	82	82	82	86	86	86	86	82	82	82	82	82	82	8o	8o	82	82	82	86	86	8m	8m	8p	8p	82	82	82	8q	8q	8q	82	82	82	86	82	82	8r	8s	8s	8s	8s	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8t	8u	8v	8w	8w	8w	8w	8w	8w	8w	8w	8w	8w	8w	8w	8w	8w	8w	8w	8w	8w	8w	8w	8w	8w	8w	8x	8x	8x	8x	8x	8x	8x	8x	8x	8x	8x	8x	8x	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8y	8z	90	91	92	92	92	93	93	93	93	94	95	95	95	95	95	95	95	95	95	95	95	95	95	95	95	95	95	95	95	96	96	96	96	96	96	96	96	96	96	97	98	98	98	98	98	99	9a	9a	9a	9a	9a	9a	9a	9b	9c	9c	9c	9c	9c	9c	9c	9c	9c	9c	9c	9c	9c	9c	9c	9d	9d	9e	9f	9f	9f	9f	9g	9g	9g	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9i	9i	9i	9i	9i	9i	9i	9j	9k	9l	9l	9l	9l	9m	9m	9m	9m	9m	9m	9m	9m	9m	9m	9m	9m	9m	9n	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	4z	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9o	9p	9q	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9r	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9s	9t	9t	9t	9t	9t	9u	9u	9u	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9u	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9t	9v	9v	9v	9v	9v	9v	9v	9v	9v	9v	9v	9v	9v	9v	9v	9v	9v	9v	9v	9v	9v	9v	9v	9w	9x	9y	9y	9y	9y	9y	35	9z	a0	a1	a2	a2	a3	a4	a4	a4	a4	a4	a4	a4	a4	a4	a4	a4	a4	a4	a4	9y	9y	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a5	a6	a6	a6	a6	a6	a6	a6	a6	a6	a6	a6	a6	a6	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	a7	a8	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	a9	9y	aa	ab	ac	ad	ae	aa	af	aa	ag	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	35	35	ah	35	ai	9y	9y	9y	9y	9y	9y	35	35	35	35	35	35	35	35	35	35	35	aj	aj	aj	aj	aj	ak	aj	aj	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	a6	a6	9y	9y	9y	a5	a5	a5	a5	a5	a5	a5	a5	35	35	35	35	35	35	35	a6	a6	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	35	9y	9y	al	am	an	9y	35	35	35	35	35	35	35	35	9y	9y	9y	9y	a5	a5	a5	a5	a5	35	35	35	35	35	35	35	35	35	35	9y	35	9y	35	9y	35	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	9y	a6	9y	9y	9y	9y	a6	a6	a6	a6	a6	35	35	35	35	35	35	35	35	35	35	35	a5	a5	a5	a5	a5	a5	a5	a5	a5	9y	9y	9y	9y	9y	ao	ao	ao	ao	ao	ao	ap	aq	ap	ap	ap	ap	aq	ap	ap	aq	aq	aq	aq	aq	ap	ap	ap	ap	ap	ap	ap	aq	aq	ar	as	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	at	au	av	aw	aw	aw	aw	aw	aw	aw	aw	aw	9h	9h	9h	9h	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	30	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	9h	9h	9h	aw	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	aw	9h	9h	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	9h	9h	9h	9h	aw	aw	aw	aw	aw	aw	aw	aw	aw	aw	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	9h	aw	aw	aw	9h	9h	aw	9h	9h	9h	aw	9h	9h	aw	aw	aw	aw	aw	aw	9h	aw	aw	9h	9h	aw	9h	aw	aw	9h	aw	aw	aw	aw	ax	ay	az	81	81	81	b0	b0	b0	b0	b0	b0	b0	b1	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b2	b3	b3	b3	b3	b3	b3	b3	b3	b3	b3	b3	b3	b3	b3	b3	b3	b3	b3	b4	b4	b4	b4	b4	b4	b4	b4
+a83	8t7	8tx	8to	8wk	8vx	8vo	8w7	8vw	8vp	8vh	8vg	8vz	8vs	8xn	8wd	8wc	9qd	9rz	9s4	9j7	9lf	9lx	9dt	9s1	9ln	9jc	9n5	89k	8cm	a4s	a47	a30	a4t	a2f	a3b	a1m	a1h	a1o	a1o	a1l	a1m	a1k	a1p	68l	69v	5zo	5zd	5z2	5zp	5z0	5z1	5zm	6ik	686	5ta	5ml	5z3	5yi	5yb	5sk	62v	63v	699	69f	69g	696	69m	69g	69d	696	698	69m	69d	69f	69i	699	68z	692	69h	69c	69l	69h	68u	69j	6am	6dj	6dq	676	67i	61a	5rs	6cv	6gz	6gl	42b	49o	49k	49p	40g	49g	490	49l	49h	49m	497	49r	49f	4df	3yg	49q	4a2	49t	4a4	49o	49x	49v	4a0	49v	4qx	4tq	3em	4dz	4ir	4qp	4ph	4td	4tp	4it	4hv	4xa	52t	44a	4ob	49u	4en	4er	4tx	3xt	513	4ie	4ie	4ia	4dj	2yl	4i2	4i3	4eh	4ss	2pr	4vi	5uc	aji	ams	akr	ala	ao7	anx	anu	any	ao1	ans	anz	4hw	4id	480	4bx	4ej	4ae	4h7	4d6	4d5	4ei	5ze	5gh	4tg	4s8	5n0	4tp	4t8	5e4	4vy	4dr	48z	3mw	40z	401	43w	41n	40x	4h9	4fn	7wk	7ws	bky	a2d	a26	a30	a38	a2r	a2u	acs	adq	abt	aae	aee	7yf	8p2	8r6	8pj	8o2	8qj	8ss	8lk	8ow	8sl	8oj	8p1	8sd	8sg	8rl	8su	8rx	8rv	8st	8pm	8rp	8t4	8rl	8s3	8so	8rl	8s4	8td	8s9	8s7	8rv	8t8	8sv	8ry	8s5	8s3	8rx	8p3	8se	8oy	8pd	8qd	8v8	8us	8vi	8vg	8ty	8t6	8tp	8uw	8v6	8sp	8v1	8ub	8tp	8tt	8yb	8xj	8x7	8xm	8v6	avb	av9	av8	avc	avt	aw9	awa	au7	aun	au1	7rk	7wd	7wd	7yd	7w1	7t2	7zq	a83	a73	abt	a8m	a7v	aa2	8yv	8yy	8yk	8yl	6om	6oh	7fr	7fx	7ny	7fp	7g2	7hy	8bq	9fp	7at	7bl	5st	5sr	5h5	5lo	5lp	5lq	5o6	5o6	5k3	5fm	5kl	5a6	7vr	66b	66f	675	66x	6xw	6xp	6y4	6qp	6pa	6pe	6ou	6fi	6lu	6vb	67v	67v	5sp	5xz	5xy	5ob	5xt	5vi	5sx	5sw	5zx	5oi	5yq	609	637	60a	5y7	5yi	5lb	60f	6nr	6n7	6n8	6dz	6ob	6no	6dx	6nm	5dk	5dj	5e3	5i0	5g5	5cl	5fq	5dq	5c3	5q3	5ph	5q3	5q6	5q1	5py	5qm	5ph	5pu	5pw	5q0	5pu	5pt	5q5	5nr	5nl	5kk	5r3	5ov	5kc	5iu	5no	5qu	5jj	5on	5q8	5na	5pe	5pd	6jv	6qz	6qw	6in	6lm	6ki	6d3	6m9	6k9	6qz	5qj	5o9	5qo	5w2	612	5z5	5te	5c9	58a	5d8	5fb	5a5	5hg	5f5	5bc	5ke	5fx	58k	5f3	5er	5f3	589	59h	5ie	5cg	5es	5eh	5bb	5nj	5az	59k	5hb	5d5	5fi	5fx	5ee	5hn	5e2	5fs	5en	5cm	5ej	5eo	5b1	5fl	5i7	53z	51d	54w	4z3	50b	4zc	4z4	54x	559	4zh	4xk	4z1	4zd	4zr	50o	538	4za	55c	4yx	54y	54l	4zo	4yq	4zc	6e9	6ei	6ee	6e9	6dx	6nj	6fk	6r8	6po	6j2	6m4	6xk	6uf	6rs	6tc	6v3	6ty	6tt	6u7	6p4	6t8	6u8	6h5	6bg	6nc	69o	6bs	6bw	6bn	67w	6by	6br	6ao	6c9	69c	6b0	6bq	6az	6c1	6bh	6jv	6py	6hx	6hk	6hx	6jl	4mg	4nd	4n6	4nc	4nk	4ng	4h1	4ml	4hr	4ri	4mo	4nk	4o5	4mu	4oz	4mw	4mt	4oz	4iz	57g	57q	58x	56k	56o	56l	56d	57f	57l	56w	57i	56s	584	56g	56n	56c	573	57u	574	5b4	56j	56u	56p	59l	56f	56s	57e	57l	56h	563	567	564	56c	56b	69o	5ym	63r	75u	4qx	4rn	4ta	4t7	4sq	4wy	4wf	4v9	4tc	4qc	4uq	4ux	4uq	4v8	4v1	63f	63v	63o	64c	63p	5da	54l	54h	54p	55j	567	54s	561	554	54d	54m	56m	54q	579	5ba	53g	540	54l	55m	5c6	58u	54e	547	53g	54a	54w	558	56t	55k	57r	5b6	545	58j	53b	54n	56v	56c	56s	53t	566	54n	54q	57v	54o	549	58b	558	57c	58d	55l	582	54w	54n	559	55e	563	54n	54r	54l	54h	544	52u	54g	55v	56i	54u	53d	56m	54m	558	55c	5cy	54m	54b	547	53n	54g	5ba	54o	54e	54c	56d	554	55u	569	56f	5av	581	54p	5cw	55s	572	57w	59h	5b3	56u	54r	54q	54x	54f	54g	54r	54r	54h	53z	54m	543	549	54f	54h	54j	54k	54n	54b	54j	549	54v	54j	549	54q	54d	54h	545	54u	54v	544	54q	54m	54r	54m	54h	54i	54s	548	54d	54d	54d	54p	54f	553	6e1	65r	8vm	92b	5b7	51j	ays	ayr	b1l	b3o	b34	ayk	azn	b4n	b3q	b3r	b1n	b7b	b5f	8am	89o	89x	cpi	avt	b2r	as2	az7	aqa	aqv	aql	aqw	aqe	b8w	aqd	bhd	ba9	aur	ask	aqe	aqh	aql	aov	aqf	aqt	aok	aqm	ask	asd	ai1	ama	b22	am4	c7w	ae3	aic	ae0	ai6	c9z	bv3	bsh	abt	apg	adc	abc	a9t	aaj	aag	ab8	afz	aj5	aaz	aa5	acv	aan	a9e	abv	aaw	ab2	afy	a9q	aap	aby	ag5	ag3	a8j	abv	a9x	abq	aoe	ab9	abs	aar	abw	a7i	aga	agl	agh	agc	agl	agg	agf	aoi	awb	agy	ag4	agy	air	ajy	ak1	ak0	ai3	agh	age	agl	ags	agi	agk	agi	ak3	ajw	b0m	au5	ayt	ato	bmo	bvy	608	6hj	6je	6hs	6jr	6hr	6gy	61m	63i	61c	63t	69q	68g	75p	79h	72c	6g6	6lz	6hm	6lz	6lu	6k0	6os	6ej	6gy	6f9	63j	649	66q	6pu	73z	743	6ye	6zd	6ok	6r3	772	6hh	6zg	6y5	7a4	7bq	79u	79u	7ad	6me	6m5	6mc	6kq	am4	akf	aic	aj8	all	alz	7i9	7cq	7d9	7d2	7cv	7cr	7b7	7e2	7gp	7fq	7f1	7e8	7gy	7hm	7ct	7il	7gq	7h4	7hf	7h9	7oa	7jd	7k4	7ge	7kc	5b3	57m	54b	3ye	5io	4tz	3fe	440	41x	435	43p	43o	424	4mx	4mt	3qt	3tb	3vf	47m	48u	4b3	2uc	4d2	4cp	4d8	4db	4cn	4d1	4d3	4cx	4dj	4ds	4cq	4d4	5dv	5dp	4ea	4e8	4e7	4ul	44b	7id	78r	7aq	7rf	7vk	7br	78k	799	7f8	7ek	762	796	7aw	79j	7dx	7d4	7d8	9bz	9d3	98j	9bz	9bv	9jg	9h2	9e1	9e6	9ie	9gn	9kd	9ei	9he	9fs	9b6	9ds	9k4	9hi	9ar	a0u	a0y	a0e	a0v	a1g	99u	951	97j	9c6	98v	9cc	9bm	96g	99c	985	97d	99b	97e	9cl	96m	9a9	98j	984	97o	987	98v	96q	98x	97m	9bm	9bk	98z	981	98i	98v	98g	99c	99a	97j	96z	9bg	98k	9b6	8u3	8u0	91x	90o	91y	8yx	8v7	8uy	8wo	901	8vn	902	919	8ye	934	a0e	a0l	a1l	9y5	9m2	9oq	9ow	9vd	9q6	9wy	9mi	9ot	9rj	9p7	8q1	8kz	8pp	8rx	8qb	8nw	8nt	8sh	8pr	8ok	8q7	8on	8p9	8uw	8pa	8qv	8p7	8o6	8re	8ru	8pv	8th	8lm	8m7	8uk	8qc	8p4	8qr	8qq	8m5	8vt	8np	8pd	8pk	8oq	8mq	8pe	8q7	8q0	8q7	8rs	8sv	8r3	8qf	8q8	8mw	8pz	8nn	8o5	8pr	8py	8pc	8pg	8nl	8r6	8rp	8ru	8r5	8py	8p4	8nu	8q6	8sg	8p8	8p7	8ok	8t3	8on	8oq	8on	8np	8no	8nn	8ov	8uu	8r8	8n2	8u2	8ne	8pe	8tk	8p3	8m6	8rz	8w8	8q8	8lv	8sd	8lo	8ts	8o6	8mh	8ul	92x	8zv	8vq	8zu	8yz	91u	8yx	8zv	8yv	8hk	8gb	8e8	8cp	8g8	8fg	8hn	8f2	8e6	9vz	9vd	9sy	a04	9vo	9sm	a12	a0y	9v8	a0b	9r6	9zs	9ub	9uu	9rh	9rp	9wz	9wf	9xz	a3a	a2t	a14	a3r	agz	ahx	amk	ak3	aki	ajl	adc	ajo	ag2	afl	ajk	ah5	ali	aoo	akx	adr	ali	aj9	aft	ak0	al4	ahh	aiw	afl	atk	alj	ah3	alt	adt	afz	aje	ao3	ajd	aj1	asu	agj	azd	9hm	9jd	9hr	9mk	9qa	9mi	9kj	9f8	9nr	9gt	9ll	9mm	9p7	9jp	9hp	9mb	9j9	9mo	9nh	9nw	9p9	9gs	9pc	9a6	9f9	9ai	9cl	9by	9bb	9b0	98k	98u	9bx	9ad	98w	9f0	98x	9ay	9au	9e3	9gp	98k	9ai	9cm	9a6	9fz	9ab	9c7	9b5	9al	9a1	9du	9ag	9a6	99k	9a5	9ag	9al	93b	8ze	931	93d	96n	909	93k	931	948	92x	8zc	94o	92k	91b	95d	90p	96x	8xo	94c	91o	97l	93m	a08	9zq	a0m	and	aqw	ac5	a99	ai0	ab5	a2m	a3z	ard	au2	a3d	aqo	a2p	a7f	a2x	a2x	a2y	ac2	a3v	a01	a36	aqp	9fo	9fh	9hi	9d6	9lb	9d4	9g0	9ej	9io	9ky	9li	9dp	9g9	9dd	9kb	9k6	9jb	9mi	9ez	9f2	9ln	9me	9h9	9mp	9en	9e9	9cy	9dx	9l0	9m4	9fx	9l5	94f	93b	951	938	94g	91l	92q	992	95o	98i	97d	92k	91c	8xt	93o	935	aej	a95	a5w	afx	a9w	afd	a8t	a95	acn	ad4	abt	abg	a9d	aau	afi	aah	adq	abw	agq	a6i	a0a	a02	9zg	9ym	9y3	a2y	a6n	a7h	a5q	a63	a4f	a46	a4k	a5b	a4n	a85	a43	a47	a38	a37	a4m	a3h	a5k	a6q	a6d	a2d	a65	a1h	a5h	a4p	a63	a48	a48	9u7	9wv	9x3	9vj	9yz	9q1	9yg	9ya	9ho	9rr	9on	9sm	9rc	9ro	9hn	9gs	9le	9l6	9lu	9t6	9nf	9k3	9m1	9hw	9oi	9i3	9my	9lh	9nk	9oc	9pz	9sa	9ts	9s7	9mu	9pe	9ry	9or	9u4	9r4	9pq	9qp	9mo	9ti	9u7	9rz	9ng	9qj	9p1	9se	9sg	9q6	9qs	9s6	9rh	9s0	9ne	9rg	9sc	9r9	9ta	9sq	9qj	9od	9qv	9rv	9qs	9nw	9r2	9u2	9s6	9u1	9sd	9rz	9rc	9tt	9r7	9q0	9od	9s5	9bu	9cu	9db	9cu	9d5	9co	9cb	9d3	9c7	9cq	9cj	9cj	9ct	9cs	9cx	9bw	9cf	9da	9cq	9d7	9ct	9d3	9cz	9dv	9cq	9d9	9d0	9cs	9cj	9cs	9cs	9bo	9bq	9du	9mv	9na	9uo	9xk	9v6	9wp	9v7	9z8	9q9	9om	9su	9qi	9nt	a1d	9uo	9u8	99o	97i	95w	99b	949	951	93i	9ar	9an	986	9bk	9df	99g	969	9cy	99c	984	9g4	961	93w	9bi	96z	9ch	9cp	9b7	9e9	8zv	9ej	9d2	9g1	9yq	9ye	9z1	9yr	98d	98e	978	98d	98c	9wq	9zn	9t3	a0b	aan	aco	abo	a9b	ajv	ad2	a5v	a60	agm	ac0	a8z	ac9	a2m	amx	a4e	aep	acd	a0r	8vf	8so	8vs	8to	91w	8n5	8wr	8pb	8ws	8q0	8vj	8sc	8v8	8vk	8ru	8uu	8qw	90n	8x2	8vk	95j	93b	8qw	8tg	8tw	8ub	8qx	8xq	98k	99h	97b	93s	99c	936	96g	97u	990	952	96v	9bf	9br	99u	9a5	95q	968	97g	9at	99e	99b	99b	9bp	95m	7ek	7f4	7fd	7f6	7f6	7fm	7sc	7qo	7rj	7s6	7sh	7at	7au	7no	7qw	7de	7dv	7c3	72i	7cu	74s	7r3	7dt	7by	7aq	7b3	7b5	79y	7b4	7bd	7bi	7mb	735	765	7u2	7tm	7t8	79h	71d	7kw	7jz	7am	7bd	7bg	7fz	7hf	7hn	7hm	7ht	7hn	7nu	7bi	7ac	79c	77t	7b7	77j	78u	78s	77y	7pu	7pl	8le	8mo	8nj	8ii	8il	8hy	8hc	8qa	8q6	8q3	8q3	8q9	8q9	8py	8q7	8q1	8q0	8q7	8qc	8qc	8q9	8px	8q5	8q8	8k1	8k8	8q0	8oa	8mk	8mx	8hm	8i5	8o9	83h	7vo	652	9nk	9mc	9np	9mm	av1	asf	as7	at5	aqo	aog	api	aop	aps	arh	aq5	aqi	ar9	anc	ami	asb	an1	aq6	ard	anq	aph	arg	arr	aod	azk	b2r	b1g	b2i	b2u	b2t	b2r	b2t	b2r	b2r	b2k	b2v	at5	at6	awk	auj	auj	at8	asj	azm	ayw	az7	b1m	ayv	azh	ax5	az7	b49	awe	aw5	avb	av2	aw6	axd	avd	axo	ax0	avl	aw8	ayc	awv	aw7	awx	avr	awm	avh	ax6	axk	awo	ax3	awy	awa	awv	ax3	ax4	aux	ax0	ayj	avn	av2	avd	as8	ar3	asu	arg	atv	aqr	awm	avt	av8	ayv	ayt	ax0	b3n	b4w	azs	azu	azy	azs	azz	azu	azw	azw	azw	azw	avh	avc	avm	7u7	7u4	b8o	ba0	bch	b7w	84i	8fl	8eq	8dq	8dm	8d6	8fe	8db	8da	8gz	8d6	8d9	8g1	8de	8dd	9s2	9s3	9rv	9s1	9s1	9si	9os	9mt	9rb	9q6	9q7	9du	9s4	9qh	9r1	9mb	9io	9g9	9ra	9sa	9og	9jw	9p7	9nt	9oc	9qq	9pt	9p6	9er	9pg	9pa	9mr	9nr	9sg	9qt	9qj	9qf	9o9	9rz	9mw	9hz	9oc	6py	6td	6vf	6oy	70o	6vy	6ry	6s3	6rw	6rz	6su	6yz	6mx	6v5	6v2	6vd	6xd	6xb	6uj	bj4	bj3	99g	9co	8u0	8sx	91v	92k	91i	928	915	91r	9d8	9ch	9cz	9c7	96z	96r	962	99n	99j	98w	99l	99i	99f	9c9	9bc	9cd	9cp	9bs	9cm	9ck	9c8	9cm	9da	97p	97f	9bb	9bj	9c1	98u	99f	99d	992	9b0	9cf	9ch	8xe	9d3	94n	931	95l	955	941	9av	9an	9a6	9ch	9cv	9cs	9cv	99p	99u	9am	99r	99z	8yo	8w9	91q	9a6	9bd	9ai	9az	9bd	90r	90d	8zs	8z6	8zs	999	91e	8rs	84m	9tu	9rg	9s0	9rx	9ux	9tj	9tb	9tk	9v9	9rh	9sc	9qd	a5q	a5p	aag	aay	9zx	a91	aaa	aab	aa6	93r	93j	953	955	942	aar	a5q	a3t	a8c	a7m	9yb	a5h	a48	a55	a54	a5e	a4c	a5e	a5m	a4w	a50	a6m	a4z	a55	a54	a4z	a50	a52	a4x	a52	a4y	9pp	9y0	a17	a7b	a94	a7m	aah	a7z	a23	a2e	a2e	a27	a1s	a20	a29	a2a	a21	a2f	a1z	a1w	a2i	a2d	a2e	a23	a2n	a2g	a2c	a28	a2c	a27	a27	a2b	a2b	a27	a2a	a29	a2i	9o1	9vj	9ug	a8y	a0y	9zn	9vs	9wa	a13	9wj	7n2	7uv	7vf	7ss	7x0	7sx	7ux	7qr	7ow	7u7	7iz	7on	7nv	7i0	7ms	7n8	7lr	7jb	7my	7mb	7k3	7n4	7hm	7hd	7nz	7po	7fu	7e2	7er	7h2	7zi	816	81o	bqw	byl	bsp	bne	bou	blx	blh	bl5	bl9	bl9	5jm	2yf	7ip	7cs	7h8	bq9	ah5	ag7	ah3	afi	ah6	ah4	alf	al9	ann	aof	aln	an2	aoy	aqv	ap8	amn	aqg	aut	aun	asm	ahb	aek	arc	arh	aqn	ab4	a8m	abs	ab5	al6	anc	alv	a9s	abe	aaa	a9u	aax	app	apo	apo	apq	apq	app	apn	apq	apq	apn	aps	apt	apo	aps	apz	aph	aq8	apo	apq	apo	apn	6z3	6th	6w0	9n6	b3w	av6	ayz	b03	awk	b2q	ax2	azw	axi	b2b	axb	b03	b34	axc	ax8	b01	awn	b6i	b18	b2d	ax6	ave	azl	ax3	b2a	b2l	awp	b2h	b2f	awy	b3c	av4	auv	atx	b01	axr	b2q	b13	b07	az5	b6p	b18	ayk	b5m	b1l	b2k	awf	ay4	ax3	b2d	b1v	b08	b3g	b3a	ax6	aym	ax8	b31	axf	axa	ay3	awr	auw	axh	av1	azu	b2o	b10	ax7	awq	avz	azl	ay5	b1x	ay6	axq	az0	b0p	b3g	awy	av7	ax7	b3f	auw	b2u	b3i	b3b	azs	b2b	aww	ayt	awq	awe	ax9	ax5	b0c	ax7	awc	b6f	ax9	b5o	b97	b9f	bav	bcq	b20	axe	axb	ax0	7vh	a5o	a7f	a5g	a5t	7bq	are	7f8	7gl	7dl	7c7	7ex	7di	7dr	7dr	7du	7de	7du	7dg	7o4	7gc	7bm	7bp	7bp	9qe	cv9	cds	cup	bwa	7zc	7zd	7rl	7oj	7oi	7oi	7ni	7tq	7qv	7p1	7py	7p7	7tg	7jk	86g	78g	72f	736	9ve	9vm	9vf	9vi	a2w	9o5	a03	9w9	84z	834	81u	81q	82d	828	82w	82a	82n	82o	82u	85p	82o	81o	838	82u	83i	82g	83f	7zg	7uy	7gw	8o0	8nw	8oa	8nu	8nx	8nw	8nx	8o1	8o1	8o3	8o5	8oh	8o1	8o6	8o9	8o1	8nt	8nq	8od	8o5	8o7	8nw	8o3	8ob	8od	8od	8oe	85s	85t	85k	82k	85z	853	85d	80z	814	839	850	84s	afx	aav	ah9	8f3	8fi	8gw	8he	8di	8d7	8df	8df	8di	8dm	8e5	8dm	8dh	8cj	8co	ai0	anm	am0	am5	aly	aly	aly	alw	am1	am2	akb	aih	al3	amg	am1	an8	7ce	7af	7de	75e	6bh	6as	6ab	69z	6af	6qf	6sv	6s3	6gu	6h0	6gc	6gl	6hb	6gj	6ng	6e6	6ex	6d0	6el	6dn	6de	6eb	6ev	6ev	6f8	6d9	6cl	6en	6fp	6cw	6cj	6g0	6eq	6qz	6qk	6rv	6l7	6oo	70w	6vh	6dv	6cl	6c3	6db	6ch	6cr	6cf	6d9	6bu	6ct	6bf	6c8	6ca	6d1	6bb	6bi	6c5	6b5	6wn	6we	6yd	6uh	6vb	6ae	65r	6zi	6gr	6sa	6tk	6ix	6jt	6nq	777	707	724	702	720	779	769	77y	73u	783	77x	768	71u	77y	76a	71l	780	78i	6qz	6zg	72n	717	70k	6oj	6os	6og	6ae	6le	6jp	6mv	6pp	6oh	6pw	6ov	6mj	6my	6iu	6vk	6fd	6dn	6ez	6ey	6es	6fr	6eh	6h0	6g8	6gw	6fs	6fe	6el	6ed	6gv	6g6	6ge	6gk	6f3	6em	6gz	6gh	6gf	6dw	6g8	6fz	6fd	6go	6ex	6eq	6g9	6gm	6g6	6g0	6f2	6dn	6ft	6fp	6gp	6ef	6e0	6es	6f4	6fj	6f0	6go	6h2	70j	6xx	6a6	6ai	6vm	6xe	6vd	6x5	6cc	6cg	b25	b21	b0a	ay3	ay6	9et	9el	9f5	9ft	9h5	9g4	9e9	9e5	9ea	9gt	9ct	9dz	9eb	9f1	9f4	9f4	9ex	9fd	9f4	9ey	b4f	7uf	8cc	8b4	87v	7zw	874	83f	88p	8cu	8b9	899	82z	852	825	873	850	87n	7zn	86z	85z	894	80f	87a	845	87o	88f	821	828	7yp	86p	87y	82s	85f	8b6	87v	92d	8uz	8z7	90c	8yq	92c	8yu	8vb	8xv	8xm	8x3	8yk	8wh	901	8vy	8yi	8wy	8wb	8w1	8xd	8uw	8yn	8x8	8xm	8x2	8w0	8w4	90g	8wm	91a	8ur	8x0	8vd	8x8	9be	8km	8kz	8mu	8o3	8f0	8kv	8jj	8nc	8kx	8q8	8qf	95i	965	95o	95h	95l	95g	95l	95w	95j	95q	95u	956	95t	95s	95q	95q	95h	95u	95p	84s	84r	8k3	8p1	8j9	8ny	8p5	8kw	8nx	8m4	8s9	8t5	8k6	8p1	8pe	8rk	8ql	8ls	8mf	8of	8n0	8pa	8qi	8q4	8te	8pf	8nl	8jp	8ql	8mg	8m9	8on	8m0	8pz	8il	99p	999	96j	981	969	94c	97n	946	98h	98s	97g	99t	96z	952	94x	95z	95p	9ac	9b9	9aa	9ce	9kp	9gy	9jp	9ko	9lj	9jy	9lj	8qu	8pc	8sn	8t7	8s4	8u1	8ro	8rr	8pb	8s0	8pf	7ye	7z1	7z2	80p	7y0	82m	871	7w6	7xw	7ws	7yi	84n	84f	7y5	8a6	84v	84v	827	81i	7z0	88q	8br	80h	842	861	7y1	86z	84u	7ll	7r8	7mo	7rx	7rx	7so	7t9	7w7	7pm	7rq	7od	7pp	8rd	8qe	8wm	8nd	8qg	8ua	8s8	8u5	8qt	8ns	8r6	8s8	8zm	8sv	8mm	8mm	8qd	8ot	8p4	8p7	8yv	8uh	8pt	8ph	8xb	8s7	8na	8v8	8l7	8ql	8zt	8mu	8os	8t8	8in	8jm	8g2	8fe	8d3	8fc	8fy	8h5	8b3	8b5	88t	8dg	8dq	8fj	8er	8ci	8hk	8ld	8f8	8kr	8j3	8d4	88e	8fg	8h4	8kc	88d	8j3	8lm	8fe	8k2	8ex	8hf	8ff	8ez	8er	8kg	8fm	8fm	8cn	8f8	8h8	8k5	8fc	8jj	8dz	8f1	8l2	8ew	8dh	8f7	8dq	88z	8ux	8x1	8rx	8xz	8ln	8nq	8h0	8ff	8iu	8fn	8ib	8kh	8mx	8lp	8no	7v5	7v6	9cq	9aa	9fn	9an	9bl	9at	9bv	9bb	9d1	9dm	9bx	99x	9ed	9ad	9du	99q	9b8	8ub	8yp	92y	92p	8ya	8xl	91k	8vy	8zv	8yz	945	90s	909	986	8zj	994	905	94m	8v5	8wo	93u	8wf	91m	8yi	8vq	8re	92k	8zh	94d	8ty	91x	7xw	7tp	7yk	7vz	7sw	7m9	7s2	7rz	7xw	7o9	7ud	7xw	7o9	7qu	7y1	7u9	7kq	7rw	7pk	7yd	7sg	7sg	7pz	7xo	7xe	7ti	7qt	7uo	7sl	7yf	7xj	7ye	7y4	7yj	7ts	7md	7sg	7ul	8c0	8ad	89m	8am	8e8	8dv	89d	88v	88i	8ak	89x	8d8	8e7	8aa	8gn	8a7	8ah	8am	8al	8e4	8af	8cj	8s8	8wc	8zr	8yy	92k	91b	93g	95e	999	961	8yv	95j	8y7	97v	8w8	964	8vu	96i	8y2	92e	90k	95v	8ul	93n	94h	8zj	8wq	8xj	92o	923	95t	8wd	90d	91d	8x2	95n	8yt	91f	8y1	923	90e	90e	92k	8zm	951	94w	93w	90f	94t	8ws	92l	8yf	96a	8wo	93g	91i	956	95e	963	8zf	90a	8zi	98z	975	997	976	9a8	96i	8og	8p6	8oc	8pf	8p7	907	8ql	8p4	8rm	8x5	8qt	8p1	8r1	8pl	8oa	8p1	8rx	8r1	8p4	8o2	8oz	8ps	8ru	8zo	8vg	8pn	8oq	8pp	8pg	8rc	8ov	913	8pi	8oo	8pj	8pe	8oy	8qm	8p4	8ow	8p9	8pr	8qj	8q1	8w2	8ox	8pa	8sy	8rs	8na	8oj	90l	8pi	9ev	9iu	9in	9h2	9hd	9g6	9gd	9im	9hu	9ij	9ir	99g	9af	9c6	9c0	999	9ar	9ak	9ei	9d9	9ca	9lf	9jr	9ke	9t7	9se	9s9	9sf	9se	9qj	9qw	9qk	9gm	9ge	9oj	9eg	9d1	9ez	9f1	9qx	9qy	9s1	9mx	9oo	9l0	9n1	9qq	9qi	9m7	9os	9gg	9gb	9pm	9pv	9pj	9pc	a05	9w9	96h	97b	9ft	9vs	9ty	9wr	9tv	9ww	989	98z	98a	956	98s	9tk	9tc	9u3	9sc	9th	9la	9mo	91j	9jg	9ke	9ha	9ex	9gn	9gt	9gp	9g9	9kg	97t	9ah	9a4	95o	9lb	9f1	9eq	9ak	9ef	9fy	9b0	9aw	9g6	9d0	9aa	9qp	9o3	9oo	9q0	9j1	9j1	9k6	9na	9kp	9rk	9rb	9ru	9rj	9rb	9u3	9qr	9m8	9m0	9nz	9ql	9t3	9ql	9qu	9pj	9nw	9nw	9ou	9r6	9c7	97y	91k	9hb	9of	9oo	9p4	9o4	9p5	9ok	9p8	9p2	9or	9pc	9ot	9pb	9ok	9pb	9ot	9ry	9ub	9sp	9s4	9x3	9rg	9em	9rw	bw6	c0g	a7y	a2e	a56	a48	a4j	9vv	a2v	a30	a3h	ace	ae6	af5	aeg	ae1	acu	aek	adl	ahz	agt	a6d	a60	adc	agf	agm	aga	agi	agy	af7	ag9	af5	af6	afa	afa	af4	9yz	9t0	9vw	9w3	9u5	9tg	ahz	aj5	abw	abf	aay	ac4	abm	aaq	a88	a9r	agj	ag8	ag8	ag5	agd	aqn	8c0	8c1	8bz	8bx	9ft	9er	9ek	9ev	9es	9f0	9ey	9gg	9gg	9f3	9ey	9ng	9mq	9ml	9nv	9n3	9mv	9nq	9o0	9nx	9n6	9nx	9o2	9mw	9n4	9na	a0c	a2r	a2i	a3e	9p2	9pv	9pm	9pe	9oa	9pm	9p6	9p8	9pe	9oo	9ow	9pn	9pj	9pa	9pd	9p4	9p9	9jg	9kc	9k8	9k0	9kn	9q6	9hr	9ik	9k1	9jg	9jc	9j2	9j6	9j5	9tw	9sx	9uv	9u5	9o4	9o7	9oe	9oe	9oc	9qx	9qu	9r4	9r4	9qw	9lm	9l3	9lk	9lf	9ls	9ll	a8g	a9n	a9z	a98	a9e	abo	a62	a9r	abl	9ma	9mo	9mw	9mg	9md	9mq	9ml	9mm	9mq	9mg	9qi	9q8	9pq	9qz	9r2	9ro	9r4	9qw	9q9	9qk	9rg	9r4	9ro	a0a	9y4	9yq	9ld	9l8	9d6	9dp	9e6	9og	9ol	9o0	9of	9ny	9om	9oo	9o3	9oc	9o5	9o9	9o7	9o6	9ow	9oa	9oj	9ot	9op	9j7	9ga	9h5	9h2	9mx	9na	9n5	9mh	9mw	9ls	9nd	9m2	9wb	9wq	9x7	9gi	9eo	9e5	9r4	9rt	9qn	9oo	9i5	9gz	9h8	9md	9lp	9lv	9mc	9vc	9u1	9t7	9ib	9ig	9nd	9m9	9m2	8yt	8yy	8z6	8yy	8za	9m6	9mm	9lu	9mt	9mk	9m2	9md	9mh	9mr	9m1	9lr	9m2	9mi	9lm	9ls	9mq	9mq	9mp	9mb	9mf	9ml	9lz	9lo	9ib	9iw	9po	9pg	9pk	9pw	9qd	9q7	9pp	9q7	9qc	9ph	9pr	9py	9pw	9qk	9px	9pl	9pg	9pi	9pk	9pi	9pq	9pi	9pr	9nk	9n8	9oa	9na	9nx	9ok	9o9	9mv	9n6	9ni	9nk	9ml	9me	9me	9nu	9mv	9np	9rl	9r2	9qw	9qu	9qx	9sq	9kn	9p5	9p9	9p9	9pe	9p7	9oq	9p6	9p5	9pb	9p3	9p2	9p2	9p0	9p8	9pb	9p9	9pb	9os	9pc	9p6	9pa	9pc	9p5	9p7	9pb	9p3	9p9	9p6	9p0	9p5	9p7	9oz	9p2	9p3	9p2	9of	9om	9ry	9s3	9l2	9l3	9xk	9y4	9w7	9ky	9ka	9kl	9kc	9kw	9kl	9ko	9p3	6wr	6u9	6u4	6tw	6yh	6ys	6ut	6ux	6uj	6ur	6uq	6uy	6p2	6w4	6xq	6mf	6u9	6u4	78y	6mr	6mx	6w2	6v5	6ug	6u7	6x5	6w1	70u	6zg	a93	a3q	a2l	7ye	7u4	7rh	7z4	7sj	6qa	71p	73m	61i	8a2	a4b	a3t	9vh	9yr	9xm	a4m	a64	a4a	9xo	9wz	a1e	9yf	9yb	a0o	a0w	a18	a2t	9wz	9wj	9vj	9vb	9vo	9vh	a0f	9zj	9z1	9y6	a0a	9xm	9zm	a50	9ni	9nw	9s9	9pn	9qz	9tr	9uv	9v8	9ua	9nl	9nn	9tm	9v3	9uu	9tk	9sr	9u6	9t7	9uw	9ug	9tt	9um	9ui	9tk	9td	9tv	9to	9u0	9ua	9ul	9u4	9r6	9q3	9pi	9pk	9qb	9qc	9rl	9o6	9nv	9nr	9nv	9mp	9u2	9j3	9id	9py	9pu	9pi	9ow	9n3	9mp	9mk	9n2	9sq	9rs	9rn	9ud	9u1	9oq	97l	96s	97h	97h	97a	8fl	au2	ato	aa5	b20	aw6	aku	as6	ast	asc	at1	b15	b1t	ael	ak0	aae	aba	b6f	az8	axo	a7j	aa9	amr	awd	a96	af2	8h9	881	8bx	9k6	9k5	9jx	9iq	9ln	9if	9j8	80w	80i	aky	7i9	7lu	7il	7ov	7h5	7i1	7h0	7gt	7h1	7h4	7ha	7fi	4ok	b6i	b8r	b5x	art	bc7	9f5	9h0	9h6	9gp	9bg	9h0	9h9	9gz	9h0	9f7	9h1	9g7	9fy	914	915	9cp	9hd	9hc	9gs	9ha	9hc	9hh	9ga	9fu	9ho	9jl	9ie	9j4	9jb	9ix	9if	8qj	9ep	9l1	9k5	9kn	9kj	96j	9fq	9dv	9f1	9ll	9mc	9np	9n0	9k9	9l6	9kl	9kh	9l6	9jy	9kg	9ac	9ai	9ad	9aa	9ou	9pd	9nr	9n8	9nx	abi	ak3	amo	akp	akn	akl	akn	akj	ak4	a7h	a7x	a7w	8c7	5hh	555	5jl	5qc	5zs	5af	5et	7md	7hp	a6o	7wx	7x1	877	825	7xe	828	7tg	7wf	7qg	7zc	7yy	8b1	88m	8ak	8em	8ea	8a6	8iv	8l9	8lm	8k0	8n8	8n1	8mv	890	87t	8gv	8hz	8db	8fz	8h0	8nf	8qf	902	8je	8jr	8so	8mp	8pq	8m3	814	7wk	88p	890	888	88p	88x	89i	88p	88t	88n	an3	asu	aqw	8no	8nk	849	82k	8c9	8k6	88n	9pq	5du	5dm	5dt	5e0	79m	5v7	625	5r9	5q6	8ms	9gi	9gn	9ga	9fw	9gn	9ej	8pl	8q1	8t2	8dt	8h4	88j	83f	88h	874	985	90t	94x	9e4	94b	95k	8wy	8wn	95q	90r	97g	8fj	8f4	8fg	8x1	8sq	8k4	8j5	8ko	8jf	8j0	8cy	8ar	88t	8hs	8hw	8jk	8ja	8jc	8ja	8jg	8gq	8fh	8fs	8g5	8fm	8fl	8fp	8fs	8fw	8ft	8fr	8fz	8g5	8fw	8g0	8fz	8g1	8ft	8fv	8hi	8fy	8gq	8f1	8bw	8eg	8eg	8el	8e9	8eg	8h0	8fk	8fl	8ga	8g7	8gk	8gn	8gj	8g4	8fn	8gg	8gn	8gj	8fw	8fy	8fi	8ga	8gh	8fs	8go	8gh	8g5	8h5	8lr	8jo	8xb	8xi	8xc	8x9	8xc	8xo	8xa	8xm	8c9	89e	8h2	8da	8fk	8ex	8ey	8in	8j7	8jb	8dg	8kt	8n4	8nn	8nj	8qi	8xn	8uw	9g6	917	9cz	96t	93k	92d	8bz	8nx	8yg	92c	8o4	8xw	8ry	8nt	8fa	8j1	8ed	8c0	8g9	8eg	8cf	8l4	8k9	8p9	8p7	8qd	735	723	722	726	72a	728	725	723	73n	73o	729	71v	724	729	726	7cw	7dp	7f0	7dj	7e7	7dd	7et	7f0	76q	76r	76u	76n	76r	76w	76w	76u	76r	76h	744	75l	750	77z	78l	7d0	7cw	7d8	7cq	7d1	7cx	7ct	7cx	7bh	7aq	79q	796	7aw	79o	7el	7eh	7by	7e8	79s	72b	74e	76t	7a8	77w	76p	76l	76g	75h	778	76x	76n	76x	770	76f	76c	778	76r	76h	771	76g	76b	76j	76r	76h	76m	76l	76y	775	7ct	5xz	50f	53q	5gw	4xv	4zc	4xw	5s0	5tk	5ox	5u5	5x1	5ew	5p4	5n8	5kc	5r1	57c	585	8e2	895	7zi	7zj	83d	80d	4pb	7dc	7e3	7c7	7nl	7qj	7ns	7c1	7ce	7bc	7f3	7eq	7f3	7f9	7ep	7qn	7uf	7bp	7b1	7jh	7ic	7ux	7u0	7e5	7bs	7dc	7ed	7fk	7gm	7fm	7iq	7iu	7jq	7ja	7j6	7h2	7fw	7mu	7n6	7pq	7ql	7d8	7e7	7wl	7u4	7sv	7r9	7vc	7y3	7u0	7wl	7iz	7kn	7ml	7lm	7g2	7g6	7g8	7g5	7fx	7fu	7gc	7gc	7fx	7fz	7ge	7fx	7fx	7gd	7gd	7fx	7ll	7ni	7oq	7n8	7h1	7gl	7gy	7hd	7hw	7i0	7hp	7ix	7i5	7jl	7ii	7j8	7jt	7js	7j7	7ka	7jz	7ih	7is	7is	7jy	7ji	7m3	7jt	7kl	7n8	7k5	7mk	7ii	7pl	7ba	7b6	7b6	7ya	7mp	7xs	7xr	7vt	7x3	7v5	7wk	7vp	7v9	7xx	azh	b1s	ay0	aye	az1	b1u	awp	av9	ax8	axm	aww	axb	azp	aza	azi	azh	azj	azg	azf	azf	azi	azv	az2	aym	ayo	ay8	ayw	axx	ayp	ayp	ayw	bfj	bjy	bkf	bht	bu7	blr	92w	92y	927	92w	92w	94j	95g	90h	8zi	92x	93x	908	909	912	95q	6wh	5h3	43s	439	43n	41b	3l3	3jx	3el	412	3rb	3ri	8qj	8tn	8t5	8s9	8qz	89a	8ri	8ri	8rr	8op	7n5	7mz	7n4	67j	68s	5og	5xg	6e4	60j	5wf	66f	5uw	5wr	60h	6bg	6f7	60k	60a	60d	60j	60f	6nl	6ke	6jm	6jl	5q0	5qy	5jz	6aq	66s	55s	5lb	5l8	6gp	67o	7i3	7k8	7et	7hx	7i2	7i0	7y1	7zu	7yi	7zb	8ay	88d	89n	82g	80z	81i	81r	81o	81w	813	82u	7zv	81n	81z	830	80p	81d	80q	823	81t	828	81r	80p	81h	82i	81n	826	81u	808	826	82n	82d	82g	7mu	7mv	7ku	7mc	850	844	835	83r	83e	83d	85j	83b	837	83f	82y	823	838	84a	837	838	837	85d	84j	84l	84l	83g	851	83w	83j	83j	843	7qu	7qg	7qd	7qo	7qn	7nv	7qo	7o0	87p	87m	8ad	7ip	7ib	7hc	7fu	7gr	7hn	7t8	7t9	7sl	7uq	86e	8ch	8ck	86k	86h	85x	7wb	7p2	82u	82s	82c	82k	82k	82p	820	82e	828	82r	82p	82k	82i	82r	82f	825	82p	82u	82v	82j	81y	832	82i	7jz	7jh	7jk	7kp	7l9	7kv	7mj	7lk	7gl	7hz	7g2	7gf	7kx	7ez	7hw	7ru	7u7	7rj	7pq	7rq	7q2	7sf	7r9	7rn	7um	7h7	7jr	7jr	9i3	9lh	9kk	99u	9ay	9ab	939	9bw	95b	8z4	8vj	9o2	9ps	9jo	9kf	9l2	9kh	9mm	9l0	9ja	9ef	9kv	9mc	9hn	9kv	9mn	9g4	99g	9c1	9ba	9g9	990	9e3	9fm	9dp	9f5	9e4	9g8	9et	9b7	94n	9bs	9jc	9cq	94y	9a5	9em	9c6	9fm	9aa	9bl	9f6	9dd	99j	9ec	99w	9dg	9gi	9ak	9gj	98s	981	9c0	9do	9cl	9an	9fq	9h6	95l	9cg	9eu	9bd	9dp	9hh	9cv	9fp	9d1	98c	97z	9go	9al	98h	989	9f3	9gh	9fc	9cj	9da	9f0	9b7	99h	9fs	984	9c1	98s	9e4	9at	9hh	99t	9dp	9dv	9co	97o	99c	9jt	9a5	96y	9av	9jt	92h	8wg	8vs	8uv	8wq	8xl	8v4	92y	8yb	93o	8y1	93d	93e	8yw	902	8wx	8xz	8va	92k	8vy	8wh	93y	8v2	94k	8wk	93s	921	8vw	8zi	909	8ui	azl	axs	b09	b19	b1k	asx	at2	avy	av1	aw9	awd	aya	az5	b0h	az3	az3	az9	az3	aws	ayz	az9	azc	az5	azz	ayv	az4	aur	b1l	b5g	b4z	ats	ata	atp	at6	atm	atm	atq	att	av4	atr	atv	ase	at0	b3e	b4f	b2f	b4j	axt	avb	aku	ajy	50d	8d4	8d2	8c1	8db	9cy	9d2	9dl	9di	9em	9fi	9dl	9ea	9uu	a54	a5f	a5d	a1p	a00	a0e	9xo	9xl	9xn	9gr	a4b	a4e	9x0	a5t	a4q	a5y	a2y	7iu	4z6	4zr	4zm	4zl	4zm	4zk	4vx	8wm	8w9	8w9	5aq	5bn	5c0	aia	ael	ajd	akp	agt	afr	adf	adl	adh	ade	ada	adb	adg	aff	ajx	acq	ad4	ag8	al1	ame	aja	akc	aev	ams	ah8	ah3	ael	aeh	aac	aca	abx	aeg	ai2	afp	adx	ax3	azx	b28	ato	bxc	bxb	air	b62	b30	b2a	b5c	b9t	awi	auk	b1z	axz	aab	b79	b2c	b6x	b78	bxt	b9v	b9x	a9e	aa5	a6v	aa3	bf4	aza	b00	b9x	bcc	aau	b5z	ain	b73	b5h	b1e	acu	bpm	auf	aom	b38	bo6	bn9	bnq	bng	bgs	bul	bpa	beh	ab4	ae9	af5	af0	can	b9o	ba4	bab	b81	axp	b3s	b3c	b35	b5u	b3z	b7r	bkp	b05	b03	bjg	bbc	b4i	b8m	b8i	b8q	b9i	b8h	b8q	b8s	b8m	b8i	b8q	b8t	b92	b8k	b90	b9e	b8q	b8t	b8l	b8i	b8o	b8q	b8q	b8v	b8l	b8o	b8j	b8q	b8u	b8w	b8y	b90	b8x	b92	b8m	b8k	b91	b8f	b98	b8f	b8h	b8u	b9c	b6k	baf	b9j	b7y	b91	b8n	b96	b9b	b8o	b6z	b9a	b9b	b8z	b8z	b8j	cau	c9l	bah	ba8	b7w	a9k	bgk	b6u	b6r	awb	axt	aw8	b15	b1s	bjr	bf5	bj1	a9r	abo	a90	aag	bai	bem	axn	alz	al8	amk	al6	alq	aky	b5r	bqb	bs1	bxd	c5e	c8z	akf	b2p	b1o	b1t	b1i	b1x	ax6	ax0	ayj	b66	bki	bkn	bjz	bkl	bki	bko	bkl	bkg	bkh	af3	acd	adz	abz	bc3	bew	bby	bap	b0i	b94	b8k	b8u	b8z	b6i	bay	bb8	b4k	b41	bby	bcr	bfo	bbx	bfi	b4x	b4l	b9y	b8d	bak	apj	apb	at5	bii	bi9	axj	btj	be3	bf9	ayk	6ue	6sl	6tu	6ta	8hk	8cu	8cm	8ge	999	9d1	8yi	8z5	94z	8z1	8yy	8wl	8z0	912	8wg	8zf	92g	89n	88x	8lj	8lp	8l3	8sx	8u1	8tz	8al	9c2	8z2	8ul	8t4	94w	67t	6l6	820	81l	80z	7ur	7tu	84x	85g	85h	857	7ym	7zv	8gi	8b6	8aw	7yj	7zp	7vh	7tc	7xa	7zf	7zd	7ym	7yk	bei	b8h	b9p	bit	bj3	bir	bka	bvb	brf	bjm	beb	bin	bg9	71p	71q	71s	71l	71s	721	71x	71u	71o	71p	71o	71k	71s	71s	71p	71r	71r	71r	71z	720	71u	71u	71p	71l	71u	71v	71h	5ps	ahx	cza	ano	anr	apb	7m0	7jw	7k4	7ll	ac2	82w	830	82t	831	82w	83a	82n	833	82p	81b	7xt	85e	86i	809	83j	832	833	822	7wx	7pp	7pm	73o	7up	76n	7fd	6x0	72s	7ok	7r0	7eb	79d	7bh	7n1	7oh	7je	6yy	800	7zg	803	801	804	80d	80v	8c3	9sx	9re	9qk	9r1	9iz	9j3	9o6	9nl	9mg	9pt	9op	9pv	9j1	9j9	9mx	4ww	4we	8lm	7lt	7nf	7vn	80f	7my	7oj	7f1	805	80a	803	803	80i	807	80a	7zr	804	808	7zy	809	80b	80d	803	804	801	80b	80f	800	80l	80c	80o	805	7zv	80b	805	7zy	805	80j	7x1	8e7	7yl	7z4	7xx	87p	8ct	80e	83l	7lf	80n	80i	812	80t	80r	7wx	803	7x8	7zs	7zy	7hh	7ne	84c	8ae	9x2	9v4	9vb	a0v	a1w	a1x	a1h	6aa	6a8	9vf	a68	9yj	9uf	9sg	9se	9rz	9tj	9k4	9p4	9r4	9mo	9mn	9mi	9pj	9sa	9s4	5ba	9sr	9uw	9xo	9wl	a2x	a0j	a0w	a11	a0w	9sj	9ri	9sh	9vc	9v5	a0b	a05	a23	9v9	9y0	a36	a1c	a1o	a1p	a1k	a17	9ux	9v1	9vb	a3g	a5s	9xf	a0e	a0v	a0i	9sy	a3o	9ti	9r5	9q8	9rn	9ql	9uw	a3v	a3y	a3y	a42	a3q	a3v	a3x	a3y	a3z	a40	a4a	a40	a4e	a3u	a47	a3u	a3y	a3w	a47	a3s	a3w	a0w	9ue	a4g	9ta	a4y	9xl	9s0	a38	a3c	a38	9v7	9u7	9zi	a0p	9yr	9wj	9wy	9ww	9x9	9tn	9tb	9sk	9r2	9s9	a3u	9sz	a3y	a3a	a4o	9vd	a0f	a3u	a4c	a27	a1z	a3x	9xf	9wx	a55	a2n	9wo	9wu	9wp	9wy	9ww	9wm	9te	9t9	9sq	9uw	9tg	9tp	7rn	6ac	8vx	8vf	8vh	8v9	8vn	8vm	8rv	8py	8sk	8ul	8p8	8vl	8pv	8t3	8v9	8vd	8vo	8sg	8uw	8v0	8vt	8r8	8sv	8sv	8vf	8ov	8ou	6on	6f2	6gv	6q1	6cf	6ub	6ge	6kg	6la	6op	6u9	6tu	6se	69a	68d	6f2	6bf	65h	6ql	6r0	69f	6f7	6bv	64c	6nu	6nd	6q8	6km	686	6k2	6ma	6jx	6jz	6ix	6gw	arc	ax3	ax3	ax1	ao5	afk	aew	ag0	aot	aoo	am5	an3	aon	aos	aku	anh	ao6	ane	apb	an4	and	anh	ana	an9	an8	akv	and	ane	ao6	ao6	apw	asu	asy	at1	asq	ara	ap8	aq1	aor	aoq	aub	au5	aub	au3	au4	au5	auc	au6	au0	au2	au3	aub	asc	aox	aon	aoz	aou	aox	asb	asg	aki	amh	aj5	aib	aip	aiz	arr	aqa	art	aro	aum	adx	avg	avh	ave	arn	aqr	are	av0	ap2	amx	ak5	ajw	atm	ato	atk	6z8	6yz	6zk	6z6	6x3	6z1	6z4	6y8	6z8	6yw	6ym	6y6	6yp	6yu	6z0	710	749	75p	6wc	72n	6yi	6xn	71z	ay4	bjf	9j4	9mh	9b9	9fx	9i9	9h6	bfy	b75	bch	bx6	b3n	bo2	9ij	9jk	9in	9j6	9j2	9iu	9ja	9ix	9j3	9jf	9it	9it	9fi	9j2	9mj	9jf	9kq	9k0	9vk	9o9	9v7	9ky	9i4	a0d	9v0	9go	9sb	9vi	9k4	9jg	9ur	9ka	9ki	9h3	9kn	9wp	9i0	9w9	9kp	9ub	9s3	9k3	9jt	9ku	9un	9kq	9ji	9kc	9jj	9vf	9km	9me	9jt	9kl	9uk	9ka	9j7	9k6	9v0	9i8	9km	9jv	9l0	9m2	9kv	9km	9kr	9kr	9ve	9kb	9xn	9x6	9rw	9kr	9gw	9ux	9tq	9ks	9uc	9jr	9tr	9lj	9n3	9ws	9l7	9vg	9tt	9j1	9kx	9k0	9ku	9lo	9vu	9kz	9ly	9qx	9i8	9kn	a0k	a0d	9zy	9uv	9xv	a0e	a0a	9w9	a0r	a0o	a15	a2r	a2a	a60	a4r	a4a	a41	a5g	a4e	9y2	93m	8zs	93p	95b	8yz	8ye	8yk	98d	8xu	8y9	9a9	93w	8xl	8y2	8y7	95a	93v	8y8	8yw	91t	935	9ak	93n	908	9kc	9jr	9iz	9g6	9e9	9k8	9f4	9jb	8l7	ab5	a0k	a60	a69	a6s	a5d	a17	a63	a34	a31	a7f	9wh	9vh	a0h	9wx	9vf	9xn	9xg	a49	a4q	a5s	a41	a6p	a42	a5c	a5k	9yn	9y0	9ya	9yh	9up	9sq	9vj	9vp	9w9	9wp	9sb	9ak	99y	99a	99a	997	9gd	9z7	9z5	9z0	a7o	a7q	a8f	a5o	a7m	a7l	a6y	a7e	a7g	a8b	a7l	a9c	a8p	afb	a8a	a81	aet	aey	afv	aca	aeu	9fq	9y7	9ym	9yl	9ym	9xb	9te	ah6	aip	a3c	a4m	a4r	9q3	9q4	9qh	9qk	9qa	9zt	9qb	9ql	a9g	9zf	a2k	a2y	a35	a36	a3o	9ng	9fr	a8h	a9e	a39	a2v	a3h	a2x	a95	a31	a37	a2x	a2z	a36	a2s	a3d	a31	a6y	a3a	a5q	a33	a30	a9v	a2r	a2o	a9l	a3b	a3h	a3p	a3b	a2x	9pf	9nv	9pz	9nd	9q7	9pw	9pz	9pd	9o8	9pf	9l4	9qa	ak8	akb	ala	akw	ak3	ao8	9yp	a10	a0g	a06	a44	a4k	a5a	a5q	9q5	9nu	9oj	9qf	acd	age	agg	agg	aeu	a0z	a1s	a2t	a3m	a2c	a5a	a66	9h2	9kg	9h9	aay	9nd	9rh	9nf	9r7	9pw	9nn	9pl	9qh	9nh	9g5	9gy	9a3	99l	8xy	9hj	9dj	9ec	9b3	938	999	9h2	9i9	9gx	9i3	9hf	9gz	98o	9h5	9cg	99h	92f	9ht	8ys	9i8	9h1	98h	984	9hq	9hj	9ar	97q	9fv	9dn	9k7	9nu	9e8	9ja	9ew	9eh	9de	9dx	a1r	a38	a2t	a31	9xs	9y0	9sa	9sw	9sv	9sq	9sd	9ub	9tj	9x6	9sd	am9	ana	alm	alw	am9	ame	al9	ags	aih	ado	a8a	a9n	a9k	aew	4ab	49p	4cw	492	492	4it	a3a	a0h	a2l	a2f	a26	a1h	a7y	a3w	a3w	a1c	9yi	9xy	a05	9te	a4x	a4m	a4o	a4g	a3g	a57	a3y	a5f	a4z	a6e	7yk	7dq	7o7	7qd	7mp	7q6	7jx	7pw	7qf	7q9	7qh	7qf	7qn	7qb	7lv	7ly	7ka	7l7	7kk	7q8	7r3	7qd	7qm	7qf	7pk	7ou	7n6	7r5	7uh	7ue	7tp	7nm	7pj	7ms	7pv	7q9	7pv	7py	7qf	7r4	7q4	7qr	7qa	7r3	7r3	7q8	7qg	7qz	7p3	7lu	7lx	7lr	7sl	7sg	7n4	7om	7oj	7r2	7rn	7nw	7jq	7jl	7rh	7q0	7qq	7n0	7rk	7py	7ri	7qc	7qw	7rr	8d7	8cy	7qn	7rg	7s0	7pt	7qv	7qu	7qe	7ql	8l3	8kh	8ld	8kv	8l3	7nn	7ni	7nt	7nw	7qj	7pz	7oo	7q3	7q1	7pw	7pz	7p9	859	868	865	86n	86n	86k	88b	88s	7ye	7x7	7xz	7sd	7u1	7tr	7se	7sd	7ql	7qs	7s0	7r2	7qw	80a	80u	80l	8jt	8jy	8k6	8kj	8kf	8kj	8kq	8ke	8kk	8kg	8kf	8kb	8kd	8kf	8kd	8ke	8kj	8ki	8kb	7qr	7s5	7si	7s2	7rj	7s2	7sb	7rv	7sz	7s1	7r6	7rx	7rv	7rw	7rw	7rx	7rx	7sc	8c6	8cy	8k4	8jd	7u4	7wp	7w1	7v4	7sd	7rm	7um	7v7	7u3	7uu	8mc	8oh	8mp	8dv	8dv	8fj	8j3	8ia	8ir	8l7	8l8	8l0	8ju	840	81v	835	8bb	8aj	88q	8ls	8k7	8kk	8ke	8kd	8l9	8lk	7sn	7tf	7ra	7rh	7td	8lz	8m3	8lo	8li	8h0	8gt	8fp	882	87q	8mm	8og	7qh	7pn	7qg	5kq	5x4	5vl	a94	a8j	a79	7xi	834	84n	82e	80t	82e	7zq	5yi	4i9	4c8	4he	4bo	4ej	4ea	4er	4cy	4c5	4sa	4ry	4vj	4t7	4op	4p4	4xc	4ww	4vx	4vt	4ws	4xs	4x3	4x1	4z9	4xi	4xa	4xj	4yi	4wl	4z5	4xj	4x8	4x7	4wb	4ws	4x4	4x7	4x9	4xh	4x1	4y6	4xz	4xf	4xs	4sv	4oj	4q2	4n6	4nq	4sw	4n7	4qo	4n2	4ne	569	52t	53m	53i	4y5	4v7	4z8	4ye	4wb	4wb	4zl	4yp	4vs	4v2	4vf	4zf	4yt	4q7	4bo	4cj	4cb	4br	4bn	4bc	5tv	5y0	5z5	5xi	5yg	5yc	5z7	5zo	5w5	62w	5r7	5q7	5rg	607	65n	5py	5kg	5rn	5e1	5kh	5kb	5jz	5hb	5j3	5hf	5fz
+e08	i6w	i34	i3c	i64	i5x	i5n	i5m	i5x	i57	i58	i53	i5j	i8i	i7e	i5x	i5v	j6v	j2f	j1u	j62	ios	j85	iyj	j7a	jbp	j8b	j8f	948	90u	fe1	ffs	fei	ff2	fe4	h9t	hbn	hbp	hbt	hbj	hbh	hbn	hbk	hbm	exa	exd	exm	eza	ex8	f11	ewo	ex7	f71	etv	f1f	f95	f3p	f53	f3q	f38	exh	eyg	ezy	ex5	ews	ewr	ewk	ex5	eww	ewu	ewv	ewn	ex1	ex1	eww	ewr	ewq	ex6	ewz	ewu	ewo	eww	ewy	ew9	ewx	fhm	fhu	fhl	fgn	f5e	ffc	etr	f1u	eud	ezk	9bq	9dc	9e7	9cv	9g4	9ds	9f1	9dt	9da	9d9	9dg	9d4	9eb	98r	931	9dv	9cx	9cp	9cr	9dl	9dp	9du	9dm	9ds	8t9	9c5	8oj	8x9	8xp	9kc	9bu	9ij	9cl	9eu	97v	9ef	8un	8xf	8qa	8m7	8kr	8ks	9ko	8my	8ua	8lq	8ln	8lm	8rs	8jn	977	97d	97k	8xi	8m8	8uv	pu	ezr	ew8	f2w	ern	ezp	f5h	f5n	f5a	f5k	f5i	f5q	ntz	q5w	pe9	pk1	plm	pj5	osx	pfi	pkh	plh	nzg	p7t	pm3	pq7	p4x	pp3	ppb	pdn	pp8	ol1	ol0	p99	p2o	p10	p0s	ozl	p2m	mtu	mtg	8ht	8hh	ffd	hq8	hql	hgs	hiq	hpz	hiz	f9q	fbv	fb0	f9h	f7t	9ae	kv1	kxb	kx2	kz3	kvt	kwt	kzl	l03	kx3	kz1	l07	kv4	kw0	kve	kto	kv4	kv5	kwq	ktq	kvq	kw5	kvc	kv1	kv6	ktk	kv9	kts	kup	kv1	kvc	kvb	kum	kv5	kv0	kv5	kv6	krf	krk	ktf	kss	krt	ktv	kv5	ku2	ks4	kt7	ksw	kq4	kr3	kpx	krw	ks9	kp7	kqr	kr7	kpr	krx	kq8	kqx	kz7	e86	e83	e7z	e92	e6c	e4y	e88	e9j	ebh	e8c	dit	ds3	drr	dt0	dpf	dk3	dpa	g0b	fsr	fw3	fos	fv8	g1j	hsj	hsl	hsb	hsg	g5k	g74	e2j	e2k	e3b	e2q	e38	e1j	91f	8w2	mpk	mra	8vq	8ql	8uq	8sk	8rw	8s8	8mp	8mo	8pn	8td	90i	8w7	8md	8nn	b2h	b4q	b26	9xv	9xj	9y5	9ie	9do	99a	97m	8hx	8hh	917	axv	ari	aqk	auy	ax3	avi	avn	asn	auw	avl	avr	au2	axk	af1	ak6	axa	axj	axc	atm	act	arx	awj	awp	aus	au2	awy	auj	awn	ary	as3	as1	ata	asp	ari	ar5	arq	apt	a6r	a6h	a6b	a6v	a6i	a6c	a7n	a6l	a6j	a6e	a6l	a7a	a6i	a70	a2j	a3n	9yj	a7r	a6t	9wc	a3a	a37	a8j	a6t	a41	a5w	a38	a6k	a6q	al0	agy	ahm	a83	ai3	ajk	ac4	afm	a82	ahh	9k3	9o8	9k6	99x	9lu	9l9	9gb	9we	9nr	9o7	ai0	adt	a5w	a6v	akq	aop	ah3	aev	ai7	aib	ahj	ace	aao	aas	aaj	af2	ai7	amb	ai6	af0	ajl	a2m	aen	ajx	alu	ahm	anh	afb	all	ahn	aid	ah8	ahy	aif	a9m	a65	9rw	9qq	9vx	a3b	a0o	a3p	a57	9vq	9xw	9x1	9sn	9od	a35	a3a	9ri	9ui	a2f	9xk	a2r	9x6	9x2	a31	a31	a3d	b6u	b0g	b5w	b76	b4c	a20	9vl	9o1	a8h	a3j	9ki	a15	a6v	a2i	9zs	aa3	a5a	a4x	a5n	9uz	a48	a5q	a1e	b5z	bdz	b6i	b6q	b3g	b74	ari	b75	b76	b6m	b71	b2m	b42	b6u	b6p	b72	b6r	al4	any	b5v	b62	b67	b0a	9ya	9hf	9xx	9xx	9qj	9ud	9va	9xp	9um	9uf	9y4	9xz	9vo	9yd	9xu	9xu	9y3	9ww	9pp	ahi	akm	akt	an2	ajj	akf	ak2	ani	agj	aj0	ak2	ajb	alv	aka	ajf	al2	akg	any	air	ann	aie	aky	ajp	ap7	an9	ajg	ahb	ai9	ame	agw	ak1	ajj	ak1	aji	8yi	98x	93x	97h	a3v	a3g	a4x	a4t	a07	a4b	a3p	a4u	a55	a2v	9tu	a4v	a45	a3p	a4x	b0n	b0v	azf	b01	b11	a17	a88	aah	aal	a9x	a9g	aaj	adg	a72	aa1	abd	a8p	a86	aar	a6p	ab5	adv	aag	acj	a2u	a6z	aap	aao	abb	aaq	a9o	abm	a8b	a8n	a7w	a77	ab3	9x9	ab4	aba	a7n	adq	a91	aa7	a1h	aa1	aaa	a9l	abp	aay	a19	aal	a8c	a8d	a9s	a54	aa6	a9q	acb	a8m	a9w	ab0	ab9	a9n	a6j	a9v	aa1	aai	a8v	a8u	aar	abi	aeh	ab3	aa7	aa5	a8c	ab7	a9v	aai	ab1	a9o	a3z	a9x	adv	aa3	a9a	aa6	ad1	aaq	a5g	a06	a3q	a9s	a53	aap	9zz	a8e	a66	9zx	a8j	aax	ab5	ab1	aaw	aas	aa7	aag	aac	aad	aav	aaa	aa2	ab1	aaq	aa4	aav	ab3	aaf	ab1	aae	aab	aa7	aab	aas	aai	aan	aaf	aag	aae	aa3	aay	aas	aam	aac	aa1	ab4	ab3	aa6	aak	aaz	aa7	ab2	aai	abd	a63	a5r	7x6	kt0	g0f	fvz	fwf	fpw	fw9	fua	fq7	g56	ga2	g37	g0l	g8a	g55	g7w	g8g	730	70l	71g	6kl	533	54t	56m	53w	4gf	4eh	4h9	4ey	4we	4m0	4e7	4f6	4kb	4ls	4o3	4fa	4er	4dy	4db	4et	4e0	4dd	4ep	6e5	6e2	8w0	8tn	98f	9tl	3kj	8ze	99g	8ze	98u	5s7	8lo	6s7	7sh	6ti	7qp	7qf	7p1	7q8	7ox	7qz	81x	7n1	7p2	7q7	7zk	7od	7md	7rt	7q4	7qq	81o	7sd	7qo	7sz	81q	81r	7me	7rc	7rw	7re	703	7ri	7r6	7oc	7sr	7he	82a	87d	87a	81q	87b	87x	87l	8el	9d3	871	8ca	87f	8ah	8dz	8e7	8ea	8fp	87m	87n	87p	87m	87j	87j	87t	8e5	8dt	5j6	5te	5np	5kk	3gv	34p	lcy	eud	f1a	exe	f1t	ew9	fpj	g0c	fya	fzp	fxw	ftg	fvt	g0q	g04	g81	fhs	fh7	fma	f2j	f2r	fca	f8a	fp5	fs0	fqj	fnm	fur	fnj	fw0	fjs	fmf	g5d	g5v	g4y	g44	fex	g53	ftz	faq	fbj	f44	f3v	fb6	fbh	ewx	f2g	ev7	esy	eh1	egp	ed3	eef	ejr	ek8	dnr	dkz	dkr	dku	dkw	dkx	ddk	ddp	dma	dgy	dfh	dh4	dhc	dl0	dju	db1	dbl	de3	dg2	df7	dgd	di1	ddh	dfl	do8	1k6	8kk	8gg	8ac	8gq	8gn	8bt	88w	8b1	88u	893	88y	8c2	8e3	8du	89e	88v	88j	8cz	8e4	8fi	8f1	8fr	8fm	8fl	8fl	8fy	8g3	8fy	8ff	8f4	8fp	8ft	8fj	8h5	8ha	8d9	8d1	8dk	5g2	8bq	exq	es0	ey0	ezs	f1r	enm	eo5	emy	epn	eo7	eqz	ell	em9	elo	eqa	enx	eoy	n1w	n0z	n0n	mz6	n3p	mwy	mzo	n17	mvo	msg	mx0	mwf	mxs	mtq	n0m	myc	mzf	mtl	my0	mx5	mw2	muh	mv5	mvc	mw1	m1z	mar	m25	mc2	m58	md8	m91	m51	m8b	m1s	m35	m36	m8g	m94	m49	m67	m6b	m40	m1b	m32	m3o	m2s	m2l	m3y	m90	m93	m79	ma5	m6c	m5e	m45	m36	m37	m24	m5i	m94	m45	m7d	myu	n00	n5x	n5c	myc	myq	n1f	n1d	n2l	n09	mx2	n40	n4c	n3f	mzv	lho	lh1	l70	ln1	m1q	m4d	lup	lt3	lwg	lrv	m0l	lym	lxd	m70	mke	men	mj8	mqk	mll	mnh	mla	mtk	mmw	mmz	mo9	mov	mls	mni	msf	mw4	mo6	ml0	mv9	mlz	mqn	muk	mfp	mg3	mnk	mpf	mpe	mup	mo6	mec	mmv	mmp	mtr	muf	mm4	mj0	mnr	mpu	mv1	mn4	mx0	mt5	mtr	mvx	mml	mfy	mm9	mjy	mg7	mt8	mnz	mpz	mml	mii	mwd	mvy	mtc	mw4	mma	mmp	mn7	mo3	mtm	mo3	mo7	mmy	mtg	moc	mog	mp1	mnf	mne	mnd	mdz	mex	mh5	m9t	m9v	m4k	m8w	mbx	mej	mbc	mbe	mee	mcf	m7x	m47	mb4	mhx	m69	m90	m88	m4z	m7y	lzf	m4g	m6o	m0h	m29	lz7	m0v	med	mfs	mem	mc7	mce	meu	mej	m9v	mc6	mq9	ms2	mq1	n0a	mq0	mq3	mx7	n47	mqh	n11	mp8	mw7	mt1	mtc	moz	mq1	mrf	mwl	msq	mr3	mrm	n4n	mzo	njz	nlw	nu0	nnc	nrp	nop	o0b	o09	nmv	nrk	niu	nzw	ngc	niv	nv3	nw3	ne8	nji	nzs	nxz	nff	nnm	niw	nzm	nq5	nxx	nnt	nok	nvf	nzg	nj8	nno	o0z	nk2	nq4	non	nif	mor	mqh	mjr	mnp	mpq	mis	moa	mov	mo4	mlf	mta	mgv	mrj	mms	mkn	mkc	mor	mpj	mkr	mmk	mph	mjd	mrk	mhq	ml7	mll	mkq	mnf	mh4	mcs	mk8	mn7	mog	mn4	mpk	mji	msz	mpf	mpi	mmw	mfq	moc	mif	mri	mad	mi7	mjn	mjo	mm6	mqw	mrl	moo	mqz	mc4	mrb	mjr	mr5	mr3	mmb	mi1	mkl	mlm	mia	mfb	mkk	mj3	mnn	mhj	mli	mct	mdk	mdk	mk3	mku	mew	mlz	mlt	mhm	mm5	mcg	m4q	m4f	mdi	ncy	n7d	mub	n2m	nb4	nbn	mez	mm7	myy	ngs	mi5	n4i	mdm	n2g	md4	mcz	md8	muf	mm9	mcy	m6b	n4o	n31	n3u	n4v	n7z	mzn	n4u	n3s	n6u	n5s	mxg	n0r	n65	n53	n8d	n0m	mzl	n2m	mws	n7r	n1y	my8	mvv	n67	mwq	n62	n57	n70	n7e	mxs	n36	n6y	mxp	mx0	mps	mzm	mr9	mvw	mvp	mo9	mvr	mtt	mu8	mxl	mw0	mre	mr9	mv5	mud	nni	nvq	nlt	nd2	nhi	nir	nvi	njm	nlj	no8	nnk	npp	no2	niq	niq	ns7	nl5	nk4	nd7	nn6	ndn	nax	nat	na4	n9s	nbj	nd7	ng0	nem	nev	nb1	n7f	n3o	ncw	ne5	ngk	ndj	n8i	n7p	n7o	nk9	ncz	nab	n9y	nga	ngn	nfa	nhj	n6m	nft	n7i	ndn	nb3	m07	m37	m3f	m30	m4l	m38	m3k	m3j	ldh	lqo	lre	lqf	lsi	mc5	m7c	mau	m9y	mal	mc7	mcm	mb0	mdd	mdr	m5a	mer	m65	man	m5w	mb2	mwx	n3o	mza	n6h	mzy	myj	n1j	n14	mwj	n9c	n1i	mz3	mwd	mxb	nb1	nb7	n2u	mxj	mxc	mxs	n6t	n1u	n6e	mvh	n57	n5p	mye	n0q	n1a	mtf	mu8	n56	n7b	myu	mvu	n3n	mx0	n5c	msr	n4n	n15	n8k	mv9	n3n	n23	mzb	mzu	n33	n3o	n41	n0y	n8k	n9e	n9a	n9k	n9c	n9d	n8z	n9g	n8q	n9e	n8f	n94	n97	n9i	n9c	n9d	n95	n91	n9a	n8s	n9h	n97	n9a	n97	n9a	n9h	n9g	n95	n8g	n9g	n9f	n8x	n9f	na2	mes	mgb	ml5	ml8	mng	ml5	mko	mka	mhs	mlf	miv	mm7	mie	mmp	ml7	mgq	lyp	lz2	lyo	lu4	m0v	lyv	ls2	m19	m48	lzu	m2o	lys	lwg	m0v	lya	lr8	lw8	m1y	m1z	m1x	m2q	m0p	lxy	m6i	lx3	lyw	lqj	m4i	lxi	lyd	mxi	myt	mz7	mz6	kx2	kwr	kyx	l64	kww	juk	jr3	k21	jrm	kb9	kn4	knc	krq	kag	kj0	kad	kjb	kft	k5w	l3r	kmi	k5r	kot	k30	k7z	k4n	jzm	lhn	lfu	ljg	lsu	lw4	lo0	lnc	loh	lwa	loo	lt4	lm1	lso	ltc	luy	lsy	luj	lme	lmd	lq3	ly1	lkz	lxl	lp6	lhu	li5	lv6	lim	n60	n8j	n5z	n77	n6y	n76	n27	n51	n9n	n53	n4c	n7f	n5l	n8t	n5s	n9f	n5f	n5k	n6j	n7r	nbg	n7u	n7x	n9b	81m	82n	823	820	821	824	84c	83s	83w	84b	84a	868	861	84d	82b	888	89f	829	820	8ax	7z7	88j	7z2	86g	85u	85t	85q	847	85v	85h	86a	818	80r	82w	89h	8bc	85x	87h	7xc	888	8am	81t	81r	81t	88i	893	88r	88z	88w	86v	82l	83x	834	80c	802	815	7zg	802	7y1	7y4	7e3	7eg	7vk	7t8	7oj	7xs	7z4	833	83a	7j5	7jb	7j1	7ja	7j6	7je	7j3	7j6	7iz	7j6	7j2	7jg	7jb	7j7	7j4	7j8	7j5	806	7y9	7le	7fi	7pu	7rc	81e	80x	7pv	c2p	8kn	m1k	gia	gfs	ggn	ge2	f1u	fas	ex6	f02	f65	enr	eli	elk	ek6	ejj	ejc	elm	ek5	eht	ek5	enn	esq	etm	eqs	es6	erq	eqj	eql	eqa	ewb	eju	ekh	enq	eo0	eo0	enu	eno	enl	enr	eof	enq	eiw	ekd	eme	ekw	ek4	ek4	ek1	epy	eoy	eid	eit	enn	en1	enl	ep9	etq	efv	efo	eia	eg0	efz	eg0	efm	ekb	ef2	efb	eel	eh7	ef4	edw	eef	efe	ee7	efb	eg3	ehq	egr	efq	efh	eeu	eet	egr	ef9	efq	eg2	ejp	eft	ecw	eff	eeg	eim	ej0	ejh	eh2	efh	eud	ey6	evx	esb	esb	eta	epp	eo5	ex0	ex2	exa	exb	exp	ex8	exd	eww	ex9	ex8	es7	etk	eqo	h7v	h7r	eux	eod	enk	eov	95h	8gv	8ja	8l5	8m0	8kf	8g3	8hv	8hp	8fn	8h9	8jh	8fn	8hk	8hz	e54	e4v	e4m	e4u	e4l	ehl	ed5	ebx	e3v	e8v	e98	dpu	ea4	dzp	eed	e52	ef2	e67	egn	ec0	efu	e3z	e8m	e7l	dwe	e3n	dw9	du8	eat	egj	dxk	dwf	du9	ef7	ei3	eb1	ebt	dzo	e79	dsd	ecv	eik	7sk	7ti	7tm	7pw	7qr	6x5	7ps	7qx	7q3	7q8	7pu	7v0	7s0	7ra	7oj	7nr	7tw	7s2	7tm	fsr	ft2	gbc	g74	gfj	gfe	ga1	g9l	gam	g9m	gb0	gaj	g8i	g7p	g86	g8n	gah	gae	g9u	gb6	gay	gay	gaw	gat	gbf	gb6	gau	gbr	gb4	gbe	gcz	gcq	gb6	gci	gcd	g9r	g9o	gas	ga4	gal	ga9	gaf	gap	gat	gdn	g9y	g95	geo	fzo	g9b	g9o	g9o	g9l	g9g	ga5	g9x	ga2	ghw	gdq	gdo	gdm	gat	gap	gam	gb0	gbg	gex	gef	ghx	gc7	gcc	gbo	gbi	gbz	gbb	gbi	gc1	gcl	gc7	ged	cvd	cno	gw5	dff	dif	djq	dey	dlh	dcq	dlz	dfk	dir	dej	dp6	dgv	dtk	dth	dfs	dga	e3d	dol	dnp	dqj	dnv	cp6	cou	cmv	cmo	cp6	dlg	diw	dga	dgj	dlq	dqu	e1m	dzh	e25	e23	e1v	dz3	e2s	dxq	e1u	e20	e3u	e20	e29	e22	e20	e1y	e21	e1z	e24	e21	dh8	dcn	df3	d7s	d89	da6	d8o	dp7	dlq	dmd	dlq	dlu	dlj	dla	dlv	dlq	dlk	dlw	dln	dlh	dls	dlv	dls	dle	dlw	dmo	dln	dlq	dly	dll	dlq	dls	dlq	dlo	dlq	dls	dln	dnu	dsv	dta	drg	dvq	duy	dte	du2	dvv	duo	gvn	gxz	gwh	gye	gs3	gy3	gtm	gst	gxt	grv	gt5	h4b	h50	gv8	gva	gpj	gx3	gqb	gt5	gwa	gwp	gve	guw	hdy	h6w	h61	gug	gpl	gsb	gsw	gxo	guc	gxm	fvg	fur	g0w	fva	fq3	flv	ftk	fta	fsh	fto	rnn	9fa	pls	qgt	q3c	dd7	e9k	e87	e9h	ebv	e4l	e9h	e9x	ecq	drd	djj	dxy	e1a	ehj	e77	ed6	egd	ed5	e4t	e4i	e2e	dzh	due	dz2	dwb	dv0	e00	e42	e84	e6s	drp	dwk	duh	ech	eg7	eay	ecm	eb5	e2s	e2e	e2n	e2m	e2c	e2j	e2h	e2s	e2o	e2k	e2m	e2i	e28	e2g	e29	e1m	e1s	e3c	e2m	e2s	e2k	em9	exq	eke	ghp	dt0	duy	dpu	dq4	dug	doo	dvm	dqh	duw	dou	dvy	dqi	dru	dvt	dr2	dqy	dvg	ds6	dpx	dq0	dxz	ds4	dr2	duc	drx	dpn	dzy	dof	ds8	dtb	doi	dsz	dqi	dki	dvb	dsi	dq4	dst	dzm	dtk	drj	dpt	dtw	dsl	dso	dps	dxg	duu	dvn	dnq	dui	dsv	drp	dv2	dvq	dz8	dw7	dr2	dtx	dv3	dps	dxj	dm7	dvs	dws	dq8	dsv	drw	dwh	dvq	dvi	drt	dyi	ds2	dq8	dxb	dwc	drg	dpt	dos	dvm	dv6	dr5	dqs	dp9	dnj	dp4	dqq	dnn	dwf	dup	dpg	dsz	dxa	dw8	dp7	dwd	dop	dra	dvn	dfj	dk6	dn4	dnr	dq6	djb	dl2	dno	dn6	94h	h3n	h6l	hcy	hcj	9un	doy	drd	dri	drp	dsj	dva	dvp	dvy	dvk	dvx	duw	dv3	dvg	dto	dxb	dr4	dr4	dr9	dh5	cg5	c6z	8ky	9wc	clo	cly	cre	cu1	cu0	ctz	d3y	d6j	d65	cuq	cw9	cug	cxw	d7i	94j	eke	eq2	en5	fpp	fpt	fpu	fpx	fnp	ftu	fma	fke	6wz	6z9	6v6	6vt	6wd	6wj	6w8	6wg	6wb	6wl	6wm	71w	6y1	6yb	6ts	6su	6ux	6vz	6u8	p23	coo	9eg	mp6	mp5	moz	mp6	mp2	moi	moi	mp7	mp7	moy	mp2	mp2	mpd	mp6	mpc	mp4	mp3	mp9	mp5	moz	mol	mp5	mp6	mor	mor	mor	moo	76y	76t	794	741	73r	73h	73p	77i	75r	79f	77j	744	f04	f5o	f4e	8a2	8ak	8bg	89p	8b2	89l	8b7	8a9	8b6	8bd	8al	8b2	8aw	875	8ai	fan	fhq	fd3	fd0	fd0	fcw	fcv	fcw	fd0	fcx	fep	ffz	fb5	f90	fk2	fkc	ldv	lg5	l8t	lfw	mrp	mqe	msk	ms2	mrl	m6z	m2s	m2r	m47	m2v	m35	m40	m2l	m4g	ls3	mep	mb6	mfv	meq	mex	mbf	mg4	mbu	mco	mgg	me6	mf9	mcl	mff	mfu	mat	mfj	mb5	mlr	mi3	mog	ofo	oce	n7m	n4z	ml7	mop	mkz	ml4	mmi	mln	mjo	mkb	mkv	mhs	mmi	ml1	mj6	mjr	mnu	mjl	mkl	mpo	mxf	mxa	myd	mwj	mw7	n51	nfd	ndu	m4t	lpn	lvu	m0e	m0j	ns2	myn	npu	nit	nhb	njl	ljg	ll8	lhy	llb	lim	liw	lj7	ljr	li3	lkq	lf5	lhl	li4	oqw	lps	lps	lwy	ly6	mr2	mqb	mr0	oq1	n69	n3r	n4b	n5w	lxj	lyz	ltq	lxd	ncc	nck	o0m	m9e	m8m	m7s	m7s	m51	m7c	m6o	m42	m4l	m62	m6g	m9b	m3z	m7f	m3x	m4h	m4i	m7h	m6y	m9c	m3i	m64	m8w	m7s	m4q	m4w	m9k	m4e	m6q	m7b	m54	m5n	m6i	m4t	m5m	m8z	m4e	m4n	m57	m6v	m6f	m6x	m9r	m95	m6j	m3v	m48	maq	mbp	muk	n1t	o8e	lnj	lmr	lmt	mek	mer	den	dee	d82	d8l	d8h	gkn	gkp	gkx	gku	gl8	gky	glu	gl7	glu	gm0	gkn	gk1	gk9	gkj	gkm	gkp	gkm	gkr	gkr	gkj	djk	l1n	kbp	kb4	k41	k0m	k40	jwp	k6h	kd2	kbg	k76	jy7	k2c	k27	k2d	jy0	k3t	jy2	k5e	jws	k8g	jv9	k3i	juw	k50	k5a	jvw	jyy	jzq	k2p	k6g	jvl	jun	kb6	k3o	l8w	l1s	l1f	l5o	kyv	l7n	kec	kde	kkk	kmz	kgi	kh7	kk7	kfw	kj5	koc	kn9	kk9	kg3	kgp	kg4	kim	kg9	kff	kda	khk	kll	keq	kj9	kdl	ked	kf6	kdw	kg9	jtb	k53	k6r	kbo	k9q	k7u	k5s	k6j	k88	k67	kb4	k8r	juh	ju5	ju3	jtu	juf	ju9	juj	jug	ju2	ju2	jud	juj	jun	jun	jup	jur	jus	ju3	ju4	jl2	jl1	jbh	jkc	jil	jjd	jf1	jib	jcn	j9d	jgd	jh8	jik	jie	jcs	jh2	jhe	jbq	jc6	jan	jco	jkh	jhw	jat	jgi	jma	jf3	jio	j9j	jgf	jiq	jio	jdt	jhn	jii	juo	jtf	jty	jof	jsr	jsu	jtt	jut	jtu	js8	js0	juq	jqc	jtz	jur	jri	jtq	jtc	jth	jti	jud	jnt	jny	jor	jnj	jmi	jli	jmi	kgz	kjf	kh4	kjr	kk3	kku	kjd	kjb	kja	kix	kji	jvk	jnn	ju6	jpx	jxg	jq3	juw	jsw	jny	jtm	jx1	jop	js7	jre	jtg	jsl	jq3	jqx	js8	jqh	jqc	jvc	jqb	jto	jmy	jvj	jqa	jq2	jtr	jrq	jsq	jqx	jsx	jrc	jqi	jon	jru	jt7	js1	jrv	jw5	jqi	jvq	k0z	ju4	k4j	jyq	k5t	jog	js7	jpi	k3b	jwo	joj	jq1	js3	k23	jw0	jqn	jvx	jx5	jur	jra	jpu	jxy	k0o	jza	k13	jrr	jv0	jyv	jwe	jqa	k9o	jx1	jyc	ji9	jj7	ju8	jio	ji8	jlk	jqv	jlj	jn4	jl6	jl1	jt9	jj3	jr8	jkz	jm8	jur	jzo	jn1	jsp	jm7	jj6	jqt	jpx	jmu	jz0	k2r	jj0	jnq	jif	k0a	jie	jig	jqg	jqj	jiy	jid	jq9	jjj	jpa	jvz	jj9	jtw	jtq	jnm	jvb	jiu	jl5	jis	jl0	jlf	l4y	kz8	l1k	l4c	kda	kfq	kie	k9b	kik	kfj	kif	kkc	kkx	klh	kfq	k1r	k1o	jqh	js7	jq5	jn0	jot	jqs	jqp	jrq	jpy	jqv	jn9	jo6	jow	jpv	jo0	jm4	jt4	jkr	jqj	jmv	joq	js2	jjo	jkt	jqo	jnx	jit	jpg	jqj	ju0	jmh	jt4	jl7	jwc	jo9	jna	jq4	jjn	jnc	jv9	jmg	jsk	jms	jsv	jnc	jti	jnz	kq5	jzt	jt2	k32	jzn	juv	jvs	jym	jzu	k2l	jw4	jx4	k0d	jvf	jyy	k2n	k0u	jv3	k1s	jx0	k30	k0j	jww	jyt	k1e	jw7	jvx	jwm	k1l	jtt	k2j	jyo	k2o	k2t	k2v	jvv	jx1	jtt	jzc	k12	jy8	k16	jy6	k0p	jwy	k07	k10	jwn	jxt	k2m	jzt	jz8	jxy	jy6	jy8	jy5	jxy	jxi	k0r	jy1	k22	kxk	kal	k3l	k7z	k44	jyb	k1z	jy9	jvf	jzj	k5n	k1o	k0p	jvu	kaw	jyu	k9d	jvv	kc4	jvr	k4s	jup	jxu	k4e	jwa	k37	jya	k9p	jwt	k2l	jw2	k93	kbl	k7n	kc7	jv4	k6x	jxs	k4h	k12	k87	jzi	jyi	kcq	jyu	jwa	jzt	k9s	k0n	k35	k6n	kb2	jxz	k7c	jwv	jwq	jve	jut	jvh	k3d	kd1	k3a	jwd	jzc	jx4	k0x	jwr	k0k	koq	kph	kpn	kph	kpe	kpn	kpn	kpf	km1	kos	kjw	kph	kph	kpm	kmk	kpp	kl8	kpt	kpi	kml	kph	kpn	klw	kqh	kov	kpk	kpc	kpm	kqa	kmj	kpm	kp7	kph	kpg	kpk	kpe	kqt	ko2	kps	kpi	kpg	kpk	klv	kqr	kqm	kpe	kpd	kp5	klm	kor	kp5	ksa	kq8	hct	h8b	h9n	hb1	hb7	hbe	hb6	hbc	hb9	haq	hbi	hl4	hki	hjr	hjb	hmn	hkq	hl0	hfz	hg9	hgi	he3	hbx	hcu	h6l	h71	h7k	h7f	h71	ha9	hac	ham	haa	hau	hbb	hiy	hdt	hb7	hbg	h7r	h7s	h9w	hbz	h83	h9x	h8t	hco	hdd	hdw	he7	he5	hfa	htb	hsl	htn	htg	hl4	hm5	ht8	hua	hta	hgl	hkk	hf5	hgg	hir	hxx	hyo	hvh	i0s	hxu	hpr	hqx	hpe	i38	i59	hnm	hmr	i8c	hgy	huv	hv7	hw2	hup	hv6	hvj	hvt	huw	i6o	i7j	iak	ice	hir	hnp	hoy	hlu	hqj	hmh	hrk	hon	hmb	hn8	hm6	hgj	hik	hga	hfh	hmc	hoa	hnf	hrw	hq2	hze	hyv	huu	hyc	hxf	ib9	hqw	htc	ht4	igi	ic8	iej	ifc	ihl	ihn	ief	ike	i0b	i4q	imt	il2	ikk	igi	hva	hu6	htq	hvh	huu	htw	htz	htu	huc	hto	hu4	hvx	hvk	hug	hu4	hde	hd8	hg3	hf0	hcv	hgd	i31	hmq	c76	chr	ezg	f7x	f37	f6v	f5a	f3i	ezy	f13	ezn	eux	epj	emx	eop	eqd	etg	esa	eri	ews	eya	eur	eu9	eku	ele	elr	elj	eod	emv	ehd	ejy	eh8	eh7	eha	ehe	ehb	elc	f2h	ex4	f37	f1v	f2a	eqw	eri	equ	eow	eop	eo9	er9	et0	ev4	euf	es3	eqj	eu9	et1	eu1	dq6	7yp	7yq	7y8	7yf	gnb	gni	gns	gnk	gnv	gn9	gnk	gnl	go1	go9	go5	ogz	oho	ohm	ogu	oh1	ogp	ogb	ogc	ogh	ogi	ofy	og0	ogd	ogs	ogb	op8	oq7	ot2	oqx	oom	ooj	oom	oom	oop	oou	oov	opj	ops	op4	op8	ooy	opc	op8	oow	op0	oon	o5h	o6b	o5y	o4t	o5g	oee	nyd	nyk	nzh	nz1	nya	nyk	nyg	nye	opy	orc	oq7	oor	ogx	ofi	og7	ofw	ogq	om6	on5	omc	on1	omo	o60	o49	o3x	o3l	o6h	o4q	otc	osn	oro	oxs	p11	ozp	oqy	ot7	ovg	ob1	oc0	obn	obx	obi	oc6	oaj	oc4	oa6	oc6	oo4	op8	op4	oq5	oqd	oqp	oqd	oou	oph	opo	ofd	of1	ofi	os3	os1	os5	o8d	o7m	nzh	nyn	nz8	on5	on7	onz	onx	omk	onc	oo4	onn	omz	on2	omq	ong	on8	on0	on8	ond	oms	ona	o6x	nys	nz1	nz7	od8	od3	ofi	of8	ofe	ofq	ofn	ofa	orb	osi	orl	o1r	o12	o03	ok4	oju	oj9	oiu	nwd	nws	nx8	od8	od5	od7	ocy	om8	olp	ok0	o1k	o1a	o88	o81	o7l	nqo	nqw	nr0	nqt	nr6	oco	ocb	oco	ocq	ocg	ocb	oce	ocl	ocb	ocj	oc1	ocq	ocl	obw	oc7	oc7	ocl	oct	ocm	ocq	ocr	ocn	ocm	nxy	nx1	onv	onf	ooc	on7	on7	onz	oob	onk	ons	oo3	onh	oo7	oo2	omw	ont	on9	ons	oo1	ook	ono	onk	on5	ony	oec	odf	oej	odp	oeh	o5l	o4t	ok8	oke	olr	olw	oje	oix	oil	ol2	ok3	ol8	ook	oo5	onq	ooc	ond	op3	o9t	oo1	onm	ooe	oms	ono	ond	ong	onn	oo3	on8	on0	onn	onf	on6	onf	ooh	oo5	oo4	oo6	onz	ooa	ood	ooj	ona	onj	ong	onh	onj	onx	oo3	ooa	oo2	oo3	ooa	oo7	o6d	o8v	oh6	ogm	obf	obh	ooe	ooh	opx	o17	o0l	o26	nzq	o3a	o1h	o27	okx	gy5	gpv	gq4	gqo	gk3	gkj	gqo	gps	gpu	gqc	gq4	gqt	gzg	gkl	gkk	gxx	gs1	gqm	h4a	gy6	gy1	gra	gqz	gqa	gq1	go7	gp7	gl9	glz	jn7	jir	ji8	luo	lzg	lvl	lwi	lz2	n0	r8i	1qj	h86	91s	nmt	nnn	nnj	nq0	nkd	nvp	nwi	nvp	nl0	nlc	nhk	nlb	nl2	nqj	nqa	ns3	ntq	njr	nkk	nmu	nkn	nl7	nlu	nmq	nlt	nln	nku	nlp	njv	nkx	ns2	nuf	nux	np7	nt8	npu	nrf	ntz	nqt	nun	nob	nok	nqj	noy	nox	nov	np1	no6	noz	no5	np6	non	noc	nnz	nq0	noa	nol	noa	np6	npd	npn	nof	ns0	nvc	ntm	nux	nsi	nrw	ntl	nuf	nu0	nrs	ntg	ntj	nnz	nng	nnk	nnz	non	np7	nok	nq5	nn3	nqm	nqq	nrd	nq5	npl	noq	noj	nv7	hl9	hlk	hlf	hlk	hli	7lz	k2x	iax	jtn	j8r	jeh	hw4	ke1	k9h	jj2	jin	irb	isq	ixz	ina	hyu	hu5	j83	jtt	jp8	j9c	j5m	j43	huv	je9	jxp	lrr	lz0	lt0	gmk	gmm	gmw	gmk	gnk	glr	gm9	96j	96e	emg	k3z	k5n	k7b	k29	k1y	k1s	k1v	k1w	k21	k1z	k1t	d20	g0c	fqf	fiq	fu8	ed1	fqz	fqj	fkg	ew6	ezm	fg7	eue	eti	evd	evd	ffr	fmw	f0h	f1x	f03	f00	f63	ewn	ex3	ewm	ddr	dct	dga	ddf	ded	dau	dbi	d8d	daa	dav	dar	dax	cnc	djp	dkv	dgl	di9	di4	d42	d6c	d9s	dbf	dny	dqp	dnv	dpk	dct	dfj	dd4	dd1	ddq	df5	dda	d5i	d5c	d5h	d5m	dh3	dfw	dew	dfm	dl2	egm	g5w	g1l	g46	g4a	g46	g40	g46	g6b	fcc	fbi	fdi	90s	hk2	h9b	hp8	hgo	hox	hit	hin	qty	r42	fjj	d9q	d9u	dvw	d08	d9l	dke	dg9	dgt	dcl	dem	die	l96	l75	lck	lbv	l8i	lc0	l7j	l84	l8z	laa	lby	law	lat	leh	lf7	lb1	l22	l65	l3v	l59	l8a	l5a	l8i	ld9	ldk	lfy	lkw	lfj	lll	lgr	lhw	lb4	lay	lbl	lb0	lay	lay	laz	lav	lb5	m4w	kzr	kwj	mnf	mng	p4v	96d	cnm	cko	937	f0b	ibt	ibo	ibn	ibq	jk7	ghv	gii	gm4	gl9	5zw	4yy	4yz	4v0	4uv	4zb	4w4	5ep	5fa	5dl	6sx	6wk	6pc	6rq	6qo	6s2	5tm	5qh	5n5	5oa	5r1	5pb	5wq	63i	64s	62a	63l	5vu	5u6	5vx	5wi	5ta	646	62w	61k	62g	63z	67i	67m	66h	6ar	69r	5wt	5x8	5x3	5rp	5wx	5wm	68q	68g	68p	68k	68z	68f	68u	68q	687	68k	68n	68h	68k	68q	68g	68l	68k	68k	5zv	60i	62y	5zo	604	68t	68i	68d	694	68l	68q	696	677	68g	69c	68e	68r	684	68c	69c	68v	68i	68q	68z	69a	69a	68d	696	681	68z	68j	68o	68d	5sn	5rp	64y	65e	65c	65z	65i	65c	654	65p	6gz	6fb	6dk	6dg	6ak	6b7	6ay	668	655	764	72q	76r	68z	63m	63j	5oe	5h8	5lp	517	5g0	5bu	5br	5by	5em	6pu	6c4	6b0	67k	6c2	6d6	68m	6c8	6gy	6da	6ea	6lc	6es	6er	6lo	6yy	6z2	5z2	5z8	5y9	ltx	lwk	lwn	lw6	lvy	lwe	lwk	lw8	lv0	lsx	lw7	lvu	lw0	lvz	lwk	lnc	ln5	lms	lmt	lsg	lrw	lrq	ls0	lqh	lqp	lqg	lql	lqj	lqd	lqm	lqi	lq9	lqg	ls0	lr6	lqs	lth	lv1	lms	ln3	ln6	lmi	lmq	lmn	lmj	lmk	lnt	los	lnq	lom	loy	lnn	muf	mue	n0p	n04	mzh	meh	mim	mlz	mon	lqe	lpm	lq1	lps	lqn	lq6	lq4	lq9	lql	lqg	lqk	lqa	lpo	lq1	lqp	lqf	lq6	lqr	lq9	lq6	lqs	lpu	lpr	lq4	lpv	lui	h0k	ghg	gm7	gh0	gei	gcw	ge6	gx3	h11	gyv	gn1	glw	gks	ghb	gqr	gqh	gqq	f7g	qqd	egj	ei7	efq	e1v	ean	ekz	qul	egt	ehs	egh	euo	ewv	eum	ei1	ehf	eix	eev	ef8	eez	efn	eer	enc	eob	edf	edk	ejo	el0	ewk	ey1	eig	ej5	ebz	ebs	eij	edl	ebn	eb2	eaj	ea3	e9o	eai	egk	egu	efo	egu	eqf	er1	efj	egf	enw	emu	ehg	ego	ejo	eh4	egb	e7o	edc	e94	eb2	e8m	e5c	e5d	e5a	e5b	e5f	e4q	e5a	e5p	e59	e4t	e59	e5i	e59	e56	e57	e5o	ejo	efy	ee7	ecp	e65	e4z	e6w	e74	e5b	ebj	e9g	ebz	eaf	e8o	e7u	e7m	e81	e8h	e96	e9m	e8z	e7n	e8o	e83	e7z	e8c	e5f	e6x	e7s	e6p	e60	e6g	e6v	ekp	efh	efo	ef2	eak	erk	ep2	eqo	eei	75z	799	76o	78f	78u	79c	eah	ec5	ec9	ecf	ecl	ee9	ed5	ebt	ea5	eaq	eb8	e9a	e9d	e91	e8w	e9l	e9n	e9d	e9p	e9k	e9j	ecx	ef6	e8h	e7y	e8g	e8h	e8z	e9k	ea8	eaz	ei8	eoc	epv	ebx	eow	eas	kgz	kh0	kg7	kek	kh7	kd9	k6q	kmg	kmf	kbt	k6q	kk8	kip	kfs	k3v	qrp	s0	rdf	rds	rdg	rhd	r7j	9k	r1m	rew	rdi	rdw	i90	i9j	ia1	ibk	ibi	i29	ie9	ie8	idn	ihd	7r9	7r4	7rc	7wn	7tp	8da	85u	7ty	7xr	8c3	808	81n	80j	833	7sh	7q7	7y1	7y3	7y1	7y7	7y4	88j	7nv	7ny	7nx	8hi	8h7	8gv	84x	35s	3h3	2cj	2cg	pw5	p8r	nh6	nh8	n84	nh1	nh5	nho	ngf	ne6	nfq	net	na4	n9n	nal	n8h	n9r	n81	n8f	n9a	n89	n91	n8g	n8q	n8c	n89	n8o	n9u	n8s	n8k	n7y	n7y	n7u	n8a	n9a	n8l	n8g	n8h	n8n	n8c	n8a	n7y	n8g	n8j	n8h	nkm	nkq	nmw	nld	n70	n6x	n89	n78	n7p	n7q	n6y	n80	n64	n89	n80	n6p	n7l	n6x	n7d	n82	n7s	n70	n7z	n76	n6z	n7h	n81	n76	n7u	n7h	n6y	nfg	ng1	nfs	ng8	ngb	nej	ng5	nd4	n6z	n6z	n9c	nlg	nl4	nmm	nkx	nk8	nkx	nj8	nj9	ni5	nix	n6x	n70	n70	n69	n6c	n6m	n8b	n1u	n81	n7y	n8c	n82	n87	n89	n89	n84	n86	n7z	n8f	n82	n88	n7y	n87	n82	n81	n8c	n8f	n8a	n87	n88	n88	njh	nji	nj9	nh2	niu	nh4	nji	ni9	nic	nhx	nit	ni5	nhk	njp	nhs	ndl	ncz	ndm	nd5	ncg	ndb	neh	nd7	ndj	nb6	nb3	new	nf0	jkv	jk3	jke	j24	j23	j1y	j11	j0l	j5i	j06	j1t	jq3	jmf	jiw	jgt	jer	jeu	jh0	jg5	jeh	jcy	jfa	jiu	jc4	jjd	jgs	jlw	jh0	jhc	jc9	jn1	je1	jlj	jos	jk5	jhv	jju	jmj	jgx	jj2	jat	jkg	jix	jm9	jba	jf3	jjj	jl5	jne	jjv	jk1	jnz	jkr	jdr	jma	jek	jmh	jep	jh0	jk5	jgh	jez	jd2	jmj	jlu	jd5	jgz	jl9	jca	jmt	jm6	jht	jja	jkt	jgw	jgs	jjy	jc4	jdu	jm5	jkp	jhj	jj6	jkp	jls	jm3	jhw	jj1	jma	jkl	jc8	jmj	jbi	jli	jie	jiq	jhx	jid	jht	jht	jde	jlf	jf4	jjh	jh0	jiz	jdy	jjv	ji3	j70	j9q	j6e	j7l	j6w	j6q	j75	j7a	j75	j6o	j6m	j4n	j7z	j60	j4w	j7p	j5k	j2p	j5h	j99	j5r	j4u	j25	j64	j5y	j8k	j56	j7z	j5s	j4a	j78	f71	fa9	fcz	fbo	fa1	fib	ffe	f7b	f58	f4w	fmp	f33	f35	f2b	fi8	fid	fih	fie	fir	fif	fi6	fi9	fi3	fer	fih	fil	f9t	foc	fbh	fbt	fc7	fcp	fd2	fbi	fce	fcu	fbw	fdc	fd4	fcp	fcl	fcx	fl4	fgx	fdx	f0f	f4x	fe3	fhb	9je	9jy	3um	8s8	8ss	8qy	8sd	gj4	gjb	gjs	gjr	gls	glx	glh	glv	bwp	d8y	d8m	d82	d8m	d6t	d7j	d6b	d6l	d6d	ckz	d83	d7v	d7b	d7h	dai	db9	da1	o9y	9o7	9fv	9g9	9fz	9g8	9gf	9ha	hv3	hv5	huu	i64	i5j	i61	fj8	ft3	fyr	fkw	fv5	g1p	fwj	fwd	fwl	fwp	fwk	fwf	fwa	fyj	fpk	g3j	fq4	g1x	g0o	fph	fs8	fx5	fwa	fni	fr3	fiz	fgo	fgq	fku	fi4	fgj	fgv	fen	ff4	gze	k5l	kgo	kcl	nq9	gyn	h0n	hlg	i7h	i7f	i7b	i0j	i2q	gt5	gpm	gjc	m6w	hex	ihp	ifx	iiz	imn	rl3	hjw	hj9	hjy	hhf	hm5	hcd	lt6	lxp	lwn	lq9	h1t	h96	fgz	hay	gpp	gor	q4n	h4t	gjf	ogl	oba	kxz	jjy	jsn	jho	j7r	hpy	i15	ht6	h1p	gyc	gsw	gwa	h27	kp0	l25	l9w	kve	ixi	goi	kkw	km2	kom	kjd	kkq	kj6	g8f	guz	gxv	piw	hl1	hdh	gsd	gsx	gt5	gra	gs8	gt1	gt2	gs4	gs5	gsu	gsn	grx	gru	gs1	gsb	gs6	gsx	grq	gso	gs1	gsv	gse	gsi	gss	gsw	gsl	gt0	grw	gsc	gs3	gsy	gt3	gt1	gsc	gsw	gss	gso	gsg	gsg	gst	gtm	gth	gry	gty	gt3	gsb	gwb	grk	gut	gst	gt9	gvq	grz	gt3	guu	gtf	gt0	gfz	gfy	ha8	h8q	h9s	hc3	gav	kad	jjt	ieh	i52	idz	go8	hd1	i9m	i89	i9u	o2b	o2k	o58	o37	g8u	g2p	l6c	h53	gw3	gzq	gyb	gzd	gyg	gya	nwc	ocl	oxw	pqy	qc5	owi	hp3	hmn	hra	hqq	hs9	hfr	hg3	hks	gd1	g87	g6q	g8z	g87	g81	g8f	g8o	g86	g8c	h4k	h7l	h4i	h6o	iii	iil	ike	io1	h34	hms	hvy	hxm	hog	hxc	kg2	kft	gsi	gud	gnq	iy1	j5l	hzs	hya	hmf	hpu	h08	h4q	h2s	hce	hbm	he5	gys	gta	gwv	jpk	gyr	gvw	mn9	g88	g7i	g6b	g5a	h6d	h6p	h63	h4k	gzp	grq	ha8	ha5	hfp	hr7	hrg	hpr	hrh	hpu	hpr	hr6	h3t	h6f	h67	gyn	gwv	h0a	gtq	gxz	gy1	hal	h20	hci	hhs	hjh	gpl	q8b	i62	gh4	gfn	gma	gjg	fwl	gp4	ge8	ged	ged	g7y	fuf	gre	gif	gid	gi9	gh9	ft4	ftu	g2z	fme	fmd	gey	geq	ezc	ew4	ev9	fa7	f9v	fa8	f90	fga	f8e	f5z	et9	f29	f3e	lwp	lwh	lwq	lwh	lwm	lwf	lwn	lwp	lwn	lwj	lwl	lwe	lw8	lwl	lw4	lw4	lwj	lwr	lwf	lwb	lwg	lw8	lwq	lwc	lw7	lwl	lwf	dg4	f0b	f3h	f7l	f7j	fj2	d1j	d0x	cze	cv8	eul	ck1	cjp	cjk	cjo	ck1	cnw	cmx	cnt	cmw	cnd	cqi	cmy	cm7	cu1	cla	ckv	ckz	ckw	cmt	h8n	h7y	hdy	hua	h99	hge	h67	hcd	haf	hd1	9mr	g98	gbq	g0l	gby	g1r	eep	700	732	70e	709	709	70a	6z8	90v	h2j	h17	gr8	gs8	gou	got	gzi	gq4	gq1	gpr	gnf	gwd	goz	gp4	gnp	gah	gb6	8ee	f4o	fb2	f1s	fhv	dz5	dzb	dze	ln5	ln2	ln0	lmr	lo6	ln6	ln8	lmv	lno	ln4	lmz	lnl	lnd	ln9	lne	lny	lmx	lnn	lnc	ln4	lne	lnh	lnl	lnl	ln7	lnh	lnf	lmw	lnv	lnu	lrm	liy	lod	loi	lo8	ltn	lkd	llw	lrm	llp	ln6	ln7	lnl	lpz	lqk	llo	lli	lpa	lng	ln9	ln4	ljx	lz9	ltj	j72	j72	j9u	j7o	j9e	jbn	jc7	ks	nkt	ie6	iil	ism	inr	eoh	eob	eod	enf	eo2	eo2	epi	epw	eq1	epw	epk	eo9	eo4	dc	gm5	guc	g8u	gij	gnj	gf5	gf9	gex	gfa	g9a	gcw	g9g	g2o	g1c	h7k	g1h	g1q	h29	h0h	gbt	g5z	g4q	g4c	fxd	fz5	g4t	g4o	gzq	gak	fxs	gwy	gxp	h2o	g8s	gru	gun	hac	gnp	gny	goh	gog	g8v	g4a	g4l	g4w	g4j	g50	g3x	g4f	g4e	g3o	g48	g4t	g46	g3u	g4w	g3z	g3k	g3f	g46	g47	g5b	g57	had	gql	gen	gga	ghu	gml	gr4	g75	g5r	g6t	ge8	gil	g7a	gh3	giw	gug	g0y	g27	g07	h16	h0q	gkx	gi9	gk8	gt9	gop	h0k	g8g	goy	h4i	gqu	g0f	g18	go8	gpj	gyd	g5p	h8i	gcb	gl3	fza	fzb	fze	fz7	fzo	fzd	gyg	gvr	gur	gx8	h5y	h56	954	rpr	n9c	n9a	n9f	n95	n9y	n9e	n6u	n62	n6y	n7v	n8i	n9l	n5x	n78	n8w	n8u	n9r	n76	n81	n85	na6	n6l	n6w	n6v	n8y	n6c	n67	gpw	gx3	gna	gdj	gn6	gcd	gab	g6b	g7m	grp	gjh	ghw	gi3	ggx	ghe	gsm	gpw	gzm	gep	gfe	gkr	gw4	gbu	gn1	ggu	gek	gie	gki	gf1	gf7	gg6	gwm	gva	gtm	gww	gd2	gax	gb0	gau	fw1	ggp	gir	gpc	gnn	glk	gjj	ggr	glc	gk5	gsa	gtd	gtm	gt0	gqj	gse	gt5	gsy	gsq	gt0	gte	gsf	gsu	gth	gtn	gtp	fsn	gop	goz	goj	gp1	fyy	fxv	gdk	gdn	gdl	g90	g8s	g8r	g8f	g8s	g90	g98	g8n	g92	g9a	g8d	g9j	g7o	gx7	gvs	gxd	gx4	gxe	fqu	fqq	gcv	gaw	g9e	g8b	g94	g9b	gjz	ggs	gjx	gjy	fww	gh4	gko	gkn	gkp	fv3	g33	g38	fuf	flx	glk	gma	gq7	g3o	g3h	g3q	gg6	gf0	gb7	gcy	gc5	gfi	gen	ge7	gek	gei	ged	ge8	geg	gea	ged	giy	gfe	gdq	g95	gc4	g7k	g8q	gb3	9a	33v	76w	77h	73g	78a	74r	7be	3im	3qi	3g3	14j	11f	2bm	59c	58j	59h	58d	58e	59e	588	58p	596	57z	595	592	5bv	58j	6rn	6t1	4rv	4sh	4hn	4pe	4gd	4rd	4u1	4hk	4fz	4us	4ni	4h1	4tf	4sg	4fu	4rv	4rr	4v4	4s5	4iv	4ur	4h0	4ts	4h5	4nb	4sf	4se	4ri	4gw	4rb	4s8	4r9	4sq	4li	4re	4ru	4rp	4rk	4jw	4ud	4uf	4s0	4gd	4ty	4t7	4sn	4oy	4rw	4ru	4sx	4td	4tz	4g5	4tw	4j3	4ij	4i2	4u7	4uk	4fy	4hf	4rx	4g7	4sl	4h8	4qq	4lg	4f5	4q2	4j3	4h0	4ul	4pw	4ra	4r9	4qj	4ge	4qz	4u7	4on	4uc	4se	5s3	5st	5so	5p9	5su	5se	5s4	5tf	5sf	5s8	5rl	5s4	5t5	8a3	89f	87q	87q	893	88p	7y0	7jf	7kd	7i0	7kv	7p1	7p5	7pe	7jc	7p0	7pd	7l6	7kd	7p9	7p3	7p5	7ly	7o5	7p6	7pg	7ot	7ic	7dw	7iy	7pn	7ge	7dl	7kb	7bx	7df	7dm	7mq	7ct	1pi	4x8	6z0	72o	74j	72s	73c	71z	735	6z6	6z5	70j	77u	74s	78o	75k	76z	7bp	74v	7bj	77d	78f	77g	6tg	6lw	6we	6nz	6l5	6km	6l1	6i8	6dm	7bq	7dc	7de	79s	7i9	7cb	6up	6se	6xl	6xk	6xs	6nl	7wt	7z7	7yk	8em	8eh	8dw	8ez	8e7	8en	8ad	8ck	7fe	7ho	7hb	7a1	7d4	74n	7hd	7hf	6h7	6oy	6nh	6r5	6pf	6xi	6rj	6lw	6lq	6la	6xg	6ou	5im	55b	6fh	6hi	6gd	4zw	50m	506	508	505	4n7	4zw	50d	8dj	850	85b	85v	868	85z	85z	5nr	5ne	874	7t4	86n	86g	86t	86l	7sw	86o	86u	86n	86s	86s	86j	86l	86z	7rw	86j	84j	86f	86w	7we	86m	862	80h	86i	86m	86q	86m	86f	7t6	7ng	7su	7sw	7qd	7pr	7py	7tk	7mq	7ti	7vh	7p4	6f5	69t	61a	62m	63r	5zl	7d9	7hg	7e5	7ff	7lk	7ko	7l2	7fw	6hx	6dc	6d4	6hd	4e3	4fx	4ed	4f8	4e8	838	80q	82b	7uq	7ps	8dr	8dn	7pz	7mx	7pv	6fb	7b1	75c	7b7	7c3	7ew	6xv	781	76y	6xu	66z	6e9	6ci	6mm	6d6	6ev	6g6	6me	6gf	6dg	6i6	6f3	6e7	6do	6f2	6fk	6ek	6j4	6ep	6cj	6in	67l	6el	6b5	6fm	6fo	6jj	6jb	6fe	6fb	6co	6af	6ja	6e5	6af	615	5o7	612	60g	5zn	650	5oq	59u	597	592	58w	7xz	7xu	805	7zz	7zx	7zp	803	7wu	7py	7ty	80y	4gk	4gk	4gh	4gi	4g7	4tt	4fw	4fa	4ow	73i	742	6zo	73t	6ve	9jd	9ju	9hy	9nd	9jx	9f0	jgz	iuz	jd2	jf8	jfe	j4f	ihl	jf3	jdw	ixm	j1n	iyr	j20	j2w	j8g	j8a	j86	j8a	j9c	j9a	jau	ikf	ijo	eul	95x	8oa	8wy	8wh	8xj	8wb	8ol	8oj	8ol	8oe	8o9	8oz	8o5	8om	8gx	8gx	92n	920	8zh	8n4	8n3	8m7	8nw	8ng	8ma	8lh	93n	8q8	8h0	8gz	8ig	8sn	8ox	8op	8jo	8hc	8jm	8jc	8qu	8qf	8qi	8ps	8qq	8r6	8qy	8q8	8qa	8q8	90i	8eb	8cy	8e4	8ye	8yl	8ib	8jo	8js	8xq	90b	8fw	8be	8bc	8pt	8k0	8l2	8c7	8d3	8ah	8cg	8dx	8dj	8dc	8wi	8vn	m1q	lzi	m0c	lzw	m0w	ly9	lwt	lwx	m2t	m2o	m41	m2o	m2z	m0y	m03	m1p	m2e	m15	m18	m2d	m1e	m0v	m1v	m1q	m1y	m9b	m8d	m8p	m8m	m8j	m8i	ml5	mk2	mbo	m84	m8u	m5v	m4w	m48	m4q	m5x	m1s	m3g	m0n	m1f	m2s	mbe	m80	mb3	m47	m4c	m3d	m3c	m26	m1x	m13	m20	m0q	m20	m1w	m1w	m1z	m21	m21	m2a	m1r	m23	m22	m5g	m4l	m49	m47	m5f	m4c	m4l	m4a	m44	m4f	m5p	m4f	m49	m4b	m48	m4b	m4d	m4f	m3a	m27	m2o	m2l	mar	mb4	mbb	mb8	m8a	m7d	m91	m98	m7h	m8l	lzf	lwt	m4k	m1j	m1l	m1o	m27	m2e	m2y	m1c	m0s	m1m	m0m	ma7	m81	mao	m3m	m46	m5i	m7x	m5f	m3v	m62	m5z	lwo	lw1	m3g	m2q	m3l	m4b	m2t	m21	m1g	m20	m25	m1t	m26	m1y	m68	m6w	m09	lzb	m2d	m3e	m3i	qvj	an	mv	fhz	fit	fhm	hd4	h7b	hat	hbd	haq	hog	haa	hdn	g3y	fuk	fyo	fv5	g16	g1j	g08	fyj	fv3	fya	fyn	g1a	fzn	fy9	fwt	g1f	g0t	g1l	g1c	g25	g2f	g2w	g1e	g22	g1x	g0y	g1s	g2b	g34	g1y	g16	g1w	g28	g1d	g04	g2t	g2i	g2o	g22	g24	g2b	g1t	g31	g2b	g9j	gax	gd0	g9t	g8f	g75	g94	g6q	ga7	g9z	g8o	g4l	g5v	gai	g57	g58	ga1	g5u	g7a	g4r	g43	fzo	fza	fy3	fy3	g2l	g16	fss	fme	fe1	fcq	fb6	fbe	fca	g31	g3k	g2g	g2y	g2d	g21	g1g	g1a	gep	g49	g2l	g2a	g2j	fxb	gam	g13	fvt	fo9	g3e	ga9	gaj	gac	ger	g74	g6t	g6u
+k	nj	1e7	6r	dm	31	2xa	b4	3c	3c	4g	f1	5b	3b	9s	1e0	39	30	ej	37	3x	fy	3f7	ej	4i	7k	2w	35	1g	2	5g	2t	g	bm	37	37	vt	3m	3t	3f	47	3p	3x	3b	i4	4e	ax	4l	ff	31	30	6o	9v	fa	4i	6z	3e	3d	gj	3m	gp	5q	39	o2	k8	254	5c	43	ay	i8	ij	dw	k8	oi	6m	41	cx	5j	74	5b	a5	4y	bx	90	hu	32	4y	6v	ax	cn	7m	73	8z	66	44	38	2x	7a	7h	gh	34	5f	5w	6w	3o	37	30	51	3q	8b	a8	4p	44	6e	36	6x	28b	3v	48	4f	83	3x	4d	1mj	n	e	4o	9m	41	6v	66	76	2v	4z	3a	37	59	8i	6f	eh	1r	31	3m	4q	2o	1n	av	qc	70	1l	f9	c	2s	4e	8f	3o	5y	1az	2t	2x	4j	5m	57			a8	4cn	e4	7s	h	10	9n	6	3w	5l	3y	ht	49	258	9l	4	b3	2	14t	73	470	7v	2v	34	35	1u8	30	e	u	b	5g	1tb	97	2y	bv	3j	4k	3y	jd	2x	65	2r	5m	hn	3o	30w	5w	5u	72	2y	7r	du	5o	9e	7t	68	6m	40	7zp	2x	36	3m	7l	3y	9g	22b	34	90	50	aj	gm	7q	77	6t	54	f7	32	5m	3l	3s	7e	15p	6s	4o	69	2z	aj	3j	2u	l8	5c	eo	57	bq	5l	4f	a9	2s	sn	5q	5j	6l	3p	sb	4h	2t	7d	3b	ep	33	5f	5k	39	3s	1v3	3e	4g	p5	3h	5v	95	3d	w1	3e	8v	43	4x	3q	37	ld	1t	71	aq	73	iv	7c	3a	6	1	3	1s	2c	p	69	51	4s	nd	1jp	ol	5t	3x	1ev	4f	b	bn	x	so	6s	3b	m	e9	2u	36	1po	34	10	18	s	3b	74	b1	32	23c	53	t	3j	5g	59	h4	3d	8y	4s	1i	4h	5n	37	41	30	61	31	70	8i	3v	1uo	3v	ai	8p	az	eh	3q	54	3s	3l	ag	5i	3i	3v	7z	1pc	5d	2u	59	39	2x	63	3k	2r	38	5j	3y	4v	6p	34	65	2y	35	16o	38	36	8w	6t	eo	30	62	4u	ph	77	7l	36	4k	2y	30	33	4b	8c	7c	h6	i	68	3h	37	40	7c	p6	3v	3s	kz	9x	2z	3z	6n	1a	63	3l	9n	4i	4s	4f	39	37	3d	30	c6	33	f1	2z	l	3a	6j	50	7f	6f	31	hf	3v	ao	23m	3h	3b	3a	3f	4h	3a	9q	84	3b	46	be	g5	5a	2u	89	1i5	6g	a8	2w	41	33	4i	3h	3r	3c	45	39	46	2l	m	mq	cc	37	3o	a1	2y	7w	3r	o	5c	3q	38	3o	15o	3v	ew	3v	4e	3b	8i	3q	3	o	3a	2x	19x	bm	9i	a5	2y	3f	48	b6	4g	61	2w	hw	o7	4q	38	7k	ox	7d	6g	3d	3o	5t	7k	3u	5j	15c	9c	5z	57	72	2m	7d	dc	94	3y	3k	3d	7s	4x	i	33	cz	7x	57g	4o	3u	45	87	nf	5a	eb	4c	5w	6s	7c	2u	2z	3g	6o	o2	dg	6m	ee	52	2t	3u	4z	3l	bp	10	2z	f9	32	3w	bo	39	5k	88	67	4s	ih	5k	87	e5	6b	7v	39	4b	a1	3v	2t	5o	2u	2v	ih	2t	3q	3j	31	38	3o	2s	8y	3l	7m	8w	7s	l6	15	3j	9e	2a	9kg	k7	dc	7e	4t	nc	bn	ie	4k	1h	59	3x	5l	jf	38	6j	a7	2w	c9	4t	33	4a	2w	k9	3t	4g	92	bm	6m	2u	84	2u	cb	3p	5w	3a	6z	4v	3f	5v	a9	6p	4k	4j	34	38	74	6l	11d	87	3a	31	41	4l	a5	4z	78	b8	37	72	3b	ar	3f	6k	so	2v	2s	4x	41	3f	ax	8s	3j	4f	2x	3s	4o	5s	6v	34	5p	cx	4c	7f	50	38	2t	ap	2x	52	7j	46	3u	3o	3t	4k	5z	3k	6x	6r	3g	38	3x	2v	2y	4k	2w	3z	8n	3q	2w	37	2u	3a	5c	3l	77	79	44	4p	3x	3k	3a	53	8i	6c	2r	2v	6u	3f	9n	4q	2v	a4	2x	dx	3q	1ce	9t	5q	9z	2u	1t	l	d		10b	s3	2v	2t	3x	6x	2t	45	6	c	2u	3	l	2w	41	3p	4f	5u	3a	fs	ie	82	2v	ku	2s	2e	c	8	33	3	2t	h	d4	2y	2	7	3	3c	3	44	i8	2x	57	3m	a5	46	4m	40	ft	3o	75	bq	9f	3p	jy	50	2s	5y	4v	s9	3h	2	5m	3t	37	31	25m	8z	2x	3v	6e	3i	3r	z	8c	c6	6d	1cz	45	4	3c	3l	34	40	33	es	3z	v	2y	2x	3z	36	43	41	3r	30	33	j	6a	7e	h	s	1		3l	3z	bu	37	89	1md	1pq	ho	4q	2s	5k	2y	73	2t	b3	hn	39	zc	ccg	dh	e5	5n	59	63	5s	38	ly	88	6j	39	4b	7y	3x	bb	mp	5h	4h	18i	cn	mk	3l	2w	9p	7c	2v	1j2	3d	so	4y	3e	5m	3v	bj	34	4	bg	3q	118	4vl	5y	av	3n	3n	1n	7p	3t	7o	2t	3u	6q	39	bq	2w	3c	c9	n4	2w	6t	3y	d	4m	b5	6m	6q	3l	1a	46	3h	30	68	3e	3o	4b	4h	6u	3s	3p	5h	2u	5x	39	3qd	6y	43	5u	fs	6q	74	e0	2u	42	5l	2w	5k	3y	9a	7u	3m	7	46	6m	103	3u	8q	3v	4i	2w	116	3h	bo	2t	3n	69	3x	3m	2s	ad	li	18e	ct	b6	43	19s	hx	km	19o	3y	2ca	ux	7ay	1d5	lr	h3	3u	135	r1	mc	4j	5i	2x	emp	3a	5x	2x	5d	40	2s	3a	nw	36	3b	3e	5h	ah	30	5h	5s	59	7h	gz4	57	5p	6w	38	5t	e5	30	2w	3x	40	4d	4w	57	56	40	3q	5p	16y	3l	3u	ge	3k9	5c	4m	35	gq	14t	13c	16r	d0	sh	bx	4a	35q	3t	bw	6g	56	e3	xp	e1	7m	s2	3d3	6d	2w	bp	86	1n1	175	12x	20l	cw	4a	1pb	41	3w	3r	75	32	dhy	30	sk	do	2yn	3j	j4	1gr	1ca	36	rk	p7	10c	36	3f	5z	1jj	4t	11v	3g	56	3t	3m	1dv	zx	5c	28k	3i	38	6a	2t	3n	3h	eet	84	6z7	33	s7	7d	7fx	3j	5u	4a	48	1cn	38	4j	2tv	3m	am	6v	2u	5p	8w	2yq	7m	3gd	3c	vs	3i	3m	1g	td	8c	l6	100	4c	3m	4m1	13x	5k	5d	pa	17o	u6	3m	j2	el	rx	ap	7o	96	1km	7o	8z	3h6	5j	vl	l9	10p	3v	82	fl	f6	sn	75	eo	2be	cc	34	5e	42	m7	2lo	4fy	3h	qt	l4	gl	2s	32	o4	a2	ei	dq	11q	49	eo	244	j9	ad	3w	pk	36	4a	4c	2s	30	70	2s	go	3n	3n	6a	9l	oi	30	3d	ii	2y	48	b8	fa	7d	31	44	4l	68	kn	7q2	32	40	32	18k	c4	3g	51	5d	41	eg	k2	e1	52	54r	vv	44	z6	13d	t3	7q	1fo	il	2x	r7	1ec	12n	zz	14c	6q	o1	hn	7x	i8	4f	dd	4z	c7	7e	11i	2x	6o	4w	p8	6n	e9	zz	65	aln	um	h7	2o4	3p	bc	c3	3d	6p	t8	hl	69	3f	j4	4b	5e	7r	o7	2y	il	a7	ve	sd	6j	qn	14h	3o	3a	dt	12c	5i	3l	2u	fd	d8	yq	tw	ca	mv	2dy	kx	rj	aa	62	3f	fy	3o	38	5x	3v	7e	79	2w	77	30	3t	2nq	5v	dg	9n	24q	lw	jz	9q	fa	1nu	1cw	9p	4w	qf	2y	1m4	9j	zq	3io	13s	18w	96	8d	3e5	18n	n3	13y	75	3ik	5f	1r5	76r	3q	4i	7b	32	1dg	2jf	56k	1al	yu	1jl	75	9l	5y	t2	v0	nb	3j	2s	ou	9q	1ti	wc	d6	31	ez	1ix	ua	2w	3h	93	e6	35	hg	36	39	cx	4v	2w	1go	3f	3v	51	3v	45	31	4e3	8t	54	km	cm	2w	5z	5qz	gf	fq	cs	44	6zy	hd	4d	hy	az	j4	34	3g	16c	8p	q8	6e	5c	48	j5	12x	5g	4r	mo	be	o1	5a	2kd	we	wn	27f	34	5k3	3t	bg	3o	kj	3x	1wk	2w	37	78	d7	2s	o6	sq	9zt	xb	36	68	es	7b	rz	b1	38	bm	13y	62	v1	dv	3e	3c	3mo	2z4	rz	6k	ag	5ha	2s	66	qw	3i	37	ng	78r	1cs	1c7	fc	9h	d6	5j8	af	f2	3g	37	248	8c	32	y6	58	o8	ri	yh	3j	6g1	h7	11f	aw	rr	ia	iw	8e	77	4a	iz	a4	rs	ie	2x	3c	nc	3v	xn	5p	uu	4c	3j	1iu	j6z	zb	7v	yf	4du	49	a1	23h	3a	q1	1ge	j4	6o	ac	35	jb	1qy	3k	6e	3t	i8	55o	mv	vp	hq	ck	iw	6k	em	kb	f5	43d	c2	qn	d9	66	xr	jg	2ea	y3	2kz	p6	z2	n8	h0	30	3b	de	i9	nu	yr	1fn	172	us	rr	5w	2s	if	ec	3t	39	5o	3o	kf	185	g5m	3j	lv	23d	e6	50	ap6	ev	5s	2s	o4	3t	9u	5k	da	3k	e3	bd	7x	7v	4a	34m	7l	4h	fx	2v	f9	79	7h	6u	5j	3i	5a	ew	6k	a0	3s	3j	35	q0	2w	lw	5q	3e	89	135	4j	3o	90	2z	4lb	5i	35	3s	5v	6j	ff	2u	56	ci	dm	2s	7i	gj	5h	33	36	3m	21m	1rw	v9	p3	2rq	2vn	cj	14o	ws	s8	14i	97k	my	qs	155	34	nc	oj	4b	3t	15a	a	3k	1jk	7u	4j	ax	9j	g	2u	3l	xi	5x6	r8	3g	pf	4t	33	c2	4o	4o	8u	dm	3l	3m	i7	3k	3r	2z	39	3y	3g	dn	3s	9x	58	4n	dv	8y	ax	2t	ll	8g	cz	5r	u	4j	30	7g	g5	5b	7q	h	eq	66	8p	3r	1uh	36	6o	c0	1b	9b	9o	3y	57	3k	5d	7l	6	30	4f	3q	5r	1o4	35	4z	3o	43	5u	6o	2s	4y	4e	59	6b	3v	8v	5o	43	57	1o	3j	fg	2v	6z	3u	3h	1	17	4a	5k	10	2v	7t	58	we	b8	3c	h1	35	3b	8k	7w	3d	3z	6l	1	3q	3	47	ec	15t	3d	3o	2v	8d	55	3b	f7	4p	bf	7z	8d	7h	6y	1iu	3c	8s	81	3b	5h	e	2h	i2	4n	3f	2x	4m	4f	2v	eb	3e	6t	5i	a1	4k	2z	1k	39	3e	35	3y	63	35	48	8k	4t	7a	2v	4j	6m	sh	4s	4z	5j	7i	gh	h7	e0	gc	3c	97	aq	98	2y	7d	32	2s	1i	67	4j	2z	53	e1	fp	6v	6b	6s	6m	5w	71	2u	3f	45	4l	34	49	3a	3l	2n6	2u	2x	2x	63	hf	fe	w2	7x	3z	51	h	3h	6	3g	2s	5s	2u	1p6	4w	42	4a	62	xc	jh	jg	3a	3f	2x	7o	1to	9j	82	5p	98	4e	4f	4l	4w	4z	cg	7e	57	3z	3c	3o	36	3q	3p	34	31	41	4j	mb	4q	38	3f	3y	5u	53	49	70	41	4z	2w	4u	3z	5e	hp	7c	5q	81	63	d	d	3q	23o	8s	4u	65	7m	5y	8y	7c	25a	cr	ar	ay	37	8p	428	bd	ak	3a	2v	ep	2s	2x	34	8e	3l	4x	8u	3s	7l	35	ar	ik	6e	9g	7ev	8p	35	4a	2t	3t	3g	4i	3j	ha	2s	8i	3q	ef	34	g1	gh	a9	3u	3db	4b	bx	5f	45	bq	4w	3y	5x	3a	38	7w	7g	3i	3g	5j	lp	45	7e	yg	4c	52	dl	3v	71	cv	5r	6u	39	55	by	4a	2t	3q	7f	47	47	jg	5g	2y	fo	j3	4c	gg	5x	35	40	6i	3f	92	39	5h	3d	j3	33	64	7k	c6	75	2s	55	9n	3f	20	5v	47	ao	4u	8d	41	3h	4w	4t	63	3y	3b	3z	5w	2v	3j	3x	75	3e	2s	1au	62	4m	7e	44	4o	53	6k	2u	2b	47	14	86	2s	2x	6y	47	3j	3a	4b	6s	38	5r	2x	2ig	58	4i	58	5a	6n	6c	3w	4s	38	5e	39	45	4d	75	3x	44	42	72	46	3i	64	2e	d4	5y	5s	1f	mw	2t	6j	54	9p	2z8	2w	13	3o	cy	7i	3h	3x	43	9q	58	9j	4d	5s	2u	4c	cp	6z	2s	5r	3w	2t	bq	ci	df	45	4f	y	5l	5o	cq	2s	3e	45	60	3h	3e	79	5r	71	ib	90	4r	25	2	e	a	7	d	3n	4w	eh	4f	44	2v	4g	3k	6c	41	3y	38	7n	5h	2x	33	3g	2s	6n	3z	3x	7d	38	56	33	e8	33	44	6w	91	41	4o	4p	9j	od	n	43	1a	6e	3u	3u	4f	1nf	3s	33	55	51	4z	53	31	4f	2t	43	53	8u	40	3w	4y	ni	3p	4k	a	4c	36	2u	7c	2w	4v	6w	2v	3i	4s	31	4s	32	3m	5m	32	58	4q	76	3v	87	7i	3j	4l	fh	3m	3h	53	3a	8u	8p	5s	48	78	4j	4i	6l	90	3z	6u	8c	3k	74	3z	4s	ft	30	69	6wy	dt	2w	a9	ew	8q	8v	4z	4o	45	3p	45	3o	2t	3n	4d	2u	5j	36	7i	30	4t	3g	9l	3m	35	3b	34	42	3e	45	db	7w	95	a6	4k	3x	41	43	w6	91	6c	2z	2u	30	41	63	4c	2s	32	v	60	9o	he	eb	44	5j	2	8c	4i	ac	8	6k	3r	3k	10z	1q	g	50	1yp	2t	5w	47	40	4c	2t	5b	3b	5n	1ij	cw	3n	at	3v	7y	r				f	9g	11	44	57	1hk	1fz	38	44	65	5e	4h	52	30	6a	b	4c	2	4t	4k	3w	2t	ig	8u	3t	43	4o	5w	34	35	4c	h6	4b	3t	3r	cy	rn	2x	2t	4g	42	51	2x	3y	1a	2w	1	c8	6j	1q0	5pg	32o	x8	ql	38	36	bn	5e	52	98	7b	bh	dr	5z	bz	4d	l	7m	8v	e4	4n	bt	5k	4q	5k	7y	66	60	34	3j	3y	m9	3v	6i	nn	3x	3g	2t	30	46	ig	7f	52	3r	8i	yb	3a	ah	3q	az	6d	3m	7d	e7	3i	3u	41	4b	3m	2t	ru	1cd	e6	3v	36	3g	32	4h	2u	3l	5m	3a	5l	54	7g	2y	3q	2s	68	im	3h	2v	2t	6a	1hk	kg	3t	5b	d2	13q	b1	4r	89	en	1b3	5j	6e	3v	54	91	2z	3l	3j	39	yy	2t	75	3v	3q	4n	31	8u	3z	2s	6r	au	2bu	j2	53	3v	6s	5x	2y	3y	op	5n	3g	35	8d	3i	8b	4h	69	3a	o1	5x	5f	jb	43	59	d7	5p	6l8	2u	hn	u8	52	9n	73	5v	cr	3e	69	3a	5b	4e	2v	8n	4d	7r	6s	1x2	3y	3t	7r	2v	bf	wg	9p	101	6c	3n	ia	85	39	45	14y	4g	55	2v	1e1	6i	3r	9r	4h	64	3v	lf	2s	5k	a6	3t	39	3a	5h	5l	4z	4n	32	3i	7b	3l	4v	36	53	34	32	8k	3f	3o	1o4	5z	9l	5s	g6	33	82	2y	3j	a3	4v	32	5r	ty	21k	4l	5u	1y8	44	2y	5d	4u	4v	72	j2	c9	4l	3o	3w	q7	3d	ag	2x	sg	8d	2u	r	68	77	4n	7i	6c	7x	30	r0	4x	b4	j	57	4n	6d	2s	c1	4s	5c	33	6e	3l	q	34	6d	tj	vr	87	4l	30	35	3u	1c0	ag	4y	5s	f8	39	5v	2z	50	5d	cs	ao	48	im	3i	3a	62	3e	9l	4h	2t	43	7f	55	77	2v	38	4z	3e	3j	qq	41	3r	43	4d	7u	1as	9u	5x	3i	2s	2y	6p	2x	2v	44	d6	88	49	5m	2v	89	b4	3o	70	35	2u	79	3t	52	qz	4j	sj	46	bn	3h	7h	2u	a6	hg	3d	2t	8u	m8	5q	11x	e1	32	8ij	42	4x	7v	5h	4p	68	3j	3e	3c	4b	nw	52	2s	2u	4r	3e	3w	1em	50	3jj	12n	49	3q	3y	4r	69	5u	5b	3q	8v	3a	gp	34	40	85	6w	33	3b	3m	e7	45	gu	4p	5t	3a	4wm	4k	61	4b	81	53	ae	3z	88	3o	8e	41	4o	3h	8j	on	13a	5g	4r	5f	5v	2x	4u	xi	g0	47	2w	13r	a	13r	v4	117	4a	37	x8	5n	3y	fo	4u	56	68	38	4l	8j	8z	4i	2y	6i	pl	dv	3t	3u	q8	5q	4b	f3	37	4t	c3	42	3d	93	60	4k	be	dm	6jz	34	4t	lw	8s	a7	2y	3p	2t	fa	3i	hm	w	6p	nn	4c	eb	50	2u	31	7v	7n	6k	7d	9q	2w	66	5k	3y	38	5l	u2	2t	1je	3a	ta	51	82	h	2s	3w	4v	3y	5v	1dy	5i	2v	3i	64	3k	36	xy	ed	2w	1f5	55	1t	rp	3c	gp	2es	zp	8j	5f	34	15a	33	fb	1uu	dd	an	f9	z2	7y	cs	7z	2u	3p	yn	ag	jg	94	gy	9sk	43	57	oa	mh	3b	4u	wn	hz	71	bx	18	a7	34	208	rs	2s	1c0	50	7p	3z	85	3s	59	7l	5l	xx	gy	9x	ol	3d	39	40	60	i9	8c	2s	ce	4u	39	4j	3r	18z	3k	o5	4p	32	7y	4f	38	w7	41	4n	cj	4l	54	6s	3d	6e	2x	ru	4b	tc	3a	2cm	2x	4c	3c	6m	3p	3c	38	2x	hw	9z	71	47	3a	2t	8z	f2	2x	3l	2s	dh	6h	6x	41	qr	13w	sf	83	4v	6j	ph	7c	3m	3a	6i	4z	69	2v	14q	3m1	4n	6i	52	66	6e	ei	85	4u	1nd	9m	37	cy	4k	3b	5f	bf	3g	1ar	jl	3a	34	5o	ck	8n	4a	2x	5a	9i	5g	82	2w	5e9	3b	7a	46	6a	47	6r	62	8a	b4	wc	4i	32	4k	2s	8w	5g	dh	88	56	3n	4e	9q	32	k1	64	xz	6u	97	1wo	ec	3i	3w	2y	26f	bh	4q	3j	3f	6r	5k	iq	3q	2v	xb	au	8i	4m	6p	49	75	3n	3m	35	5j	4i	37	kp	48	52	39	4w	tt	kx	13q	86	86	d8	i5	7m	31	2w	2v	56	3v	ei	4b	6j	3k	bs	ca	6a	ec	46	39	3n	4q	3f	aj	33	71	49	4h	8h	42	3k	64	99	3t	4g	30	4q	4x	sk	3k	3v	ef	3f	3g	51	3kn	df	3e	3z	8e	8a	78	44	30	3q	34	49	89	38	51	e0	4r	cg	4f	33	8v	68	5a	2u	2t	co	30	5kg	3e	p0	xo	30	3f	3q	73	2x	10v	9y	32	52	fi	4v	49	4c	89	49	3l	9h	49	18t	3n	43	xv	3w	sn	8z	49	df	32	1le	1ar	2x	3d	4g	4f	4u	36	3x	6y	oe	32	8r	3y	5x	148	3b	2v	bf	4l	33	3l	13l	2y	3g	7b	2t	yq	45	34	3y	3e	gj	2t	3b	6t	48	4q	eo	9s	3x	8g	4t	3r	6j	7p	16z	2y	8g	5k	44	g2	3m	h9	2u	2s	97	3b	7d	3f	4j	3r	nd	6f	4l	9p	3t	32	96	3e	70	65	e0	73	5p	2z	5n	6m	5c	9a	p0	2s	3w	6s	34	65	1s3	7b	3o	2s	3h	4l	3e	fc	3n	5h	70	6o	38	6a	5ip	2x	8m	8m	ci	51	5k	36	6k	38	5k	4o	g1	3q	4o	5j	5e	da	9x	3b	j	3c	5j	3t	8s	2s	52	f	3i	p9	45	4s	2w	5i	55	39	3o	az	2s	5o	1sf	3l	g4	52	3g	123	5k	3d	nj	2u	3x	3n	3j	2z	3q	45	3e	i0	64	8o	v	3d	2z	5f	32	4d	8	a7	2t	33	3c	34	76	1f	5o	44	s	q2	g8	41	2v	3i	51	56	6z	zg	30	47	ft	4c	m1	7g	bu	55	ah	3k	ap	4q	1ss	45	8l	4a	3r	ak	3a	59	36	8k	4p	6n	8a	4r	4a	5k	dv	3s	c1	hx	4u	3p	7w	r8	3o	2x	5j	32	4w	dt	bq	3f	2x	e7	4r	7a	3o	8g	q5	3i	18s	2v	2u	33	94	9x	86	3a	30	4i	41	b7	2u	ad	68	98	31	5w	3n	5z	xd	36	d1	5h	4v	1iu	37	4n	4o	3b	7o	3q	9a	8g	6a	3p	di	16d	4b	7k	5i	eq	cs	3v	6q	2x	7j	4c	4v	4d	2t	40	gc	32	31	cy	83	36	35	bn	32	2t	gj	3f	68	3o	bd	2wx	59	68	16q	4t	2v	76	4k	c8	6r	k5	3t	6q	k1	6o	98	3f	kj	f4	5d	14o	8h	7n	5g	3g	3w	4f	uh	3w	3l	3c	b5	4h	4d	ad	6p	2u	6r	bd	3s	a7	3d	3h	3d	m6	7f	59	da	3f	2u	k5	dg	8u	2s	3z	38	3h	7l	b6	3p	9u	aq	my	24i	3z	3t	3n	5q	27	3o	2s	55	2x	80	ba	dq	3b	6n	31	2u	6h	3a	2u	9k	6y	2s	5f	47	9l	39	35	gv	9v	6e	31	3x	6b	4h	3x	3x	3y	4m	36	43	10t	35	9l	36	40	36	5o	4t	3w	j9	59	30	3a	4n	m0	3p	41	6t	ef	4f	3a	4o	41	38	7f	7id	5r	80	3q	46	bz	3l	5f	g8	5a	g3	6r	44	36	48	cl	98	ks	8e	9l	61	jb	je	54	39	7b	5j	3i	q4	9p	5v	80	6f	4p	78	45	58	bk	4q	af	9x	3h	2s	6x	5e	4u	2t	7e	3l	39	46	5a	4j	2u	4t	4a	35	1fw	dm	4f	90	44	5e	4c	3c	34	b2	5e	52	3s	37	xk	4j	5e	6z	3e5	4t	fv	5i	4i	d8	p0	3f	8y	3b	17q	21	3v	ng		14	2	23	d	39	5u	9e	95	cn	2s	93	2s	48	8m	80	2hi	8y	9m	fj	49	5r	30	3x	4g	2z	66	3z	6l	c5	2s	2u	8w	3i	3i	5d	2j9	4w	ib	1tq	141	99	5s	7x	2t	c2	12x	34	50	db	yb	a5	nn	6n	cy	5f	7y	ti	5n	5g	ht	gk	hb	pf	72	2y	9y	2t	do	7f	6t	b9	46	49	9y	es	8j	si	6h	2br	dl	4z	7d	8j	hq	3w	7o	7g	7h	4a	5t	no	az	7zh	3k	ui	1o	hp	4k	44	3v	t	85	dx	1ix	47	16w	83	19	8v	du	4r	3g	5u	9v	x	2w	43	5l	95	3d	xc	6b	2w	96	9y	39	1j	3i	nd	ys	1h8	3m	3c	6d	3r	4k	k	3	5	34	30	2s	4p	3a	3t	64	4o	5f	38	i0	16v	a0	81	4s	f2	25	kn	3x	3l	4a	5m	3o	3n	2u	56	5k	l1	2v	5o	9w	45	3i	2z	107	2s	2s	2w	5y	3k	33	5u	4b	6c	5x	4l	2tu	35	45	2	2t	4i	fs	4c	x4	3l	9d	ro	2w	35	f0	4x	3b	9i	2u	r0	1a0	d3	40	5k	3y	je	32	58	bk	sr	3t	3u	b0	x	32	3h	3w	3b	ho	34	64	4d	i	k	6l	6	11i	4z	9l	79	3t	5n	79	f	p	d7	44	39g	3p	5f	3m	56	9p	62	1	5q	2v	3r	6l	n	2z	3r	6s	33	3j	3y	4x	39	xk	6m	3g	c7	pp	4y	3p	50	3c	52	9p	7	58	4g	4l	39	3n	4s	3t	4t	3ge	3s	3p	34	6w	2s	34	j4	3o	nh	u		i1	34	1c	2i	wx	42	1	7	h	37	33	4b	2w	v0	6y	3a	p3	k2	d	t	1hf	2t	sp	cc	5n	3s	6y	5b	64	gs	9u	60	4m	s	2x	4o	160	44	pq	kf	jq	46	5z	60	3a	4g	43	75	ef	4v	4h	17w	al	9g	3a	57	ib	2u	75	150	bd	i2	68	12i	34	ca	k7	wy	fz	8h	6m	1ez	ao	4g	h2	9hi	bj	9v	bz	ad	es	ap	6y	56	8c	kn	2u	5g	2y	5z	9f	4d	f	7s	ao	dl	i5	2x	ff	4c	7u	n6	8y	19p	4z	7q	tx	4t	4p	dl	2v	3h	aq	61	2s	11	99	n	8g	bg	vk	8k	iq	cn	3o	cz	4f	73	2w	6x	4c	1b0	85	3v	18a	46	4p	op	3h	98	k3	am	75	mg	4x	36	7d	mk	39	95	9u	8l	gd	bk	3b	e7	98	5h	bw	55	3f	34	bt	5p	8n	11	xd	3l	4q	3z	4c	42	ev	dw	4g	g8	3y	nu	90	8r	bg	g0	2t	e2	64	4r	f5	bm	f5	3t	2x	6e	ft	14e	3i	2s	3s	3d	br	60	3e	5k	5k	g3	ad	3b	33	f8	30	5w	3s	3m	4e	42	3x	6b	62	l4	4c	6h	46	2s	dw	26	2y	c7	ad	b7	5i	48	8d	5e	7i	kl	6o	5w	5j	67	mg	9t	72	3m	af	2t	n6	6g	f2	jo	6k	5k	dw	2s	46	43	gv	46	bv	6h	4a	3i	bq	yv	32	xb	le	6o	2x	3b	7t	j4	9x	5g	9q	4p	aq	2l	2y	46	a2	10s	4f	8v	1	aa	3j	w8	cs	6a	6w	c5	73	34	175	5e	2w	4o	6e	ja	2y	a5	fa	au	a5	uu	3a	5k	f0	pa	8h	3q	31	1di	5a	2v	4o	7r	c3	33	qe	9m	22q	2y	fk	f5	37	33	5k	r8	1fe	3se	im	3t	30	db	36	2v	u0	5c	4a	4r	5j	bvg	3v	8p	ew	6c	2s	j0	9i	fa	8k	8l	b5	3j	4i	bt	b4	5z	70	a0	31	kf	7p	af	cx	ka	hx	3c	6y	4k	3a	91	4z	3q	66	fk	3v	3u	4g	4z	kg	c1	4c	a5	3t	2td	sw	1mw	3p	3r	sw	3a	33	3i	6b	3i	2h	41	r1	3m	31	4w	3g	4x	4i	3t	6t	2u	3e	66	4h	6k	54	3w	3p	4j	km	39	48	3s	40	40	3m	4a	38	d6	o4	3c	3b	1c	ag	3w	39	2y	u3	48	61	86	8b	142	5g	a9	3c	go	4b	4t	6t	5f	4m	2v	5f	7g	5p	1	1	77	a2	16z	4h	bn		3p	5c	am	36	4j	30	3w	2z	3c	4j	m5	an	d3	1z	8y	bc	2t	3b	8t	x8	3w	5l	y2	bw	5h	7u	49	co	to	gx	5yx	70	57	55	2x	ai	4h	hi	3m	3l	6u	7y	92	2	1	q	u	14	7w	3h	78	2t	39	an	ze	58	4v	4z	37	4n	30	4k	6f	37	3b	61	30	9p	8c	3q	3k	3j	fc	3q	6d	39	5w	de	ca	38	34	3u	fz	7v	8l	63	8c	6l	9x	pe	3r	3s	6y	8m	2s	32	b6	8b	9y	6z	33	3d	2y	4j	65	3x	6c	4c	7i	58	3g	4b	3a	15	3m	4z	4j	3e	9k	3o	3s	3d	df	5r	3p	3v	97	du	36	qt	3j	3z	7l	3f	6h	5v	2y	3a	38	1fd	77	59	6n	30	42	y	34	4r	2t	3m	3z	67	k5	2y	10c	3j	3q	2do	2u	bl	jj	6x	d3	18g	cy	a6	e6	h4	1bl	5z	2z	np	3h	7a	bt	68	37	32	7d	3a	9j	3v	km	39	39	5m	2t	8o	k2	v6	31	55	cm	5v	d6	39	3l	5d	cn	11	sb	5q	3o	3g	k5	5f	17i	30	32	62	3m	2z	4d	5g	78	61	gq	46	2u	3o7	a1	8c	47	l7	3c	jg	11q	7o	3o	49	35	3f	38	pc	47	gf	3j	6t	r4	2w	3c	6k	ey	7m	2s	2la	2s	ed	5k	dp	36	2v	3j	eu	3n	3m	6k	72	1oa	2s	3m	3w	3m	3h	41	47	a18	2u	2w	2v	2v	3y	e7	84	4n	ap	5a	gv	35	46	4b	dw	43	3e	4o	46	8v	fy	1xr	5y	2xk	47	2s	dq	3j	5k	hm	46	8u	34	2t	a2	ae	3o	37	p4	6q	3y	nq	5h	6q	b5	5b	41	36	bv	bq	4u	5k	fo	9v	5p	35	3d	2v	a3	3z	7g	3x	8c	a4	6l	2z	5d	8yw	63	1hd	3c	3h	6j	3l	5l	39	ew	31	3c	5h	96	3a	mp	ip	3j	2y	9c	3a	m	37	3x	1ba	3g	2s	6b	62	3o	3l	3g	3j	46	50	3k	88	75	dj	5c	3m	6b	3z	42	7z	5j	39	6w	35	59	4x	5i	4q	3k	b0	2z	hs	5c	1	6		5n	4q	3t	bm	3i	4t	4p	be	18	3m	4g	bw	k	15	5d	j	3x	9	3l	2v	ee	4z	2y	71	s	3a	10	h	i	2w		8e	156	6c	3i	3c	5j	h	5j	9l	7k	2c	2x	4b	4p	3x	3s	53	71	4b	1g5	69	83	ap	80	7k	a8	2v	7z	8u	6i	62	aj	31	5x	2v	51	34	3q	6z	4c	5u	6y	43	39	ze	2s	5z	3y	4h	5z	hk	69	5e	9q	eu	v5	7f	4g	30	3j	6b	9l	bv	a0	89	5b	bh	4o	xe	g	3k	do	gk	3j	2y	4k	2s	hc	6r	75	ba	6n	d7	2z	2z	9h	51	3e	7r	7o	h6	54	8c	6t	35	2t	e3	2u	6t	7p	94	6q	p0	5k	3x	ub	2u	3a	8l	ch	63	f0	2t	31	2w	fj	2v	38	e6	2l	7g	8v	3d	3l	46	60	50	60	3e	3a	3h	2s	38	48	3c	2u	5k	3m	2t	38	3k	36	3z	2t	80d	6r	4s	3f	3z	43	3e	4f	2w	3k	4e	2z	2u	2v	40	4f	3y	40	3y	35	3k	31	2v	4z	3c	3t	38	4h	4b	44	6o	3w	40	46	26	9f	87	yz	6h	31	8i	67	18t	wk	6v	fp	2y	8g	ek	2t	ra	4o	gt	4d	43	2u	2v	5v	39	4o	7r	65	ve	4n	32	ez	6k	7	9	3	4	5j	jj	59	wb	34	b	nh	5g	5k	96	44o	17	3v	3m	5n	e1	9d	4e	5z	c2	3z	3q	3p	3q	al	15j	53	86	2s	6i	e6	yk	3w	fy	32	df	3n	bo	lc	36	i0	2t	hf	3o	9x	3j	4a	8z	s6	3l	8o	8s	t4	32	gx	61	9p	2s	vh	49	4s	38	as	5v	2s	3k	2v	53	kp	7k	2s	6x	83	4m	6l	85	yt	gu	6c	2x	17v	3mh	j5	5k	qb	104	e2	45	3h	38u	bt	ij	1k	n	99	3k	a4	56	7d	b5	1fe	s4	1iv	ax	71	dm	34	2w	6y	3m	fq	3c	30	3q	4j	3r	9l	35	a2	2w	163	3w	3j	4x	3m	6	3k	gw	4c	4n	7p	3d	7d	4cn	39	32	5o	40	3m	2t	32	47	4e	6c	7b	72	39	78	6d	72	4f	3u	7p	2t	58	7g	2	1	7k	2	34	bs	69	3k	73	6i	mb	5	87	wj	21j	96	65	v5	2s	2t	4e	8b	2w	35	72	45	2v	70	8u	7w	5z	45	gm	1zv	5k	3m	3c	6j	6e	da	6q	68	79	ci	8c	4h	3j	1h	3h	6v	96	em	4g	34	4x	1	54	bq	1ma	3n	2s	17l	7k	ct	lj	3l	jp	es	2s	34	cq	24	33	4	5g	3v	11s	3w	3a	2w	1os	3c	2x	3e	46	4d	3xs	30	3h	4h	3a	4l	44	3m	3h	31	4j	5d	42	4h	4e	32	3e	58	38	38	37	4r	2x	4u	4p	2s	3j	4z	63	38	36	4c	3a	3i	2u	5a	72	3b	2t	3w	3i	3c	2z	at	5g	5c	3o	3f	3n	iv	33	5z	7m	5b	5v	7m	1	46	sm	5l	6f	4n	4g	36	3d	3u	32	3v	2y	2s	3h	7t	66	j9	3m	m	1eh	83	70	94	37	4l	2pp	8c	m0	113	a4	ci	3b	4j	3g	6m	30	ck	3l	55	3q	2e6	ew	40	q	8p	7s	1ey	5e	50	cb	47	lc	pm	1pq	3i	d	32	3f	70	b3	4s	7t	ek	fx	8r	bv	m0	c46	9w	rc	eg	6v	kk	5i	a2	5e	bj	4j	g1	c5	9y	dm	2u	ap	3h	4v	3i	14c	34	5h	7t	3h	13u	4c	55	57	47	ku	2v	3b	6s	3m	46	9r	3p	ey	6d	5n	3c	7z	ay	36	7c	3e	5n	33	3m	6s	a9	el	2u	7i	98	9g	29m	5y	ck	db	4a	ci	2t	4v	37	3q	1d	6	59	50	fb	37	5p	338	30	6i	3h	2y	2v	62o	1fl	276	5t	35	7n	2y	cm	5x	a2	7b	6b	6b	d8	9w	242	h6	45k	l9	8u	5m	41	5o	6g	6m	66	3p	4k	53	f2	31	d3	5q	3x	32	up	38	7d	8g	7y	3w	cm	79	6g	63	8l	3h	ax	r	31	jq	7i	7v	50	50	7c	2z	9c	45	2t	4g	2x	gs	r3	6b	6e	9f	6o	p2	6	6	2v	3v	4o	2s	2v	5a	39	2z	3a	2u	6m	13h	bd	2t	3n	7m	31	8	64	4n	6o	2a0	6o	50	2t	9y	a9	64	2w	9j	3j	32	5r	b2	2y	56	3i	2v	47	re	d2	5	p7	1c	8	3c	7s	69	33	44	6s	f8	74	3y	47	69	9d	i	60	4g	jq	45	2y	7a	43	36	5l	5b	3e	2x	39	3m	cv	4a	7q	1ap	4b	2v	bh	7x	et	33	3b	4x	65	33	37	3a	3f			5g	5z	53	5f	33	9	w	1	9	4	4	82	79	4m	6w	6o	5s	d4	5b	19u	6l	3z	4w	4e	f3	3k	5n	a	2e	9r	33	ae	3d	2x	37	3d	2t	7e	2w	3l	4k	35	2z	36	3i	2w	39	4n	47	35	5x	6g	f2	3x	4v	5l	4e	4o	5m	34	75	3	3g	4h	d6	2y5	5v	5o	32	2z	bn	4w	4r	3x	5r	4e	3y	49	4v	2v	32	8t	3m	el	4d	60	130	n0	rp	d	2w	8m	3i	52	2x	4y	3j	8i	4c	32	3l	40	2x	44	3e	3s	3e	3m	2t	30	37	9z	32	2	cp	k9	49	31	3p	38	2z	4r	31	3d	3m	3d	3l	31	44	j6	2v	4v	39	w	3l	2t	53	41	6l	46	s2	2w	dj	35	3t	9b	3c	4n	30	4l	75	5m	bj	3d	3j	e7	17	5r	4	2x	44	2z	9r	6k	36	5l	220	34	44	6	43	35	37	44	1	3c	oo	2	7	2	i	78	4	2u	2	3m	8	2v	5y	49	3q	57	3i	b0	2	8w	8q	hc	81	6	6b	3d	3u	3y	a3	58	2	ga	2s	i6	32	33	2t	2h	fv	4a	5r	39	2s	hy	5f	35	8	3o	3q	1	bf	d	34	8f	4a	3l	33	39	d7	7s	4q	39	1	87	di	2	30	7y	hu	6j	67	7c	4y	59	32	l	2v	3l	7c	7u	44	fp	2u	2t	3e	46	45	12h	240	76	35	32	4y	4t	35	34	38	61	u	15c	7	6sk	1sd	5u	3f	d1	40	6b	49	5l	38	3i	4g	pb	76	5m	7x	32	4	de	4	9f	38	6p	3b	f	3	1	l	3	8n	pd	3s	2	5i	z	a5	7e	2z	3k	ix	bh	4x	33	2u	i5	4w	17q	2	3c	3	8g	6	5b	3p	3y	30	4s	51	4n	4a	2	5b	hl	4l	j5	hu	3h	as	r2	37	57	3p	6	5	30	8s	5l	10u	3n	s0	4a	6l	58	1sa	6l	3x	7n	74	2w	3w	4j	41	4a	31	7w	33	38	16f	2w	3o	2x	5j	iv	6x	3p	36	2s	x	37	60	34	3s	4f	5s	6j	44	3t	56	6m	6b	2s	2	cn	3w	30	3j	2s	lp	6d	67	5g	6s	2x	2s	7s	fo	4	g	g	n	2u	zb	36	ks	7s	78	72	8b	4z	99	jt	2s	40	3z	7q	gj	53	9s	1iy	79	2y	3p	4j	5b	41	37	1	p	3i	3v	aa	66	mn	6d	2s	9l	3l	cx	3j	44	3b	7w	b1	35	r6	bh	18z	4u	t	38	5j	38	3c	2s	2bc	3y	36	6v	49	4h	4p	2s	3e	2v	yh	7r	a5	4m	70	4w	6c	6x	53	3l	6s	hz	8c	4i	3d	2i	60	34	52	58	ba	4n	6t	3u	82	2z	35	5q	3i	1cp	3p	3c	6o	9s	2u	8	k	3o	3z	4v	cs	7y	2t	86	4z	5q	5k	3k	80	ci	41	6a	4c	54	4e	32	65	3m	39	15v	36	2t	4l	3n	6b	zg	5l	3b	1		4c	c2	3k	71	4o	3d	zc	4r	5z	7j	2t	5w	3z	ef	36	8k	3a	20x	6p	64	9o	4o	6f	67q	7v	66	85	85	ac	3s	8g	8l	9h	3c	3s	cx	el	ad	asz	7z	33	cv	fl	a5	fc	6j	5j	7j	58	99	b3	64	gd	46	7e	38	3b	5s	6f	g3	43	6d	4h	4h	76	4r	41	2t	3n	5k	2z	ly	35	3t	8v	cg	3b	bj	50	2x	7q	5q	4c	2y	3q	4k	31	7i	6x	3r	5a	2y	49	4i	3r	5z	48	44	bo	4z	3k	6f	nm	3m	8e	37	12c	2x	3b	3u	4g	3g	10	1	14	2z	fa	4r	u0	kf	1ht	4g	lg	gj	q5	1j	4l	83	3b	t6	5q	db	3t	8	3w	c0	3f	3s	39	8m	fh	92	4d	d7	6v	2y	e8	56	1b3	o8	66	3q	9d	1mp	3x	33	aj	79m	74	k5	52	8i	cd	gt	50	3e	6l	9q	48	54	46	4h	71	40	nb	b9	3w	3z	2kq	3h	2z	2t	7k	31	ad	2t	32	5g	2s	3y	36	ae	4y	32	6b	35	3e	3y	59	3k	6l	3ol	6l	69	81	hg	4p	5d	ii	2w	75	36	93	4r	1pg	2w	38	8d	50	2w	4y	33	ii	16v	5q	ab	69	39	3c	4e
+1t6vv	6a0h	6a20	763ph	6a10	685j	69hb	69id	51j8k	51jbw	6ktcl	6v0ft	7t68w	69zi	68le	69ts	51oil	olg4	oapc	ol96	oglx	ofne	oetq	oecg	ocax	ofer	oh29	olfd	24n9y	24l8e	1wa4g	gsdb	1w96u	1w8oz	1w8kn	d7sr	d7ck	ikbs	ikbt	ikc4	4kexi	4kexp	6m5bn	7tzom	1c2my	8460j	1zrab	1zu3z	1zu5r	1zu8k	1zu96	83nze	1zre6	1c2x3	1bzok	1zqu1	1zqf9	1zrem	1zrkp	1zu18	1zr5e	1zpsv	1zrt1	1bxp0	1c0b4	1c0qp	1c149	1c2ud	1jjyl	1jjyp	1jjyt	1jjzc	4mapy	4y1s2	66ypa	6bs3h	6wgr1	6wgr2	78uu6	82cf9	82cfa	82cfb	83o4l	8460m	8460n	34fw	34gt	34he	34aj	1c0ae	1zr47	1zqkr	1bxqw	1by1z	1c00w	21gxl	21hnr	21ic4	21j55	21j9r	21jl3	21k6j	21k93	21kkr	21l8w	21lo7	21mxj	21n9n	2a8j2	2aubi	4hij9	4jv1q	4mq5o	76uo5	21gls	21isa	21n5y	21nal	3zgj0	2a96u	21ia1	2aqqj	2aa3e	2aqlf	21h47	21ha7	21l74	21mmp	21mnx	2ach0	21lm3	2a8b8	2a7ve	2ahva	2a8e5	2aedh	7hy1e	21iim	2addf	2a9ll	2a80y	2a8t9	80c18	2a8ow	2aa2z	2a7pt	2a839	2a9vb	2a7rx	2a5uf	2a8jt	3i294	1ngom	1naw8	1njkj	1nhdg	1nf74	1n6op	1n9ic	1ncun	1nknh	4stiy	734wk	0	0	1akbp	1a16q	1a768	1ajjn	1alef	1ani0	4y4jr	4yxoi	18fms	19zz2	1a02k	1aelb	1akjh	1algz	4c2pa	4yx6f	6bui9	18clm	18jex	1ad97	1a99d	1af52	1an5n	1anur	64s14	18883	18azz	24o3l	24o5e	1t70k	ck3f	ckzw	ckkb	cjsa	cjbv	cj49	1warx	1wcbq	1weep	1wh58	1won1	20bf8	smyx	pehu	pmei	pucl	pvl5	pzhx	smyu	smyz	smz2	vclu	4xw83	pefe	pefx	pegz	peh3	pejc	pejd	pejz	pf28	pgay	pl3l	pokd	ppjj	pq0d	psi8	pwya	smz4	sx8s	4kysn	4lqwr	50oyc	5gl4x	5unbc	6s96w	72jyx	839pi	pefr	pehz	pekh	smyv	smz0	pefm	peh6	snts	pefn	pefv	peg1	peg8	pk1a	plbt	smz3	sntd	sntk	4gehr	4gejp	pef8	pehw	psxf	3waf9	peff	1nqkt	1o15u	1o2yp	1nuoy	1nyoo	1o17n	1o2wy	1nt53	1nun1	1o0v5	1en8d	1ei0t	1eipk	1ekoo	1ek6a	1emso	1eipf	fpeq	flvl	flcz	fkyr	fku8	fk82	6810	680s	67yf	893i	9482	94ww	1fbak	1fcp6	1f9u4	1fbur	1f9qv	1fcp7	24poc	24l3h	130gr	1310q	2bn3d	6tsik	2boc3	2bq1e	2bqhz	2c0o0	2bugl	7fvqk	2bsdu	2br40	2bp1m	2bntk	23b2z	26i26	20ma8	20sct	2113z	20osg	20rmq	20sds	20q28	20ttx	26isd	26isp	26jep	26jy0	26k0a	20pum	20t9e	21u42	21xo1	21ygq	2202o	222y6	225pj	226hh	226u8	228fq	228lm	22by7	22dx3	22e3p	22flq	3rel4	3rfja	3rfkz	6sxfu	20lnk	20ry1	20ryp	20t97	20tud	20v07	20wnd	20xbx	21u4c	21u76	21wbn	21ww7	224le	2277k	22ac8	22b4a	22c7s	2278w	227tc	22ard	22cqq	3zkax	54ejv	6npye	7ehcd	7ehch	7ehcj	7ehcm	80asj	80ask	81mdc	21uza	21wdq	21yun	220oc	224gp	225sw	2265m	227l5	2286c	22ax4	22f8f	3rdpk	3rdrq	3retx	3rfns	20kxl	20mhc	20mjd	20u4d	20x00	20xan	210i9	210se	3rdoq	3revh	21uiz	21yql	229n2	22gxx	3rfjc	3rfju	3rfki	21v0y	22970	22bqb	21uay	21ujz	21utj	21utr	21uub	21vfh	21w7c	21wyw	21y5c	21yo1	21z2x	21zzh	220l3	221q7	221rz	222r9	222s3	2231w	223am	224qw	225dd	2265n	226c0	226hs	226mw	226yj	227jf	229dc	229z8	22a3c	22a3w	22di4	22dkf	22e4q	22erv	22evq	21us6	21v8i	21whq	21wzc	220hu	220rj	221y6	223yf	224k1	2277b	2282c	2283a	229lb	22abr	22azf	22bph	22bq0	22bwq	22es1	22euu	22exy	22feu	3rebn	3reyp	20n7t	20pyv	20rw4	20tct	20y9m	20klr	20mun	20n8p	20q4y	20rzj	20tvz	20x5j	20xgf	20yb5	20z69	20zbi	20zzi	210f1	211dh	211je	211yg	3reng	3rewg	20jvf	20jxv	20ldf	20mhk	20nh0	20obs	20pgy	20pus	20qgw	20u03	20u6o	20uqa	20xi7	20ycd	20yyp	211xw	3rehs	20l1c	20q21	20mqx	20q1y	20quf	20rcq	21uas	21upb	21win	21wz2	21y3n	21y8t	21ywy	220al	221b8	221s9	221sh	222pw	2250b	227d5	22asp	22bij	22c8j	22dix	22ee4	21u30	21vf2	21wip	21wrj	21x65	21xbk	21yye	21yyt	21zbo	21zmx	2215b	222sg	222sm	222vv	222w2	223zg	224bi	224ey	225us	226bh	226g3	226hi	2294m	22bot	22cef	22dku	22dyk	22e03	22esj	22f5d	22gao	4c9jy	4ors8	52xd5	26i7e	2c4av	2c4kp	26jx0	21uy1	21x2e	21x2g	2229i	224xe	225j4	225ty	226el	22891	229rg	22am0	22bwg	22clr	22dg0	22e9r	21xi6	222u7	2258u	226i6	22eww	21u2o	21u2q	21u85	21u86	21uiu	21umi	21uxc	21vh6	21vhg	21vv6	21vvw	21vx7	21w13	21w25	21w83	21wlk	21wox	21wtz	21wzg	21wzj	21xif	21xik	21xj4	21xll	21xt1	21xzw	21y6k	21yck	21yhu	21yzm	21z28	21z29	21ztw	21zxt	220ny	220uj	220zx	221nm	221vq	222gh	222hr	222u9	223fs	223ft	223qd	223z0	224b7	224nj	224py	225c6	225r9	225tz	225vu	2261e	2265z	2267q	2268q	22690	226b2	226bc	226bw	226d3	226lx	226rj	22713	2274q	2274t	2276r	227az	2281g	2281w	2282r	228e6	2292p	229er	229nn	229tw	22ax0	22b5i	22b7t	22bpm	22btl	22c3b	22ccy	22cro	22csw	22dgl	22don	22dqp	22dtf	22ehz	22ej2	22etq	22ety	22ewj	22f9z	3read	3reh1	3reii	3rff6	3rfhk	4j7pw	52xpy	621jd	74e83	74e85	74e87	74e88	74e8a	74e8b	74e8d	74e8h	74e8l	74e8m	74e8n	74e8o	74e8r	74e8s	74e8t	74e8u	74e8x	74e8z	74e91	74e92	74e93	74e94	74e98	74e99	74e9a	74e9d	74e9f	74e9k	74e9m	74e9n	74e9p	74e9q	74e9r	74e9s	7da83	7ecqf	2114t	22gzy	24k1c	qudc	k0ia	k0i5	dd4t	dhtu	difx	df35	dghs	dei4	dghv	dieg	ded4	derl	dih0	dahr	ddjj	24set	24r9m	24seo	0	3iqvm	3jgk0	3lqn6	3n4su	3i2f3	3ipfa	3iwy4	3j1u2	3j5ef	3j83g	3j9hr	3jnlq	3jnnc	3kd6d	3kecz	3lnrp	3mhda	3n7tx	3njao	3o10h	3obdf	3obx5	3ogdy	3oj0j	84w5s	3m8fn	3ziv7	3jyu2	3rk71	3k8zb	3j7ot	3jrz0	3rk6x	3s7h8	3ir1e	3k92g	3n3k4	3i395	3i77l	3ibyz	3im5g	3immu	3ipew	3ir1b	3jj98	3jsgs	3jue4	3jwnh	3jyba	3kfuc	3kg84	3lutc	3m0y9	3m70p	3m7rx	3mgs5	3mhg4	3mkpm	3mmlu	3mmsh	3mmsz	3n02j	3n7u3	3nxs9	3o5gz	3o5tq	3o75l	3obk9	3oe2f	3ogne	3oisy	53e2v	3i351	3iu6t	3jqqu	3looi	3lvub	3m98b	3njjq	3njp2	3nkmn	3nqe7	3o3es	3o851	3rks0	3rks6	3rksx	3xwrd	82cek	82cel	82cen	82ceq	82cer	82ces	82cet	839dh	85wy8	3mim4	3n5j9	3nmmg	3o1jv	3ogxy	44tsx	4ck9b	1dk95	1dkmw	1dkq2	1dml7	1dnku	4hfw	jryo	jrzp	js1i	js8i	4lli	4o2y	4mhn	4pt7	4nz3	4e55	4mnc	4lht	1dlq6	1jl4k	1dm1d	1do45	4g5u	4mav	4n0h	jrhf	js0l	51czp	4k9y	4jdi	4o0h	4nve	4p0x	4dpx	4o2v	1dmts	4lvi	4k56	1dkn3	1f80t	1f67b	1f7fi	1f79l	1f7ou	52n3q	1cg8n	1cehh	1ccae	1l1pg	1l1o0	1l0yu	1l0gq	1kyug	1kywi	6zw7h	1czrx	1d56c	1d5ox	1d5pe	1jmkb	1cwt2	1jnt3	1d5pp	1cxfv	1d22l	1d2vz	1cv2j	1d3ak	1d3fa	1cyuf	1d2ml	1d3cm	1d3pw	4o8qr	1d04g	1d3po	1jnt2	1cwhy	1d3uo	2ehz7	2bj7n	2bkwj	2ay4b	2bkrl	2bgd4	2bgyi	2aybu	2b7p8	2bg9o	2bgjq	3zgso	7434l	2b979	2bgcd	2b1xs	2b48t	2ax43	2ayc6	2bfra	2b10v	2b1sz	2az54	2azx8	2b0ry	2b1d0	2b1zk	2b39m	2b4m7	2b6l0	2b9w9	2bgte	4c22h	4c22k	2bbbr	2bl67	2awnt	2ax1u	2b19s	2ee5e	2bhgw	1boor	1blp9	1bw1j	1brf9	1bsiu	1bnv7	1buen	1buoh	1bshg	1bwim	1bufv	1bs83	1bshk	1bvb6	1btua	1bukc	1bwol	12box	12e4k	12ezr	12f71	12fk4	12g27	12laf	12m50	12mla	12pec	12qtd	12qtw	12rma	12t99	12w9x	12weu	12wsj	12xey	12xko	12yrt	12f48	12le9	12qpk	12xr2	17m0y	128b8	128uh	12adm	12ae3	12b04	12dvs	12eis	12ej9	12l0v	12mr8	12pd2	12r84	12rro	12rsm	12s4k	12s6z	12tcz	12we2	12wtx	12xhl	12xue	12ych	12yns	14xk5	5049o	5049s	5069y	507wu	50dzu	50eb6	50ejp	50f2d	50f2f	50ggw	5354v	7cvxs	7ev5z	7fp3d	129bu	12do5	12f61	12gb0	12hox	12ibb	12iuh	12j2y	12jox	12krq	12mn8	12pld	12rqg	12t8l	1571a	rfm1	rge5	ws6z	129cc	12fek	12jxk	12ngj	12nxc	12ob2	12pb9	12t5w	12uq5	12y6w	7cwi9	12979	129b2	129vh	12a68	12cm1	12did	12g10	12gjn	12h2n	12h2s	12h68	12hgt	12hoi	12hpe	12hqw	12hr8	12i3c	12ikd	12io1	12jax	12jw9	12lhn	12lj1	12lss	12m4v	12m9z	12mxs	12n5o	12ntb	12o2g	12o64	12pag	12pep	12pgv	12pqz	12pu0	12q20	12q48	12q75	12qit	12qok	12quy	12rbk	12rvq	12shu	12stz	12tgf	12txt	12u6x	12ujt	12ukh	12vjo	12vr6	12waq	12wp2	12wrn	12ysk	12yv8	14zh2	1506e	15076	15326	16t2k	4557r	45586	45qig	547ou	7x8zw	7x90z	7zc2a	81xqk	81xqr	81xqu	129x1	12b3v	12dtk	12izz	12j28	12jun	12ksd	12nfo	12nmn	12nuq	12og1	12s7u	12s8s	12u96	12xfx	12xs1	4ied3	78mos	7az9g	7cvv0	12891	12on6	12qq6	12s6t	12tys	12xit	12yr4	52w7h	5yrmn	12bth	12ed4	12ejn	12i8c	12l2i	12pw8	12rw6	12xwa	152ek	1293c	12c9c	12ccf	12fr6	12h8m	12i4l	12ifr	12j17	12ml8	12ngm	12nh4	12oe4	12orp	12rd4	12rmz	12rsz	12upk	12xao	12xzf	17kto	17l46	17m7o	17olj	17ksb	17ksw	17kzp	17lmc	17ls8	17ly7	17ly9	17m1u	17m36	17m7u	17me1	17mf1	17mf5	17moq	17mqd	17mrn	17myq	17mz0	17nad	17nfp	17ni6	17ni7	17nnw	17np4	17nql	17nqy	17nrp	17nt9	17ntf	17oad	17of8	17ot9	17ova	17p16	17p1q	17p1z	7erxn	128g1	128n6	1290p	1291u	129ji	12alw	12bny	12c1i	12c2k	12ft7	12hwm	12ibh	12jo6	12jzf	12klp	12m9s	12mdq	12onj	12or8	12pib	12rnm	12uwu	5gs8u	128yy	129o6	12a4z	12aia	12akw	12aoc	12aoq	12bu4	12ci9	12dda	12dgj	12dh8	12dmj	12dv2	12e4v	12e7r	12g5z	12gyf	12jpl	12m0f	12m3y	12nt2	12o9u	12p5w	12p7v	12p82	12qdk	12qgy	12sif	12tur	12txk	12v2u	12xel	3yd7y	52ze8	128cz	12a95	12djb	12djw	12e1d	12e5k	12hp0	12mm6	12n3v	12o3t	12o4w	12oye	12qtl	12r56	12rb0	12rci	12v1v	12wib	12wwp	12xy0	15bdj	4cjtg	12e4x	12e71	12ucg	17kuh	17l34	17lb4	17ljr	17loo	17lr4	17md8	17nca	17ng3	17ng5	17noc	17nti	17o97	17okz	17ov4	17yje	17yjf	4sn4i	4ynlt	4yx3k	71qgi	7gyal	128zo	1291e	1296c	129sn	129v8	12ao8	12b17	12b43	12bfm	12bhs	12clq	12dvv	12fvl	12g13	12g2z	12g6j	12j8x	12k3g	12koa	12kuy	12phm	12tj4	12ubo	12v8x	12wnn	12wtc	14fu0	4c3wa	6bu5v	6gr38	6ij1j	7b56f	12aj5	12anu	12biq	12c0s	12dd7	12jbb	12jum	12k1g	12l0j	12ovv	12p9s	12puv	12pv1	12t3i	12t8k	12xwh	17kuy	17l17	17lri	17ltt	17lzu	17miv	17mym	17n2l	17nap	17nb6	17ndi	17neg	17nl4	17nxi	17o0n	17o66	17ob4	17oo4	17oyx	17ozc	128l3	12ex0	12jq2	12oz6	12vrb	17kyi	17l6z	17ls7	17lxq	17m61	17mm1	17mpo	17n1n	17n2i	17n2p	17n8x	17nar	17nbf	17nbm	17nhy	17njd	17ntq	17nwx	17o0y	17o17	17o2r	17o8k	17ofy	17omg	17org	17osm	17p0o	6fcpf	128rh	12ald	12cs8	12dtm	12gvq	12ry8	12v6o	7c5os	rgi9	12cac	12in7	12jg3	12khb	12bg5	12bsf	12cg9	12dg1	12dnq	12efo	12ehm	12h6k	12hus	12qa4	12rq1	12rth	12woc	47eme	6ij6f	7cvyw	1289d	128j8	128oi	129a1	129ja	129nx	12afr	12anf	12avr	12axh	12c0c	12c3u	12cjc	12cxz	12ecw	12egp	12egx	12fik	12g1o	12gd8	12gmn	12gve	12jah	12ju0	12jz9	12kzm	12l9u	12ng6	12nhg	12nhj	12nui	12of6	12ofe	12ofj	12p5a	12p5z	12pbt	12plc	12r7q	12syi	12u85	12uml	12uvv	12wu2	12wz9	12xft	12xhs	12yrq	4iy9a	5egpj	7c5hq	128gv	129ms	12a0s	12b5b	12bbc	12blh	12c59	12g9b	12gab	12hzg	12j6u	12jf5	12jon	12jr0	12k1z	12kr3	12l9c	12mep	12pad	12pws	12r4q	12s9v	12w40	12web	12wxn	12xxx	4o46p	4o46u	4o5mf	4y22k	6lbbo	83o00	83o02	83o03	1296a	129vu	12a2e	12a4s	12b4n	12bz6	12fvr	12gig	12nn3	12pbh	12pe1	12rss	12wtj	17odj	6ij4b	81mbd	128ar	128ch	12aoi	12bhk	12bhw	12bjx	12cwf	12g6k	12k9m	12khv	12l02	12ldf	12liq	12m5k	12md1	12mkb	12o3d	12pvm	12rj8	12s5c	12sxx	12tec	12uw1	12v65	12wom	14f3z	44it0	753h8	7free	7frel	12fg3	12ftc	12rs3	6nqmr	rg81	3wlhf	4swsx	81mh0	81xjg	rfol	rgb5	rgfv	rgzz	wrti	wrul	wrv2	wrve	wrwv	wrxn	ws2b	ws2o	ws3d	ws4b	ws5o	ws81	wsa1	wsab	wsak	52nee	6yn6e	75oba	rfkj	rg3e	rgy1	128op	1296x	129v2	12dii	12gf5	12iti	12kf1	12lyx	12nnq	12nvy	12oh7	12omq	12rw5	12ssg	12v45	12vrh	12wa0	3yhnb	4pk44	52ai6	5wv4e	7cvw0	7frec	81mba	81mbb	128hw	129qh	12dzk	12e8s	12hov	12imf	12is0	12jo9	12kf9	12ne5	12p5k	12phd	12pxj	12pze	12rry	12rvp	12s5g	12wd2	12weo	12yk8	14fu2	154py	4cj80	5020m	26kup	26ocq	26rma	26vuq	26xjb	272e8	26m4p	26mr3	26o6e	26s3v	272kb	2727l	46qxy	26s6k	2713a	26l68	26m5d	26rzn	26xdm	26kgo	26p9o	26kxs	26ong	26kcm	26m69	26r3o	26s6z	26x2k	26x9l	26xg4	270nn	26r85	26pf2	26qsr	26od5	26s5l	26mpp	26kmk	26pxm	26qm6	26zrx	272vs	26ppi	26zfr	26m5r	26pl4	26x2a	26xch	2721d	272kx	26m8f	26swi	26w0g	26l79	26q8c	27132	271md	271vk	2720z	27210	25p17	25mmx	24flf	24e4y	24e3g	241jv	24grx	2494p	81xjj	23rbb	23uk3	241dk	241lo	245vq	24992	249xl	24ec4	24h10	24hcm	24hzr	24i56	28akl	28akn	453s7	453s8	4zwud	248kp	243nq	2416u	23ymz	23rk3	23vzv	23syh	23ze0	23tv6	20bnh	23apu	18jhr	354p	34y8	34v0	34ti	1tuc9	1trwf	1treo	1tr1s	1tzgy	1og4g	1ok0h	1p1bs	1p64x	1plib	1q03e	1qbkl	1qbrb	1qp2x	1r12j	1o4tr	1oeb4	1p2ob	1pc2a	1pgqq	1q2k8	1qntk	1qsgv	1rbgc	1p4yy	1r3w0	1r3wk	1qdwd	1qed1	1qed3	1qed4	1qed9	1qedc	1qede	4c96r	4z2gy	1o7pe	1p93j	1pzvq	1qgsg	1qlhc	1qpct	1qzoh	1o5mm	1ox0m	1p8dv	1p8tu	1q9cl	1qe0f	1qk14	1r4e8	1oywc	1o4xl	1oov0	1opkf	1owmo	1p1qp	1p2sv	1p51y	1p7i9	1pb3u	1pcmf	1pdyu	1pglz	1pgu6	1pifa	1piod	1pouy	1ptp9	1pv1e	1qa77	1qebs	1qfe5	1qm7u	1qrvu	1qw2u	1qwf7	1qx25	1r4yk	1r5hr	1r68o	1r7lu	1r8i5	1xlqx	5472f	1ogto	1pdx2	1plrl	1pmnk	1pvky	1oxef	1ppk3	1qwoe	1r0mc	1pdxk	1pm0h	1qejm	1pmtt	1pysy	1o715	1osvo	1p4s9	1peev	1pkvm	1ptfl	1qom5	1r0nv	1r8cv	3wae6	1q1tw	1qm1c	1qsjq	4sp5	4jxae	1k4e1	1k970	1k9di	1k2f8	24mz7	22vbu	2359u	22veg	22w6a	231ct	237uu	22v58	239j2	22vcn	239is	22v8o	22v5e	4orpg	54cw4	1h7to	1hnu5	1hpdh	1hpj2	1hqs8	1hqev	1hpb8	1hnyq	1hnx5	1hk26	1hnv9	1hpa2	1hp4h	1hjxv	1hlwg	1hl0x	1hj0j	1hhyp	1hhny	1hfjl	1her5	1he7r	1haqq	1hmup	1hdde	1hceb	1hb32	1ha5i	1ha21	1hren	1h8es	1h7kc	1h6cv	1h580	1h4z3	1h6w4	1hjrs	1h36p	1h2ao	1h293	1h237	1h3md	26f1m	26a66	26c46	26but	26eiu	26aho	269g3	26blz	26e5h	26eog	26ex1	26cqh	26byj	26ac7	26aml	26bre	26a9a	269cx	26glt	cm0p	cnuf	4ucap	7qle	7kzu	7pm8	7kb5	7ofx	7plz	7q6m	7rbo	7s2l	7i7v	7lqv	7mek	7okw	7op4	7p51	7qsx	7jt2	7kjt	7mj7	7n10	7q9i	4n6if	7g7b	7jqt	7od8	7ov9	7pmv	7qbw	7qcy	7qd5	7qkl	7o9s	7gg3	7qso	7ezy	7g4p	7qf1	7kjn	7kr8	7qjn	7qor	7qlb	7lja	7obg	7q5y	7k65	7hud	7kc7	7kin	7p64	7qb2	7heu	7jvm	7ptc	7qyy	7opn	857o4	857o5	7hck	7io5	7p80	7qgq	7evbl	7ihi	7m9l	7qrv	7kjx	7ngd	7ovs	7pdx	7rp1	7fz4	7g8i	7gd0	7lxu	7r25	7pmc	1gsdd	1gst3	7cw4	1htfj	1hvy1	1hw0g	1hxly	1hxnv	1hxs4	1hy7x	1hzii	1hzuw	1i0wo	1i1we	1i1zx	1ujb8	3xsi8	1urbr	1uwi8	1hv19	1ujg3	1un9p	1unq4	1v1lm	1ht5a	1htm6	1htmu	1htt5	1hwsm	1unh2	1ul4g	1uojo	1uu9w	1v15x	1i26q	1umda	1umdc	1unod	1uod8	1uom7	1up6l	1ut7w	1uu9e	1uvvv	1uwd9	1uwj4	1v260	1v2dg	3q04h	3w9gk	3w9gm	3w9gn	3w9go	3w9gp	3w9gq	3sdpn	1i1jg	1uq9f	1ukl4	1uney	1urit	1uva9	1utza	1ujn0	1ulzc	1um8m	1upsx	1uqz4	1usc9	1usfw	1utnr	1uubm	1uvwb	1uwil	1uwx4	1uwxd	1uz8k	1uzg7	1v3k4	1v3kn	1v3lk	3w9gj	3w9rb	3w9rc	3w9rd	3w9re	3w9rf	3w9rg	3w9rh	3w9ri	3w9rj	4xl5q	1hvrv	1hvd4	1i0hm	1ur54	1hscl	1hsoy	1hv3o	1hzbz	1i094	1i1yy	7e6r	6zuu	74e8	758d	779q	79qr	7a3q	7a4c	7a52	7ckk	766p	79g0	76ij	71m9	71y2	72py	72ru	75jg	76pk	7a36	7cy2	7ixfg	7crl	6zre	75k3	7d8l	79km	7cjs	7d67	4pjgf	73jg	75w3	7ebh	e1ju	dsis	dxps	dx1s	dlxv	dky7	dk05	e3w1	e5dq	7l7o8	1b43o	21g1v	18lsq	18lz2	18mgy	1jyys	1rmbi	1rvlv	1s8gg	1sm6g	1sttn	3w9cx	1srb0	1t0df	1rygm	1sy70	1rpcv	1s2kl	1rql3	1ryk2	1s3vb	1s41a	1s6b4	1rxg9	1s9is	1t40u	1s9hq	1sz6m	1rxfg	1sdqs	1sxdl	1rpgb	1s1hm	1s3dn	1s4rq	1s3uh	1sdlf	1t3vc	1rpgo	1s3fs	1s7bh	1sfb5	1t4eq	1rm5y	1ro1b	1rycu	1s02q	1s1uy	1s1y3	1s2xh	1s4pm	1s6lo	1smzg	1sxh8	1sxha	1syu9	1t1iq	1t3ec	52wry	53dkr	7b5wx	7mj82	7mj87	7mj8h	1ffm9	1fga3	1fd5y	79el9	1kfwo	1kg1d	1kg2j	1kg63	1kg6l	1kgd8	1kgo5	1kgsb	1kgxh	1kgz7	1kh1y	1kh2d	1kh3y	1khnc	1ki91	1kibq	1kic7	1kicz	1kill	1kimq	1kj21	1kj3j	1kj56	1kj7f	1kjjx	1kk0f	1kk1b	1kk3l	1kkc5	1kkpl	1kkyw	1kl18	1kl45	1kl6q	1klb6	1klll	1kltq	1klxu	1kly5	1km52	1kmbt	1kmbu	1kmxt	1kn1r	1knfd	1kng3	1knhn	1knm3	1knxb	1koaa	1kohz	1kon0	1konk	1kp81	1kpo3	1kppl	1kpvp	1kq0q	1kqde	1kqrl	1kris	1krpt	1ksls	1ksr1	1kt4x	1ktef	1ktmb	1ktsj	1ku05	1ku5l	1kuc5	1kugt	1kuru	1kv8p	1kv9p	1kv9u	1kvsl	1kvzs	1kw1k	1kwcz	1kwdy	1kwg5	1kwlt	1kwon	1kwsl	1kwyr	1kx0k	1kx2r	1kx31	1kx7j	1kxf2	1kxil	1kxj4	1kxj6	1kxn1	1zpcv	3zepi	44wx8	4waa7	70fo8	1kxdc	1krnn	1ksxd	1ktc0	1kyso	1kh72	1kia8	1km9q	1kvpa	24qad	d6y4	d5gn	d4fz	d405	20how	1t7fz	1d82m	1d9u2	1d6as	1dcid	1dabm	1d6kp	1d6lo	1d9ei	1ddvd	1defk	1dfdr	1dfeg	1d6ql	1dazf	1d6rn	1d76q	713u5	1fosh	0	0	0	21bwn	1fp3p	1fqk4	1fsia	1fwos	1fx6p	1fx7c	1fuvk	1fryv	1fva0	1ftkq	1fux9	1fwgv	1fu0q	1fsy1	24q50	1di1j	7a1za	1dify	5gyy	5h5w	5lpi	5nzn	fqf1	5lyp	5jio	5hab	254br	254ld	24xih	252jf	24wfy	24wgj	24xz1	24z5j	25007	254c4	254n5	24yvq	2523p	251z1	24ytf	254bu	254qn	255jn	24wpu	2eodo	1ewdz	20ez8	1300p	13041	7l7p3	7l7p4	15eht	12zrn	6ly1l	1300n	7x908	12z5f	1300b	13081	12z62	12zhk	12zuw	12zih	1304t	130b0	12zap	12yxt	12z4e	12z2j	12z0g	12yy6	12yy7	12yy9	12z7i	25c54	53e3l	256bk	256sf	255sq	2575i	25g7x	25fqj	256id	25gk6	25923	25dyt	1weow	1wdmd	1wb0m	27oic	27vf0	27wwq	27p5g	27p5m	27pki	27pmc	27s4u	27vlu	27vvj	27yxc	285t3	3ox09	27wm9	27tab	1tapq	fdou	1t7jy	1t8cu	1tani	1tgz7	1tgzv	4c508	4c50e	4c50q	1tdqa	fc11	1t9d2	1tey1	fgow	fd6v	q18i	q1ac	q1vy	3zw23	yvck	z10a	z5be	z9p4	4d7ok	ytrh	yuli	yzri	ytx8	yvtp	yxre	z9zb	zagf	53xhf	zchq	ys18	ytgu	yuhg	yw3c	yx1n	yxyw	yxz1	yyzk	yz2u	yz94	z310	z5cs	z5vp	z7ec	z8c1	zahr	zd21	zelr	ywus	yzsm	z04e	ysyi	z19y	yspa	z022	yuhq	yv8x	yvbn	yvlh	yy7e	yza9	yzja	z1nr	z2wi	z32a	z36q	z43w	z5xw	z7am	z7fg	zc1w	zd0g	zd7h	ywy1	z3ie	zbqy	zdjz	857ok	z4k4	1839b	z8e5	z7of	yukp	z7my	ytsl	z1sj	zebv	ytn9	yt49	z2rk	z51o	zc3h	q0cc	q0dn	q0fi	q0s9	q0vh	q0vj	q0vw	q10h	q14o	q1eq	q1ku	q1rv	q1tg	18my0	yz2p	z9e5	3qxpf	ytr3	z2d2	zdb9	zdbd	18mwb	yrgc	ys5e	yzj5	z025	yysh	z032	z38m	zcu1	z5p4	zcsl	yv1q	yr8t	ytl3	yupg	yupj	yux9	yuz0	yv28	yvve	ywit	yxhq	yxz9	yyhh	yz1x	yzet	yzfo	yzh0	yzzd	z012	z3xr	z4qe	z4xu	z6b2	z7t2	z8u1	z9p0	za36	za6y	za7m	zaeo	zafw	zafy	zal2	zalm	zau3	zaxy	zay5	zb4n	zbyx	zco2	zdbn	zdbu	zdf9	ze08	ze3e	16396	16k5b	16ny5	yvc4	yybp	z296	zc6v	z2l0	yz6p	z0cr	zbi2	yqwp	z9ou	1rjha	3zk0v	1ri7z	1rjki	1rjx0	6amf	6an1	6ase	6awn	6bgx	6bky	60yo	6byg	4gpog	6a9y	6c16	6c3o	6c3x	6a9x	6adx	6aos	6bfj	6bga	6c0q	6c1o	1t7el	qzqx	quvw	quwe	quyo	qvvc	qw6d	qwk6	qwkg	qwv3	qyzd	qzec	qzow	r111	r1eh	r1nc	r1pj	r35h	r3sd	r3st	r4gj	r6tt	r7zz	r8gc	r8ge	r8k1	r9ir	ra4q	ravc	rb1t	rb6t	rciz	remo	rf53	4ciwh	7at0l	qvxc	qxcv	r14b	r710	r92s	r9zc	qx2v	qxz2	qyj0	qzku	r0ae	r20q	r24y	r2ba	r3vj	r589	r5zs	r7ge	r7lh	r8cd	r91r	ramr	rap9	rbap	rbt7	rcck	rcss	rcvd	rd1d	re2b	re84	rehf	6g7y7	7tzyc	rblm	qzbj	qzfo	qzgd	r4y2	r7m2	r9md	ra91	rcad	rcjn	reqz	7ft9n	r1d5	r1m9	r1p5	r1un	r65s	rah8	raha	63xtx	63z16	63z3l	63z3z	63z5s	640kh	640kl	640ku	640kv	640ne	76p7m	7u00l	qv3r	r2x2	qv05	qv2b	qv6k	qv9h	qwmt	qwn8	qzbz	qzr7	r0ct	r0tl	r1hx	r1zo	r2d3	r3lx	r6nm	r6zp	r77t	r7et	r8pe	r8sj	r99f	r99h	r9vl	ras7	rbyq	rc9m	rcf8	rclc	rcn8	ren1	renv	rf29	4c131	qunx	qw3l	qwxs	qx6c	qyqk	qyte	r0l8	r0pp	r664	r6up	r73f	r7mt	r7ye	r8fm	r9fz	rchn	rdzf	rerw	3ze4c	7u04o	qxbh	qwuq	r7ex	remj	uo5r	uogn	7gfzd	86ddi	qz32	r7ec	r82c	r8uf	ra8j	raft	rbg9	rc2q	rck0	6mid6	7y7kx	qumu	qvk0	qvnt	qxj7	qyrh	qz1m	qzgk	r20h	r350	r35y	r535	r7vk	r7vz	r84f	r8io	r97y	r9d6	rajc	rb2g	rb70	rcc5	rcd6	rctd	rcyl	rcz9	rdlh	re28	57bu9	qvpv	qvqj	qzir	qzrn	r0s8	r3fe	r4r5	r6en	raxe	rb1s	revd	7fxy9	quz4	qviy	qxhf	qxru	qxu9	qxxa	qyk5	qyti	qyxy	qzmv	r1xd	r22j	r2cz	r36i	r5kg	r5nb	r7nl	r7o5	r7qn	r7w3	r8dz	r8hj	raay	rae5	rakb	rapf	rb9c	rba9	rbuk	rcg1	rcie	rcv9	4c0yz	4c13e	qun6	qury	qux9	qvie	qvk6	qw3p	qwx0	qx87	qxh0	qxy7	qy88	qzml	qzyc	r0hh	r0k2	r104	r1k3	r1pn	r1qx	r1wk	r3eb	r43a	r52l	r6mf	r7gz	r7hb	r7t6	r7zx	r8pa	r9t3	ra0j	ra5e	rbk5	rbzk	rc23	rc7n	rcea	rchp	rcku	rd88	re3c	re85	reny	ret3	reyp	rf23	rf24	rf6m	3xvir	44trg	4c0z3	4jgsi	7fxzf	r7rf	qxjf	rf0y	r9wo	qybq	qyx7	qzlc	r14a	raus	rby6	rcfd	rcth	rdam	rdsv	7x8pi	qzs1	6yc4c	r037	r0az	r0bt	r27m	r2hz	r3e7	r3vc	r5mw	r6zy	r7w1	r9e3	rcme	rd4g	rd9b	renq	rf6z	45vba	qvky	qvs1	qwso	qxds	qxv9	r0rw	r1xk	r4w1	r586	r729	r748	r7kb	r80a	r893	r98b	r98l	ra3p	raxw	rb20	rbvj	rcb5	rcjc	rco0	rd22	rdek	rdi6	reua	rf07	4c137	50x7f	r973	qv1i	qvl5	qvu8	qvuf	qvv0	qvvd	qvw4	qw3d	qweu	qx3f	qye5	qz0z	qzdw	qzoh	r0r8	r1cx	r1x8	r1ys	r3pl	r3pr	r4lv	r64g	r6b1	r6in	r7vy	r9hp	r9wf	rave	rax5	re7m	reqn	rerc	rexk	veuy	4w9mv	54yo8	6uhvm	78rb8	qus4	qve8	qwmo	qxui	qz6u	r16y	r1tf	r2jo	r3mf	r4o7	r5ok	r67f	r7lm	r7tf	rf5c	4ciwa	4ciwc	4ciwt	4cix4	4yx3c	69klj	78rb7	rf3u	qv4t	qveb	qwqr	qx41	qxjl	qxp4	qybo	qyj2	qz53	qzi0	qzza	r10v	r20s	r296	r2dt	r2j7	r2pa	r2rz	r2tg	r3vh	r3wl	r479	r49m	r5bj	r6e3	r766	r79r	r83s	r882	r88p	r8ds	r8nj	r8pg	r8y2	r8y4	r92a	r9e5	r9ew	r9fq	r9go	r9gz	r9h4	raeh	rbm7	rbw0	rbx7	rd4w	rdcl	rdn9	rdyf	re6b	reno	revm	rew9	rf2z	452gh	4c136	50wxg	6asfu	75w21	84h37	qypo	r62j	r87j	r8bm	raht	57c2q	qvi0	qvtx	qwyv	qxg9	qxgm	qxjh	qxmn	qyry	qz1i	qzgh	qzkr	r0le	r1id	r1v7	r2pg	r3q7	r4mn	r4qr	r5kx	r5ls	r6ld	r6y3	r7ds	r7gs	r7q3	r7va	r88s	r8b8	r8dk	r9m7	r9o3	ram3	rbmo	rbss	rcm2	rctc	rd5j	rdd1	rde1	rdei	rdf0	rdiw	rdjk	rdl8	rdqc	rdr7	rdxw	rdz0	recq	stbt	swrv	4c504	4cix9	24z6	2465	24qm	24f3	24ka	24nn	8avl	23ra	24gs	257x	4n8my	1xb4	23t1	24dt	24gy	24qe	24ss	84627	1zdr	243i	249y	20zj	23ly	24fq	1x42	1xus	1xzo	22ua	64uci	21na	23qk	9kao	2160	24nk	214z	24uw	240y	24a4	24hr	24fz	24g0	9jwe	1xgq	1y9d	1yod	23g7	1z10	1zgn	21b1	23z3	249q	24hn	w24	2mh2	2rcb	8l8j	2lno	32ej	2zvt	303l	2hbu	2fou	2nqq	2oce	2oct	33l4	2gqz	2o8h	2r0h	2spv	3ylj0	2jmf	2p8f	31bj	2ujg	2ukq	2old	2tyo	31bl	2sxe	2r4s	8y4g	8yxx	8yzy	8z2u	8z73	8z9b	43257	2g5v	2jte	2qy2	44fn6	2qxu	2gew	2o5o	2q8n	2suh	2x4w	30rb	31b3	32nw	33gg	348j	2ikw	2ipy	2oa2	318w	2q9h	2wue	3024	2i0r	32fr	2i9w	2l4n	2zfb	31uj	32r2	30bg	2k7l	2jzc	3ytn5	2ex2	2j3j	2jwr	2mct	2o6x	2ocu	2r3z	ouki	2hte	2whr	nuyp	ouit	ovsb	30dr	pa7	pdw	pe5	2el2	2f4z	2jbz	2ktg	3304	9mu8	3yoqd	3z0my	3z74r	5n5wb	6gvrz	7zbxx	2lg6	2lzd	2nqt	2osm	2pz0	2zxt	2ea6	2dzx	2164l	1kfui	1vyw0	1vuue	1w3at	1w7in	1w82o	1i38u	1vv66	1vwyp	1vzu2	1vxht	1vxma	1vysy	1vz41	1w0k3	1w36y	1w3gi	1w76w	1vu6o	1vu9t	1vx9q	1w8fn	1w2sb	1vxr2	1w00l	1w0mz	1w6wi	1w7dg	1vuj8	1vzod	83nz2	83nz3	83nz5	83nz6	83nz8	1i4o1	1i2tn	1i3gw	1i3nu	1i4cs	1i4su	1vubf	1w76h	1vxxd	1vyhj	1w1kz	1w34y	1w3cv	1w7xg	1vuq3	1vywc	1vtoj	1vtrj	1vttn	1vzbk	1w0pl	1t7aj	22sse	22scx	22rpt	22s45	5din	59tp	5bpo	5bt3	5d8p	5d3m	7wrwj	5c36	5d5s	5cyy	4o0j3	13nbq	13ncl	13ncm	13piv	13qug	13rh1	13s55	13ucu	13v3n	13v7m	13wf6	13wot	13xnt	13z9q	6wwah	19ahy	19nk9	19nob	19o0y	13mua	13rdy	13s8o	13tap	13upt	13v4k	13y75	19910	199dw	19a54	19aev	19aj0	4280z	42812	6wvty	6ww57	71pzt	13p4b	13rnl	15a5i	15a6r	15a7q	13y9d	13qmb	13tpk	13unf	13wln	13y8v	13ypo	42802	42803	199ql	19a1n	19acb	42804	13oe1	13r3j	13vr3	13xzt	42820	13o8q	13qb1	13tir	13uq5	13wak	13qjs	13tvc	13x1r	13xii	13y7h	6wvl7	19lrp	19m7b	19mf2	19mlr	19n1c	19n5t	19nnw	19ntw	19o05	13lwe	13o90	13psg	13rhj	13ujn	13uxn	13vq8	13w72	13x7n	13zcb	13uhh	198m1	198nd	199jx	199vc	19a6c	427yo	427yp	427yr	71ot1	13t8e	13uce	13vdf	199i2	19a4w	42814	13obg	13tdt	13v9s	13vtn	4cj4y	13lwb	13lxg	13m61	13m76	13r4r	13szc	13uwq	13vpc	13wax	13x32	13xtz	13ycc	13yr4	13zkp	427zk	6wvh2	6wvkp	70ppk	13uiy	13m9p	13tyt	6o9m0	13mzg	13tkm	13m7p	13nb8	13oic	13way	6tt3h	6tt3j	198z1	19a2o	42818	13ref	13snh	13sp3	13n11	13s9j	13t9r	13wmg	13ppf	13s8h	13wbc	13rss	13v49	13v5b	13wj9	13rnr	13s93	42akx	13qxj	13yum	13n3j	13qun	13tvr	13s4j	13xzf	14lw8	42808	42809	13mbu	13ncd	13nhu	13o66	13om3	13pxn	13qhh	13sjs	13swm	13tb4	13upj	13v5c	13vuv	13w0z	13w1f	13wkj	13wr5	13x58	13xb4	13ylc	3zjvf	42al4	42al6	13q0n	13v8f	13m4e	13nlx	13opg	13py1	13tz0	13tzh	13u7d	13u96	13uv6	13uz6	13uzg	13v3g	13w30	13yan	13zle	14vka	14voj	14vol	427zt	427zu	4280f	4280j	44r8q	13m7y	13q86	13sab	13toz	13x7w	13tam	13w0s	13miu	13osl	13r92	13sup	13vqw	13w37	13xq1	13ycp	13ydg	13ydi	13mql	13npj	13pr8	13q5n	13z1p	4280u	13nla	13nkz	13o04	13ola	13qoi	13sdr	13tjj	13udw	13vit	13w7d	13x6v	13xu8	13yo6	427zl	427zo	4c0ya	51ixw	51ixx	51iy1	53qyq	56skb	6j35j	6jibd	6lazp	6wvhb	6wvl8	6wvlc	6wvtm	6wwbn	70phi	70pht	70pi9	70pie	7134l	7y7rz	7y7s0	13m51	13ndw	13ndg	13o9k	13pb3	15a44	13n4r	13pw4	198ik	13mgh	13n2y	13nl4	13p6p	13w4c	13wym	6wwbr	13uho	48kx	3xnv	42e3	4q0bi	44r5	46o8	3voo	424q	448u	44p2	45eg	4xw5g	411c	43lv	43kd	40hx	3yuj	5ggky	40zc	3zr1	4763	45ej	3ude	3yjt	513vn	3yge	3yir	43jo	499h	wrj7	wr7d	wqni	139f9	131bu	138x2	13212	131tg	0	198a9	4h7xq	jr8s	24mwv	17sb1	17stw	147th	140iz	145st	17s5x	17tqt	181yh	142h2	143kz	17qrh	144c3	146ed	148bq	148nd	17qtb	17u3o	140x1	143eg	14586	147mk	148rz	149fe	141gw	14250	144cf	147m1	147u9	14a82	15td5	17t19	13em4	13i1i	13k73	13c5d	13c2r	13afl	13i69	13jps	14kif	13gpq	13h5f	13a5j	13a8f	13ayk	13cbl	13eh3	13erg	13fhg	13gg2	13hac	13hbi	13ho5	13i0o	13ily	13ipz	13l2q	13l3a	14nqg	14nqn	14ntq	15r39	13dze	13f1b	13gzi	13gzn	13hgx	13i0w	13l56	13a7w	13i0v	13kf8	13kmu	6ly7h	13ii4	13kl6	3xwxa	13hbd	13ig3	13jyp	6yog9	13ce8	13gkq	14dt6	14dua	13jmx	13k2s	6uzfh	13cjs	13dpu	13axf	64ij	64jz	64e5	64g8	8uio	24qut	wke6	d35f	wprk	wmjf	wpoh	d335	wi3a	wl30	d2ev	wjhy	wkpv	wks8	wks2	wpo9	d0u2	d35g	wkz0	wl0w	wo6d	wk1w	wj95	wi7h	d1ng	wig9	wjpq	zhfr	zfpg	zenc	5rd3	5xkd	60dl	5z7l	5pvu	5q0w	5qu8	24nvw	24nlm	1t78u	qm1i	qa6s	qmf2	qmz5	qd55	qfo9	qgll	qgnd	qid2	qk0g	qrq7	1crbj	jzix	ctnw	cthu	cpng	1rg70	9rzg	1qqe	1wpr	1bi59	1bkw1	1wrd	1bkqd	1bkww	1bik5	1bk62	1w5b	1vad	1bc2t	1bgzi	1bfdz	1bkxk	1bdoa	1bdfr	1bdju	1bg1e	1igep	1ij5k	1ij7x	1imou	1is0x	1idvi	1ihgj	1inni	1iplz	1iqdg	1iqom	1isfk	6lb4o	4c1ow	1i7mt	1ihyz	1imq8	1imqd	1imge	1ie8p	1ii6t	1inkr	1i874	1ig8z	1ih0n	1irt7	1i7ed	1iafl	1ie5f	1iep7	1ijej	1iu4m	6i2o3	1ikh1	1iwlg	66dbu	66dcm	1i7bi	1i8f3	1iim5	1iiyp	1iu6p	1s5rm	d9ap	d9bh	d8gc	d8m7	d96i	d999	d99e	d89j	1wnj6	1wko2	1wfro	24pgj	mycc	mmdh	mkso	mryf	mwy1	mtoa	mwz2	4ck5v	19b03	gucy	1gmzu	1gqlw	1gnyj	1gmou	1gmpy	1gl0k	1gjch	1glq4	7jxth	1gjkm	1gjsy	sejf	sh0l	rkqn	rntw	rufm	rvg2	rjn9	rwyv	s14r	s2n5	s2r5	s48y	shmt	rp4w	s1m9	3xpqm	rrth	rtll	s80g	shd4	s1nu	sbgi	84h54	rk1p	rqfc	s1i6	s1p3	s6h3	sa10	rq61	s2i3	ru6g	s27l	s7vi	sa1p	sc0h	vq6i	vrgn	57by5	839mv	17h66	wh05	whjx	131ay	131an	4nspi	24j5f	1eyga	1eygh	4bqtk	1ix35	k0pc	k0mx	k19p	k0sq	rh7v	jw0v	ju3n	jsf3	jyy3	2e59d	2dajz	2dak2	2dc89	2dhgo	2dndx	2dvla	2dfe6	2dfr0	2dr44	23o87	23p3o	23c6x	23d62	23fox	23o1r	2dm5h	2du6b	2dzzq	2e0zw	2e108	2e1he	2dbye	2dh86	2dkq3	2dmyr	2e10g	2db4y	2dnuf	2e0uk	2duvj	2dzhb	2df40	2dhbq	2dpdr	2dtre	2e1wb	23lam	23ofq	23qfq	23c8m	23hr6	2dat6	2dc1l	2dc45	2djq8	2duoz	2e102	23brm	23bxj	23bxu	23cis	23cjr	23iy8	23l7f	23l7w	23nsx	23nvf	23o85	23pox	2a18u	2a18v	2a18w	2a18x	45447	4c1tw	2dau2	2dbko	2dmve	2e4m8	2eajm	23bo1	23l1x	23nq3	23nr2	59uz1	23be6	23btj	23cfa	23civ	23cqr	23ctb	23elz	23i5o	23i7a	23l7e	23ngs	23nr6	23o7d	23o7x	23ohl	23oow	23psg	29tsi	2a192	2a1e6	2a1ee	4c1tz	59uy2	2dchh	2ed18	2deiv	2df15	2dmx5	2dtbh	2duno	2duy3	2dv01	2e4ly	23f2b	23hzf	23cq8	23d1p	23etj	23gvt	23ocl	23f1g	2djlo	23h32	23ojz	23p21	22o5l	2dd8g	2dfba	2dnky	2doh3	2dztc	2dfb8	2dmkr	2du6u	2du76	2dudz	2e0zs	23bxq	23d8j	23gb7	23i0n	23ih9	23iq2	23o7o	23o82	23c0v	23gy8	23htv	23ii7	23l5l	23ny8	23o5x	23gwk	23imt	2dav8	2duo5	2dv6b	114y7	114z5	114z6	114z8	114zt	114zv	114zy	11500	1151n	11539	11rni	5zp3j	7lags	7lagu	7t64g	1169l	1174a	117qt	42rlq	1175l	1176c	117sk	117so	116ux	116v4	11e9n	12379	6kxmn	7h5ms	7lafi	7t63d	7t64l	7t66y	116jr	116l6	116lb	114wt	116wr	116sk	116sn	116t1	116ta	116te	11t4r	11t8g	7sse6	116ey	116ga	11731	11737	4g6iy	4n0i0	115iw	115j4	115xd	11604	11647	11782	117fi	118ni	11936	114xw	11545	11547	11549	116lh	116um	116up	116uu	116uy	116v2	11dva	11i66	11wza	11yj3	11yqq	4n3ay	52a1z	6iiu1	6kxmz	7g8ak	7rxy6	7t5zf	7t60x	7t635	7t639	116i9	m1x2	lyjs	ma40	mhm5	maz0	m19r	macu	m5cc	m6mp	mkgg	mbdy	mdh1	mk0l	lzoe	lynq	m1jm	meq0	1zuiw	19uv5	1ggih	1ggyd	1gbpn	1gb39	1ga8g	1g90m	1aboi	1dqkg	1edgp	1efpb	1dom4	1dxp9	1e2ig	1dpq0	1e43e	1e7xx	1durk	1dwvx	1dwx7	1ecbp	1ecij	1ebbi	1ec6r	1doob	649gw	1dypw	1e6m6	1dyyf	1eboy	1dqrj	1ead1	1dpgd	1dsyj	1efnv	1dpv8	1eb6b	1e3ef	1e48f	1e4b5	1e8mn	1ef3v	1dwto	1e833	1e5g7	1efey	1dtvd	1e5wj	1du8i	1dvmv	1e59r	77z9h	1doed	1e29b	1e1us	1e1jm	1e7h6	1eb03	1dvp0	1dw7b	1dzrs	1e3qf	1ds8d	1dsia	1dufs	1dxks	1dzqj	1e3hd	1e495	1e8pe	1edlu	1edob	1eerr	1j0fd	1j0fg	1j0gk	1j0h4	4lqmk	1dzs3	1dsa2	1dxx0	1eb49	1dsr7	1duc1	1e4bk	1e4bn	1efjn	1du82	1duvv	1e49h	1edx5	1dufq	1dxv0	1e361	1e3ma	1e3qz	1e3s8	1e3tx	1e47x	1e481	1e4pg	1e6ln	1e8h4	1e8ol	1dsqm	1du4w	1dw3b	1e16f	1e3dp	1e4k7	1e522	1e2fl	1dtt2	1dvg3	1eanr	1dsdb	1e2x9	1dx14	1e6u0	1e5i9	25li5	25kjk	25jou	25jhf	25jgb	25jfw	1n5jb	1mzao	1mxyd	1n5d9	1n5ei	1n1yr	1mujt	1mywj	1mv25	1mvvb	1n2ql	1n4e9	1mtde	1n0uh	1n1rv	1n5gy	4jxj4	85kj1	85kj3	85kj5	85kj6	1msvp	1n2lj	1mt68	1mvvx	1mwab	1mza5	1n325	1mth4	1murc	1n5hp	1vi12	1vpig	1vdcc	1v8m3	1v648	1vrlw	rhwz	ri5k	ri8b	rifx	50a0e	rhw2	3q29n	ribo	rif2	riei	44rsb	ri3d	ri7q	rif1	ribv	4jgm5	2eif0	1aup8	1avt8	1b0p1	1bbq8	1azmy	2efqc	1az0q	1ay2c	1apqp	1awec	663a	64wa	656f	66yj	6703	655p	65o6	66t8	66yv	64v9	27byp	27dlf	27hci	27856	279mo	2clru	2cljf	27a8g	2cktf	2chcg	27869	2cezj	2cj1p	2cfpf	2744n	279ny	2cde0	2c71x	2cc64	78ken	78ket	277zr	274ii	275y0	78keo	2c9e4	2ce7d	2c6yo	275sx	2e5xp	2edzw	2egls	2eh35	190ux	18r7e	104g2	10gjh	10njx	10r4t	10so3	10xva	104qj	10etp	10l1l	10nv4	1010k	106bd	10obu	102au	102cj	105cj	106dy	106nx	1071p	1073y	107a8	1095u	109yg	10f0k	10f6o	10jv1	10k00	10kfe	10o5e	10rmu	10tc9	10tuq	10ulm	10vop	10vt4	10w5d	10z3a	10z3v	11008	112ic	1139h	113fd	14vdk	10kvw	10wui	10yu7	10zjo	102gs	10687	107jn	1081j	109zp	10aif	10by1	10c86	10djr	10dsp	10fkq	10gec	10hos	10jcv	10oz2	10p0z	10peb	10prg	10pxm	10sub	10u6a	10v6q	10wmq	10xf6	111bv	11371	113g1	101j6	103ah	10etz	10h8b	10lc3	10qop	10t8o	10zn0	10l83	1121u	4s525	103l9	10cho	10g08	10hrt	10r9o	10rkk	103xk	10cfz	10dfe	10tjr	100g5	1074r	10lfw	10s86	10vjw	10zon	107mu	10a31	100di	102md	103mc	106mw	107gm	109pc	109t3	10bkj	10bp9	10e2e	10gfx	10h0k	10h8u	10iag	10id5	10l9i	10v9z	47zfr	47zfv	4c9cy	4ef1h	7rxj6	7t63o	100dw	109py	10glg	10gv4	10gwx	10oa4	10pnv	10vzs	103wp	10fjf	10may	10nt2	10oa2	10pry	16erd	103ad	1094k	10gvw	10nf4	10o7x	10orq	10w28	11265	112jg	4xw1t	zzuw	10d6u	10ezy	p20z	p2h3	5clo5	p0vc	p13h	p4yi	p5ls	pbqj	tyav	6p51d	7gfyd	oyp1	p97m	p7vr	oxj2	ozhs	p1dx	p32z	p3gg	p5gz	papl	pblr	pcw1	pd5w	pee8	86brn	owyg	ox8d	oxl4	oxxo	oyul	oywa	oz39	oz7w	ozcx	ozow	ozsy	ozw9	p043	p044	p070	p0et	p0gh	p0re	p0tg	p0yo	p191	p1eq	p1gz	p1nv	p1se	p27y	p2ak	p2h1	p2jg	p2n5	p2wd	p33t	p35i	p3n7	p3xq	p4al	p4cj	p4o3	p50z	p5du	p5mf	p5wa	p5zr	p6ch	p6pc	p6r8	p77o	p7aw	p7bo	p7fa	p7hm	p7ld	p7om	p7ow	p86d	p87m	p88h	p8h4	p8om	p8ou	p94n	pa14	pa1a	pab4	papt	patw	pb2o	pb7y	pbbl	pbc8	pbe3	pbr8	pc3w	pcka	pcnz	pcod	pdhk	pdhn	pdrt	pdv6	pe8d	sjub	70lnx	owlw	oxcf	oy40	oy4c	oy4d	oy4f	oy6l	oygo	oyqw	oz04	ozer	ozeu	p1jw	p23g	p2sd	p307	p3jh	p3s9	p4f4	p4tt	p50o	p65k	p6jc	p7sz	p7z2	p9aw	pa8c	pad9	pas6	pb49	pdmf	1u6uj	1udkg	1u1vx	1u32f	1uhj2	g84i	1ubyq	1u1lk	1u2mr	1ub3w	geyc	1u0o5	1u3oe	1uezm	g6te	g7fr	g85l	g98m	gb0q	gdvo	gmsd	gmuf	gmyj	1u7cp	3waem	3waf8	1u8ao	gmth	1ufj4	1ufje	1u1ax	1u2si	1u4i0	1u5mi	1u5sg	1ud94	1ufdq	1ugl8	1ugpe	1uh83	1uhha	1uilm	ga7q	gcv2	1ufsf	1u3hx	1uc5l	1uaod	ghk2	21ep9	21ep2	2ee4j	2pspb	2pt0r	2pvts	2pwsf	60we	60x0	60x5	60x9	61rz	622f	63yi	4cjcr	44rpy	1mp8g	1mrrk	1ms28	1mqot	1ck40	1clav	1cj4c	1cl9t	1cows	1clv7	1mn2f	1moio	1ci43	1mkmd	1mkd2	1mqs9	1mk89	4stq9	21pml	21pul	21o1s	21oo7	21ov7	21ppq	21o1z	81mg2	67se	67og	k1m6	k1md	k1nk	epim	edg1	epa4	eec8	enno	enpa	enea	6ksxp	6ksxq	6ksxr	6ksxs	6ksxu	6ksxv	en3n	eloq	elfn	eky4	eiwx	ehgi	ep6q	e94c	ednt	edca	ebc1	eav8	e96n	gsvk	gvpz	gvrd	gww8	gz66	gzmw	1wd3v	1wgs8	bbmt	w0d7	wd4y	wds5	17fqp	amxp	cgc9	cfwx	aa15	ag5j	ap98	b21z	b7i6	aghk	ce1k	c8yc	176br	byvm	9wto	beps	w4jy	wbsz	19lcy	b4g0	c7kw	bekg	bsr2	c550	b7lk	175z4	17dbh	17gk3	17yyr	bwhc	b7yb	bvne	c2t6	b2hg	bvej	19hfc	c75u	axdo	17c2j	17cve	weuk	vy68	w3if	w3st	w8bg	br5k	a9wz	aeev	bnnq	aj6m	b3vz	bmj8	cg8q	w3cp	w6yy	w90q	wesl	w6fd	bjk0	w0v6	w332	w4ko	w5x5	w7xp	w8f1	52agu	a13e	bgwh	19ilo	a06u	aosq	9wa4	9wcr	9x21	9xw5	a1qh	a303	a5pw	abhp	ad3z	adbm	ae5s	afvy	aiu3	am1s	amzg	as3f	awjz	ayom	b1eb	b2co	b30h	b31l	b90l	bcd1	bewn	bhpg	bizs	bjza	bmp6	brzb	bw2r	bwc9	c0gh	c795	c95p	cc29	ccnr	ccs0	3tk9u	3tkbw	9xiz	am7k	an4f	an7i	asvd	aw1x	b1e8	b2bb	b5ac	b86c	beyv	bph2	bslk	bvnd	c2tf	cf48	chq6	aukm	b8k1	b5nv	c2yk	cg38	a55t	b4q0	w2wb	w2ft	b166	b1dn	b3kc	b1dw	ayq5	aivj	ayfw	cddi	175ic	1760m	17aa0	17ge8	a7cd	at5h	w65p	a4s9	ae5n	amq7	aqpj	b4fu	cek4	apvk	175d3	17cs5	19fu8	19gld	19kl3	19fdd	ac4r	ae7g	ap3v	b477	chre	aos5	c2rs	cf50	ajdz	aow1	bl9f	bpdl	52agk	52agl	52agn	52ago	52agp	52agw	agfa	asji	b72h	bqxe	ay54	b5m6	vurl	w94q	adye	9xwb	b63i	b84m	btj3	cheo	vx8x	wz7x	aasy	b44d	aaf0	vwqa	vxbu	bw48	c14z	a9oz	c4vr	a55r	b8jq	bnc4	a4dj	a4s5	bux3	a4jv	c77r	a48d	w2pj	a1t2	apt0	17erf	4ble	4bwt	4bht	4ck9	27rd	292o	2deq	6y4nx	273z	2bu0	26hw	2aso	2a0p	2b6d	2bbr	2c6l	2ccr	2cfv	2cjn	2d4w	2a09	277f	298z	28n7	29a7	2bb4	25hl	26io	2c9z	27ym	2bq8	2b5x	2bne	2cdl	26f0	196xi	5623	7sxz	84jx	84hi	85ce	85bo	7zm9	7tqp	84mr	84ms	84fv	84v7	82xb	83uf	85cd	7v27	7voc	7wq4	52a7h	847f	84o6	84o7	7w5x	7yuo	1lxmr	1lpwp	1m0jz	1lb2a	1lccw	1lcz5	1l593	cwme	1ziid	1l3wm	1m48h	1ll1d	1lrai	14aqn	14ar4	14as8	14at8	14atr	14au3	14avw	14b26	14b2q	14b3o	14b4s	14b72	14c3l	14c4c	14c4h	14c4j	14c8l	14c8z	14ca3	14cek	14dzh	14dzj	14dzy	14e02	14e9t	4c8tc	6205q	20907	1wibr	1mier	1tjqd	1tlv0	fizf	1flrc	1flv2	1fnls	1fn16	1vwhy	1c5f4	1c5jq	1cap6	1jmwy	6ly2h	1c3qa	1c3yg	1c73u	1c9w5	1c8qd	1c7xy	1c7ie	1c5dg	1c48v	1c3s2	1c43j	1c43m	1c6xp	1c3fo	14fr	1ded	15ee	1aet	1dso	1cx4	16yf	15u9	187d	1dpv	20ile	7skj	801j	7spr	7y29	7srx	1fo5n	24tmp	24t06	24sqg	24sxt	24tqn	24w0h	24sx2	23ay8	3ps1	3q43	3n7z	3q9u	3kn0	3noe	3nsa	3n6p	3muh	3mp9	3pxk	3pgb	3mja	3nmo	3i1d	k1ft	k1g3	24o0y	1g11b	1fzr3	1g0s3	59nd	1eo5k	1epqg	1ep1v	yeqj	yf2r	ygkm	ygx8	ygxu	yhs6	yiy2	yl0t	yold	ypl0	yplp	ypn0	3zh79	42pw1	442qp	454l6	46luo	46lw8	46lwh	46lwj	46lxt	46lxx	46lza	46lzm	46m2f	46m2h	46m2j	4z3h8	6lat8	81839	yj9h	oq6f	yfe2	yj52	yllj	yi40	op95	yh5i	yh5d	oou5	ygs0	ygud	yi7f	yff7	yip6	opv9	osyy	yfzd	yfni	ygd0	yivw	onqr	yem5	yelz	q6sy	q5xn	q6a2	q5jx	wgvz	wgwb	wgwg	4h85j	z9n5	3h53	cwau	q535	q4bv	1gtz4	1h0db	6o5dp	1gzya	1gwlt	1h0ix	1h0r4	1gvqi	1gvqj	1gvwe	1gtxv	1gtli	1h0b0	2eff6	6z1v	6z0y	6z07	6yds	g49b	6qdx	6xu2	9ha5	45319	6xtt	6y5a	4t22m	6igx	6x3i	6mxb	6wl1	g3j9	6wbw	6vqy	g33o	fyz5	g2wt	65rns	g2j8	g2jn	6sol	6ovxy	6s8t	g0z8	g0xs	6rog	6rcd	6rc8	6r7m	6qxa	g0ap	237l	6e9v	6h07	6o1z	6xtv	6o0x	fsq7	ftp5	ftqh	fun1	fwcj	fwu2	fyvo	g0ie	g0mz	g0ng	g37q	g3q4	g458	44wtx	44wtz	44wu0	44wu1	4jh2z	4ji4g	4ji4j	4ji4k	6ohd	6nuz	fyia	6mtz	fxze	6m0g	6ljs	fyv8	g0ee	g1bk	6kjv	6rfu	6jjo	6ldy	6la3	6ja2	6ek6	6h23	6j7f	6j6l	6ky4	6fc9	6g3s	6iz7	fvu4	6hy3	fvcz	g4wi	fv6w	6g46	6fyj	fu5r	g1ul	ftx6	fu0n	fty0	6e63	6e11	fsou	g1u7	6klt	6mf0	6o06	6v41	6vkp	4l2fc	6dyp	6e71	6fjf	6fye	6g3h	6tkd	24lmq	198e2	zr0u	zrpn	zslp	zsnu	zwqp	7ookc	zovg	zow5	zp2b	zqab	zr9j	zrat	zrb7	zrcf	zta5	ztp0	ztpn	ztse	zwjz	zy2g	zyxg	zzec	zzmo	16q5v	3zjdi	zviw	zvj0	3gh9	3fnr	3flw	3fdw	3eqn	3g75	3a6w	3dpm	3e2u	3a7t	37f1	39mr	3g58	3b4c	3e13	3a84	3f2c	it9v	37tj	39gg	3bod	3dxn	37if	it09	37qu	3edh	3gea	37nb	37a2	37h6	38gi	37fq	3bfg	3f7f	36re	f8g7	f8en	83ocx	83od0	f8e7	eqy1	evcd	f55o	eyht	f052	f05v	f339	f7sa	f7sc	f1j2	f1ww	f63t	f7md	fan5	fano	82nug	82nuh	82nui	82nul	82num	832f6	83nqd	83nqh	83ns7	83ns8	f5vz	f54j	402uc	7fxsa	82ocw	f51d	f5hi	ez2b	f4lw	82ckj	erg6	f2s8	52m0c	70gbk	8248x	82ck6	82ck7	82ck9	832gu	832gv	832n0	f8wu	f9id	f26a	fapg	83nqk	83nql	84h0l	evct	f23a	f0k9	fanu	ez5g	f9i8	faoj	5xzhi	exj7	f3bn	82oc2	82oc3	ewq2	evtj	eu3m	83ns5	83ns6	etoi	es2e	f5n7	f23t	estw	eqms	f17g	f9qb	eq2f	f9aa	83oue	4vs4	4wl1	4wob	4wsz	4wzo	4xef	4yd9	4yz6	4z3i	4zc6	4zk9	506c	50oz	6gqsu	6ijpp	4wwu	4xli	501u	4wwk	4wz6	4z2a	500j	500w	0	0	2eszf	2f7ce	2fdiu	2fdo0	2frav	2frv6	3b1js	3b2sv	3b419	3htf9	3hyvs	3i0ko	35d8i	35fmr	35icf	35iep	35ojd	35ow7	35s1s	35s6n	35vw1	35y6k	35yo2	35yof	35zmx	3az9v	2gajv	2gckf	363as	363vm	3646g	365d6	366v8	36a2j	36bwv	36dhp	36dnh	36dz7	36ex6	36fon	36g33	36g8w	36hh2	36jci	36k82	36kmx	36ksv	36l33	36lmz	36m13	36nwb	36oni	36ot5	36p1r	36p97	36pyf	36snx	36tw7	36usx	36veo	36vmp	36w3i	36yp0	36zm4	371x5	37295	376j0	37764	3782v	379or	37a3u	37aab	37asv	37aux	37bdk	37bru	37cb8	37ega	37ftv	37guw	37gys	37hb9	37i35	37ik1	37jy7	37k9q	37kcj	37kgn	37kmj	37ksw	37ktj	37l6s	37l9z	37lax	37lek	37lhj	37nkz	37pws	37qq3	37rqr	37sit	37szy	37ud6	37uqw	37utg	37v25	37vgu	37vqf	37vre	37wsd	3802v	3806z	383fh	383g5	3848u	385mg	38c8a	38i14	38mok	38ojq	3bhov	3bjcr	3bjp4	2vnbp	2vq2u	2vqdd	2vtbg	2vukp	3588k	2gr6r	2gx79	2gy4q	2gz6c	2gz7c	2gzmt	2h0c4	2h2ri	2h33o	2h4p8	2h51s	2h5w5	2h6zi	2h92i	2h93b	2h9fd	2hbe3	2hbnv	2hc5n	2hcty	2hcyb	2hesr	2hh8b	2hh9h	2hjof	2hllu	2hlnb	2hlpv	2hs8p	2htrd	2ih79	2ihdc	7gt9c	3hio3	3bqit	2j3qm	2wodl	2wr52	2wttc	2wzbz	2x2uf	2x3e7	2x3xk	2x593	2x707	2j8ut	2j8wb	2jal6	2jdbs	2jfg5	2jfvq	2jfwj	2xgmf	2xi5u	2xlcz	2xmpl	2vyv3	2w0nq	2w0xb	2w18k	2jlpp	2jnuu	2jo21	2jqvv	2jrsy	2k2y5	2k4cf	2k4cv	2k5cc	2k6a0	2k6ug	2khxg	2kt5t	2kvi1	2kvie	2kwxx	2l1xl	2l65e	2l6rm	2la2d	2xor0	2xpj8	2xxqy	2xzoh	2xzsz	2y4g9	2y4to	2y87s	2ytvb	2yxn1	2yyvd	2z1o6	2z54e	2z7b9	2zemk	2zgv7	2zoho	2zz2p	2zzdp	303kh	3050w	2mzaq	2lx5q	2lzi2	2m4qs	2m5tt	2mgii	2mip4	3cw4e	3djyg	30pl2	30rhk	30wir	39yqe	3a003	3a170	3a32z	3a3i8	3a4dh	3a5sd	3a64f	312u2	2oj1a	319a1	319by	31b24	31ckm	31d36	38wvr	39ct4	31ggi	31gop	31gy0	31iqm	31j3u	31j4u	31jdx	31jly	31ltf	31ner	31nip	31nwv	31pz3	31qn6	31sk8	31skm	31v2j	31wan	31x8l	320ux	321hi	324e1	325ps	326d1	327mc	328ln	32a2n	3rq4s	50tmu	2nky3	2nljn	2noq8	2nq0h	2nsey	2ntv5	2nvie	2o682	2oazu	2oewv	2ofqr	2ofx8	30fob	30g70	3dww3	3dx71	3dypq	3e08h	2omya	2onax	2onuk	2os4j	32a9w	32clc	32e69	32wb7	2p4gd	2pdzm	2pefx	2plg9	3eq3a	3eswd	3eucr	3f629	3f8uq	2pqsd	32z9u	32zgv	33ktq	33l9n	33xzm	33yzb	2q1kk	2q2d4	2qd6z	344x7	2qvb2	2qw30	2r0rv	2raqc	2rcci	2rh7b	2rjko	2rjs9	2rkfh	2s343	2s4co	2s4o6	2s5p9	2s8lg	2sahn	2sb3n	2sb3o	2sd0g	2sdqw	2ser8	2sevs	2sfo3	2skbe	2sksv	2sl57	2smaa	2sptm	2sqo8	2st13	2st8o	2suo5	2sv7t	2sy3o	2syea	2sywa	2t49i	2t4i9	2t5k1	2t801	2t95t	2tari	2tk12	2tl1i	2tmrc	3a8cp	3ac0x	3afk9	3ag5d	3ah36	3aizq	3ajp0	3fvwa	3fwn5	3fzdx	3fzfj	2tokb	2tp1h	2tut6	2tyhn	2u32m	2ud7c	2udcu	2uhl8	2uhxz	2ulwr	2uoyj	3g16q	3g6ml	3gb0p	3ghml	3giwk	3gkc0	3glao	3gml4	4c8cx	34mr6	34peh	34rrl	34szp	351t5	21qrf	21r2b	21q4k	21rs6	21rjb	21qve	wgnw	q3jy	wff7	wfmj	wg83	wg4e	cvym	wfk5	wgcw	wfjf	q2ez	q2if	q2h5	q28l	wew8	wf3t	wgdy	wgep	wfhk	wgde	wgnp	wf15	wfwk	3zfg7	24opr	25spa	22q0u	25so8	261on	2678v	29kh5	25pbx	25pph	25tn8	25v8m	25wq2	262tt	266gt	22ra7	2678i	25pm6	264wo	264ws	25php	25sp6	25uiw	25v6p	26101	25q0b	25rrr	25ps9	265ua	25slk	25smm	264nx	25pgr	25rf9	266dw	25vrh	265nb	266j9	2677u	25qnb	25t5l	25u0k	25vpy	25yc4	260ka	260oh	264fq	2655q	2675j	28z5p	25upg	261hn	2641t	25rfm	25swd	260te	267ll	26889	264bk	265ke	25phi	25q5e	25rqx	265f2	25p87	25rpj	25rrd	25v8x	25vl0	25zdv	264wn	266jn	267wp	24od2	2us7f	78rk1	xj7v	xl4o	xm9q	xrrf	xvy4	52v4n	7an0o	xhvm	xjlj	xz7l	y3yx	y413	xwhn	y03v	y3zm	xhud	xjo0	xjol	xlpo	xoos	xyts	xzx7	y14f	5ocwj	xl7w	xw5v	xxti	xy7s	55jaw	55jv5	6uefw	78rk5	xi8h	y0gg	y0j1	xg51	xx0k	xz8l	y18z	5eix9	xm1g	xqiv	xvg0	xzvr	y06v	xmbi	xn6c	y66c	xudm	xw4y	xw5q	xzdd	xiu8	xkrq	xll1	xw0a	y1ep	4c8vq	54o8h	54o8m	54o8p	54o8s	54o8v	5vl2i	7zc31	82ckd	857kn	xhke	xjkr	xjku	xkeb	xnp1	xw9h	xxum	xz8y	y1cs	14tkk	547px	5qq6n	5qq6o	5qq6p	5qq70	5qq71	5qq72	7de8o	xtpv	xvxz	xqmj	xv8u	xo8r	xoxb	xp2v	y01a	xo8i	xtl7	xwt9	xy9z	y1ir	79uu8	xfz1	xsa7	xsjd	xfqd	xhv2	82oue	xnrl	xoxs	xq4t	xho4	xhvo	xnxc	xvry	xmgy	xtz8	xwtq	xmg1	xxd2	xxe6	xqwb	xvga	xx29	y01h	y01k	xlmp	y3jo	xitq	xkrj	xl5p	xzzs	5en73	xkkv	xyeq	81mq5	839m2	xkgm	xlzi	xpdg	xo33	xvbk	xi8n	y3yo	xhs5	xiqe	y1ag	19rib	2ehad	2ehqt	gwyx	gv16	gv14	8wd1	1p9z	1iw1	1ms8	1lgt	1orm	1i6p	jr9z	k9ze	kam5	kngc	ko5g	ky6w	lkzs	luiq	lvp2	6o60w	k60d	k8ay	kisv	l5ge	lsgu	lu1x	k2ie	k5jw	k8ox	k95m	kbwe	kcxk	kf8h	kfxx	kg4d	kixi	kn8e	kn8p	knxl	ksw6	l0vt	l5fq	latk	lh8c	ljcy	lqgp	ls39	ltbo	lv42	lxn2	lxox	np81	57us2	6o556	6o58t	k77q	kf4u	kmkf	kopu	kotx	ktjx	kuuv	l412	ll8v	6o6cj	kcfc	ko2j	kotl	kp08	k4qu	kf57	ktn2	kxd5	ljk5	ljym	np6o	kjr8	ko3h	kqic	l7tt	le4i	lrnp	l8lu	lh9d	1zzup	202za	207np	208l0	44zig	jmv3	jbhc	jelv	ji1z	jj1o	jlzj	jp41	jpiw	jovi	jgfu	jhht	jmp7	7th9x	j85x	jkak	jfxj	ji8v	jf46	j6ct	j2yj	n9l2	npta	iyur	j2b1	j1qe	j31y
+							1	1	1	1		1				1																					1	1	1	1	1	1	1																																																																							1	1		1	1																		1																						1	1	1	1	1										1								1									1																																	1													1	1				1																																																																																																																																						1	1																																																																																																																																																																																																							1																														1	1			1																																1			1										1					1						1						1												1																1	1		1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1	1																																								1						1		1																																																1												1										1	1	1																																																																																																																			1																																																																																																																																			1																																																	1											1																																																																											1																																																																	1																																																									1			1	1																																																																																																																																																																																												1																	1												1						1																																															1																																																																							1							1														1																																																									1		1	1				1	1		1	1	1	1	1	1	1																																												1	1	1	1	1	1		1	1																							1			1																							1										1					1	1	1	1	1	1	1	1		1																		1																																																																					1	1																	1	1		1																																																																										1																						1						1				1	1	1	1	1		1									1		1	1			1			1			1						1	1	1	1	1	1	1	1	1	1	1																																																					1												1																																																		1	1	1																																																																																						1															1	1																								1																																																																	1		1	1					1																																																			1	1	1		1	1	1	1																																																																																																																											1																																																								1												1					1																																																																																													1								1	1	1			1																																																																																																																																																																																					1																	1	1																																																																																																					1																										1																																																													1																																																1																																																					1																																																																																																										1			1																																		1							1	1	1	1	1																								1						1																																	1										1																																																															1																													1																																																																																																																					1					1	1										1		1	1	1						1	1	1	1	1																																												1																																																																																																											1					1																															1																																																															1																			1										1	1		1	1																1																																													1																																																																											1												1			1	1																																1																																																												1																																																																							1		1		1																																																																																																																																																																								1	1	1	1	1																																		1																																					1	1																																																																																																																											1			1																																																																																																																																																									1																		1																																																																													1																																								1	1	1	1	1	1																																																																																											1						1	1	1		1	1	1		1	1	1	1	1	1	1	1	1		1	1	1	1		1	1	1	1	1	1	1	1	1	1		1	1	1	1	1	1																	1																																																		1	1	1	1	1	1																																																					1																																																			1									1	1		1				1	1	1	1	1	1			1	1									1																1																																																																																													1																																																												1																																																																																																																																																																														1	1						1											1	1	1	1	1	1	1	1	1	1			1	1	1					1	1		1	1	1	1	1	1	1	1	1					1	1	1	1										1	1				1	1										1	1																																							1			1									1											1																					1					1																																								1			1																																																																																																		1											1																		1																													1	1				1	1	1	1	1	1	1	1							1			1	1		1	1										1																																													1																																																																																												1		1	1																																																																																																																																																			1									1		1																																																																																																							1			1														1			1		1																																	1																						1					`;
+var CONTESTED_NAMES = `aberdeen|adolfo lopez mateos|aksu|al bayda|al faw|al mahmudiyah|albany|alburquerque|alekseyevka|alfaro|altagracia|altamira|ama|amara|amasia|amersfoort|antigua|antioch|apia|arad|arlington|armavir|arrah|asaka|astoria|atenas|athlone|augusta|aurora|ayacucho|baki|bama|banjar|baraki|bari|barra|batang|beaumont|bedford|belize|bella vista|bellevue|benfica|bergen|berne|bishan|blagoveshchensk|bolton|boulder|bradford|braganca|brandon|brent|bridgeport|bridgetown|brighton|bristol|brownsville|bruges|brunswick|buenavista|buga|burbank|burdeos|burgos|burlington|butterworth|cachoeirinha|cambridge|candelaria|candia|carlsbad|carmen|carmona|carolina|carrollton|cartago|cary|cascavel|cassel|castello|castries|cee|ceiba|chalco|chandpur|charleston|chelmsford|cheltenham|chesterfield|chinatown|chinautla|chita|clarksville|clermont|clovis|co do|co gjo|cockburn town|colchester|colina|colonia|columbia|compostela|concepcion|concord|concordia|conquista|constantina|constanza|copacabana|cordova|coventry|creston|cypress|dakhla|delmas|denton|derna|des moines|dimitrovgrad|doncaster|dordrecht|douglas|dundee|dunedin|durham|ede|el monte|elgin|elmhurst|enfield|ensenada|enterprise|ermelo|esmeraldas|everett|fairfield|faridpur|fatehpur|fayetteville|feira|filadelfia|florence|florencia|fontana|fremont|fullerton|gainesville|gama|gao|gaya|geneva|genova|georgetown|gibraltar|ginebra|gloucester|gradec|grajau|granada|gravesend|grenada|grenade|guimaraes|gulu|halifax|halle|hamilton|hammamet|hampton|hangu|hanover|hartford|havre|heidelberg|heliopolis|henderson|hille|hobart|hull|iguatemi|ii|iii|ilam|independence|irvine|itabaiana|itu|jackson|jaen|jalalabad|jalalpur|jalapa|jamaica|jazan|kamensk|kani|kasama|kayes|kazo|kent|khanpur|kien an|kita|knox|komsomolsk|korba|kota batu|la concepcion|lafayette|lakeland|lakewood|lancaster|lansing|latina|laval|legazpi|lerchenfeld|lewisville|limerick|lincoln|logan|los banos|lucena|luxemburg|maba|mango|mansa|mansfield|mansourah|marigot|marino|marsella|matamoros|mbale|medina|mesquite|middelburg|midland|mila|milton|miraflores|miramar|mirzapur|moanda|mombaca|monticello|moreno|motherwell|mpanda|mustafabad|namanga|navegantes|nawabganj|nazare|neves|new haven|newark|newport|newton|niagara falls|nisa|nome|noord|norfolk|northampton|norwalk|norwich|nzega|oakville|ocana|oceanside|oka|oran|orange|orleans|oviedo|oxford|palmas|palmira|pamplona|paradise|parma|parral|pasadena|passy|peterborough|pishin|placencia|plaisance|plymouth|portland|portsmouth|posen|progreso|puerto cortes|puerto de la cruz|pushkino|qina|qurayyat|rafah|ramna|ranyah|rawson|reading|reichenberg|retiro|richmond|richmond hill|rio claro|rio grande|rioja|riz|rochester|roseau|roseville|rustaq|saidabad|saidpur|saint augustin|saint denis|saint helier|saint jean|saint johns|saint louis|saint peters|sakawa|salinas|salt|salto|san carlos|san cristobal|san felipe|san fernando|san ignacio|san juan|san juan bautista|san justo|san lorenzo|san lucas|san luis|san martin|san mateo|san miguel|san nicolas|san pablo|san pedro|san rafael|san sebastian|sanji|santa ana|santa clara|santa coloma|santa fe|santa isabel|santa lucia|santa luzia|santa maria|santa rita|santa rosa|santa teresa|santana|santo antonio|sao bernardo|sao felix|sao francisco|sao rafael|sao sebastiao|sao tome|sapucaia|sarandi|sebastopol|sengkang|seria|shikarpur|sinop|socorro|sorrento|soufriere|spring valley|springfield|springs|stamford|stockton|stoke|sucre|sudbury|susa|syracuse|taguatinga|taiping|taoyuan|thorn|tokai|toledo|tolosa|tori|trento|trindade|trinidad|tunas|tunes|uba|ulma|umarkot|universal city|valence|valenza|valladolid|valparaiso|venecia|veneza|venice|videm|vienne|vila|villa mercedes|viseu|wakefield|warren|waterloo|wau|wellington|westminster|wilmington|windsor|winston|woodlands|york|zamora|zelenodolsk|zion`;
+var PIECES = `10 11 12 13 14 15 16 17 18 19 1_ 1e 1r 20 23 25 28 2_ 2d 2e 30 31 3_ 3e 42 4_ 4e 52 5_ 5b 5e 6_ 6b 6e 7_ 7e 7l 7t 8_ 8b 8e 9_ 9e a1 a2 a_ aa ab ac ad ae af ag ah ai aj ak al_ ala alb alc ald ale alf alg alh ali alj alk all alm aln alo alp alq alr als alt alu alv alw alx aly alz am_ ama amb amd ame amf amg amh ami amj amk aml amm amn amo amp amq amr ams amt amu amv amw amy amz an_ ana anb anc and ane anf ang anh ani anj ank anl anm ann ano anp anq anr ans ant anu anv anw anx any anz ao ap aq ar_ ara arb arc ard are arf arg arh ari arj ark arl arm arn aro arp arq arr ars art aru arv arw arx ary arz as_ asa asb asc asd ase asf asg ash asi asj ask asl asm asn aso asp asq asr ass ast asu asv asw asy asz at au av aw ax ay az b_ ba_ baa bab bac bad bae baf bag bah bai baj bak bal bam ban_ bana banb banc band bane banf bang banh bani banj bank banl banm bann bano banp banq banr bans bant banu banw banx bany banz bao bap baq bar_ bara barb barc bard bare barf barg barh bari barj bark barl barm barn baro barp barq barr bars bart baru barv barw barx bary barz bas bat bau bav baw bax bay baz bb bc bd be_ bea beb bec bed bee bef beg beh bei bej bek bel bem ben beo bep beq ber bes bet beu bev bew bex bey bez bf bg bh bi_ bia bib bic bid bie bif big bih bii bij bik bil bim bin bio bip biq bir bis bit biu biv biw bix biy biz bj bk bl bm bn bo_ boa bob boc bod boe bof bog boh boi boj bok bol bom bon boo bop boq bor bos bot bou bov bow box boy boz bp bra brc brd bre brg bri brj brk brl brn bro brq brr brt bru brv brw bry brz bs bt bu_ bua bub buc bud bue buf bug buh bui buj buk bul bum bun buo bup buq bur bus but buu buv buw bux buy buz bv bw by bz c_ ca_ caa cab cac cad cae caf cag cah cai caj cak cal cam can cao cap caq car cas_ casa casb casc case casg cash casi cask casl casm casn caso casp cass cast casu casw cat cau cav caw cax cay caz cb cc cd ce_ cea ceb cec ced cee cef ceg ceh cei cej cek cel cem cen cep cer ces cet ceu cev cew cey cez cf ch_ cha_ chaa chab chac chad chae chaf chag chah chai chaj chak chal cham chan chao chap chaq char chas chat chau chav chaw chax chay chaz chd che_ chea cheb chec ched chee chef cheg cheh chei chej chek chel chem chen cheo chep cheq cher ches chet cheu chev chew chex chey chez chh chi_ chia chib chic chid chie chif chig chih chii chij chik chil chim chin chio chip chiq chir chis chit chiu chiv chiw chix chiy chiz chk chl chm cho chp chr cht chu chv chw chy chz ci_ cia cib cic cid cie cif cig cih cii cij cik cil cim cin cio cip cir cis cit ciu civ ciw cix ciy ciz cj ck cl cm cn co_ coa cob coc cod coe cof cog coh coi coj cok col com con coo cop coq cor cos cot cou cov cow cox coy coz cp cr cs ct cu cv cw cy cz d_ da_ daa dab dac dad dae daf dag dah dai daj dak dal dam dan dao dap daq dar das dat dau dav daw dax day daz db dc dd de_ dea deb dec ded dee def deg deh dei dej dek del dem den deo dep deq der des det deu dev dew dex dey dez dg dh di_ dia dib dic did die dif dig dih dii dij dik dil dim din dio dip dir dis dit diu div diw dix diy diz dj dk dl dm dn do_ doa dob doc dod doe dof dog doh doi doj dok dol dom don doo dop doq dor dos dot dou dov dow dox doy doz dr ds dt du_ dua dub duc dud due duf dug duh dui duj duk dul dum dun duo dup duq dur dus dut duu duv duw dux duy duz dv dw dy dz e_ ea eb ec ed ee ef eg eh ei ej ek el_a el_b el_c el_d el_e el_f el_g el_h el_i el_j el_k el_l el_m el_n el_o el_p el_q el_r el_s el_t el_u el_v el_w el_x el_y el_z ela elb elc eld ele elf elg elh eli elj elk ell elm eln elo elp elq elr els elt elu elv elw elx ely elz em en eo ep eq er es et eu ev ew ex ey ez f_ fa_ faa fab fac fad fae faf fag fah fai faj fak fal fam fan fao fap faq far fas fat fau fav faw fax fay faz fd fe ff fg fh fi fj fk fl fn fo_ foa fob foc fod foe fog foh foi foj fok fol fom fon foo fop for fos fot fou fov fow fox foy foz fra fre fri frj fro frq fru fry fs fu fw fy g_ ga_ gaa gab gac gad gae gaf gag gah gai gaj gak gal gam gan gao gap gar gas gat gau gav gaw gax gay gaz gb gc gd ge_ gea geb gec ged gee gef geg geh gei gej gek gel gem gen geo gep ger ges get geu gev gew gex gey gez gf gh gi gj gl gm gn go_ goa gob goc god goe gof gog goh goi goj gok gol gom gon goo gop gor gos got gou gov gow gox goy goz gra grc gre grg grh gri grj grk grl grn gro grr gru gry grz gs gt gu_ gua gub guc gud gue guf gug guh gui guj guk gul gum gun guo gup gur gus gut guu guv guw gux guy guz gv gw gy gz h_ ha_ haa hab hac had hae haf hag hah hai haj hak hal ham han hao hap haq har has hat hau hav haw hax hay haz he_ hea heb hec hed hee hef heg heh hei hej hek hel hem hen heo hep heq her hes het heu hev hew hex hey hez hf hi hj hk hl hm hn ho_ hoa hob hoc hod hoe hof hog hoh hoi hoj hok hol hom hon hoo hop hoq hor hos hot hou hov how hox hoy hoz hp hr hs ht hu_ hua hub huc hud hue huf hug huh hui huj huk hul hum hun huo hup huq hur hus hut huu huv huw hux huy huz hv hw hy i_ ia ib ic id ie if ig ih ii ij ik il im in io ip iq ir is it iu iv iw ix iy iz j_ ja_ jaa jab jac jad jae jaf jag jah jai jaj jak jal jam jan jao jap jaq jar jas jat jau jav jaw jax jay jaz jb jd je jh ji jj jl jm jn jo jp jr js jt ju jv jw jy jz k_ ka_ kaa kab kac kad kae kaf kag kah kai kaj kak kal kam kan kao kap kaq kar kas kat kau kav kaw kax kay kaz kb kc kd ke_ kea keb kec ked kee kef keg keh kei kej kek kel kem ken keo kep keq ker kes ket keu kev kew kex key kez kf kg kh_ kha khb khc khe khi khl khm khn kho khp khr khs khu khv khw khy khz ki_ kia kib kic kid kie kif kig kih kii kij kik kil kim kin kio kip kiq kir kis kit kiu kiv kiw kiy kiz kj kk kl km kn ko_ koa kob koc kod koe kof kog koh koi koj kok kol kom kon koo kop kor kos kot kou kov kow kox koy koz kp kr_ kra krb krc krd kre krh kri krj krk krm krn kro krr krs krt kru krv kry krz ks kt ku_ kua kub kuc kud kue kuf kug kuh kui kuj kuk kul kum kun kuo kup kuq kur kus kut kuu kuv kuw kuy kuz kv kw ky kz l_ la_a la_b la_c la_d la_e la_f la_g la_h la_i la_j la_k la_l la_m la_n la_o la_p la_q la_r la_s la_t la_u la_v la_w la_y la_z laa lab lac lad lae laf lag lah lai laj lak lal lam lan lao lap laq lar las lat lau lav law lax lay laz lb lc ld le_ lea leb lec led lee lef leg leh lei lej lek lel lem len leo lep leq ler les let leu lev lew lex ley lez lf lg lh li_ lia lib lic lid lie lif lig lih lii lij lik lil lim lin lio lip liq lir lis lit liu liv liw lix liy liz lj ll lm ln lo_ loa lob loc lod loe lof log loh loi loj lok lol lom lon loo lop loq lor los lot lou lov low lox loy loz lp lq ls lt lu_ lua lub luc lud lue luf lug luh lui luj luk lul lum lun luo lup luq lur lus lut luu luv luw lux luy luz lv lw ly lz m_ ma_ maa mab mac mad mae maf mag mah mai maj mak mal mam man_ mana manb manc mand mane manf mang manh mani manj mank manl manm mann mano manp manq manr mans mant manu manv manw manx many manz mao map maq mar_ mara marb marc mard mare marf marg marh mari marj mark marl marm marn maro marp marq marr mars mart maru marv marw marx mary marz mas mat mau mav maw max may maz mb mc md me_ mea meb mec med mee mef meg meh mei mej mek mel mem men meo mep meq mer mes met meu mev mew mex mey mez mg mh mi_ mia mib mic mid mie mif mig mih mii mij mik mil mim min mio mip miq mir mis mit miu miw mix miy miz mj mk ml mm mn mo_ moa mob moc mod moe mof mog moh moi moj mok mol mom mon_ mona monb monc mond mone monf mong monh moni monj monk monl monm monn mono monp monq monr mons mont monu monv monw mony monz moo mop moq mor mos mot mou mov mow mox moy moz mp mq mr ms mt mu_ mua mub muc mud mue muf mug muh mui muj muk mul mum mun muo mup muq mur mus mut muu muv muw mux muy muz mv mw mx my mz n_ na_ naa nab nac nad nae naf nag nah nai naj nak nal nam nan nao nap naq nar nas nat nau nav naw nax nay naz nb nc nd ne_ nea neb nec ned nee nef neg neh nei nej nek nel nem nen neo nep neq ner nes net neu nev new nex ney nez nf ng nh ni_ nia nib nic nid nie nif nig nih nii nij nik nil nim nin nio nip niq nir nis nit niu niv niw nix niy niz nj nk nl nm nn no2 no_ noa nob noc nod noe nof nog noh noi noj nok nol nom non noo nop noq nor nos not nou nov_ nova novb novc nove novg novh novi novj novk novl novm novo novr novs novu novx novy novz now noy noz np nq ns nt nu nw nx ny nz o_ oa ob oc od oe of og oh oi oj ok ol om on oo op oq or os ot ou ov ow ox oy oz p_ pa_ paa pab pac pad pae paf pag pah pai paj pak pal pam pan pao pap paq par pas pat pau pav paw pax pay paz pc pe_ pea peb pec ped pee pef peg peh pei pej pek pel pem pen peo pep peq per pes pet peu pev pew pey pez pf pg ph pi_ pia pib pic pid pie pig pih pii pij pik pil pim pin pio pip piq pir pis pit piu piv piw pix piy piz pj pk pl pm pn po_ poa pob poc pod poe pof pog poh poi poj pok pol pom pon poo pop poq por pos pot pou pov pow pox poy poz pp pr_ pra prc pre prg pri prj prn pro prr prs prt pru prv pry prz ps pt pu_ pua pub puc pud pue puf pug puh pui puj puk pul pum pun puo pup puq pur pus put puu puv pux puy puz pw px py pz q5 qa qb qc qd qe qh qi ql qn qo qq qr qs qt qu_ qua qub quc qud que quf qug quh qui quj quk qul qum qun quo qup quq qur qus qut quv quw qux quy quz qv qy qz r_ ra_ raa rab rac rad rae raf rag rah rai raj rak ral ram ran rao rap raq rar ras rat rau rav raw rax ray raz rb rd re_ rea reb rec red ree ref reg reh rei rej rek rel rem ren reo rep req rer res ret reu rev rew rex rey rez rh ri_ ria rib ric rid rie rif rig rih rii rij rik ril rim rin rio rip riq rir ris rit riu riv riw rix riy riz rj rk ro_ roa rob roc rod roe rof rog roh roi roj rok rol rom ron roo rop roq ror ros rot rou rov row rox roy roz rq rr rs rt ru rw ry rz s_ sa_ saa sab sac sad sae saf sag sah sai_ saia saib saic said saig saih saij saik sail saim sain_ saina saine saing sainj sains saint_a saint_b saint_c saint_d saint_e saint_f saint_g saint_h saint_i saint_j saint_k saint_l saint_m saint_n saint_o saint_p saint_q saint_r saint_s saint_t saint_u saint_v saint_w saint_x saint_y saint_z sainte saintf sainth saintr saints sainy saio saip saiq sair sais sait saiv saix saiy saiz saj sak sal sam san_7 san__ san_a san_b san_c san_d san_e san_f san_g san_h san_i san_j san_k san_l san_m san_n san_o san_p san_q san_r san_s san_t san_u san_v san_w san_x san_y san_z sana sanb sanc sand sane sanf sang sanh sani sanj sank sanl sanm sann sano sanp sanq sanr sans sant_ santa__ santa_a santa_b santa_c santa_d santa_e santa_f santa_g santa_h santa_i santa_j santa_k santa_l santa_m santa_n santa_o santa_p santa_q santa_r santa_s santa_t santa_u santa_v santa_y santaa santac santad santae santaf santag santai santak santal santam santan santap santaq santar santas santau santay santb sante santh santi santj santk santm santo santp santr sants santu santy sanu sanv sanw sanx sany sanz sao sap saq sar sas sat sau sav saw sax say saz sb sca sce sch sci scl sco scr scu scy sd se_ sea seb sec sed see sef seg seh sei sej sek sel sem sen seo sep seq ser ses set seu sev sew sex sey sez sf sg sh_ sha_ shaa shab shac shad shaf shag shah shai shaj shak shal sham shan shao shap shaq shar shas shat shau shav shaw shay shaz shc she shf shg shh shi shj shk shl shm shn sho shp shq shr sht shu shv shw shy si_ sia sib sic sid sie sif sig sih sii sij sik sil sim sin sio sip siq sir sis sit siu siv siw six siy siz sj sk sl sm sn so_ soa sob soc sod soe sof sog soh soi soj sok sol som son soo sop soq sor sos sot sou sov sow soy soz sp sq sr ss sta ste sti stj stl stn sto stq str sts stu stv sty stz su_ sua sub suc sud sue suf sug suh sui suj suk sul sum sun suo sup suq sur sus sut suu suv suw sux suy suz sv sw sx sy sz t_ ta_ taa tab tac tad tae taf tag tah tai taj tak tal tam tan tao tap taq tar tas tat tau tav taw tax tay taz tb tc te_ tea teb tec ted tee tef teg teh tei tej tek tel tem ten teo tep teq ter tes tet teu tev tew tex tey tez tf tha thb the thi thm thn tho thp thr thu thw thy ti_ tia tib tic tid tie tif tig tih tii tij tik til tim tin tio tip tiq tir tis tit tiu tiv tiw tix tiy tiz tj tk tl tm tn to_ toa tob toc tod toe tof tog toh toi toj tok tol tom ton too top toq tor tos tot tou tov tow tox toy toz tp tq tra trb tre trg trh tri trj trm trn tro trp trs trt tru try trz ts tt tu_ tua tub tuc tud tue tuf tug tuh tui tuj tuk tul tum tun tuo tup tuq tur tus tut tuu tuv tuw tux tuy tuz tv tw tx ty tz u_ ua ub uc ud ue uf ug uh ui uj uk ul um un uo up uq ur us ut uu uv uw ux uy uz v_ va_ vaa vab vac vad vae vaf vag vah vai vaj vak val vam van vao vap vaq var vas vat vau vav vaw vax vay vaz vc ve_ vea veb vec ved vee veg veh vei vej vek vel vem ven vep ver ves vet veu vev vex vey vez vi_ via vib vic vid vie vif vig vih vii vij vik vila vilb vilc vild vile vilg vilh vili vilj vilk villa_ villab villac villad villae villaf villag villah villai villaj villal villam villan villao villap villaq villar villas villat villau villav villaw villay villaz ville villi villm villn villo villu villy vilm viln vilo vilp vilq vils vilt vilu vilv vily vim vin vio vip viq vir vis vit viu viv vix viy viz vj vk vl vn vo vp vr vs vt vu vv vw vy vz w_ wa_ waa wab wac wad wae waf wag wah wai waj wak wal wam wan wao wap waq war was wat wau wav waw wax way waz wb wc wd we_ wea web wec wed wee wef weg weh wei wej wek wel wem wen weo wep wer wes wet wev wew wex wey wez wh wi_ wia wib wic wid wie wig wih wij wik wil wim win wio wip wir wis wit wiv wiw wix wiy wiz wj wl wn wo wr ws wu ww wy wz x_ xa xb xc xe xg xh xi xm xn xo xp xs xu xv xx xy y_ ya_ yaa yab yac yad yae yaf yag yah yai yaj yak yal yam yan yao yap yaq yar yas yat yau yav yaw yax yay yaz yb yc yd ye yf yg yh yi yl ym yn yo yp yr ys yt yu yv yw yx yy yz z_ za_ zaa zab zac zad zae zaf zag zah zai zaj zak zal zam zan zao zap zaq zar zas zat zau zav zaw zay zaz zb zd ze zf zg zh zi zj zl zm zn zo zr zs zu zv zw zy zz`;
+var PIECES_VERSION = "e64aec96b2";
 
 // src/engine/normalize.ts
+var PLAIN = { \u00E6: "ae", \u0153: "oe", \u00F8: "o", \u00DF: "ss", \u0142: "l", \u0111: "d", \u00F0: "d", \u00FE: "th", \u0131: "i" };
+var SHORT_FOR = { st: "saint", ste: "sainte", ft: "fort", mt: "mount" };
 function normalize(input) {
-  return input.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, "").trim();
+  return input.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[æœøßłđðþı]/g, (letter) => PLAIN[letter]).replace(/[\p{Pd}\s]+/gu, " ").replace(/[^a-z0-9 ]/g, "").replace(/ +/g, " ").trim().replace(/\b(?:ste?|ft|mt)(?= )/g, (word) => SHORT_FOR[word]);
 }
 
 // src/engine/city-table.ts
 var POP_UNIT = 1e3;
 var COORD_SCALE = 100;
-function decode(blob) {
-  const lines = blob.split("\n");
-  const zones = lines[0].split("	");
-  const countries = lines[1].split("	").map((c) => c.split("|"));
-  const provinces = lines[2].split("	");
-  const rows = new Array(lines.length - 3);
-  for (let i = 3; i < lines.length; i++) {
-    const f = lines[i].split("	");
-    const [country, iso2, iso3] = countries[parseInt(f[2], 36)];
-    rows[i - 3] = {
-      city: f[0],
-      cityAscii: f[1] || f[0],
+var WEIGHT = { own: 1, usual: 0.1, rare: 0.02 };
+function weigh(pop, kind, district) {
+  return pop * WEIGHT[kind] / (district ? 2 : 1);
+}
+var CLEARLY_LARGER = 10;
+var byName = /* @__PURE__ */ new Map();
+var translations = /* @__PURE__ */ new Map();
+var qualifiers = /* @__PURE__ */ new Set();
+function file(key, row, kind) {
+  if (kind !== "own") translations.set(key, (translations.get(key) ?? /* @__PURE__ */ new Map()).set(row, kind));
+  const rows = byName.get(key);
+  if (!rows) byName.set(key, [row]);
+  else rows.push(row);
+}
+function weightOf(key, row) {
+  return weigh(row.pop, translations.get(key)?.get(row) ?? "own", row.district);
+}
+function add(blob) {
+  const [zones, countryFields, regions, names, ...columns] = blob.split("\n").map((line) => line.split("	"));
+  const countries = countryFields.map((c) => c.split("|"));
+  for (const text of [...countries.flat(), ...regions]) qualifiers.add(normalize(text));
+  qualifiers.delete("");
+  const touched = /* @__PURE__ */ new Set();
+  const rows = names.map((city, i) => {
+    const [ownKeys, otherKeys, countryIndex, region, zone, lat, lng, pop, id, district] = columns.map((column) => column[i]);
+    const [country, iso2, iso3] = countries[parseInt(countryIndex, 36)];
+    const own = ownKeys === "" ? [normalize(city)] : ownKeys === "-" ? [] : ownKeys.split("|");
+    const row = {
+      id: parseInt(id, 36),
+      city,
+      cityAscii: own.at(-1) ?? city,
       country,
       iso2,
       iso3,
-      province: provinces[parseInt(f[3], 36)],
-      timezone: zones[parseInt(f[4], 36)],
-      lat: (parseInt(f[5], 36) - 90 * COORD_SCALE) / COORD_SCALE,
-      lng: (parseInt(f[6], 36) - 180 * COORD_SCALE) / COORD_SCALE,
-      pop: f[7] ? parseInt(f[7], 36) * POP_UNIT : 0
+      province: regions[parseInt(region, 36)],
+      timezone: zones[parseInt(zone, 36)],
+      lat: (parseInt(lat, 36) - 90 * COORD_SCALE) / COORD_SCALE,
+      lng: (parseInt(lng, 36) - 180 * COORD_SCALE) / COORD_SCALE,
+      pop: pop ? parseInt(pop, 36) * POP_UNIT : 0,
+      district: district === "1"
     };
+    const names2 = [
+      ...own.map((key) => [key, "own"]),
+      ...(otherKeys ? otherKeys.split("|") : []).map(
+        (key) => key[0] === "~" ? [key.slice(1), "rare"] : [key, "usual"]
+      )
+    ];
+    for (const [key, kind] of names2) {
+      file(key, row, kind);
+      touched.add(key);
+    }
+    return row;
+  });
+  for (const key of touched) {
+    const bucket = byName.get(key);
+    if (bucket.length > 1) bucket.sort((a, b) => weightOf(key, b) - weightOf(key, a) || a.id - b.id);
   }
   return rows;
 }
 var head = null;
 function getHeadCities() {
-  if (!head) head = decode(CITY_HEAD);
+  if (!head) head = add(CITY_HEAD);
   return head;
 }
-function getAllCities() {
-  return tail ? getHeadCities().concat(tail) : getHeadCities();
+function lookupCities(normalizedKey) {
+  getHeadCities();
+  return byName.get(normalizedKey);
 }
-var tail = null;
-var pending = null;
-var listeners = /* @__PURE__ */ new Set();
+function isOwnName(normalizedKey, row) {
+  return !translations.get(normalizedKey)?.has(row);
+}
+function pieceName(key, letters) {
+  return key.slice(0, letters).padEnd(letters, "_").replaceAll(" ", "_");
+}
+var pieces = null;
+function pieceOf(key) {
+  pieces ??= new Set(PIECES.split(" "));
+  for (let letters = 2; letters <= key.length + 1; letters++) {
+    const piece = pieceName(key, letters);
+    if (pieces.has(piece)) return piece;
+  }
+  return null;
+}
+var read = async (piece) => {
+  const response = await fetch(`/assets/places/${PIECES_VERSION}/${piece}.txt`);
+  if (!response.ok) throw new Error(`Places ${piece}: ${response.status}`);
+  return response.text();
+};
+function setPieceReader(reader) {
+  read = reader;
+}
+var loaded = /* @__PURE__ */ new Set();
+var loading = /* @__PURE__ */ new Map();
 var version = 0;
 function getCityTableVersion() {
   return version;
 }
-function loadCityTail() {
-  if (tail) return Promise.resolve();
-  if (!pending) {
-    pending = Promise.resolve().then(() => (init_city_data_tail_generated(), city_data_tail_generated_exports)).then((module) => {
-      tail = decode(module.CITY_TAIL);
-      byName = null;
-      qualifiers = null;
-      version++;
-      for (const listener of listeners) listener();
-    });
-  }
-  return pending;
+function loadPiece(piece) {
+  const running = loading.get(piece);
+  if (running) return running;
+  const started = read(piece).then((text) => {
+    getHeadCities();
+    add(text);
+    loaded.add(piece);
+    version++;
+  }).finally(() => loading.delete(piece));
+  loading.set(piece, started);
+  return started;
 }
-var byName = null;
-function lookupCities(normalizedKey) {
-  if (!byName) {
-    byName = /* @__PURE__ */ new Map();
-    for (const row of getAllCities()) {
-      for (const key of /* @__PURE__ */ new Set([normalize(row.cityAscii), normalize(row.city)])) {
-        if (!key) continue;
-        const existing = byName.get(key);
-        if (existing) existing.push(row);
-        else byName.set(key, [row]);
-      }
-    }
-    for (const rows of byName.values()) rows.sort((a, b) => b.pop - a.pop);
+function loadNames(normalizedKeys) {
+  const missing = /* @__PURE__ */ new Set();
+  for (const key of normalizedKeys) {
+    const piece = key && pieceOf(key);
+    if (piece && !loaded.has(piece)) missing.add(piece);
   }
-  return byName.get(normalizedKey);
+  if (missing.size === 0) return null;
+  return Promise.all([...missing].map(loadPiece)).then(() => void 0);
 }
-var qualifiers = null;
+function isLikely(normalizedKey, row) {
+  const [first] = lookupCities(normalizedKey) ?? [];
+  return row === first || isOwnName(normalizedKey, row) && weightOf(normalizedKey, row) * CLEARLY_LARGER >= weightOf(normalizedKey, first);
+}
+var contested = null;
+function isContestedName(normalizedKey) {
+  contested ??= new Set(CONTESTED_NAMES.split("|"));
+  if (contested.has(normalizedKey)) return true;
+  const [first, ...others] = lookupCities(normalizedKey) ?? [];
+  return others.some((row) => row.timezone !== first.timezone && isLikely(normalizedKey, row));
+}
 function getQualifierVocabulary() {
-  if (!qualifiers) {
-    qualifiers = /* @__PURE__ */ new Set();
-    for (const row of getAllCities()) {
-      qualifiers.add(normalize(row.country));
-      if (row.iso2) qualifiers.add(row.iso2.toLowerCase());
-      if (row.iso3) qualifiers.add(row.iso3.toLowerCase());
-      if (row.province) qualifiers.add(normalize(row.province));
-    }
-    qualifiers.delete("");
-  }
+  getHeadCities();
   return qualifiers;
 }
 
@@ -9271,17 +2037,17 @@ var AIRPORT_DATA = [
   { slug: "ads", displayName: "ADS", country: "USA", countryCode: "US", iana: "America/Chicago", lat: 32.9686, lng: -96.8364, aliases: ["ads"], wikidataId: null, iata: "ADS", airportName: "Addison", parentCitySlug: "dallas" },
   { slug: "adw", displayName: "ADW", country: "USA", countryCode: "US", iana: "America/New_York", lat: 38.8108, lng: -76.867, aliases: ["adw"], wikidataId: null, iata: "ADW", airportName: "Joint Base Andrews", parentCitySlug: "washington-dc" },
   { slug: "adx", displayName: "ADX", country: "UK", countryCode: "GB", iana: "Europe/London", lat: 56.3729, lng: -2.8684, aliases: ["adx"], wikidataId: null, iata: "ADX", airportName: "RAF Leuchars", parentCitySlug: "edinburgh" },
-  { slug: "aep", displayName: "AEP", country: "Argentina", countryCode: "AR", iana: "America/Buenos_Aires", lat: -34.5592, lng: -58.4156, aliases: ["aep"], wikidataId: null, iata: "AEP", airportName: "Jorge Newbery Airpark", parentCitySlug: "buenos-aires" },
+  { slug: "aep", displayName: "AEP", country: "Argentina", countryCode: "AR", iana: "America/Argentina/Buenos_Aires", lat: -34.5592, lng: -58.4156, aliases: ["aep"], wikidataId: null, iata: "AEP", airportName: "Jorge Newbery Airpark", parentCitySlug: "buenos-aires" },
   { slug: "aey", displayName: "AEY", country: "Iceland", countryCode: "IS", iana: "Atlantic/Reykjavik", lat: 65.66, lng: -18.0727, aliases: ["aey"], wikidataId: null, iata: "AEY", airportName: "Akureyri", parentCitySlug: "akureyri" },
   { slug: "afw", displayName: "AFW", country: "USA", countryCode: "US", iana: "America/Chicago", lat: 32.9876, lng: -97.3188, aliases: ["afw"], wikidataId: null, iata: "AFW", airportName: "Fort Worth Alliance", parentCitySlug: "dallas" },
   { slug: "agb", displayName: "AGB", country: "Germany", countryCode: "DE", iana: "Europe/Berlin", lat: 48.4253, lng: 10.9317, aliases: ["agb"], wikidataId: null, iata: "AGB", airportName: "Augsburg", parentCitySlug: "munich" },
   { slug: "agc", displayName: "AGC", country: "USA", countryCode: "US", iana: "America/New_York", lat: 40.3544, lng: -79.9302, aliases: ["agc"], wikidataId: null, iata: "AGC", airportName: "Allegheny County", parentCitySlug: "pittsburgh" },
   { slug: "agh", displayName: "AGH", country: "Sweden", countryCode: "SE", iana: "Europe/Stockholm", lat: 56.2961, lng: 12.8471, aliases: ["agh"], wikidataId: null, iata: "AGH", airportName: "\xC4ngelholm-Helsingborg", parentCitySlug: "copenhagen" },
   { slug: "agp", displayName: "AGP", country: "Spain", countryCode: "ES", iana: "Europe/Madrid", lat: 36.6749, lng: -4.4991, aliases: ["agp"], wikidataId: null, iata: "AGP", airportName: "M\xE1laga", parentCitySlug: "malaga" },
-  { slug: "agr", displayName: "AGR", country: "India", countryCode: "IN", iana: "Asia/Calcutta", lat: 27.1558, lng: 77.9609, aliases: ["agr"], wikidataId: null, iata: "AGR", airportName: "Agra", parentCitySlug: "agra" },
+  { slug: "agr", displayName: "AGR", country: "India", countryCode: "IN", iana: "Asia/Kolkata", lat: 27.1558, lng: 77.9609, aliases: ["agr"], wikidataId: null, iata: "AGR", airportName: "Agra", parentCitySlug: "agra" },
   { slug: "akl", displayName: "AKL", country: "New Zealand", countryCode: "NZ", iana: "Pacific/Auckland", lat: -37.0081, lng: 174.792, aliases: ["akl"], wikidataId: null, iata: "AKL", airportName: "Auckland International", parentCitySlug: "auckland" },
-  { slug: "akt", displayName: "AKT", country: "Cyprus", countryCode: "CY", iana: "Europe/London", lat: 34.5904, lng: 32.9879, aliases: ["akt"], wikidataId: null, iata: "AKT", airportName: "RAF Akrotiri", parentCitySlug: "limassol" },
-  { slug: "ala", displayName: "ALA", country: "Kazakhstan", countryCode: "KZ", iana: "Asia/Qyzylorda", lat: 43.3521, lng: 77.0405, aliases: ["ala"], wikidataId: null, iata: "ALA", airportName: "Almaty", parentCitySlug: "almaty" },
+  { slug: "akt", displayName: "AKT", country: "Cyprus", countryCode: "CY", iana: "Asia/Nicosia", lat: 34.5904, lng: 32.9879, aliases: ["akt"], wikidataId: null, iata: "AKT", airportName: "RAF Akrotiri", parentCitySlug: "limassol" },
+  { slug: "ala", displayName: "ALA", country: "Kazakhstan", countryCode: "KZ", iana: "Asia/Almaty", lat: 43.3521, lng: 77.0405, aliases: ["ala"], wikidataId: null, iata: "ALA", airportName: "Almaty", parentCitySlug: "almaty" },
   { slug: "alg", displayName: "ALG", country: "Algeria", countryCode: "DZ", iana: "Africa/Algiers", lat: 36.691, lng: 3.2154, aliases: ["alg"], wikidataId: null, iata: "ALG", airportName: "Houari Boumediene", parentCitySlug: "algiers" },
   { slug: "all", displayName: "ALL", country: "Italy", countryCode: "IT", iana: "Europe/Rome", lat: 44.0506, lng: 8.1274, aliases: ["all"], wikidataId: null, iata: "ALL", airportName: "Villanova D'Albenga International", parentCitySlug: "monaco" },
   { slug: "aln", displayName: "ALN", country: "USA", countryCode: "US", iana: "America/Chicago", lat: 38.8903, lng: -90.046, aliases: ["aln"], wikidataId: null, iata: "ALN", airportName: "St Louis Regional", parentCitySlug: "st-louis" },
@@ -9297,7 +2063,7 @@ var AIRPORT_DATA = [
   { slug: "apc", displayName: "APC", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 38.2132, lng: -122.281, aliases: ["apc"], wikidataId: null, iata: "APC", airportName: "Napa County", parentCitySlug: "san-francisco" },
   { slug: "apw", displayName: "APW", country: "Samoa", countryCode: "WS", iana: "Pacific/Apia", lat: -13.83, lng: -172.008, aliases: ["apw"], wikidataId: null, iata: "APW", airportName: "Faleolo International", parentCitySlug: "apia" },
   { slug: "aqb", displayName: "AQB", country: "Guatemala", countryCode: "GT", iana: "America/Guatemala", lat: 15.0122, lng: -91.1506, aliases: ["aqb"], wikidataId: null, iata: "AQB", airportName: "Santa Cruz del Quiche", parentCitySlug: "antigua-guatemala" },
-  { slug: "arb", displayName: "ARB", country: "USA", countryCode: "US", iana: "America/New_York", lat: 42.223, lng: -83.7456, aliases: ["arb"], wikidataId: null, iata: "ARB", airportName: "Ann Arbor Municipal", parentCitySlug: "detroit" },
+  { slug: "arb", displayName: "ARB", country: "USA", countryCode: "US", iana: "America/Detroit", lat: 42.223, lng: -83.7456, aliases: ["arb"], wikidataId: null, iata: "ARB", airportName: "Ann Arbor Municipal", parentCitySlug: "detroit" },
   { slug: "are", displayName: "ARE", country: "Puerto Rico", countryCode: "PR", iana: "America/Puerto_Rico", lat: 18.45, lng: -66.6753, aliases: ["are"], wikidataId: null, iata: "ARE", airportName: "Antonio Nery Juarbe Pol", parentCitySlug: "san-juan" },
   { slug: "arn", displayName: "ARN", country: "Sweden", countryCode: "SE", iana: "Europe/Stockholm", lat: 59.6519, lng: 17.9186, aliases: ["arn"], wikidataId: null, iata: "ARN", airportName: "Stockholm-Arlanda", parentCitySlug: "stockholm" },
   { slug: "asb", displayName: "ASB", country: "Turkmenistan", countryCode: "TM", iana: "Asia/Ashgabat", lat: 37.9868, lng: 58.361, aliases: ["asb"], wikidataId: null, iata: "ASB", airportName: "Ashgabat International", parentCitySlug: "ashgabat" },
@@ -9306,12 +2072,12 @@ var AIRPORT_DATA = [
   { slug: "atg", displayName: "ATG", country: "Pakistan", countryCode: "PK", iana: "Asia/Karachi", lat: 33.8691, lng: 72.4009, aliases: ["atg"], wikidataId: null, iata: "ATG", airportName: "Minhas Air Base", parentCitySlug: "islamabad" },
   { slug: "ath", displayName: "ATH", country: "Greece", countryCode: "GR", iana: "Europe/Athens", lat: 37.9364, lng: 23.9445, aliases: ["ath"], wikidataId: null, iata: "ATH", airportName: "Eleftherios Venizelos International", parentCitySlug: "athens" },
   { slug: "atl", displayName: "ATL", country: "USA", countryCode: "US", iana: "America/New_York", lat: 33.6367, lng: -84.4281, aliases: [], wikidataId: null, iata: "ATL", airportName: "Hartsfield Jackson Atlanta International", parentCitySlug: "atlanta" },
-  { slug: "atq", displayName: "ATQ", country: "India", countryCode: "IN", iana: "Asia/Calcutta", lat: 31.7096, lng: 74.7973, aliases: ["atq"], wikidataId: null, iata: "ATQ", airportName: "Sri Guru Ram Dass Jee International", parentCitySlug: "lahore" },
+  { slug: "atq", displayName: "ATQ", country: "India", countryCode: "IN", iana: "Asia/Kolkata", lat: 31.7096, lng: 74.7973, aliases: ["atq"], wikidataId: null, iata: "ATQ", airportName: "Sri Guru Ram Dass Jee International", parentCitySlug: "lahore" },
   { slug: "auh", displayName: "AUH", country: "UAE", countryCode: "AE", iana: "Asia/Dubai", lat: 24.433, lng: 54.6511, aliases: ["auh"], wikidataId: null, iata: "AUH", airportName: "Abu Dhabi International", parentCitySlug: "abu-dhabi" },
   { slug: "aus", displayName: "AUS", country: "USA", countryCode: "US", iana: "America/Chicago", lat: 30.1945, lng: -97.6699, aliases: [], wikidataId: null, iata: "AUS", airportName: "Austin Bergstrom International", parentCitySlug: "austin" },
   { slug: "avb", displayName: "AVB", country: "Italy", countryCode: "IT", iana: "Europe/Rome", lat: 46.0319, lng: 12.5965, aliases: ["avb"], wikidataId: null, iata: "AVB", airportName: "Aviano Air Base", parentCitySlug: "venice" },
   { slug: "avr", displayName: "AVR", country: "Portugal", countryCode: "PT", iana: "Europe/Lisbon", lat: 38.8833, lng: -9.0301, aliases: ["avr"], wikidataId: null, iata: "AVR", airportName: "Alverca Air Base", parentCitySlug: "lisbon" },
-  { slug: "avv", displayName: "AVV", country: "Australia", countryCode: "AU", iana: "Australia/Hobart", lat: -38.0394, lng: 144.469, aliases: ["avv"], wikidataId: null, iata: "AVV", airportName: "Avalon", parentCitySlug: "melbourne" },
+  { slug: "avv", displayName: "AVV", country: "Australia", countryCode: "AU", iana: "Australia/Melbourne", lat: -38.0394, lng: 144.469, aliases: ["avv"], wikidataId: null, iata: "AVV", airportName: "Avalon", parentCitySlug: "melbourne" },
   { slug: "avx", displayName: "AVX", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 33.4049, lng: -118.416, aliases: ["avx"], wikidataId: null, iata: "AVX", airportName: "Catalina", parentCitySlug: "irvine" },
   { slug: "aza", displayName: "AZA", country: "USA", countryCode: "US", iana: "America/Phoenix", lat: 33.3078, lng: -111.655, aliases: ["aza"], wikidataId: null, iata: "AZA", airportName: "Phoenix-Mesa-Gateway", parentCitySlug: "phoenix" },
   { slug: "azi", displayName: "AZI", country: "UAE", countryCode: "AE", iana: "Asia/Dubai", lat: 24.4283, lng: 54.4581, aliases: ["azi"], wikidataId: null, iata: "AZI", airportName: "Bateen", parentCitySlug: "abu-dhabi" },
@@ -9350,17 +2116,17 @@ var AIRPORT_DATA = [
   { slug: "bli", displayName: "BLI", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 48.7928, lng: -122.538, aliases: ["bli"], wikidataId: null, iata: "BLI", airportName: "Bellingham International", parentCitySlug: "vancouver" },
   { slug: "blk", displayName: "BLK", country: "UK", countryCode: "GB", iana: "Europe/London", lat: 53.7717, lng: -3.0286, aliases: ["blk"], wikidataId: null, iata: "BLK", airportName: "Blackpool International", parentCitySlug: "liverpool" },
   { slug: "blq", displayName: "BLQ", country: "Italy", countryCode: "IT", iana: "Europe/Rome", lat: 44.5354, lng: 11.2887, aliases: ["blq"], wikidataId: null, iata: "BLQ", airportName: "Bologna Guglielmo Marconi", parentCitySlug: "bologna" },
-  { slug: "blr", displayName: "BLR", country: "India", countryCode: "IN", iana: "Asia/Calcutta", lat: 13.1979, lng: 77.7063, aliases: ["blr"], wikidataId: null, iata: "BLR", airportName: "Kempegowda International", parentCitySlug: "bangalore" },
+  { slug: "blr", displayName: "BLR", country: "India", countryCode: "IN", iana: "Asia/Kolkata", lat: 13.1979, lng: 77.7063, aliases: ["blr"], wikidataId: null, iata: "BLR", airportName: "Kempegowda International", parentCitySlug: "bangalore" },
   { slug: "blv", displayName: "BLV", country: "USA", countryCode: "US", iana: "America/Chicago", lat: 38.5452, lng: -89.8352, aliases: ["blv"], wikidataId: null, iata: "BLV", airportName: "Scott AFB/Midamerica", parentCitySlug: "st-louis" },
   { slug: "bma", displayName: "BMA", country: "Sweden", countryCode: "SE", iana: "Europe/Stockholm", lat: 59.3544, lng: 17.9417, aliases: ["bma"], wikidataId: null, iata: "BMA", airportName: "Stockholm-Bromma", parentCitySlug: "stockholm" },
   { slug: "bmi", displayName: "BMI", country: "USA", countryCode: "US", iana: "America/Chicago", lat: 40.4771, lng: -88.9159, aliases: ["bmi"], wikidataId: null, iata: "BMI", airportName: "Central Illinois Regional Airport at Bloomington-Normal", parentCitySlug: "peoria" },
   { slug: "bnj", displayName: "BNJ", country: "Germany", countryCode: "DE", iana: "Europe/Berlin", lat: 50.7689, lng: 7.1633, aliases: ["bnj"], wikidataId: null, iata: "BNJ", airportName: "Bonn-Hangelar", parentCitySlug: "cologne" },
   { slug: "bog", displayName: "BOG", country: "Colombia", countryCode: "CO", iana: "America/Bogota", lat: 4.7016, lng: -74.1469, aliases: ["bog"], wikidataId: null, iata: "BOG", airportName: "El Dorado International", parentCitySlug: "bogota" },
-  { slug: "bom", displayName: "BOM", country: "India", countryCode: "IN", iana: "Asia/Calcutta", lat: 19.0887, lng: 72.8679, aliases: ["bom"], wikidataId: null, iata: "BOM", airportName: "Chhatrapati Shivaji International", parentCitySlug: "mumbai" },
+  { slug: "bom", displayName: "BOM", country: "India", countryCode: "IN", iana: "Asia/Kolkata", lat: 19.0887, lng: 72.8679, aliases: ["bom"], wikidataId: null, iata: "BOM", airportName: "Chhatrapati Shivaji International", parentCitySlug: "mumbai" },
   { slug: "bon", displayName: "BON", country: "Curacao", countryCode: "CW", iana: "America/Curacao", lat: 12.131, lng: -68.2685, aliases: ["bon"], wikidataId: null, iata: "BON", airportName: "Flamingo International", parentCitySlug: "willemstad" },
   { slug: "bor", displayName: "BOR", country: "France", countryCode: "FR", iana: "Europe/Paris", lat: 47.6556, lng: 7.0108, aliases: ["bor"], wikidataId: null, iata: "BOR", airportName: "Fontaine", parentCitySlug: "freiburg" },
   { slug: "bos", displayName: "BOS", country: "USA", countryCode: "US", iana: "America/New_York", lat: 42.3643, lng: -71.0052, aliases: [], wikidataId: null, iata: "BOS", airportName: "General Edward Lawrence Logan International", parentCitySlug: "boston" },
-  { slug: "bpm", displayName: "BPM", country: "India", countryCode: "IN", iana: "Asia/Calcutta", lat: 17.4531, lng: 78.4676, aliases: ["bpm"], wikidataId: null, iata: "BPM", airportName: "Begumpet", parentCitySlug: "hyderabad" },
+  { slug: "bpm", displayName: "BPM", country: "India", countryCode: "IN", iana: "Asia/Kolkata", lat: 17.4531, lng: 78.4676, aliases: ["bpm"], wikidataId: null, iata: "BPM", airportName: "Begumpet", parentCitySlug: "hyderabad" },
   { slug: "bqh", displayName: "BQH", country: "UK", countryCode: "GB", iana: "Europe/London", lat: 51.3308, lng: 0.0325, aliases: ["bqh"], wikidataId: null, iata: "BQH", airportName: "London Biggin Hill", parentCitySlug: "london" },
   { slug: "bre", displayName: "BRE", country: "Germany", countryCode: "DE", iana: "Europe/Berlin", lat: 53.0475, lng: 8.7867, aliases: ["bre"], wikidataId: null, iata: "BRE", airportName: "Bremen", parentCitySlug: "bremen" },
   { slug: "brn", displayName: "BRN", country: "Switzerland", countryCode: "CH", iana: "Europe/Zurich", lat: 46.9141, lng: 7.4971, aliases: ["brn"], wikidataId: null, iata: "BRN", airportName: "Bern Belp", parentCitySlug: "bern" },
@@ -9389,7 +2155,7 @@ var AIRPORT_DATA = [
   { slug: "ccb", displayName: "CCB", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 34.1116, lng: -117.688, aliases: ["ccb"], wikidataId: null, iata: "CCB", airportName: "Cable", parentCitySlug: "los-angeles" },
   { slug: "ccr", displayName: "CCR", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 37.9897, lng: -122.057, aliases: ["ccr"], wikidataId: null, iata: "CCR", airportName: "Buchanan Field", parentCitySlug: "san-francisco" },
   { slug: "ccs", displayName: "CCS", country: "Venezuela", countryCode: "VE", iana: "America/Caracas", lat: 10.6012, lng: -66.9912, aliases: ["ccs"], wikidataId: null, iata: "CCS", airportName: "Sim\xF3n Bol\xEDvar International", parentCitySlug: "caracas" },
-  { slug: "ccu", displayName: "CCU", country: "India", countryCode: "IN", iana: "Asia/Calcutta", lat: 22.6547, lng: 88.4467, aliases: ["ccu"], wikidataId: null, iata: "CCU", airportName: "Netaji Subhash Chandra Bose International", parentCitySlug: "kolkata" },
+  { slug: "ccu", displayName: "CCU", country: "India", countryCode: "IN", iana: "Asia/Kolkata", lat: 22.6547, lng: 88.4467, aliases: ["ccu"], wikidataId: null, iata: "CCU", airportName: "Netaji Subhash Chandra Bose International", parentCitySlug: "kolkata" },
   { slug: "ccz", displayName: "CCZ", country: "Bahamas", countryCode: "BS", iana: "America/Nassau", lat: 25.4171, lng: -77.8809, aliases: ["ccz"], wikidataId: null, iata: "CCZ", airportName: "Chub Cay", parentCitySlug: "nassau" },
   { slug: "cdg", displayName: "CDG", country: "France", countryCode: "FR", iana: "Europe/Paris", lat: 49.0128, lng: 2.55, aliases: ["cdg"], wikidataId: null, iata: "CDG", airportName: "Charles de Gaulle International", parentCitySlug: "paris" },
   { slug: "cdu", displayName: "CDU", country: "Australia", countryCode: "AU", iana: "Australia/Sydney", lat: -34.0403, lng: 150.687, aliases: ["cdu"], wikidataId: null, iata: "CDU", airportName: "Camden", parentCitySlug: "sydney" },
@@ -9413,7 +2179,7 @@ var AIRPORT_DATA = [
   { slug: "cmn", displayName: "CMN", country: "Morocco", countryCode: "MA", iana: "Africa/Casablanca", lat: 33.3675, lng: -7.59, aliases: ["cmn"], wikidataId: null, iata: "CMN", airportName: "Mohammed V International", parentCitySlug: "casablanca" },
   { slug: "cmr", displayName: "CMR", country: "France", countryCode: "FR", iana: "Europe/Paris", lat: 48.1099, lng: 7.359, aliases: ["cmr"], wikidataId: null, iata: "CMR", airportName: "Colmar-Houssen", parentCitySlug: "freiburg" },
   { slug: "cno", displayName: "CNO", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 33.9747, lng: -117.637, aliases: ["cno"], wikidataId: null, iata: "CNO", airportName: "Chino", parentCitySlug: "irvine" },
-  { slug: "cor", displayName: "COR", country: "Argentina", countryCode: "AR", iana: "America/Cordoba", lat: -31.3236, lng: -64.208, aliases: ["cor"], wikidataId: null, iata: "COR", airportName: "Ingeniero Ambrosio Taravella", parentCitySlug: "cordoba-argentina" },
+  { slug: "cor", displayName: "COR", country: "Argentina", countryCode: "AR", iana: "America/Argentina/Cordoba", lat: -31.3236, lng: -64.208, aliases: ["cor"], wikidataId: null, iata: "COR", airportName: "Ingeniero Ambrosio Taravella", parentCitySlug: "cordoba-argentina" },
   { slug: "cph", displayName: "CPH", country: "Denmark", countryCode: "DK", iana: "Europe/Copenhagen", lat: 55.6179, lng: 12.656, aliases: ["cph"], wikidataId: null, iata: "CPH", airportName: "Copenhagen Kastrup", parentCitySlug: "copenhagen" },
   { slug: "cpt", displayName: "CPT", country: "South Africa", countryCode: "ZA", iana: "Africa/Johannesburg", lat: -33.9648, lng: 18.6017, aliases: ["cpt"], wikidataId: null, iata: "CPT", airportName: "Cape Town International", parentCitySlug: "cape-town" },
   { slug: "crl", displayName: "CRL", country: "Belgium", countryCode: "BE", iana: "Europe/Brussels", lat: 50.4592, lng: 4.4538, aliases: ["crl"], wikidataId: null, iata: "CRL", airportName: "Brussels South Charleroi", parentCitySlug: "brussels" },
@@ -9436,9 +2202,9 @@ var AIRPORT_DATA = [
   { slug: "dbv", displayName: "DBV", country: "Croatia", countryCode: "HR", iana: "Europe/Zagreb", lat: 42.5614, lng: 18.2682, aliases: ["dbv"], wikidataId: null, iata: "DBV", airportName: "Dubrovnik", parentCitySlug: "herceg-novi" },
   { slug: "dca", displayName: "DCA", country: "USA", countryCode: "US", iana: "America/New_York", lat: 38.8521, lng: -77.0377, aliases: ["dca"], wikidataId: null, iata: "DCA", airportName: "Ronald Reagan Washington National", parentCitySlug: "washington-dc" },
   { slug: "deb", displayName: "DEB", country: "Hungary", countryCode: "HU", iana: "Europe/Budapest", lat: 47.4889, lng: 21.6153, aliases: ["deb"], wikidataId: null, iata: "DEB", airportName: "Debrecen International", parentCitySlug: "debrecen" },
-  { slug: "del", displayName: "DEL", country: "India", countryCode: "IN", iana: "Asia/Calcutta", lat: 28.5665, lng: 77.1031, aliases: ["del"], wikidataId: null, iata: "DEL", airportName: "Indira Gandhi International", parentCitySlug: "delhi" },
+  { slug: "del", displayName: "DEL", country: "India", countryCode: "IN", iana: "Asia/Kolkata", lat: 28.5665, lng: 77.1031, aliases: ["del"], wikidataId: null, iata: "DEL", airportName: "Indira Gandhi International", parentCitySlug: "delhi" },
   { slug: "den", displayName: "DEN", country: "USA", countryCode: "US", iana: "America/Denver", lat: 39.8617, lng: -104.673, aliases: [], wikidataId: null, iata: "DEN", airportName: "Denver International", parentCitySlug: "denver" },
-  { slug: "det", displayName: "DET", country: "USA", countryCode: "US", iana: "America/New_York", lat: 42.4092, lng: -83.0099, aliases: ["det"], wikidataId: null, iata: "DET", airportName: "Coleman A. Young Municipal", parentCitySlug: "detroit" },
+  { slug: "det", displayName: "DET", country: "USA", countryCode: "US", iana: "America/Detroit", lat: 42.4092, lng: -83.0099, aliases: ["det"], wikidataId: null, iata: "DET", airportName: "Coleman A. Young Municipal", parentCitySlug: "detroit" },
   { slug: "dfw", displayName: "DFW", country: "USA", countryCode: "US", iana: "America/Chicago", lat: 32.8968, lng: -97.038, aliases: [], wikidataId: null, iata: "DFW", airportName: "Dallas Fort Worth International", parentCitySlug: "dallas" },
   { slug: "dha", displayName: "DHA", country: "Saudi Arabia", countryCode: "SA", iana: "Asia/Riyadh", lat: 26.2654, lng: 50.152, aliases: ["dha"], wikidataId: null, iata: "DHA", airportName: "King Abdulaziz Air Base", parentCitySlug: "manama" },
   { slug: "dhf", displayName: "DHF", country: "UAE", countryCode: "AE", iana: "Asia/Dubai", lat: 24.2482, lng: 54.5477, aliases: ["dhf"], wikidataId: null, iata: "DHF", airportName: "Al Dhafra Air Base", parentCitySlug: "abu-dhabi" },
@@ -9455,7 +2221,7 @@ var AIRPORT_DATA = [
   { slug: "dps", displayName: "DPS", country: "Indonesia", countryCode: "ID", iana: "Asia/Makassar", lat: -8.7482, lng: 115.167, aliases: ["dps"], wikidataId: null, iata: "DPS", airportName: "Ngurah Rai (Bali) International", parentCitySlug: "denpasar" },
   { slug: "dsa", displayName: "DSA", country: "UK", countryCode: "GB", iana: "Europe/London", lat: 53.4805, lng: -1.0107, aliases: ["dsa"], wikidataId: null, iata: "DSA", airportName: "Robin Hood Doncaster Sheffield", parentCitySlug: "leeds" },
   { slug: "dss", displayName: "DSS", country: "Senegal", countryCode: "SN", iana: "Africa/Dakar", lat: 14.67, lng: -17.0733, aliases: ["dss"], wikidataId: null, iata: "DSS", airportName: "Blaise Diagne International", parentCitySlug: "dakar" },
-  { slug: "dtw", displayName: "DTW", country: "USA", countryCode: "US", iana: "America/New_York", lat: 42.2124, lng: -83.3534, aliases: [], wikidataId: null, iata: "DTW", airportName: "Detroit Metropolitan Wayne County", parentCitySlug: "detroit" },
+  { slug: "dtw", displayName: "DTW", country: "USA", countryCode: "US", iana: "America/Detroit", lat: 42.2124, lng: -83.3534, aliases: [], wikidataId: null, iata: "DTW", airportName: "Detroit Metropolitan Wayne County", parentCitySlug: "detroit" },
   { slug: "dub", displayName: "DUB", country: "Ireland", countryCode: "IE", iana: "Europe/Dublin", lat: 53.4213, lng: -6.2701, aliases: ["dub"], wikidataId: null, iata: "DUB", airportName: "Dublin", parentCitySlug: "dublin" },
   { slug: "dus", displayName: "DUS", country: "Germany", countryCode: "DE", iana: "Europe/Berlin", lat: 51.2895, lng: 6.7668, aliases: ["dus"], wikidataId: null, iata: "DUS", airportName: "D\xFCsseldorf", parentCitySlug: "cologne" },
   { slug: "dvt", displayName: "DVT", country: "USA", countryCode: "US", iana: "America/Phoenix", lat: 33.6883, lng: -112.083, aliases: ["dvt"], wikidataId: null, iata: "DVT", airportName: "Phoenix Deer Valley", parentCitySlug: "phoenix" },
@@ -9468,7 +2234,7 @@ var AIRPORT_DATA = [
   { slug: "ebb", displayName: "EBB", country: "Uganda", countryCode: "UG", iana: "Africa/Kampala", lat: 0.0424, lng: 32.4435, aliases: ["ebb"], wikidataId: null, iata: "EBB", airportName: "Entebbe International", parentCitySlug: "kampala" },
   { slug: "ebu", displayName: "EBU", country: "France", countryCode: "FR", iana: "Europe/Paris", lat: 45.5406, lng: 4.2964, aliases: ["ebu"], wikidataId: null, iata: "EBU", airportName: "Saint-\xC9tienne-Bouth\xE9on", parentCitySlug: "lyon" },
   { slug: "eci", displayName: "ECI", country: "Nicaragua", countryCode: "NI", iana: "America/Managua", lat: 11.4275, lng: -86.0334, aliases: ["eci"], wikidataId: null, iata: "ECI", airportName: "Costa Esmeralda", parentCitySlug: "granada-nicaragua" },
-  { slug: "ecn", displayName: "ECN", country: "Cyprus", countryCode: "CY", iana: "Asia/Nicosia", lat: 35.1547, lng: 33.4961, aliases: ["ecn"], wikidataId: null, iata: "ECN", airportName: "Ercan International", parentCitySlug: "nicosia" },
+  { slug: "ecn", displayName: "ECN", country: "Cyprus", countryCode: "CY", iana: "Asia/Famagusta", lat: 35.1547, lng: 33.4961, aliases: ["ecn"], wikidataId: null, iata: "ECN", airportName: "Ercan International", parentCitySlug: "nicosia" },
   { slug: "ecv", displayName: "ECV", country: "Spain", countryCode: "ES", iana: "Europe/Madrid", lat: 40.3707, lng: -3.7851, aliases: ["ecv"], wikidataId: null, iata: "ECV", airportName: "Cuatro Vientos", parentCitySlug: "madrid" },
   { slug: "edf", displayName: "EDF", country: "USA", countryCode: "US", iana: "America/Anchorage", lat: 61.251, lng: -149.807, aliases: ["edf"], wikidataId: null, iata: "EDF", airportName: "Elmendorf Air Force Base", parentCitySlug: "anchorage" },
   { slug: "edi", displayName: "EDI", country: "UK", countryCode: "GB", iana: "Europe/London", lat: 55.95, lng: -3.3725, aliases: ["edi"], wikidataId: null, iata: "EDI", airportName: "Edinburgh", parentCitySlug: "edinburgh" },
@@ -9478,7 +2244,7 @@ var AIRPORT_DATA = [
   { slug: "eml", displayName: "EML", country: "Switzerland", countryCode: "CH", iana: "Europe/Zurich", lat: 47.0924, lng: 8.3052, aliases: ["eml"], wikidataId: null, iata: "EML", airportName: "Emmen Air Base", parentCitySlug: "zurich" },
   { slug: "emt", displayName: "EMT", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 34.0861, lng: -118.035, aliases: ["emt"], wikidataId: null, iata: "EMT", airportName: "San Gabriel Valley", parentCitySlug: "los-angeles" },
   { slug: "eoh", displayName: "EOH", country: "Colombia", countryCode: "CO", iana: "America/Bogota", lat: 6.2205, lng: -75.5906, aliases: ["eoh"], wikidataId: null, iata: "EOH", airportName: "Enrique Olaya Herrera", parentCitySlug: "medellin" },
-  { slug: "epa", displayName: "EPA", country: "Argentina", countryCode: "AR", iana: "America/Buenos_Aires", lat: -34.6099, lng: -58.6126, aliases: ["epa"], wikidataId: null, iata: "EPA", airportName: "El Palomar", parentCitySlug: "buenos-aires" },
+  { slug: "epa", displayName: "EPA", country: "Argentina", countryCode: "AR", iana: "America/Argentina/Buenos_Aires", lat: -34.6099, lng: -58.6126, aliases: ["epa"], wikidataId: null, iata: "EPA", airportName: "El Palomar", parentCitySlug: "buenos-aires" },
   { slug: "erf", displayName: "ERF", country: "Germany", countryCode: "DE", iana: "Europe/Berlin", lat: 50.9798, lng: 10.9581, aliases: ["erf"], wikidataId: null, iata: "ERF", airportName: "Erfurt", parentCitySlug: "erfurt" },
   { slug: "ers", displayName: "ERS", country: "Namibia", countryCode: "NA", iana: "Africa/Windhoek", lat: -22.6122, lng: 17.0804, aliases: ["ers"], wikidataId: null, iata: "ERS", airportName: "Eros", parentCitySlug: "windhoek" },
   { slug: "esd", displayName: "ESD", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 48.7082, lng: -122.91, aliases: ["esd"], wikidataId: null, iata: "ESD", airportName: "Orcas Island", parentCitySlug: "vancouver" },
@@ -9490,7 +2256,7 @@ var AIRPORT_DATA = [
   { slug: "evn", displayName: "EVN", country: "Armenia", countryCode: "AM", iana: "Asia/Yerevan", lat: 40.1473, lng: 44.3959, aliases: ["evn"], wikidataId: null, iata: "EVN", airportName: "Zvartnots International", parentCitySlug: "yerevan" },
   { slug: "ewb", displayName: "EWB", country: "USA", countryCode: "US", iana: "America/New_York", lat: 41.6761, lng: -70.9569, aliases: ["ewb"], wikidataId: null, iata: "EWB", airportName: "New Bedford Regional", parentCitySlug: "boston" },
   { slug: "ewr", displayName: "EWR", country: "USA", countryCode: "US", iana: "America/New_York", lat: 40.6925, lng: -74.1687, aliases: ["ewr"], wikidataId: null, iata: "EWR", airportName: "Newark Liberty International", parentCitySlug: "new-york" },
-  { slug: "eze", displayName: "EZE", country: "Argentina", countryCode: "AR", iana: "America/Buenos_Aires", lat: -34.8222, lng: -58.5358, aliases: ["eze"], wikidataId: null, iata: "EZE", airportName: "Ministro Pistarini International", parentCitySlug: "buenos-aires" },
+  { slug: "eze", displayName: "EZE", country: "Argentina", countryCode: "AR", iana: "America/Argentina/Buenos_Aires", lat: -34.8222, lng: -58.5358, aliases: ["eze"], wikidataId: null, iata: "EZE", airportName: "Ministro Pistarini International", parentCitySlug: "buenos-aires" },
   { slug: "fab", displayName: "FAB", country: "UK", countryCode: "GB", iana: "Europe/London", lat: 51.2758, lng: -0.7763, aliases: ["fab"], wikidataId: null, iata: "FAB", airportName: "Farnborough", parentCitySlug: "london" },
   { slug: "faj", displayName: "FAJ", country: "Puerto Rico", countryCode: "PR", iana: "America/Puerto_Rico", lat: 18.3089, lng: -65.6619, aliases: ["faj"], wikidataId: null, iata: "FAJ", airportName: "Diego Jimenez Torres", parentCitySlug: "san-juan" },
   { slug: "fbu", displayName: "FBU", country: "Norway", countryCode: "NO", iana: "Europe/Oslo", lat: 59.8958, lng: 10.6172, aliases: ["fbu"], wikidataId: null, iata: "FBU", airportName: "Oslo, Fornebu", parentCitySlug: "oslo" },
@@ -9498,7 +2264,7 @@ var AIRPORT_DATA = [
   { slug: "fcm", displayName: "FCM", country: "USA", countryCode: "US", iana: "America/Chicago", lat: 44.8272, lng: -93.4571, aliases: ["fcm"], wikidataId: null, iata: "FCM", airportName: "Flying Cloud", parentCitySlug: "minneapolis" },
   { slug: "fco", displayName: "FCO", country: "Italy", countryCode: "IT", iana: "Europe/Rome", lat: 41.8003, lng: 12.2389, aliases: ["fco"], wikidataId: null, iata: "FCO", airportName: "Leonardo da Vinci\u2013Fiumicino", parentCitySlug: "vatican-city" },
   { slug: "fdh", displayName: "FDH", country: "Germany", countryCode: "DE", iana: "Europe/Berlin", lat: 47.6713, lng: 9.5115, aliases: ["fdh"], wikidataId: null, iata: "FDH", airportName: "Friedrichshafen", parentCitySlug: "vaduz" },
-  { slug: "fdo", displayName: "FDO", country: "Argentina", countryCode: "AR", iana: "America/Buenos_Aires", lat: -34.4532, lng: -58.5896, aliases: ["fdo"], wikidataId: null, iata: "FDO", airportName: "San Fernando", parentCitySlug: "buenos-aires" },
+  { slug: "fdo", displayName: "FDO", country: "Argentina", countryCode: "AR", iana: "America/Argentina/Buenos_Aires", lat: -34.4532, lng: -58.5896, aliases: ["fdo"], wikidataId: null, iata: "FDO", airportName: "San Fernando", parentCitySlug: "buenos-aires" },
   { slug: "fel", displayName: "FEL", country: "Germany", countryCode: "DE", iana: "Europe/Berlin", lat: 48.2056, lng: 11.2669, aliases: ["fel"], wikidataId: null, iata: "FEL", airportName: "F\xFCrstenfeldbruck Air Base", parentCitySlug: "munich" },
   { slug: "fez-airport", displayName: "FEZ", country: "Morocco", countryCode: "MA", iana: "Africa/Casablanca", lat: 33.9273, lng: -4.978, aliases: [], wikidataId: null, iata: "FEZ", airportName: "Sa\xEFss", parentCitySlug: "fez" },
   { slug: "fgi", displayName: "FGI", country: "Samoa", countryCode: "WS", iana: "Pacific/Apia", lat: -13.8487, lng: -171.74, aliases: ["fgi"], wikidataId: null, iata: "FGI", airportName: "Fagali'i", parentCitySlug: "apia" },
@@ -9530,15 +2296,15 @@ var AIRPORT_DATA = [
   { slug: "gdl", displayName: "GDL", country: "Mexico", countryCode: "MX", iana: "America/Mexico_City", lat: 20.5218, lng: -103.311, aliases: ["gdl"], wikidataId: null, iata: "GDL", airportName: "Don Miguel Hidalgo Y Costilla International", parentCitySlug: "guadalajara" },
   { slug: "gdn", displayName: "GDN", country: "Poland", countryCode: "PL", iana: "Europe/Warsaw", lat: 54.3776, lng: 18.4662, aliases: ["gdn"], wikidataId: null, iata: "GDN", airportName: "Gda\u0144sk Lech Wa\u0142\u0119sa", parentCitySlug: "gdansk" },
   { slug: "gea", displayName: "GEA", country: "New Caledonia", countryCode: "NC", iana: "Pacific/Noumea", lat: -22.2583, lng: 166.473, aliases: ["gea"], wikidataId: null, iata: "GEA", airportName: "Noum\xE9a Magenta", parentCitySlug: "noumea" },
-  { slug: "gec", displayName: "GEC", country: "Cyprus", countryCode: "CY", iana: "Asia/Nicosia", lat: 35.2359, lng: 33.7244, aliases: ["gec"], wikidataId: null, iata: "GEC", airportName: "Lefkoniko", parentCitySlug: "nicosia" },
+  { slug: "gec", displayName: "GEC", country: "Cyprus", countryCode: "CY", iana: "Asia/Famagusta", lat: 35.2359, lng: 33.7244, aliases: ["gec"], wikidataId: null, iata: "GEC", airportName: "Lefkoniko", parentCitySlug: "nicosia" },
   { slug: "geo", displayName: "GEO", country: "Guyana", countryCode: "GY", iana: "America/Guyana", lat: 6.4985, lng: -58.2541, aliases: ["geo"], wikidataId: null, iata: "GEO", airportName: "Cheddi Jagan International", parentCitySlug: "georgetown" },
-  { slug: "gex", displayName: "GEX", country: "Australia", countryCode: "AU", iana: "Australia/Hobart", lat: -38.225, lng: 144.333, aliases: ["gex"], wikidataId: null, iata: "GEX", airportName: "Geelong", parentCitySlug: "melbourne" },
+  { slug: "gex", displayName: "GEX", country: "Australia", countryCode: "AU", iana: "Australia/Melbourne", lat: -38.225, lng: 144.333, aliases: ["gex"], wikidataId: null, iata: "GEX", airportName: "Geelong", parentCitySlug: "melbourne" },
   { slug: "gfo", displayName: "GFO", country: "Guyana", countryCode: "GY", iana: "America/Guyana", lat: 6.3589, lng: -58.6552, aliases: ["gfo"], wikidataId: null, iata: "GFO", airportName: "Bartica A", parentCitySlug: "georgetown" },
   { slug: "gig", displayName: "GIG", country: "Brazil", countryCode: "BR", iana: "America/Sao_Paulo", lat: -22.81, lng: -43.2506, aliases: ["gig"], wikidataId: null, iata: "GIG", airportName: "Rio Gale\xE3o \u2013 Tom Jobim International", parentCitySlug: "rio-de-janeiro" },
   { slug: "gke", displayName: "GKE", country: "Germany", countryCode: "DE", iana: "Europe/Berlin", lat: 50.9608, lng: 6.0424, aliases: ["gke"], wikidataId: null, iata: "GKE", airportName: "Geilenkirchen Air Base", parentCitySlug: "aachen" },
   { slug: "glz", displayName: "GLZ", country: "Netherlands", countryCode: "NL", iana: "Europe/Amsterdam", lat: 51.5674, lng: 4.9318, aliases: ["glz"], wikidataId: null, iata: "GLZ", airportName: "Gilze Rijen Air Base", parentCitySlug: "rotterdam" },
   { slug: "gmd", displayName: "GMD", country: "Morocco", countryCode: "MA", iana: "Africa/Casablanca", lat: 33.6554, lng: -7.2214, aliases: ["gmd"], wikidataId: null, iata: "GMD", airportName: "Ben Slimane", parentCitySlug: "casablanca" },
-  { slug: "gml", displayName: "GML", country: "Ukraine", countryCode: "UA", iana: "Europe/Kiev", lat: 50.6035, lng: 30.1919, aliases: ["gml"], wikidataId: null, iata: "GML", airportName: "Gostomel", parentCitySlug: "kyiv" },
+  { slug: "gml", displayName: "GML", country: "Ukraine", countryCode: "UA", iana: "Europe/Kyiv", lat: 50.6035, lng: 30.1919, aliases: ["gml"], wikidataId: null, iata: "GML", airportName: "Gostomel", parentCitySlug: "kyiv" },
   { slug: "gmp", displayName: "GMP", country: "South Korea", countryCode: "KR", iana: "Asia/Seoul", lat: 37.5583, lng: 126.791, aliases: ["gmp"], wikidataId: null, iata: "GMP", airportName: "Gimpo International", parentCitySlug: "seoul" },
   { slug: "gnb", displayName: "GNB", country: "France", countryCode: "FR", iana: "Europe/Paris", lat: 45.3629, lng: 5.3294, aliases: ["gnb"], wikidataId: null, iata: "GNB", airportName: "Grenoble-Is\xE8re", parentCitySlug: "lyon" },
   { slug: "gnd", displayName: "GND", country: "Grenada", countryCode: "GD", iana: "America/Grenada", lat: 12.0042, lng: -61.7862, aliases: ["gnd"], wikidataId: null, iata: "GND", airportName: "Point Salines International", parentCitySlug: "st-george" },
@@ -9559,10 +2325,10 @@ var AIRPORT_DATA = [
   { slug: "gzm", displayName: "GZM", country: "Malta", countryCode: "MT", iana: "Europe/Malta", lat: 36.0272, lng: 14.2728, aliases: ["gzm"], wikidataId: null, iata: "GZM", airportName: "Xewkija Heliport", parentCitySlug: "valletta" },
   { slug: "haf", displayName: "HAF", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 37.5134, lng: -122.501, aliases: ["haf"], wikidataId: null, iata: "HAF", airportName: "Half Moon Bay", parentCitySlug: "san-francisco" },
   { slug: "ham", displayName: "HAM", country: "Germany", countryCode: "DE", iana: "Europe/Berlin", lat: 53.6304, lng: 9.9882, aliases: ["ham"], wikidataId: null, iata: "HAM", airportName: "Hamburg", parentCitySlug: "hamburg" },
-  { slug: "han", displayName: "HAN", country: "Vietnam", countryCode: "VN", iana: "Asia/Saigon", lat: 21.2212, lng: 105.807, aliases: ["han"], wikidataId: null, iata: "HAN", airportName: "Noi Bai International", parentCitySlug: "hanoi" },
+  { slug: "han", displayName: "HAN", country: "Vietnam", countryCode: "VN", iana: "Asia/Bangkok", lat: 21.2212, lng: 105.807, aliases: ["han"], wikidataId: null, iata: "HAN", airportName: "Noi Bai International", parentCitySlug: "hanoi" },
   { slug: "hao", displayName: "HAO", country: "USA", countryCode: "US", iana: "America/New_York", lat: 39.3638, lng: -84.522, aliases: ["hao"], wikidataId: null, iata: "HAO", airportName: "Butler Co Regional Airport - Hogan Field", parentCitySlug: "cincinnati" },
   { slug: "hav", displayName: "HAV", country: "Cuba", countryCode: "CU", iana: "America/Havana", lat: 22.9892, lng: -82.4091, aliases: ["hav"], wikidataId: null, iata: "HAV", airportName: "Jos\xE9 Mart\xED International", parentCitySlug: "havana" },
-  { slug: "hba", displayName: "HBA", country: "Australia", countryCode: "AU", iana: "Australia/Melbourne", lat: -42.8361, lng: 147.51, aliases: ["hba"], wikidataId: null, iata: "HBA", airportName: "Hobart International", parentCitySlug: "hobart" },
+  { slug: "hba", displayName: "HBA", country: "Australia", countryCode: "AU", iana: "Australia/Hobart", lat: -42.8361, lng: 147.51, aliases: ["hba"], wikidataId: null, iata: "HBA", airportName: "Hobart International", parentCitySlug: "hobart" },
   { slug: "hdh", displayName: "HDH", country: "USA", countryCode: "US", iana: "Pacific/Honolulu", lat: 21.5795, lng: -158.197, aliases: ["hdh"], wikidataId: null, iata: "HDH", airportName: "Dillingham Airfield", parentCitySlug: "honolulu" },
   { slug: "hel", displayName: "HEL", country: "Finland", countryCode: "FI", iana: "Europe/Helsinki", lat: 60.3172, lng: 24.9633, aliases: ["hel"], wikidataId: null, iata: "HEL", airportName: "Helsinki Vantaa", parentCitySlug: "helsinki" },
   { slug: "hem", displayName: "HEM", country: "Finland", countryCode: "FI", iana: "Europe/Helsinki", lat: 60.2546, lng: 25.0428, aliases: ["hem"], wikidataId: null, iata: "HEM", airportName: "Helsinki Malmi", parentCitySlug: "helsinki" },
@@ -9599,7 +2365,7 @@ var AIRPORT_DATA = [
   { slug: "icn", displayName: "ICN", country: "South Korea", countryCode: "KR", iana: "Asia/Seoul", lat: 37.4691, lng: 126.451, aliases: ["icn"], wikidataId: null, iata: "ICN", airportName: "Incheon International", parentCitySlug: "seoul" },
   { slug: "ieg", displayName: "IEG", country: "Poland", countryCode: "PL", iana: "Europe/Warsaw", lat: 52.1385, lng: 15.7986, aliases: ["ieg"], wikidataId: null, iata: "IEG", airportName: "Zielona G\xF3ra-Babimost", parentCitySlug: "swiebodzin" },
   { slug: "ies", displayName: "IES", country: "Germany", countryCode: "DE", iana: "Europe/Berlin", lat: 51.2936, lng: 13.3561, aliases: ["ies"], wikidataId: null, iata: "IES", airportName: "Riesa-G\xF6hlis", parentCitySlug: "leipzig" },
-  { slug: "iev", displayName: "IEV", country: "Ukraine", countryCode: "UA", iana: "Europe/Kiev", lat: 50.4019, lng: 30.4519, aliases: ["iev"], wikidataId: null, iata: "IEV", airportName: "Kiev Zhuliany International", parentCitySlug: "kyiv" },
+  { slug: "iev", displayName: "IEV", country: "Ukraine", countryCode: "UA", iana: "Europe/Kyiv", lat: 50.4019, lng: 30.4519, aliases: ["iev"], wikidataId: null, iata: "IEV", airportName: "Kiev Zhuliany International", parentCitySlug: "kyiv" },
   { slug: "ifh", displayName: "IFH", country: "Iran", countryCode: "IR", iana: "Asia/Tehran", lat: 32.9289, lng: 51.5611, aliases: ["ifh"], wikidataId: null, iata: "IFH", airportName: "Hesa", parentCitySlug: "isfahan" },
   { slug: "ifn", displayName: "IFN", country: "Iran", countryCode: "IR", iana: "Asia/Tehran", lat: 32.7508, lng: 51.8613, aliases: ["ifn"], wikidataId: null, iata: "IFN", airportName: "Esfahan Shahid Beheshti International", parentCitySlug: "isfahan" },
   { slug: "igd", displayName: "IGD", country: "Turkey", countryCode: "TR", iana: "Europe/Istanbul", lat: 39.9766, lng: 43.8766, aliases: ["igd"], wikidataId: null, iata: "IGD", airportName: "I\u011Fd\u0131r", parentCitySlug: "yerevan" },
@@ -9626,8 +2392,8 @@ var AIRPORT_DATA = [
   { slug: "jra", displayName: "JRA", country: "USA", countryCode: "US", iana: "America/New_York", lat: 40.7545, lng: -74.0071, aliases: ["jra"], wikidataId: null, iata: "JRA", airportName: "West 30th St. Heliport", parentCitySlug: "new-york" },
   { slug: "jrb", displayName: "JRB", country: "USA", countryCode: "US", iana: "America/New_York", lat: 40.7012, lng: -74.009, aliases: ["jrb"], wikidataId: null, iata: "JRB", airportName: "Downtown-Manhattan/Wall St Heliport", parentCitySlug: "new-york" },
   { slug: "jrf", displayName: "JRF", country: "USA", countryCode: "US", iana: "Pacific/Honolulu", lat: 21.3074, lng: -158.07, aliases: ["jrf"], wikidataId: null, iata: "JRF", airportName: "Kalaeloa", parentCitySlug: "honolulu" },
-  { slug: "kbp", displayName: "KBP", country: "Ukraine", countryCode: "UA", iana: "Europe/Kiev", lat: 50.345, lng: 30.8947, aliases: ["kbp"], wikidataId: null, iata: "KBP", airportName: "Boryspil International", parentCitySlug: "kyiv" },
-  { slug: "kch", displayName: "KCH", country: "Malaysia", countryCode: "MY", iana: "Asia/Kuala_Lumpur", lat: 1.4847, lng: 110.347, aliases: ["kch"], wikidataId: null, iata: "KCH", airportName: "Kuching International", parentCitySlug: "kuching" },
+  { slug: "kbp", displayName: "KBP", country: "Ukraine", countryCode: "UA", iana: "Europe/Kyiv", lat: 50.345, lng: 30.8947, aliases: ["kbp"], wikidataId: null, iata: "KBP", airportName: "Boryspil International", parentCitySlug: "kyiv" },
+  { slug: "kch", displayName: "KCH", country: "Malaysia", countryCode: "MY", iana: "Asia/Kuching", lat: 1.4847, lng: 110.347, aliases: ["kch"], wikidataId: null, iata: "KCH", airportName: "Kuching International", parentCitySlug: "kuching" },
   { slug: "kef", displayName: "KEF", country: "Iceland", countryCode: "IS", iana: "Atlantic/Reykjavik", lat: 63.985, lng: -22.6056, aliases: ["kef"], wikidataId: null, iata: "KEF", airportName: "Keflavik International", parentCitySlug: "reykjavik" },
   { slug: "kgl", displayName: "KGL", country: "Rwanda", countryCode: "RW", iana: "Africa/Kigali", lat: -1.9686, lng: 30.1395, aliases: ["kgl"], wikidataId: null, iata: "KGL", airportName: "Kigali International", parentCitySlug: "kigali" },
   { slug: "khi", displayName: "KHI", country: "Pakistan", countryCode: "PK", iana: "Asia/Karachi", lat: 24.9065, lng: 67.1608, aliases: ["khi"], wikidataId: null, iata: "KHI", airportName: "Jinnah International", parentCitySlug: "karachi" },
@@ -9640,10 +2406,10 @@ var AIRPORT_DATA = [
   { slug: "kna", displayName: "KNA", country: "Chile", countryCode: "CL", iana: "America/Santiago", lat: -32.9496, lng: -71.4786, aliases: ["kna"], wikidataId: null, iata: "KNA", airportName: "Vi\xF1a del mar", parentCitySlug: "valparaiso" },
   { slug: "koq", displayName: "KOQ", country: "Germany", countryCode: "DE", iana: "Europe/Berlin", lat: 51.7211, lng: 11.9528, aliases: ["koq"], wikidataId: null, iata: "KOQ", airportName: "K\xF6then", parentCitySlug: "leipzig" },
   { slug: "kos", displayName: "KOS", country: "Cambodia", countryCode: "KH", iana: "Asia/Phnom_Penh", lat: 10.5797, lng: 103.637, aliases: ["kos"], wikidataId: null, iata: "KOS", airportName: "Sihanoukville International", parentCitySlug: "sihanoukville" },
-  { slug: "kov", displayName: "KOV", country: "Kazakhstan", countryCode: "KZ", iana: "Asia/Qyzylorda", lat: 53.3291, lng: 69.5946, aliases: ["kov"], wikidataId: null, iata: "KOV", airportName: "Kokshetau", parentCitySlug: "schuchinsk" },
+  { slug: "kov", displayName: "KOV", country: "Kazakhstan", countryCode: "KZ", iana: "Asia/Almaty", lat: 53.3291, lng: 69.5946, aliases: ["kov"], wikidataId: null, iata: "KOV", airportName: "Kokshetau", parentCitySlug: "schuchinsk" },
   { slug: "krh", displayName: "KRH", country: "UK", countryCode: "GB", iana: "Europe/London", lat: 51.2136, lng: -0.1386, aliases: ["krh"], wikidataId: null, iata: "KRH", airportName: "Redhill Aerodrome", parentCitySlug: "london" },
-  { slug: "ksn", displayName: "KSN", country: "Kazakhstan", countryCode: "KZ", iana: "Asia/Qyzylorda", lat: 53.2069, lng: 63.5503, aliases: ["ksn"], wikidataId: null, iata: "KSN", airportName: "Kostanay West", parentCitySlug: "kostanay" },
-  { slug: "ktm", displayName: "KTM", country: "Nepal", countryCode: "NP", iana: "Asia/Katmandu", lat: 27.6966, lng: 85.3591, aliases: ["ktm"], wikidataId: null, iata: "KTM", airportName: "Tribhuvan International", parentCitySlug: "kathmandu" },
+  { slug: "ksn", displayName: "KSN", country: "Kazakhstan", countryCode: "KZ", iana: "Asia/Qostanay", lat: 53.2069, lng: 63.5503, aliases: ["ksn"], wikidataId: null, iata: "KSN", airportName: "Kostanay West", parentCitySlug: "kostanay" },
+  { slug: "ktm", displayName: "KTM", country: "Nepal", countryCode: "NP", iana: "Asia/Kathmandu", lat: 27.6966, lng: 85.3591, aliases: ["ktm"], wikidataId: null, iata: "KTM", airportName: "Tribhuvan International", parentCitySlug: "kathmandu" },
   { slug: "kul", displayName: "KUL", country: "Malaysia", countryCode: "MY", iana: "Asia/Kuala_Lumpur", lat: 2.7456, lng: 101.71, aliases: ["kul"], wikidataId: null, iata: "KUL", airportName: "Kuala Lumpur International", parentCitySlug: "kuala-lumpur" },
   { slug: "kuo", displayName: "KUO", country: "Finland", countryCode: "FI", iana: "Europe/Helsinki", lat: 63.0071, lng: 27.7978, aliases: ["kuo"], wikidataId: null, iata: "KUO", airportName: "Kuopio", parentCitySlug: "kuopio" },
   { slug: "kwi", displayName: "KWI", country: "Kuwait", countryCode: "KW", iana: "Asia/Kuwait", lat: 29.2266, lng: 47.9689, aliases: ["kwi"], wikidataId: null, iata: "KWI", airportName: "Kuwait International", parentCitySlug: "kuwait-city" },
@@ -9682,7 +2448,7 @@ var AIRPORT_DATA = [
   { slug: "los", displayName: "LOS", country: "Nigeria", countryCode: "NG", iana: "Africa/Lagos", lat: 6.5774, lng: 3.3212, aliases: ["los"], wikidataId: null, iata: "LOS", airportName: "Murtala Muhammed International", parentCitySlug: "lagos" },
   { slug: "lot", displayName: "LOT", country: "USA", countryCode: "US", iana: "America/Chicago", lat: 41.6073, lng: -88.0962, aliases: ["lot"], wikidataId: null, iata: "LOT", airportName: "Lewis University", parentCitySlug: "chicago" },
   { slug: "lpb", displayName: "LPB", country: "Bolivia", countryCode: "BO", iana: "America/La_Paz", lat: -16.5133, lng: -68.1923, aliases: ["lpb"], wikidataId: null, iata: "LPB", airportName: "El Alto International", parentCitySlug: "la-paz" },
-  { slug: "lpg", displayName: "LPG", country: "Argentina", countryCode: "AR", iana: "America/Buenos_Aires", lat: -34.9722, lng: -57.8947, aliases: ["lpg"], wikidataId: null, iata: "LPG", airportName: "La Plata", parentCitySlug: "buenos-aires" },
+  { slug: "lpg", displayName: "LPG", country: "Argentina", countryCode: "AR", iana: "America/Argentina/Buenos_Aires", lat: -34.9722, lng: -57.8947, aliases: ["lpg"], wikidataId: null, iata: "LPG", airportName: "La Plata", parentCitySlug: "buenos-aires" },
   { slug: "lpl", displayName: "LPL", country: "UK", countryCode: "GB", iana: "Europe/London", lat: 53.3336, lng: -2.8497, aliases: ["lpl"], wikidataId: null, iata: "LPL", airportName: "Liverpool John Lennon", parentCitySlug: "liverpool" },
   { slug: "lpq", displayName: "LPQ", country: "Laos", countryCode: "LA", iana: "Asia/Vientiane", lat: 19.8973, lng: 102.161, aliases: ["lpq"], wikidataId: null, iata: "LPQ", airportName: "Luang Phabang International", parentCitySlug: "luang-prabang" },
   { slug: "lsv", displayName: "LSV", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 36.2362, lng: -115.034, aliases: ["lsv"], wikidataId: null, iata: "LSV", airportName: "Nellis Air Force Base", parentCitySlug: "las-vegas" },
@@ -9698,18 +2464,18 @@ var AIRPORT_DATA = [
   { slug: "lyn", displayName: "LYN", country: "France", countryCode: "FR", iana: "Europe/Paris", lat: 45.7272, lng: 4.9443, aliases: ["lyn"], wikidataId: null, iata: "LYN", airportName: "Lyon-Bron", parentCitySlug: "lyon" },
   { slug: "lys", displayName: "LYS", country: "France", countryCode: "FR", iana: "Europe/Paris", lat: 45.7256, lng: 5.0811, aliases: ["lys"], wikidataId: null, iata: "LYS", airportName: "Lyon Saint-Exup\xE9ry", parentCitySlug: "lyon" },
   { slug: "lzu", displayName: "LZU", country: "USA", countryCode: "US", iana: "America/New_York", lat: 33.9781, lng: -83.9624, aliases: ["lzu"], wikidataId: null, iata: "LZU", airportName: "Gwinnett County Briscoe Field", parentCitySlug: "atlanta" },
-  { slug: "maa", displayName: "MAA", country: "India", countryCode: "IN", iana: "Asia/Calcutta", lat: 12.99, lng: 80.1693, aliases: ["maa"], wikidataId: null, iata: "MAA", airportName: "Chennai International", parentCitySlug: "chennai" },
+  { slug: "maa", displayName: "MAA", country: "India", countryCode: "IN", iana: "Asia/Kolkata", lat: 12.99, lng: 80.1693, aliases: ["maa"], wikidataId: null, iata: "MAA", airportName: "Chennai International", parentCitySlug: "chennai" },
   { slug: "mad", displayName: "MAD", country: "Spain", countryCode: "ES", iana: "Europe/Madrid", lat: 40.4719, lng: -3.5626, aliases: ["mad"], wikidataId: null, iata: "MAD", airportName: "Adolfo Su\xE1rez Madrid\u2013Barajas", parentCitySlug: "madrid" },
   { slug: "man", displayName: "MAN", country: "UK", countryCode: "GB", iana: "Europe/London", lat: 53.3537, lng: -2.275, aliases: ["man"], wikidataId: null, iata: "MAN", airportName: "Manchester", parentCitySlug: "manchester" },
   { slug: "mbu", displayName: "MBU", country: "Solomon Islands", countryCode: "SB", iana: "Pacific/Guadalcanal", lat: -9.7475, lng: 159.839, aliases: ["mbu"], wikidataId: null, iata: "MBU", airportName: "Babanakira", parentCitySlug: "honiara" },
-  { slug: "mbw", displayName: "MBW", country: "Australia", countryCode: "AU", iana: "Australia/Hobart", lat: -37.9758, lng: 145.102, aliases: ["mbw"], wikidataId: null, iata: "MBW", airportName: "Melbourne Moorabbin", parentCitySlug: "melbourne" },
+  { slug: "mbw", displayName: "MBW", country: "Australia", countryCode: "AU", iana: "Australia/Melbourne", lat: -37.9758, lng: 145.102, aliases: ["mbw"], wikidataId: null, iata: "MBW", airportName: "Melbourne Moorabbin", parentCitySlug: "melbourne" },
   { slug: "mcc", displayName: "MCC", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 38.6676, lng: -121.401, aliases: ["mcc"], wikidataId: null, iata: "MCC", airportName: "Mc Clellan Airfield", parentCitySlug: "sacramento" },
   { slug: "mct", displayName: "MCT", country: "Oman", countryCode: "OM", iana: "Asia/Muscat", lat: 23.5933, lng: 58.2844, aliases: ["mct"], wikidataId: null, iata: "MCT", airportName: "Muscat International", parentCitySlug: "muscat" },
   { slug: "mde", displayName: "MDE", country: "Colombia", countryCode: "CO", iana: "America/Bogota", lat: 6.1645, lng: -75.4231, aliases: ["mde"], wikidataId: null, iata: "MDE", airportName: "Jose Maria C\xF3rdova International", parentCitySlug: "medellin" },
   { slug: "mdw", displayName: "MDW", country: "USA", countryCode: "US", iana: "America/Chicago", lat: 41.786, lng: -87.7524, aliases: ["mdw"], wikidataId: null, iata: "MDW", airportName: "Chicago Midway International", parentCitySlug: "chicago" },
-  { slug: "meb", displayName: "MEB", country: "Australia", countryCode: "AU", iana: "Australia/Hobart", lat: -37.7281, lng: 144.902, aliases: ["meb"], wikidataId: null, iata: "MEB", airportName: "Melbourne Essendon", parentCitySlug: "melbourne" },
+  { slug: "meb", displayName: "MEB", country: "Australia", countryCode: "AU", iana: "Australia/Melbourne", lat: -37.7281, lng: 144.902, aliases: ["meb"], wikidataId: null, iata: "MEB", airportName: "Melbourne Essendon", parentCitySlug: "melbourne" },
   { slug: "mek", displayName: "MEK", country: "Morocco", countryCode: "MA", iana: "Africa/Casablanca", lat: 33.8791, lng: -5.5151, aliases: ["mek"], wikidataId: null, iata: "MEK", airportName: "Bassatine", parentCitySlug: "fez" },
-  { slug: "mel", displayName: "MEL", country: "Australia", countryCode: "AU", iana: "Australia/Hobart", lat: -37.6733, lng: 144.843, aliases: ["mel"], wikidataId: null, iata: "MEL", airportName: "Melbourne International", parentCitySlug: "melbourne" },
+  { slug: "mel", displayName: "MEL", country: "Australia", countryCode: "AU", iana: "Australia/Melbourne", lat: -37.6733, lng: 144.843, aliases: ["mel"], wikidataId: null, iata: "MEL", airportName: "Melbourne International", parentCitySlug: "melbourne" },
   { slug: "mex", displayName: "MEX", country: "Mexico", countryCode: "MX", iana: "America/Mexico_City", lat: 19.4363, lng: -99.0721, aliases: ["mex"], wikidataId: null, iata: "MEX", airportName: "Licenciado Benito Juarez International", parentCitySlug: "mexico-city" },
   { slug: "mfm", displayName: "MFM", country: "Macau", countryCode: "MO", iana: "Asia/Macau", lat: 22.1496, lng: 113.592, aliases: ["mfm"], wikidataId: null, iata: "MFM", airportName: "Macau International", parentCitySlug: "hong-kong" },
   { slug: "mga", displayName: "MGA", country: "Nicaragua", countryCode: "NI", iana: "America/Managua", lat: 12.1415, lng: -86.1682, aliases: ["mga"], wikidataId: null, iata: "MGA", airportName: "Augusto C. Sandino (Managua) International", parentCitySlug: "granada-nicaragua" },
@@ -9741,17 +2507,17 @@ var AIRPORT_DATA = [
   { slug: "mst", displayName: "MST", country: "Netherlands", countryCode: "NL", iana: "Europe/Amsterdam", lat: 50.9117, lng: 5.7701, aliases: [], wikidataId: null, iata: "MST", airportName: "Maastricht Aachen", parentCitySlug: "maastricht" },
   { slug: "msu", displayName: "MSU", country: "Lesotho", countryCode: "LS", iana: "Africa/Maseru", lat: -29.4623, lng: 27.5525, aliases: ["msu"], wikidataId: null, iata: "MSU", airportName: "Moshoeshoe I International", parentCitySlug: "maseru" },
   { slug: "msy", displayName: "MSY", country: "USA", countryCode: "US", iana: "America/Chicago", lat: 29.9934, lng: -90.258, aliases: ["msy"], wikidataId: null, iata: "MSY", airportName: "Louis Armstrong New Orleans International", parentCitySlug: "new-orleans" },
-  { slug: "mtc", displayName: "MTC", country: "USA", countryCode: "US", iana: "America/New_York", lat: 42.6135, lng: -82.8369, aliases: ["mtc"], wikidataId: null, iata: "MTC", airportName: "Selfridge Air National Guard Base", parentCitySlug: "detroit" },
+  { slug: "mtc", displayName: "MTC", country: "USA", countryCode: "US", iana: "America/Detroit", lat: 42.6135, lng: -82.8369, aliases: ["mtc"], wikidataId: null, iata: "MTC", airportName: "Selfridge Air National Guard Base", parentCitySlug: "detroit" },
   { slug: "mtn", displayName: "MTN", country: "USA", countryCode: "US", iana: "America/New_York", lat: 39.3257, lng: -76.4138, aliases: ["mtn"], wikidataId: null, iata: "MTN", airportName: "Martin State", parentCitySlug: "washington-dc" },
   { slug: "mtz", displayName: "MTZ", country: "Israel", countryCode: "IL", iana: "Asia/Jerusalem", lat: 31.3282, lng: 35.3886, aliases: ["mtz"], wikidataId: null, iata: "MTZ", airportName: "Bar Yehuda Airfield", parentCitySlug: "jerusalem" },
   { slug: "muc", displayName: "MUC", country: "Germany", countryCode: "DE", iana: "Europe/Berlin", lat: 48.3538, lng: 11.7861, aliases: ["muc"], wikidataId: null, iata: "MUC", airportName: "Munich", parentCitySlug: "munich" },
-  { slug: "mur", displayName: "MUR", country: "Malaysia", countryCode: "MY", iana: "Asia/Kuala_Lumpur", lat: 4.179, lng: 114.329, aliases: ["mur"], wikidataId: null, iata: "MUR", airportName: "Marudi", parentCitySlug: "seria" },
+  { slug: "mur", displayName: "MUR", country: "Malaysia", countryCode: "MY", iana: "Asia/Kuching", lat: 4.179, lng: 114.329, aliases: ["mur"], wikidataId: null, iata: "MUR", airportName: "Marudi", parentCitySlug: "seria" },
   { slug: "mva", displayName: "MVA", country: "Iceland", countryCode: "IS", iana: "Atlantic/Reykjavik", lat: 65.6558, lng: -16.9181, aliases: ["mva"], wikidataId: null, iata: "MVA", airportName: "Reykjahl\xED\xF0", parentCitySlug: "akureyri" },
   { slug: "mvd", displayName: "MVD", country: "Uruguay", countryCode: "UY", iana: "America/Montevideo", lat: -34.8384, lng: -56.0308, aliases: ["mvd"], wikidataId: null, iata: "MVD", airportName: "Carrasco International /General C L Berisso", parentCitySlug: "montevideo" },
   { slug: "mxp", displayName: "MXP", country: "Italy", countryCode: "IT", iana: "Europe/Rome", lat: 45.6306, lng: 8.7281, aliases: ["mxp"], wikidataId: null, iata: "MXP", airportName: "Malpensa International", parentCitySlug: "milan" },
   { slug: "mxs", displayName: "MXS", country: "Samoa", countryCode: "WS", iana: "Pacific/Apia", lat: -13.7423, lng: -172.258, aliases: ["mxs"], wikidataId: null, iata: "MXS", airportName: "Maota", parentCitySlug: "apia" },
   { slug: "myv", displayName: "MYV", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 39.0978, lng: -121.57, aliases: ["myv"], wikidataId: null, iata: "MYV", airportName: "Yuba County", parentCitySlug: "sacramento" },
-  { slug: "myy", displayName: "MYY", country: "Malaysia", countryCode: "MY", iana: "Asia/Kuala_Lumpur", lat: 4.322, lng: 113.987, aliases: ["myy"], wikidataId: null, iata: "MYY", airportName: "Miri", parentCitySlug: "seria" },
+  { slug: "myy", displayName: "MYY", country: "Malaysia", countryCode: "MY", iana: "Asia/Kuching", lat: 4.322, lng: 113.987, aliases: ["myy"], wikidataId: null, iata: "MYY", airportName: "Miri", parentCitySlug: "seria" },
   { slug: "mzk", displayName: "MZK", country: "Kiribati", countryCode: "KI", iana: "Pacific/Tarawa", lat: 2.0586, lng: 173.271, aliases: ["mzk"], wikidataId: null, iata: "MZK", airportName: "Marakei", parentCitySlug: "tarawa" },
   { slug: "mzm", displayName: "MZM", country: "France", countryCode: "FR", iana: "Europe/Paris", lat: 49.0717, lng: 6.1317, aliases: ["mzm"], wikidataId: null, iata: "MZM", airportName: "Metz-Frescaty (BA 128) Air Base", parentCitySlug: "luxembourg-city" },
   { slug: "nap", displayName: "NAP", country: "Italy", countryCode: "IT", iana: "Europe/Rome", lat: 40.886, lng: 14.2908, aliases: ["nap"], wikidataId: null, iata: "NAP", airportName: "Naples International", parentCitySlug: "sorrento" },
@@ -9778,7 +2544,7 @@ var AIRPORT_DATA = [
   { slug: "nue", displayName: "NUE", country: "Germany", countryCode: "DE", iana: "Europe/Berlin", lat: 49.4987, lng: 11.0781, aliases: ["nue"], wikidataId: null, iata: "NUE", airportName: "Nuremberg", parentCitySlug: "nuremberg" },
   { slug: "nuq", displayName: "NUQ", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 37.4161, lng: -122.049, aliases: ["nuq"], wikidataId: null, iata: "NUQ", airportName: "Moffett Federal Airfield", parentCitySlug: "san-francisco" },
   { slug: "nxx", displayName: "NXX", country: "USA", countryCode: "US", iana: "America/New_York", lat: 40.1998, lng: -75.1482, aliases: ["nxx"], wikidataId: null, iata: "NXX", airportName: "Willow Grove Naval Air Station/Joint Reserve Base", parentCitySlug: "philadelphia" },
-  { slug: "nyu", displayName: "NYU", country: "Myanmar", countryCode: "MM", iana: "Asia/Rangoon", lat: 21.1788, lng: 94.9302, aliases: ["nyu"], wikidataId: null, iata: "NYU", airportName: "Bagan", parentCitySlug: "bagan" },
+  { slug: "nyu", displayName: "NYU", country: "Myanmar", countryCode: "MM", iana: "Asia/Yangon", lat: 21.1788, lng: 94.9302, aliases: ["nyu"], wikidataId: null, iata: "NYU", airportName: "Bagan", parentCitySlug: "bagan" },
   { slug: "nzj", displayName: "NZJ", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 33.6761, lng: -117.731, aliases: ["nzj"], wikidataId: null, iata: "NZJ", airportName: "El Toro Marine Corps Air Station", parentCitySlug: "irvine" },
   { slug: "nzy", displayName: "NZY", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 32.6992, lng: -117.215, aliases: ["nzy"], wikidataId: null, iata: "NZY", airportName: "North Island Naval Air Station-Halsey Field", parentCitySlug: "san-diego" },
   { slug: "oak", displayName: "OAK", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 37.7213, lng: -122.221, aliases: ["oak"], wikidataId: null, iata: "OAK", airportName: "Metropolitan Oakland International", parentCitySlug: "san-francisco" },
@@ -9788,7 +2554,7 @@ var AIRPORT_DATA = [
   { slug: "ocn", displayName: "OCN", country: "Australia", countryCode: "AU", iana: "America/Los_Angeles", lat: 33.2173, lng: -117.354, aliases: ["ocn"], wikidataId: null, iata: "OCN", airportName: "Oceanside Municipal", parentCitySlug: "san-diego" },
   { slug: "odb", displayName: "ODB", country: "Spain", countryCode: "ES", iana: "Europe/Madrid", lat: 37.842, lng: -4.8489, aliases: ["odb"], wikidataId: null, iata: "ODB", airportName: "C\xF3rdoba", parentCitySlug: "cordoba-spain" },
   { slug: "odh", displayName: "ODH", country: "UK", countryCode: "GB", iana: "Europe/London", lat: 51.2341, lng: -0.9428, aliases: ["odh"], wikidataId: null, iata: "ODH", airportName: "RAF Odiham", parentCitySlug: "london" },
-  { slug: "ods", displayName: "ODS", country: "Ukraine", countryCode: "UA", iana: "Europe/Kiev", lat: 46.4268, lng: 30.6765, aliases: ["ods"], wikidataId: null, iata: "ODS", airportName: "Odessa International", parentCitySlug: "odessa" },
+  { slug: "ods", displayName: "ODS", country: "Ukraine", countryCode: "UA", iana: "Europe/Kyiv", lat: 46.4268, lng: 30.6765, aliases: ["ods"], wikidataId: null, iata: "ODS", airportName: "Odessa International", parentCitySlug: "odessa" },
   { slug: "ogl", displayName: "OGL", country: "Guyana", countryCode: "GY", iana: "America/Guyana", lat: 6.8063, lng: -58.1059, aliases: ["ogl"], wikidataId: null, iata: "OGL", airportName: "Eugene F. Correira International", parentCitySlug: "georgetown" },
   { slug: "oko", displayName: "OKO", country: "Japan", countryCode: "JP", iana: "Asia/Tokyo", lat: 35.7485, lng: 139.348, aliases: ["oko"], wikidataId: null, iata: "OKO", airportName: "Yokota Air Base", parentCitySlug: "tokyo" },
   { slug: "omf", displayName: "OMF", country: "Jordan", countryCode: "JO", iana: "Asia/Amman", lat: 32.3564, lng: 36.2592, aliases: ["omf"], wikidataId: null, iata: "OMF", airportName: "King Hussein Air College", parentCitySlug: "amman" },
@@ -9830,7 +2596,7 @@ var AIRPORT_DATA = [
   { slug: "pia", displayName: "PIA", country: "USA", countryCode: "US", iana: "America/Chicago", lat: 40.6642, lng: -89.6933, aliases: ["pia"], wikidataId: null, iata: "PIA", airportName: "General Wayne A. Downing Peoria International", parentCitySlug: "peoria" },
   { slug: "pid", displayName: "PID", country: "Bahamas", countryCode: "BS", iana: "America/Nassau", lat: 25.083, lng: -77.3, aliases: ["pid"], wikidataId: null, iata: "PID", airportName: "Nassau Paradise Island", parentCitySlug: "nassau" },
   { slug: "pit", displayName: "PIT", country: "USA", countryCode: "US", iana: "America/New_York", lat: 40.4915, lng: -80.2329, aliases: ["pit"], wikidataId: null, iata: "PIT", airportName: "Pittsburgh International", parentCitySlug: "pittsburgh" },
-  { slug: "pkk", displayName: "PKK", country: "Myanmar", countryCode: "MM", iana: "Asia/Rangoon", lat: 21.4043, lng: 95.1113, aliases: ["pkk"], wikidataId: null, iata: "PKK", airportName: "Pakhokku", parentCitySlug: "bagan" },
+  { slug: "pkk", displayName: "PKK", country: "Myanmar", countryCode: "MM", iana: "Asia/Yangon", lat: 21.4043, lng: 95.1113, aliases: ["pkk"], wikidataId: null, iata: "PKK", airportName: "Pakhokku", parentCitySlug: "bagan" },
   { slug: "pkx", displayName: "PKX", country: "China", countryCode: "CN", iana: "Asia/Shanghai", lat: 39.5099, lng: 116.4109, aliases: ["pkx"], wikidataId: null, iata: "PKX", airportName: "Beijing Daxing International", parentCitySlug: "beijing" },
   { slug: "pmd", displayName: "PMD", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 34.6294, lng: -118.085, aliases: ["pmd"], wikidataId: null, iata: "PMD", airportName: "Palmdale Regional/USAF Plant 42", parentCitySlug: "los-angeles" },
   { slug: "pmo", displayName: "PMO", country: "Italy", countryCode: "IT", iana: "Europe/Rome", lat: 38.176, lng: 13.091, aliases: ["pmo"], wikidataId: null, iata: "PMO", airportName: "Falcone\u2013Borsellino", parentCitySlug: "palermo" },
@@ -9842,14 +2608,14 @@ var AIRPORT_DATA = [
   { slug: "poz", displayName: "POZ", country: "Poland", countryCode: "PL", iana: "Europe/Warsaw", lat: 52.421, lng: 16.8263, aliases: ["poz"], wikidataId: null, iata: "POZ", airportName: "Pozna\u0144-\u0141awica", parentCitySlug: "poznan" },
   { slug: "ppm", displayName: "PPM", country: "USA", countryCode: "US", iana: "America/New_York", lat: 26.2471, lng: -80.1111, aliases: ["ppm"], wikidataId: null, iata: "PPM", airportName: "Pompano Beach Airpark", parentCitySlug: "miami" },
   { slug: "ppq", displayName: "PPQ", country: "New Zealand", countryCode: "NZ", iana: "Pacific/Auckland", lat: -40.9047, lng: 174.989, aliases: ["ppq"], wikidataId: null, iata: "PPQ", airportName: "Paraparaumu", parentCitySlug: "wellington" },
-  { slug: "pqc", displayName: "PQC", country: "Vietnam", countryCode: "VN", iana: "Asia/Saigon", lat: 10.1698, lng: 103.9931, aliases: ["pqc"], wikidataId: null, iata: "PQC", airportName: "Phu Quoc International", parentCitySlug: "sihanoukville" },
+  { slug: "pqc", displayName: "PQC", country: "Vietnam", countryCode: "VN", iana: "Asia/Ho_Chi_Minh", lat: 10.1698, lng: 103.9931, aliases: ["pqc"], wikidataId: null, iata: "PQC", airportName: "Phu Quoc International", parentCitySlug: "sihanoukville" },
   { slug: "prg", displayName: "PRG", country: "Czech Republic", countryCode: "CZ", iana: "Europe/Prague", lat: 50.1008, lng: 14.26, aliases: ["prg"], wikidataId: null, iata: "PRG", airportName: "V\xE1clav Havel Airport Prague", parentCitySlug: "prague" },
   { slug: "prn", displayName: "PRN", country: "Serbia", countryCode: "RS", iana: "Europe/Belgrade", lat: 42.5728, lng: 21.0358, aliases: ["prn"], wikidataId: null, iata: "PRN", airportName: "Pri\u0161tina International", parentCitySlug: "pristina" },
   { slug: "pry", displayName: "PRY", country: "South Africa", countryCode: "ZA", iana: "Africa/Johannesburg", lat: -25.6539, lng: 28.2242, aliases: ["pry"], wikidataId: null, iata: "PRY", airportName: "Wonderboom", parentCitySlug: "johannesburg" },
   { slug: "psa", displayName: "PSA", country: "Italy", countryCode: "IT", iana: "Europe/Rome", lat: 43.6839, lng: 10.3927, aliases: ["psa"], wikidataId: null, iata: "PSA", airportName: "Pisa International", parentCitySlug: "forte-dei-marmi" },
   { slug: "pse", displayName: "PSE", country: "Puerto Rico", countryCode: "PR", iana: "America/Puerto_Rico", lat: 18.0083, lng: -66.563, aliases: ["pse"], wikidataId: null, iata: "PSE", airportName: "Mercedita", parentCitySlug: "san-juan" },
   { slug: "psl", displayName: "PSL", country: "UK", countryCode: "GB", iana: "Europe/London", lat: 56.4392, lng: -3.3722, aliases: ["psl"], wikidataId: null, iata: "PSL", airportName: "Perth/Scone", parentCitySlug: "edinburgh" },
-  { slug: "ptk", displayName: "PTK", country: "USA", countryCode: "US", iana: "America/New_York", lat: 42.6655, lng: -83.4201, aliases: ["ptk"], wikidataId: null, iata: "PTK", airportName: "Oakland County International", parentCitySlug: "detroit" },
+  { slug: "ptk", displayName: "PTK", country: "USA", countryCode: "US", iana: "America/Detroit", lat: 42.6655, lng: -83.4201, aliases: ["ptk"], wikidataId: null, iata: "PTK", airportName: "Oakland County International", parentCitySlug: "detroit" },
   { slug: "pty", displayName: "PTY", country: "Panama", countryCode: "PA", iana: "America/Panama", lat: 9.0714, lng: -79.3835, aliases: ["pty"], wikidataId: null, iata: "PTY", airportName: "Tocumen International", parentCitySlug: "panama-city" },
   { slug: "pus", displayName: "PUS", country: "South Korea", countryCode: "KR", iana: "Asia/Seoul", lat: 35.1795, lng: 128.938, aliases: ["pus"], wikidataId: null, iata: "PUS", airportName: "Gimhae International", parentCitySlug: "busan" },
   { slug: "pvd", displayName: "PVD", country: "USA", countryCode: "US", iana: "America/New_York", lat: 41.7326, lng: -71.4204, aliases: ["pvd"], wikidataId: null, iata: "PVD", airportName: "Theodore Francis Green State", parentCitySlug: "boston" },
@@ -9883,7 +2649,7 @@ var AIRPORT_DATA = [
   { slug: "rbd", displayName: "RBD", country: "USA", countryCode: "US", iana: "America/Chicago", lat: 32.6809, lng: -96.8682, aliases: ["rbd"], wikidataId: null, iata: "RBD", airportName: "Dallas Executive", parentCitySlug: "dallas" },
   { slug: "rbk", displayName: "RBK", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 33.5742, lng: -117.128, aliases: ["rbk"], wikidataId: null, iata: "RBK", airportName: "French Valley", parentCitySlug: "irvine" },
   { slug: "rcs", displayName: "RCS", country: "UK", countryCode: "GB", iana: "Europe/London", lat: 51.3519, lng: 0.5033, aliases: ["rcs"], wikidataId: null, iata: "RCS", airportName: "Rochester", parentCitySlug: "london" },
-  { slug: "rgn", displayName: "RGN", country: "Myanmar", countryCode: "MM", iana: "Asia/Rangoon", lat: 16.9073, lng: 96.1332, aliases: ["rgn"], wikidataId: null, iata: "RGN", airportName: "Yangon International", parentCitySlug: "yangon" },
+  { slug: "rgn", displayName: "RGN", country: "Myanmar", countryCode: "MM", iana: "Asia/Yangon", lat: 16.9073, lng: 96.1332, aliases: ["rgn"], wikidataId: null, iata: "RGN", airportName: "Yangon International", parentCitySlug: "yangon" },
   { slug: "rhv", displayName: "RHV", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 37.3329, lng: -121.819, aliases: ["rhv"], wikidataId: null, iata: "RHV", airportName: "Reid-Hillview Airport of Santa Clara County", parentCitySlug: "san-francisco" },
   { slug: "riv", displayName: "RIV", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 33.8807, lng: -117.259, aliases: ["riv"], wikidataId: null, iata: "RIV", airportName: "March ARB", parentCitySlug: "irvine" },
   { slug: "rix", displayName: "RIX", country: "Latvia", countryCode: "LV", iana: "Europe/Riga", lat: 56.9236, lng: 23.9711, aliases: ["rix"], wikidataId: null, iata: "RIX", airportName: "Riga International", parentCitySlug: "riga" },
@@ -9919,12 +2685,12 @@ var AIRPORT_DATA = [
   { slug: "sfz", displayName: "SFZ", country: "USA", countryCode: "US", iana: "America/New_York", lat: 41.9208, lng: -71.4914, aliases: ["sfz"], wikidataId: null, iata: "SFZ", airportName: "North Central State", parentCitySlug: "boston" },
   { slug: "sge", displayName: "SGE", country: "Germany", countryCode: "DE", iana: "Europe/Berlin", lat: 50.7077, lng: 8.083, aliases: ["sge"], wikidataId: null, iata: "SGE", airportName: "Siegerland", parentCitySlug: "siegen" },
   { slug: "sgh", displayName: "SGH", country: "USA", countryCode: "US", iana: "America/New_York", lat: 39.8403, lng: -83.8402, aliases: ["sgh"], wikidataId: null, iata: "SGH", airportName: "Springfield-Beckley Municipal", parentCitySlug: "columbus" },
-  { slug: "sgn", displayName: "SGN", country: "Vietnam", countryCode: "VN", iana: "Asia/Saigon", lat: 10.8188, lng: 106.652, aliases: ["sgn"], wikidataId: null, iata: "SGN", airportName: "Tan Son Nhat International", parentCitySlug: "ho-chi-minh-city" },
+  { slug: "sgn", displayName: "SGN", country: "Vietnam", countryCode: "VN", iana: "Asia/Ho_Chi_Minh", lat: 10.8188, lng: 106.652, aliases: ["sgn"], wikidataId: null, iata: "SGN", airportName: "Tan Son Nhat International", parentCitySlug: "ho-chi-minh-city" },
   { slug: "sgr", displayName: "SGR", country: "USA", countryCode: "US", iana: "America/Chicago", lat: 29.6223, lng: -95.6565, aliases: ["sgr"], wikidataId: null, iata: "SGR", airportName: "Sugar Land Regional", parentCitySlug: "houston" },
   { slug: "sha", displayName: "SHA", country: "China", countryCode: "CN", iana: "Asia/Shanghai", lat: 31.1979, lng: 121.336, aliases: ["sha"], wikidataId: null, iata: "SHA", airportName: "Shanghai Hongqiao International", parentCitySlug: "shanghai" },
   { slug: "shj", displayName: "SHJ", country: "UAE", countryCode: "AE", iana: "Asia/Dubai", lat: 25.3286, lng: 55.5172, aliases: ["shj"], wikidataId: null, iata: "SHJ", airportName: "Sharjah International", parentCitySlug: "dubai" },
   { slug: "shn", displayName: "SHN", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 47.2336, lng: -123.148, aliases: ["shn"], wikidataId: null, iata: "SHN", airportName: "Sanderson Field", parentCitySlug: "seattle" },
-  { slug: "sif", displayName: "SIF", country: "Nepal", countryCode: "NP", iana: "Asia/Katmandu", lat: 27.1595, lng: 84.9801, aliases: ["sif"], wikidataId: null, iata: "SIF", airportName: "Simara", parentCitySlug: "kathmandu" },
+  { slug: "sif", displayName: "SIF", country: "Nepal", countryCode: "NP", iana: "Asia/Kathmandu", lat: 27.1595, lng: 84.9801, aliases: ["sif"], wikidataId: null, iata: "SIF", airportName: "Simara", parentCitySlug: "kathmandu" },
   { slug: "sig", displayName: "SIG", country: "Puerto Rico", countryCode: "PR", iana: "America/Puerto_Rico", lat: 18.4568, lng: -66.0981, aliases: ["sig"], wikidataId: null, iata: "SIG", airportName: "Fernando Luis Ribas Dominicci", parentCitySlug: "san-juan" },
   { slug: "sij", displayName: "SIJ", country: "Iceland", countryCode: "IS", iana: "Atlantic/Reykjavik", lat: 66.1333, lng: -18.9167, aliases: ["sij"], wikidataId: null, iata: "SIJ", airportName: "Siglufj\xF6r\xF0ur", parentCitySlug: "akureyri" },
   { slug: "sin", displayName: "SIN", country: "Singapore", countryCode: "SG", iana: "Asia/Singapore", lat: 1.3502, lng: 103.994, aliases: ["sin"], wikidataId: null, iata: "SIN", airportName: "Singapore Changi", parentCitySlug: "singapore" },
@@ -9963,7 +2729,7 @@ var AIRPORT_DATA = [
   { slug: "szx", displayName: "SZX", country: "China", countryCode: "CN", iana: "Asia/Shanghai", lat: 22.6393, lng: 113.811, aliases: ["szx"], wikidataId: null, iata: "SZX", airportName: "Shenzhen Bao'an International", parentCitySlug: "shenzhen" },
   { slug: "tag", displayName: "TAG", country: "Philippines", countryCode: "PH", iana: "Asia/Manila", lat: 9.6654, lng: 123.8535, aliases: ["tag"], wikidataId: null, iata: "TAG", airportName: "Tagbilaran", parentCitySlug: "cebu" },
   { slug: "tar", displayName: "TAR", country: "Italy", countryCode: "IT", iana: "Europe/Rome", lat: 40.5175, lng: 17.4032, aliases: ["tar"], wikidataId: null, iata: "TAR", airportName: 'Taranto-Grottaglie "Marcello Arlotta"', parentCitySlug: "taranto" },
-  { slug: "tas", displayName: "TAS", country: "Uzbekistan", countryCode: "UZ", iana: "Asia/Samarkand", lat: 41.2579, lng: 69.2812, aliases: ["tas"], wikidataId: null, iata: "TAS", airportName: "Tashkent International", parentCitySlug: "tashkent" },
+  { slug: "tas", displayName: "TAS", country: "Uzbekistan", countryCode: "UZ", iana: "Asia/Tashkent", lat: 41.2579, lng: 69.2812, aliases: ["tas"], wikidataId: null, iata: "TAS", airportName: "Tashkent International", parentCitySlug: "tashkent" },
   { slug: "tbs", displayName: "TBS", country: "Georgia", countryCode: "GE", iana: "Asia/Tbilisi", lat: 41.6692, lng: 44.9547, aliases: ["tbs"], wikidataId: null, iata: "TBS", airportName: "Tbilisi International", parentCitySlug: "tbilisi" },
   { slug: "tbu", displayName: "TBU", country: "Tonga", countryCode: "TO", iana: "Pacific/Tongatapu", lat: -21.2412, lng: -175.15, aliases: ["tbu"], wikidataId: null, iata: "TBU", airportName: "Fua'amotu International", parentCitySlug: "nukualofa" },
   { slug: "tcm", displayName: "TCM", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 47.1377, lng: -122.476, aliases: ["tcm"], wikidataId: null, iata: "TCM", airportName: "McChord Air Force Base", parentCitySlug: "seattle" },
@@ -9977,7 +2743,7 @@ var AIRPORT_DATA = [
   { slug: "tij", displayName: "TIJ", country: "Mexico", countryCode: "MX", iana: "America/Tijuana", lat: 32.5411, lng: -116.97, aliases: ["tij"], wikidataId: null, iata: "TIJ", airportName: "General Abelardo L. Rodr\xEDguez International", parentCitySlug: "tijuana" },
   { slug: "tiv", displayName: "TIV", country: "Montenegro", countryCode: "ME", iana: "Europe/Podgorica", lat: 42.4047, lng: 18.7233, aliases: ["tiv"], wikidataId: null, iata: "TIV", airportName: "Tivat", parentCitySlug: "herceg-novi" },
   { slug: "tiw", displayName: "TIW", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 47.2679, lng: -122.578, aliases: ["tiw"], wikidataId: null, iata: "TIW", airportName: "Tacoma Narrows", parentCitySlug: "seattle" },
-  { slug: "tjb", displayName: "TJB", country: "Indonesia", countryCode: "ID", iana: "Asia/Singapore", lat: 1.0527, lng: 103.3931, aliases: ["tjb"], wikidataId: null, iata: "TJB", airportName: "Sei Bati", parentCitySlug: "sentosa" },
+  { slug: "tjb", displayName: "TJB", country: "Indonesia", countryCode: "ID", iana: "Asia/Jakarta", lat: 1.0527, lng: 103.3931, aliases: ["tjb"], wikidataId: null, iata: "TJB", airportName: "Sei Bati", parentCitySlug: "sentosa" },
   { slug: "tlc", displayName: "TLC", country: "Mexico", countryCode: "MX", iana: "America/Mexico_City", lat: 19.3371, lng: -99.566, aliases: ["tlc"], wikidataId: null, iata: "TLC", airportName: "Licenciado Adolfo Lopez Mateos International", parentCitySlug: "mexico-city" },
   { slug: "tll", displayName: "TLL", country: "Estonia", countryCode: "EE", iana: "Europe/Tallinn", lat: 59.4133, lng: 24.8328, aliases: ["tll"], wikidataId: null, iata: "TLL", airportName: "Lennart Meri Tallinn", parentCitySlug: "tallinn" },
   { slug: "tlv", displayName: "TLV", country: "Israel", countryCode: "IL", iana: "Asia/Jerusalem", lat: 32.0114, lng: 34.8867, aliases: ["tlv"], wikidataId: null, iata: "TLV", airportName: "Ben Gurion International", parentCitySlug: "tel-aviv" },
@@ -9993,7 +2759,7 @@ var AIRPORT_DATA = [
   { slug: "trs", displayName: "TRS", country: "Italy", countryCode: "IT", iana: "Europe/Rome", lat: 45.8275, lng: 13.4722, aliases: ["trs"], wikidataId: null, iata: "TRS", airportName: "Trieste\u2013Friuli Venezia Giulia", parentCitySlug: "trieste" },
   { slug: "trw", displayName: "TRW", country: "Kiribati", countryCode: "KI", iana: "Pacific/Tarawa", lat: 1.3816, lng: 173.147, aliases: ["trw"], wikidataId: null, iata: "TRW", airportName: "Bonriki International", parentCitySlug: "tarawa" },
   { slug: "tsa", displayName: "TSA", country: "Taiwan", countryCode: "TW", iana: "Asia/Taipei", lat: 25.0694, lng: 121.552, aliases: ["tsa"], wikidataId: null, iata: "TSA", airportName: "Taipei Songshan", parentCitySlug: "taipei" },
-  { slug: "tse", displayName: "TSE", country: "Kazakhstan", countryCode: "KZ", iana: "Asia/Qyzylorda", lat: 51.0222, lng: 71.4669, aliases: ["tse"], wikidataId: null, iata: "TSE", airportName: "Astana International", parentCitySlug: "astana" },
+  { slug: "tse", displayName: "TSE", country: "Kazakhstan", countryCode: "KZ", iana: "Asia/Almaty", lat: 51.0222, lng: 71.4669, aliases: ["tse"], wikidataId: null, iata: "TSE", airportName: "Astana International", parentCitySlug: "astana" },
   { slug: "tsf", displayName: "TSF", country: "Italy", countryCode: "IT", iana: "Europe/Rome", lat: 45.6484, lng: 12.1944, aliases: ["tsf"], wikidataId: null, iata: "TSF", airportName: "Treviso-Sant'Angelo", parentCitySlug: "venice" },
   { slug: "ttd", displayName: "TTD", country: "USA", countryCode: "US", iana: "America/Los_Angeles", lat: 45.5494, lng: -122.401, aliases: ["ttd"], wikidataId: null, iata: "TTD", airportName: "Portland Troutdale", parentCitySlug: "portland" },
   { slug: "ttn", displayName: "TTN", country: "USA", countryCode: "US", iana: "America/New_York", lat: 40.2767, lng: -74.8135, aliases: ["ttn"], wikidataId: null, iata: "TTN", airportName: "Trenton Mercer", parentCitySlug: "philadelphia" },
@@ -10043,7 +2809,7 @@ var AIRPORT_DATA = [
   { slug: "wlg", displayName: "WLG", country: "New Zealand", countryCode: "NZ", iana: "Pacific/Auckland", lat: -41.3272, lng: 174.805, aliases: ["wlg"], wikidataId: null, iata: "WLG", airportName: "Wellington International", parentCitySlug: "wellington" },
   { slug: "wmi", displayName: "WMI", country: "Poland", countryCode: "PL", iana: "Europe/Warsaw", lat: 52.4511, lng: 20.6518, aliases: ["wmi"], wikidataId: null, iata: "WMI", airportName: "Modlin", parentCitySlug: "warsaw" },
   { slug: "woe", displayName: "WOE", country: "Netherlands", countryCode: "NL", iana: "Europe/Amsterdam", lat: 51.4491, lng: 4.342, aliases: ["woe"], wikidataId: null, iata: "WOE", airportName: "Woensdrecht Air Base", parentCitySlug: "rotterdam" },
-  { slug: "wpu", displayName: "WPU", country: "Chile", countryCode: "CL", iana: "America/Santiago", lat: -54.9311, lng: -67.6263, aliases: ["wpu"], wikidataId: null, iata: "WPU", airportName: "Guardiamarina Za\xF1artu", parentCitySlug: "ushuaia" },
+  { slug: "wpu", displayName: "WPU", country: "Chile", countryCode: "CL", iana: "America/Punta_Arenas", lat: -54.9311, lng: -67.6263, aliases: ["wpu"], wikidataId: null, iata: "WPU", airportName: "Guardiamarina Za\xF1artu", parentCitySlug: "ushuaia" },
   { slug: "wri", displayName: "WRI", country: "USA", countryCode: "US", iana: "America/New_York", lat: 40.0156, lng: -74.5917, aliases: ["wri"], wikidataId: null, iata: "WRI", airportName: "Mc Guire Air Force Base", parentCitySlug: "philadelphia" },
   { slug: "wro", displayName: "WRO", country: "Poland", countryCode: "PL", iana: "Europe/Warsaw", lat: 51.1027, lng: 16.8858, aliases: ["wro"], wikidataId: null, iata: "WRO", airportName: "Copernicus Wroc\u0142aw", parentCitySlug: "wroclaw" },
   { slug: "wrt", displayName: "WRT", country: "UK", countryCode: "GB", iana: "Europe/London", lat: 53.7451, lng: -2.8831, aliases: ["wrt"], wikidataId: null, iata: "WRT", airportName: "Warton", parentCitySlug: "liverpool" },
@@ -10068,7 +2834,7 @@ var AIRPORT_DATA = [
   { slug: "yhm", displayName: "YHM", country: "Canada", countryCode: "CA", iana: "America/Toronto", lat: 43.1736, lng: -79.935, aliases: ["yhm"], wikidataId: null, iata: "YHM", airportName: "John C. Munro Hamilton International", parentCitySlug: "toronto" },
   { slug: "yhu", displayName: "YHU", country: "Canada", countryCode: "CA", iana: "America/Toronto", lat: 45.5175, lng: -73.4169, aliases: ["yhu"], wikidataId: null, iata: "YHU", airportName: "Montr\xE9al / Saint-Hubert", parentCitySlug: "montreal" },
   { slug: "yih", displayName: "YIH", country: "China", countryCode: "CN", iana: "Asia/Shanghai", lat: 30.5566, lng: 111.48, aliases: ["yih"], wikidataId: null, iata: "YIH", airportName: "Yichang Sanxia", parentCitySlug: "jingzhou" },
-  { slug: "yip", displayName: "YIP", country: "USA", countryCode: "US", iana: "America/New_York", lat: 42.2379, lng: -83.5304, aliases: ["yip"], wikidataId: null, iata: "YIP", airportName: "Willow Run", parentCitySlug: "detroit" },
+  { slug: "yip", displayName: "YIP", country: "USA", countryCode: "US", iana: "America/Detroit", lat: 42.2379, lng: -83.5304, aliases: ["yip"], wikidataId: null, iata: "YIP", airportName: "Willow Run", parentCitySlug: "detroit" },
   { slug: "yjn", displayName: "YJN", country: "Canada", countryCode: "CA", iana: "America/Toronto", lat: 45.2944, lng: -73.2811, aliases: ["yjn"], wikidataId: null, iata: "YJN", airportName: "St Jean", parentCitySlug: "montreal" },
   { slug: "yks", displayName: "YKS", country: "Russia", countryCode: "RU", iana: "Asia/Yakutsk", lat: 62.0933, lng: 129.771, aliases: ["yks"], wikidataId: null, iata: "YKS", airportName: "Yakutsk", parentCitySlug: "yakutsk" },
   { slug: "ykz", displayName: "YKZ", country: "Canada", countryCode: "CA", iana: "America/Toronto", lat: 43.8622, lng: -79.37, aliases: ["ykz"], wikidataId: null, iata: "YKZ", airportName: "Buttonville Municipal", parentCitySlug: "toronto" },
@@ -14035,6 +6801,9 @@ function lookupEntity(input) {
   if (byName3) return byName3;
   return null;
 }
+function isAt(entity, place) {
+  return Math.abs(place.lat - entity.lat) < 0.5 && Math.abs(place.lng - entity.lng) < 0.7;
+}
 function formatEntityLabel(entitySlug, fallback) {
   if (!entitySlug) return fallback;
   const entity = entityBySlug.get(entitySlug);
@@ -14425,6 +7194,39 @@ var CONNECTORS_EXTENDED = /* @__PURE__ */ new Set([
   "versus",
   "for"
 ]);
+var ALSO_VILLAGES = /* @__PURE__ */ new Set([
+  "home",
+  "best",
+  "one",
+  "man",
+  "early",
+  "late",
+  "date",
+  "of",
+  "than",
+  "mon",
+  "sun",
+  "day",
+  "week",
+  "year",
+  "march",
+  "may",
+  "august",
+  "local",
+  "live",
+  "now",
+  "next",
+  "start",
+  "end",
+  "open",
+  "good",
+  "new",
+  "old",
+  "world"
+]);
+function isEverydayWord(word) {
+  return ALSO_VILLAGES.has(word) || classifyToken(word) !== "LOCATION";
+}
 function classifyToken(raw) {
   const lower = raw.toLowerCase();
   if (CONNECTORS_EXTENDED.has(lower)) return "CONNECTOR";
@@ -14437,7 +7239,12 @@ function classifyToken(raw) {
 }
 
 // src/engine/aliases.ts
-var CITY_ALIASES = {};
+var CITY_ALIASES = {
+  // GeoNames counts central Hong Kong as a Victoria, and a suburb of Ottawa as
+  // the largest Orléans.
+  victoria: "victoria british columbia",
+  orleans: "orleans france"
+};
 var US_STATE_TIMEZONES = {
   "california": "America/Los_Angeles",
   "ca": "America/Los_Angeles",
@@ -14588,10 +7395,12 @@ var COUNTRY_ZONES = {
   "Honduras": ["America/Tegucigalpa"],
   "Nicaragua": ["America/Managua"],
   "Panama": ["America/Panama"],
+  "Anguilla": ["America/Anguilla"],
   "Antigua and Barbuda": ["America/Antigua"],
   "Aruba": ["America/Aruba"],
   "Bahamas": ["America/Nassau"],
   "Barbados": ["America/Barbados"],
+  "Bonaire": ["America/Kralendijk"],
   "British Virgin Islands": ["America/Tortola"],
   "Cayman Islands": ["America/Cayman"],
   "Cuba": ["America/Havana"],
@@ -14603,10 +7412,15 @@ var COUNTRY_ZONES = {
   "Haiti": ["America/Port-au-Prince"],
   "Jamaica": ["America/Jamaica"],
   "Martinique": ["America/Martinique"],
+  "Montserrat": ["America/Montserrat"],
   "Puerto Rico": ["America/Puerto_Rico"],
+  "Saint Barth\xE9lemy": ["America/St_Barthelemy"],
   "Saint Kitts and Nevis": ["America/St_Kitts"],
   "Saint Lucia": ["America/St_Lucia"],
+  "Saint Martin": ["America/Marigot"],
+  "Saint Pierre and Miquelon": ["America/Miquelon"],
   "Saint Vincent and the Grenadines": ["America/St_Vincent"],
+  "Sint Maarten": ["America/Lower_Princes"],
   "Trinidad and Tobago": ["America/Port_of_Spain"],
   "Turks and Caicos Islands": ["America/Grand_Turk"],
   "US Virgin Islands": ["America/St_Thomas"],
@@ -14663,6 +7477,7 @@ var COUNTRY_ZONES = {
   "Portugal": ["Europe/Lisbon", "Atlantic/Madeira", "Atlantic/Azores"],
   "Romania": ["Europe/Bucharest"],
   "Russia": ["Europe/Moscow", "Europe/Kaliningrad", "Europe/Kirov", "Europe/Volgograd", "Europe/Astrakhan", "Europe/Saratov", "Europe/Ulyanovsk", "Europe/Samara", "Asia/Yekaterinburg", "Asia/Omsk", "Asia/Novosibirsk", "Asia/Barnaul", "Asia/Tomsk", "Asia/Novokuznetsk", "Asia/Krasnoyarsk", "Asia/Irkutsk", "Asia/Chita", "Asia/Yakutsk", "Asia/Khandyga", "Asia/Vladivostok", "Asia/Ust-Nera", "Asia/Magadan", "Asia/Sakhalin", "Asia/Srednekolymsk", "Asia/Kamchatka", "Asia/Anadyr"],
+  "San Marino": ["Europe/San_Marino"],
   "Serbia": ["Europe/Belgrade"],
   "Slovakia": ["Europe/Bratislava"],
   "Slovenia": ["Europe/Ljubljana"],
@@ -14715,6 +7530,7 @@ var COUNTRY_ZONES = {
   "Nigeria": ["Africa/Lagos"],
   "R\xE9union": ["Indian/Reunion"],
   "Rwanda": ["Africa/Kigali"],
+  "Saint Helena": ["Atlantic/St_Helena"],
   "S\xE3o Tom\xE9 and Pr\xEDncipe": ["Africa/Sao_Tome"],
   "Senegal": ["Africa/Dakar"],
   "Seychelles": ["Indian/Mahe"],
@@ -14780,6 +7596,8 @@ var COUNTRY_ZONES = {
   "Yemen": ["Asia/Aden"],
   "American Samoa": ["Pacific/Pago_Pago"],
   "Australia": ["Australia/Sydney", "Australia/Lord_Howe", "Antarctica/Macquarie", "Australia/Hobart", "Australia/Melbourne", "Australia/Broken_Hill", "Australia/Brisbane", "Australia/Lindeman", "Australia/Adelaide", "Australia/Darwin", "Australia/Perth", "Australia/Eucla"],
+  "Christmas Island": ["Indian/Christmas"],
+  "Cocos Islands": ["Indian/Cocos"],
   "Cook Islands": ["Pacific/Rarotonga"],
   "Fiji": ["Pacific/Fiji"],
   "French Polynesia": ["Pacific/Tahiti", "Pacific/Marquesas", "Pacific/Gambier"],
@@ -14790,14 +7608,19 @@ var COUNTRY_ZONES = {
   "Nauru": ["Pacific/Nauru"],
   "New Caledonia": ["Pacific/Noumea"],
   "New Zealand": ["Pacific/Auckland", "Pacific/Chatham"],
+  "Niue": ["Pacific/Niue"],
+  "Norfolk Island": ["Pacific/Norfolk"],
   "Northern Mariana Islands": ["Pacific/Saipan"],
   "Palau": ["Pacific/Palau"],
   "Papua New Guinea": ["Pacific/Port_Moresby", "Pacific/Bougainville"],
+  "Pitcairn": ["Pacific/Pitcairn"],
   "Samoa": ["Pacific/Apia"],
   "Solomon Islands": ["Pacific/Guadalcanal"],
+  "Tokelau": ["Pacific/Fakaofo"],
   "Tonga": ["Pacific/Tongatapu"],
   "Tuvalu": ["Pacific/Funafuti"],
-  "Vanuatu": ["Pacific/Efate"]
+  "Vanuatu": ["Pacific/Efate"],
+  "Wallis and Futuna": ["Pacific/Wallis"]
 };
 
 // src/engine/countries.ts
@@ -14815,10 +7638,12 @@ var COUNTRY_ROWS = [
   ["Honduras", "Tegucigalpa", "HN"],
   ["Nicaragua", "Managua", "NI"],
   ["Panama", "Panama City", "PA"],
+  ["Anguilla", "The Valley", "AI"],
   ["Antigua and Barbuda", "Saint John\u2019s", "AG"],
   ["Aruba", "Oranjestad", "AW"],
   ["Bahamas", "Nassau", "BS", ["the bahamas"]],
   ["Barbados", "Bridgetown", "BB"],
+  ["Bonaire", "Kralendijk", "BQ", ["bonaire, saint eustatius and saba"]],
   ["British Virgin Islands", "Road Town", "VG"],
   ["Cayman Islands", "George Town", "KY"],
   ["Cuba", "Havana", "CU"],
@@ -14830,10 +7655,15 @@ var COUNTRY_ROWS = [
   ["Haiti", "Port-au-Prince", "HT"],
   ["Jamaica", "Kingston", "JM"],
   ["Martinique", "Fort-de-France", "MQ"],
+  ["Montserrat", "Brades", "MS"],
   ["Puerto Rico", "San Juan", "PR"],
+  ["Saint Barth\xE9lemy", "Gustavia", "BL", ["st barts", "st barths"]],
   ["Saint Kitts and Nevis", "Basseterre", "KN", ["st kitts and nevis"]],
   ["Saint Lucia", "Castries", "LC", ["st lucia"]],
+  ["Saint Martin", "Marigot", "MF", ["st martin"]],
+  ["Saint Pierre and Miquelon", "Saint-Pierre", "PM", ["st pierre and miquelon"]],
   ["Saint Vincent and the Grenadines", "Kingstown", "VC", ["st vincent and the grenadines"]],
+  ["Sint Maarten", "Philipsburg", "SX", ["st maarten"]],
   ["Trinidad and Tobago", "Port-of-Spain", "TT"],
   ["Turks and Caicos Islands", "Cockburn Town", "TC", ["turks and caicos"]],
   ["US Virgin Islands", "Charlotte Amalie", "VI", ["united states virgin islands"]],
@@ -14878,7 +7708,7 @@ var COUNTRY_ROWS = [
   ["Isle of Man", "Douglas", "IM"],
   ["Italy", "Rome", "IT"],
   ["Jersey", "Saint Helier", "JE"],
-  ["Kosovo", "Pristina", null],
+  ["Kosovo", "Pristina", "XK"],
   ["Latvia", "Riga", "LV"],
   ["Liechtenstein", "Vaduz", "LI"],
   ["Lithuania", "Vilnius", "LT"],
@@ -14892,11 +7722,12 @@ var COUNTRY_ROWS = [
   ["Portugal", "Lisbon", "PT"],
   ["Romania", "Bucharest", "RO"],
   ["Russia", "Moscow", "RU"],
+  ["San Marino", "San Marino", "SM"],
   ["Serbia", "Belgrade", "RS"],
   ["Slovakia", "Bratislava", "SK"],
   ["Slovenia", "Ljubljana", "SI"],
   ["Spain", "Madrid", "ES"],
-  ["Svalbard", "Longyearbyen", "SJ"],
+  ["Svalbard", "Longyearbyen", "SJ", ["svalbard and jan mayen"]],
   ["Sweden", "Stockholm", "SE"],
   ["Switzerland", "Bern", "CH"],
   ["Turkey", "Ankara", "TR", ["t\xFCrkiye"]],
@@ -14945,6 +7776,7 @@ var COUNTRY_ROWS = [
   ["Nigeria", "Abuja", "NG"],
   ["R\xE9union", "Saint-Denis", "RE"],
   ["Rwanda", "Kigali", "RW"],
+  ["Saint Helena", "Jamestown", "SH", ["st helena"]],
   ["S\xE3o Tom\xE9 and Pr\xEDncipe", "S\xE3o Tom\xE9", "ST", ["sao tome and principe"]],
   ["Senegal", "Dakar", "SN"],
   ["Seychelles", "Victoria", "SC"],
@@ -14994,7 +7826,7 @@ var COUNTRY_ROWS = [
   ["Northern Cyprus", "Nicosia", null],
   ["Oman", "Muscat", "OM"],
   ["Pakistan", "Islamabad", "PK"],
-  ["Palestine", "Ramallah", "PS"],
+  ["Palestine", "Ramallah", "PS", ["palestinian territory"]],
   ["Philippines", "Manila", "PH", ["the philippines"]],
   ["Qatar", "Doha", "QA"],
   ["Saudi Arabia", "Riyadh", "SA"],
@@ -15012,6 +7844,8 @@ var COUNTRY_ROWS = [
   // --- Oceania ---
   ["American Samoa", "Pago Pago", "AS"],
   ["Australia", "Canberra", "AU"],
+  ["Christmas Island", "Flying Fish Cove", "CX"],
+  ["Cocos Islands", "West Island", "CC", ["cocos keeling islands"]],
   ["Cook Islands", "Avarua", "CK"],
   ["Fiji", "Suva", "FJ"],
   ["French Polynesia", "Papeete", "PF"],
@@ -15022,14 +7856,19 @@ var COUNTRY_ROWS = [
   ["Nauru", "Yaren", "NR"],
   ["New Caledonia", "Noum\xE9a", "NC"],
   ["New Zealand", "Wellington", "NZ", ["nz"]],
-  ["Northern Mariana Islands", "Capitol Hill", "MP"],
-  ["Palau", "Melekeok", "PW"],
+  ["Niue", "Alofi", "NU"],
+  ["Norfolk Island", "Kingston", "NF"],
+  ["Northern Mariana Islands", "Saipan", "MP"],
+  ["Palau", "Ngerulmud", "PW"],
   ["Papua New Guinea", "Port Moresby", "PG"],
+  ["Pitcairn", "Adamstown", "PN", ["pitcairn islands"]],
   ["Samoa", "Apia", "WS"],
   ["Solomon Islands", "Honiara", "SB"],
+  ["Tokelau", "Atafu", "TK"],
   ["Tonga", "Nuku\u02BBalofa", "TO"],
   ["Tuvalu", "Funafuti", "TV"],
-  ["Vanuatu", "Port Vila", "VU"]
+  ["Vanuatu", "Port Vila", "VU"],
+  ["Wallis and Futuna", "Mata-Utu", "WF"]
 ];
 var byName2 = /* @__PURE__ */ new Map();
 for (const [name, capital, , aliases = []] of COUNTRY_ROWS) {
@@ -16540,7 +9379,7 @@ Fuse.config = Config;
 var fuseInstance = null;
 function getFuse() {
   if (!fuseInstance) {
-    fuseInstance = new Fuse(getHeadCities(), {
+    fuseInstance = new Fuse(getHeadCities().filter((row) => row.pop >= 1e5).sort((a, b) => b.pop - a.pop), {
       keys: ["city", "cityAscii"],
       threshold: 0.3,
       includeScore: true
@@ -16598,12 +9437,12 @@ function cityRowToLocationRef(entry, resolveMethod, kind = "city") {
     resolveMethod
   };
 }
-function cityRowsToResolveResult(entries, resolveMethod, sameNamed = entries) {
-  const shared = sameNamed.some((e) => e.timezone !== sameNamed[0].timezone);
+function cityRowsToResolveResult(entries, resolveMethod, key, sameNamed = entries) {
+  const inDoubt = isContestedName(key);
   const seen = /* @__PURE__ */ new Set();
-  const [primary, ...alternatives] = entries.filter((e) => !seen.has(e.timezone) && seen.add(e.timezone)).map((e) => ({
+  const [primary, ...alternatives] = entries.filter((e, i) => (i === 0 || inDoubt && isOwnName(key, e)) && !seen.has(e.timezone) && seen.add(e.timezone)).map((e) => ({
     ...cityRowToLocationRef(e, resolveMethod),
-    ...shared && { region: regionOf(e) }
+    ...(inDoubt || e !== sameNamed[0]) && { region: regionOf(e) }
   }));
   return { primary, alternatives };
 }
@@ -16625,21 +9464,21 @@ function parseUtcOffset(input) {
   return { iana: label, displayName: label, kind: "timezone", resolveMethod: "utc-offset" };
 }
 var COUNTRY_ALIASES = {
-  usa: "united states of america",
-  us: "united states of america",
-  america: "united states of america",
+  usa: "united states",
+  us: "united states",
+  america: "united states",
+  "united states of america": "united states",
   uk: "united kingdom",
   gb: "united kingdom",
   britain: "united kingdom",
   england: "united kingdom",
-  uae: "united arab emirates",
-  "south korea": "korea, south",
-  "north korea": "korea, north"
+  uae: "united arab emirates"
 };
 var MAX_QUALIFIER_WORDS = 3;
+var STATE_NAMES = new Set(Object.values(SUBNATIONAL_ABBREVIATIONS));
 function matchesQualifier(entry, qualifier) {
-  const stateIana = US_STATE_TIMEZONES[qualifier];
-  if (stateIana && entry.timezone === stateIana) return true;
+  const isState = STATE_NAMES.has(qualifier) || qualifier in SUBNATIONAL_ABBREVIATIONS;
+  if (!isState && entry.timezone === US_STATE_TIMEZONES[qualifier]) return true;
   const province = SUBNATIONAL_ABBREVIATIONS[qualifier];
   if (province && normalize(entry.province) === province) return true;
   const country = entry.country.toLowerCase();
@@ -16668,10 +9507,11 @@ function matchQualified(normalizedKey) {
     const cut = words.length - take;
     const qualifier = words.slice(cut).join(" ");
     if (!looksLikeQualifier(qualifier)) continue;
-    const entries = lookupCities(words.slice(0, cut).join(" "));
+    const key = words.slice(0, cut).join(" ");
+    const entries = lookupCities(key);
     if (!entries) continue;
     const matched = entries.filter((e) => matchesQualifier(e, qualifier));
-    if (matched.length > 0) return { matched, sameNamed: entries };
+    if (matched.length > 0) return { matched, sameNamed: entries, key };
     if (isStrongQualifier(qualifier)) return REFUSED;
   }
   return null;
@@ -16719,8 +9559,14 @@ function lookupLocation(normalized, normalizedKey, originalTrimmed) {
     const entityCityKey = normalize(entity.displayName);
     const entries = lookupCities(entityCityKey);
     if (entries && entries.length > 0) {
-      const result = cityRowsToResolveResult(entries, "entity");
-      result.primary.entitySlug = entity.slug;
+      const isEntity = (row) => isAt(entity, row);
+      const named = normalizedKey === entityCityKey;
+      const ordered = named ? entries : [...entries.filter(isEntity), ...entries.filter((row) => !isEntity(row))];
+      const result = cityRowsToResolveResult(ordered, "entity", entityCityKey);
+      if (isEntity(ordered[0])) {
+        result.primary.displayName = entity.displayName;
+        result.primary.entitySlug = entity.slug;
+      }
       return result;
     }
     return {
@@ -16740,7 +9586,11 @@ function lookupLocation(normalized, normalizedKey, originalTrimmed) {
     const aliasKey = normalize(alias);
     const entries = lookupCities(aliasKey);
     if (entries && entries.length > 0) {
-      return cityRowsToResolveResult(entries, "alias");
+      return cityRowsToResolveResult(entries, "alias", aliasKey);
+    }
+    const qualified2 = matchQualified(aliasKey);
+    if (qualified2 && qualified2 !== REFUSED) {
+      return cityRowsToResolveResult(qualified2.matched, "alias", qualified2.key, qualified2.sameNamed);
     }
   }
   const stateIana = US_STATE_TIMEZONES[normalized];
@@ -16765,12 +9615,12 @@ function lookupLocation(normalized, normalizedKey, originalTrimmed) {
     };
   }
   const cityEntries = lookupCities(normalizedKey);
-  if (cityEntries && cityEntries.length > 0) {
-    return cityRowsToResolveResult(cityEntries, "city-db");
+  if (cityEntries && cityEntries.length > 0 && !(isEverydayWord(normalizedKey) && cityEntries[0].pop < 1e5)) {
+    return cityRowsToResolveResult(cityEntries, "city-db", normalizedKey);
   }
   const qualified = matchQualified(normalizedKey);
   if (qualified === null || qualified === REFUSED) return qualified;
-  return cityRowsToResolveResult(qualified.matched, "qualified", qualified.sameNamed);
+  return cityRowsToResolveResult(qualified.matched, "qualified", qualified.key, qualified.sameNamed);
 }
 function resolveExactly(input) {
   const trimmed = input.trim();
@@ -16783,7 +9633,7 @@ function resolveLocationUncached(normalized, normalizedKey, originalTrimmed) {
   const found = lookupLocation(normalized, normalizedKey, originalTrimmed);
   if (found === REFUSED) return null;
   if (found) return found;
-  if (NOISE_WORDS.has(normalized)) return null;
+  if (isEverydayWord(normalizedKey)) return null;
   const fuse = getFuse();
   const fuzzyResults = fuse.search(normalized);
   if (fuzzyResults.length > 0 && fuzzyResults[0].score !== void 0 && fuzzyResults[0].score < 0.3) {
@@ -16826,6 +9676,18 @@ function splitAdjacentPlaces(parsed) {
 function readQuery(input) {
   const result = parse(input);
   return result.parsed ? { ...result, parsed: splitAdjacentPlaces(result.parsed) } : result;
+}
+function runsOf(location) {
+  const words = normalize(location).split(" ");
+  return words.flatMap((_, from) => words.slice(from).map((_2, i) => words.slice(from, from + i + 1).join(" ")));
+}
+function loadPlacesFor(input) {
+  const { parsed } = parse(input);
+  if (!parsed) return null;
+  const names = [parsed.sourceLocation, parsed.targetLocation].flatMap(
+    (location) => !location || resolveExactly(location) ? [] : runsOf(location)
+  );
+  return loadNames(names);
 }
 
 // node_modules/luxon/build/es6/luxon.mjs
@@ -23544,6 +16406,16 @@ var config = { runtime: "nodejs", maxDuration: 10 };
 var fraunces = readFileSync(join(process.cwd(), "api/fonts/Fraunces-SemiBold.woff"));
 var instrumentSans = readFileSync(join(process.cwd(), "api/fonts/InstrumentSans-Regular.woff"));
 var instrumentSansSB = readFileSync(join(process.cwd(), "api/fonts/InstrumentSans-SemiBold.woff"));
+var pieces2 = null;
+setPieceReader(async (piece) => {
+  if (!pieces2) {
+    const file2 = readFileSync(join(process.cwd(), "api/places.bin"));
+    const start = file2.indexOf("\n") + 1;
+    pieces2 = { file: file2, start, at: JSON.parse(file2.subarray(0, start).toString()) };
+  }
+  const [offset2, length] = pieces2.at[piece];
+  return gunzipSync(pieces2.file.subarray(pieces2.start + offset2, pieces2.start + offset2 + length)).toString();
+});
 function resolveFromIana(iana) {
   const city = iana.split("/").pop()?.replace(/_/g, " ") ?? iana;
   const resolved = resolveLocation(city);
@@ -23817,7 +16689,6 @@ function ResultCard({ result, use24h }) {
   );
 }
 async function handler(req, res) {
-  await loadCityTail();
   const from = req.query?.from;
   const to = req.query?.to;
   const t = req.query?.t;
@@ -23829,6 +16700,7 @@ async function handler(req, res) {
   if (from && to && t) {
     result = runCanonicalConversion(from, to, t, d);
   } else if (q) {
+    await loadPlacesFor(q);
     result = runConversion(q, src);
   }
   const element = result ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ResultCard, { result, use24h }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BrandedCard, {});

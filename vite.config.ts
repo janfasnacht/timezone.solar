@@ -25,8 +25,24 @@ function ogDevPlugin(): Plugin {
   }
 }
 
+/** `npm run build` writes these files; in development they are made when asked for. */
+function placesDevPlugin(): Plugin {
+  return {
+    name: 'places-dev',
+    configureServer(server) {
+      server.middlewares.use('/assets/places', async (req, res) => {
+        const { buildCityData } = await server.ssrLoadModule('./scripts/lib/city-table.ts')
+        const text = buildCityData().pieces.get(path.basename(req.url ?? '', '.txt'))
+        res.statusCode = text === undefined ? 404 : 200
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8')
+        res.end(text)
+      })
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), ogDevPlugin()],
+  plugins: [react(), tailwindcss(), ogDevPlugin(), placesDevPlugin()],
   server: {
     allowedHosts: process.env.AMP_ORB ? true : undefined,
   },

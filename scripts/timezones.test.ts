@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, it, expect } from 'vitest'
-import { missingTimes, wrongClocks } from './lib/timezone-checks'
+import { geonamesDisagrees, missingTimes, wrongClocks } from './lib/timezone-checks'
 
 const known = JSON.parse(
   readFileSync(join(import.meta.dirname, '..', 'vendor', 'known-differences.json'), 'utf8'),
-) as { wrongClocks: string[]; missingTimes: string[] }
+) as { wrongClocks: string[]; geonamesDisagrees: string[]; missingTimes: string[] }
 
 /**
  * A new difference fails, and so does a listed one that is gone. Listing one
@@ -14,6 +14,10 @@ const known = JSON.parse(
 describe('our places against the timezone sources', () => {
   it('gives every place the clock the boundary map gives it', () => {
     expect(wrongClocks().sort()).toEqual([...known.wrongClocks].sort())
+  })
+
+  it('differs from GeoNames only where we know it does', () => {
+    expect(geonamesDisagrees().sort()).toEqual([...known.geonamesDisagrees].sort())
   })
 
   it('has a city on every time a country keeps', () => {

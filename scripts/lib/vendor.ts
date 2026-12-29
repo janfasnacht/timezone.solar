@@ -23,6 +23,8 @@ export type Source =
   | { kind: 'github'; repo: string; path: string; commit: string; commitDate: string }
   | { kind: 'npm'; package: string; version: string }
   | { kind: 'iana'; path: string; release: string }
+  /** Published daily, with no versions to go back to. */
+  | { kind: 'download'; url: string; files: string[]; date: string }
 
 export interface Dataset {
   id: string

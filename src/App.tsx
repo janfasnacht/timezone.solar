@@ -11,7 +11,6 @@ import { AboutPage } from '@/components/AboutPage'
 import { SunDialLogo } from '@/components/SunDialLogo'
 import { ViewToggle } from '@/components/ViewToggle'
 import { TimeControl } from '@/components/TimeControl'
-import { loadCityTail, subscribeCityTail } from '@/engine/city-table'
 import { useConversion } from '@/hooks/useConversion'
 import { useRecentQueries } from '@/hooks/useRecentQueries'
 import { useUrlState } from '@/hooks/useUrlState'
@@ -58,7 +57,7 @@ const layerHidden = { opacity: 0, scale: 0.98, transitionEnd: { visibility: 'hid
 
 function App() {
   const path = usePath()
-  const { result, error, isUsingCurrentTime, matchType, runConversion, runCanonicalConversion, swapConversion, clear } = useConversion()
+  const { result, error, isUsingCurrentTime, matchType, isLoading, runConversion, runCanonicalConversion, swapConversion, clear } = useConversion()
   const { queries: recentQueries, addQuery, removeQuery } = useRecentQueries()
   const { query: urlQuery, canonicalQuery, setQuery: setUrlQuery, replaceQuery: replaceUrlQuery, replaceWithCanonical, view, setView } = useUrlState()
   const { use24h, homeCity } = usePreferences()
@@ -122,16 +121,6 @@ function App() {
   // never moves the input.
   const isActive = Boolean(result || error || view === 'map')
 
-  // Until the deferred city tail lands a small city reads as not found, so
-  // whatever is in the box runs again once it is in.
-  useEffect(() => {
-    loadCityTail()
-    return subscribeCityTail(() => {
-      const q = liveQueryRef.current
-      if (q.length >= 2) runConversion(q)
-    })
-  }, [runConversion])
-
   useEffect(() => {
     if (urlQuery) {
       setInputValue(urlQuery)
@@ -148,8 +137,8 @@ function App() {
   useEffect(() => {
     if (canonicalQuery) {
       const { fromIana, toIana, hour, minute, dateModifier } = canonicalQuery
-      const outcome = runCanonicalConversion(fromIana, toIana, hour, minute, dateModifier)
-      if (!outcome.error_type) {
+      const converted = runCanonicalConversion(fromIana, toIana, hour, minute, dateModifier)
+      if (converted) {
         const fromCity = fromIana.split('/').pop()?.replace(/_/g, ' ') ?? fromIana
         const toCity = toIana.split('/').pop()?.replace(/_/g, ' ') ?? toIana
         if (hour !== null && minute !== null) {
@@ -456,7 +445,7 @@ function App() {
                     initialValue={inputValue}
                     placeholder={isLandingScreen ? placeholder : undefined}
                     recentQueries={recentQueries}
-                    isProcessing={isDebouncing}
+                    isProcessing={isDebouncing || isLoading}
                     onFocusChange={setInputFocused}
                     placeholderActive={vibeHovered}
                   />

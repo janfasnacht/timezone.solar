@@ -1,3 +1,4 @@
+import { loadNames } from './city-table'
 import { describe, it, expect } from 'vitest'
 import {
   getRankedMapEntities,
@@ -259,7 +260,8 @@ describe('indexDots', () => {
 })
 
 describe('findEntityForMap', () => {
-  it('takes the place in the zone the conversion named', () => {
+  it('takes the place in the zone the conversion named', async () => {
+    await loadNames(['portland'])
     expect(findEntityForMap('San José', 'America/Costa_Rica')?.country).toBe('Costa Rica')
     expect(findEntityForMap('Portland', 'America/Los_Angeles')?.lng).toBeLessThan(-120)
     expect(findEntityForMap('Portland', 'America/New_York')?.lng).toBeGreaterThan(-80)

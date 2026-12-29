@@ -3,11 +3,10 @@
  * lists what differs today; `scripts/timezones.test.ts` fails on anything else.
  */
 
-import { AIRPORT_DATA } from '../../src/engine/airport-data.generated'
 import { COUNTRY_ZONES } from '../../src/engine/country-zones.generated'
-import { countryLabel } from '../../src/engine/countries'
+import { COUNTRY_ROWS } from '../../src/engine/countries'
 import { getAllEntities } from '../../src/engine/entities'
-import { sourceRows } from './city-table'
+import { geoPlaces } from './geonames'
 import { clockOf, zonesAt, type FindZones } from './timezone-source'
 
 interface Place {
@@ -21,23 +20,13 @@ interface Place {
 
 function allPlaces(): Place[] {
   return [
-    // As the package ships them: we round to 0.01°, enough to cross a border.
-    ...sourceRows().map((r) => ({
-      name: `${r.city}, ${countryLabel(r.country)}`,
-      zone: r.timezone,
-      lat: r.lat,
-      lng: r.lng,
-      source: 'city-timezones',
-    })),
-    ...getAllEntities()
-      .filter((e) => e.kind === 'city')
-      .map((e) => ({ name: `${e.displayName}, ${e.country}`, zone: e.iana, lat: e.lat, lng: e.lng, source: 'entities.ts' })),
-    ...AIRPORT_DATA.map((a) => ({
-      name: `${a.iata} airport, ${a.country}`,
-      zone: a.iana,
-      lat: a.lat,
-      lng: a.lng,
-      source: 'OpenFlights',
+    ...geoPlaces().map((p) => ({ name: `${p.name}, ${p.country.name}`, zone: p.zone, lat: p.lat, lng: p.lng, source: 'our table' })),
+    ...getAllEntities().map((e) => ({
+      name: e.kind === 'airport' ? `${e.iata} airport, ${e.country}` : `${e.displayName}, ${e.country}`,
+      zone: e.iana,
+      lat: e.lat,
+      lng: e.lng,
+      source: e.kind === 'airport' ? 'our airports' : 'entities.ts',
     })),
   ]
 }
@@ -51,22 +40,21 @@ export function wrongClocks(find: FindZones = zonesAt, places: Place[] = allPlac
   })
 }
 
-/** Times a country keeps that none of its cities in our table has. */
+/** Where GeoNames itself files another clock than the one we take from the map. */
+export function geonamesDisagrees(): string[] {
+  return geoPlaces()
+    .filter((p) => clockOf(p.geonamesZone) !== clockOf(p.zone))
+    .map((p) => `${p.name}, ${p.country.name}: ${p.geonamesZone} in GeoNames, ${p.zone} in our table`)
+}
+
+/** Times a country keeps that no place in GeoNames has. */
 export function missingTimes(): string[] {
-  const covered = new Map<string, Set<string>>()
-  for (const r of sourceRows()) {
-    const country = countryLabel(r.country)
-    if (!covered.has(country)) covered.set(country, new Set())
-    covered.get(country)!.add(clockOf(r.timezone))
-  }
-  return Object.entries(COUNTRY_ZONES).flatMap(([country, zones]) => {
-    // A country with one time answers with it, city or not.
-    const [main, ...others] = zones
-    const seen = new Set(covered.get(countryLabel(country))).add(clockOf(main))
-    return others.flatMap((zone) => {
-      if (seen.has(clockOf(zone))) return []
-      seen.add(clockOf(zone))
-      return [`${country}: ${zone}`]
-    })
-  })
+  const covered = new Set(geoPlaces().map((p) => p.country.iso2 + clockOf(p.zone)))
+  return COUNTRY_ROWS.flatMap(([name, , code]) =>
+    (code ? COUNTRY_ZONES[name] : []).flatMap((zone) => {
+      if (covered.has(code + clockOf(zone))) return []
+      covered.add(code + clockOf(zone))
+      return [`${name}: ${zone}`]
+    }),
+  )
 }

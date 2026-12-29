@@ -43,6 +43,7 @@ npm run bench        # Run performance benchmarks (vitest bench)
 npm run perf:map     # Map interaction cost, driven in Chromium (needs a build)
 npm run eval         # Parser accuracy against the committed baseline
 npm run eval:baseline # Rewrite that baseline from the current run
+npm run cities:generate # Rewrite the bundled city table from the GeoNames extract
 npm run vendor:check # Vendored data matches vendor/manifest.json (offline)
 npm run vendor:upstream # Ask upstream whether a pinned dataset has moved
 ```
@@ -61,7 +62,7 @@ Run a single test file: `npx vitest run src/engine/parser.test.ts`
 
 **timezone.solar** — a timezone conversion web app with natural language query parsing.
 
-**Stack:** React 19, TypeScript 5.9 (strict), Vite 7, Tailwind CSS 4, Luxon, city-timezones (7.3K cities)
+**Stack:** React 19, TypeScript 5.9 (strict), Vite 7, Tailwind CSS 4, Luxon, GeoNames (172,000 places)
 
 ### Three-Layer Design
 
@@ -77,9 +78,9 @@ The engine is the core of the app and must stay framework-agnostic.
 
 **Parser** (`src/engine/parser.ts`): Tokenizes natural language queries into structured `ParsedQuery`. Supports 13 query patterns (e.g., `"3pm NYC to London"`, `"Tokyo"`, `"in 2 hours in Berlin"`). Pre-processes relative time and dates, then classifies tokens as TIME/LOCATION/CONNECTOR/DATE_MODIFIER/NOISE and matches against known patterns, falling back to a greedy first-and-last extraction. Multi-word alias keys (`Eastern Time`) are matched ahead of classification; noise is dropped, and adjacent LOCATION tokens merge only if they were adjacent in the input.
 
-**Entry point** (`src/engine/read-query.ts`): `readQuery()` is what the app, the OG handler and the eval call. It runs the parser, then splits a merged name such as `London NYC` in two when the whole is no known place and both halves are. That needs the resolver, so it cannot live in the parser. A city followed by a country or state is never split: `cambridge massachusetts` stays an error rather than becoming Cambridge, UK.
+**Entry point** (`src/engine/read-query.ts`): `readQuery()` is what the app, the OG handler and the eval call. It runs the parser, then splits a merged name such as `London NYC` in two when the whole is no known place and both halves are. That needs the resolver, so it cannot live in the parser. `loadPlacesFor()` beside it fetches the places a query names and the bundled table lacks; await it first, or a small place reads as not found. A city followed by a country or state is never split: `cambridge massachusetts` stays an error rather than becoming Cambridge, UK.
 
-**Resolver** (`src/engine/resolver.ts`): Maps location strings to IANA timezones. A UTC offset (`utc+5:30`) resolves to itself ahead of the cache; otherwise a 7-layer pipeline: countries (`countries.ts`, answered with the time in the capital) → curated entities (cities and airports) → custom aliases → US states → TZ abbreviations → the city table (normalized O(1) lookup, keyed on both of a row's names) → Fuse.js fuzzy search (lazy, pool is the bundled head). A fuzzy hit must also pass an edit-distance ratio, and a noise word never gets one. Returns primary match + alternatives for ambiguous cities (Portland OR/ME). Where a name is shared across zones, a ref carries its state or province as `region`, except for capitals. Uses FIFO cache (500 entries).
+**Resolver** (`src/engine/resolver.ts`): Maps location strings to IANA timezones. A UTC offset (`utc+5:30`) resolves to itself ahead of the cache; otherwise a 7-layer pipeline: countries (`countries.ts`, answered with the time in the capital) → curated entities (cities and airports) → custom aliases → US states → TZ abbreviations → the city table (normalized O(1) lookup, keyed on both of a row's names) → Fuse.js fuzzy search (lazy, pool is the bundled head). A fuzzy hit must also pass an edit-distance ratio, and an everyday word never gets one. Returns primary match + alternatives for ambiguous cities (Portland OR/ME). Where a name is shared across zones, a ref carries its state or province as `region`, except for capitals. Uses FIFO cache (500 entries).
 
 **Labels and choices**: `placeLabel()` (`src/engine/place-label.ts`) is the one way a place is written: narrowest first, country last, spelled by `countryLabel()`. `placeChoices()` (`src/engine/place-choices.ts`) lists what the card's menu offers, same-named cities or a country's other times, and labels each through the resolver so a row reads exactly as the card will.
 
@@ -87,25 +88,29 @@ The engine is the core of the app and must stay framework-agnostic.
 
 ### The city table
 
-`src/engine/city-table.ts` decodes `city-data.generated.ts`, which
-`npm run cities:generate` re-encodes from the pinned `city-timezones` package —
-positional records with timezone, country and province in lookup tables, 241 KB
-gzipped down to 119 KB. Population is in thousands and coordinates in hundredths
-of a degree; `city-table.test.ts` asserts the round trip to exactly that.
+Every place of 1,000 people or more in GeoNames, with its other names.
+`npm run cities:generate` reads `vendor/geonames-places.tsv.gz` and writes the
+**head**, `city-data.generated.ts`: every city of 100,000 people, plus the smaller
+places an answer needs before anything has loaded (capitals, curated cities, the
+largest place in each zone of a country). About 137 KB as served.
 
-`CITY_HEAD` is every city of 100,000 people or more, bundled, and is also the
-fuzzy pool. `CITY_TAIL` is its own module and its own chunk, pulled in by
-`loadCityTail()` — `App` starts it on mount, the OG handler awaits it. Decoding
-is lazy either way.
+All other names lie in about 3,400 **pieces** by their first letters, median 1 KB.
+`npm run build` writes them to `dist/assets/places/<version>/` and, in one file
+for the social-image function, to `api/places.bin`; the dev server makes them on
+request, and tests read them from the generator (`src/test-setup.ts`).
 
-Before the tail lands a small city does not resolve; it never resolves
-*wrongly*. **Cache a derivation of the table against `getCityTableVersion()`,
-not against a `subscribeCityTail` listener** — listeners fire in import order,
-so App's re-run can beat the resolver's cache drop. Tests run with the tail
-loaded (`src/test-setup.ts`); the window before it arrives is covered in
-`city-table.test.ts` with a reset module registry.
-
-Nothing outside `city-table.ts` and its generator imports `city-timezones`.
+- `loadNames()` fetches the pieces for some names, or returns null when there is
+  nothing to fetch. **What the head answers for a name is final**: a place that
+  would beat it is in the head too, so a piece never changes an answer.
+- Places sharing a name rank by population. A translation counts for a tenth of a
+  city's own name and an old or obscure one for a fiftieth (`weigh`). A rare
+  short form (`Stoke`) counts as a translation.
+- `normalize()` alone decides which spellings are one name: hyphen or space,
+  `St` or `Saint`, `ø` or `o`. Regenerate the table after changing it.
+- One tenth is also the line for doubt (`CLEARLY_LARGER`): a smaller namesake is
+  neither an alternative nor in the menu, and is found by its state or country.
+- Every place keeps its GeoNames ID.
+- Cache a derivation of the table against `getCityTableVersion()`.
 
 ### Key Types (`src/engine/types.ts`)
 
@@ -134,15 +139,16 @@ generates. `vendor/README.md` is the policy; `npm run vendor:check` enforces it
 offline and runs in CI through `scripts/vendor.test.ts`, and
 `npm run vendor:upstream` asks upstream whether the pin is behind.
 
-`city-timezones`, `world-atlas` and `geo-tz` are pinned exactly, not on a caret
+`world-atlas` and `geo-tz` are pinned exactly, not on a caret
 range: they are datasets, and a minor bump changes the app's answers on install.
-`src/engine/city-count.test.ts` asserts the documented city count against what
-the package actually ships.
+`src/engine/city-count.test.ts` asserts the documented city count against the
+GeoNames extract.
 
 **We never decide what time a place keeps.** The boundary map (`geo-tz`) answers
 for a point and the IANA database (`vendor/zone.tab`) for a country; their zones
-are taken unchanged. `scripts/timezones.test.ts` compares every city and airport
-with the map, and fails on a difference `vendor/known-differences.json` does not
+are taken unchanged. `zoneOf()` in `scripts/lib/geonames.ts` is the one place they
+meet. `scripts/timezones.test.ts` compares the result with the map and with
+GeoNames, and fails on a difference `vendor/known-differences.json` does not
 list. Do not patch a zone by hand, and do not list a new difference to get a green
 run without finding out which source is right. `countries.ts` keeps names, capitals
 and codes; its zones are generated by `npm run countries:generate`.

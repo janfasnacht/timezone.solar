@@ -6,7 +6,9 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parserAdapter } from '../src/engine/adapter'
-import { loadCityTail } from '../src/engine/city-table'
+import { setPieceReader } from '../src/engine/city-table'
+import { loadPlacesFor } from '../src/engine/read-query'
+import { buildCityData } from './lib/city-table'
 import {
   loadFixture,
   runEvaluation,
@@ -19,10 +21,11 @@ import type { EvalBaseline } from '../src/engine/eval'
 const OUT = resolve(import.meta.dirname, '../src/engine/__fixtures__/parser-eval.baseline.json')
 
 pinEvalEnvironment()
-// The eval runs on the whole table, so a baseline from the head alone never matches.
-await loadCityTail()
+setPieceReader(async (piece) => buildCityData().pieces.get(piece)!)
 
 const cases = loadFixture()
+// As the app does before it answers.
+await Promise.all(cases.map((c) => loadPlacesFor(c.input)))
 const scorecard = runEvaluation(parserAdapter, cases)
 const next = buildBaseline(scorecard, cases)
 

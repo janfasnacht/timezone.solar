@@ -15,24 +15,24 @@ export function RecentSearches({ queries, onSelect, onRemove, activeIndex }: Rec
       {queries.slice(0, 10).map((query, index) => (
         <div
           key={query}
-          className={`flex items-center gap-2.5 px-4 py-3 ${
+          className={`flex items-center pr-4 ${
             index === activeIndex ? 'bg-muted' : 'hover:bg-muted'
           }`}
         >
-          <Clock size={13} className="flex-shrink-0 text-muted-foreground/40" />
           <button
             type="button"
-            className="flex-1 text-left text-sm text-foreground"
+            className="flex flex-1 cursor-pointer items-center gap-2.5 py-3 pl-4 text-left text-sm text-foreground"
             onMouseDown={(e) => {
               e.preventDefault()
               onSelect(query)
             }}
           >
+            <Clock size={13} className="flex-shrink-0 text-muted-foreground/40" />
             {query}
           </button>
           <button
             type="button"
-            className="flex-shrink-0 rounded p-1.5 text-muted-foreground transition-colors hover:text-foreground"
+            className="flex-shrink-0 cursor-pointer rounded p-1.5 text-muted-foreground transition-colors hover:text-foreground"
             onMouseDown={(e) => {
               e.preventDefault()
               onRemove(query)

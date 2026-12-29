@@ -46,6 +46,20 @@ export const CONNECTORS_EXTENDED = new Set([
   'and', 'between', 'vs', 'versus', 'for',
 ])
 
+/**
+ * Words of a question about time that are also villages: `Home`, `Best`, `On`.
+ * Kept apart from the noise words, which the parser drops wherever they stand.
+ */
+const ALSO_VILLAGES = new Set([
+  'home', 'best', 'one', 'man', 'early', 'late', 'date', 'of', 'than', 'mon', 'sun', 'day', 'week',
+  'year', 'march', 'may', 'august', 'local', 'live', 'now', 'next', 'start', 'end', 'open', 'good', 'new', 'old', 'world',
+])
+
+/** Too common to mean a small place on its own; `Best, Netherlands` still does. */
+export function isEverydayWord(word: string): boolean {
+  return ALSO_VILLAGES.has(word) || classifyToken(word) !== 'LOCATION'
+}
+
 export function classifyToken(raw: string): TokenTypeExtended {
   const lower = raw.toLowerCase()
   if (CONNECTORS_EXTENDED.has(lower)) return 'CONNECTOR'

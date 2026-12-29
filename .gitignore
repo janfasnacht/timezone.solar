@@ -27,6 +27,9 @@ dist-ssr
 # Vercel
 .vercel
 
+# The city table's pieces, written by the build
+api/places.bin
+
 # Generated Amp portal state
 .amp/portals/
 

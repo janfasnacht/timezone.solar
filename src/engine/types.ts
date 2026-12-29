@@ -133,7 +133,7 @@ export interface ConversionResult {
 }
 
 export interface ConversionError {
-  type: 'parse' | 'resolve-source' | 'resolve-target' | 'conversion'
+  type: 'parse' | 'resolve-source' | 'resolve-target' | 'conversion' | 'load'
   message: string
   suggestion?: string
 }

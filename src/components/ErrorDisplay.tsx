@@ -21,7 +21,7 @@ export function ErrorDisplay({ error, onClear }: ErrorDisplayProps) {
         )}
         <button
           onClick={onClear}
-          className="mt-4 text-[0.75rem] text-muted-foreground transition-colors hover:text-foreground"
+          className="mt-4 cursor-pointer text-[0.75rem] text-muted-foreground transition-colors hover:text-foreground"
         >
           View supported formats
         </button>

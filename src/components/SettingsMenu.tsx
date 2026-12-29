@@ -3,7 +3,8 @@ import { DateTime } from 'luxon'
 import { usePreferences } from '@/hooks/usePreferences'
 import { useLiveClock } from '@/hooks/useLiveClock'
 import { useMinuteTick } from '@/hooks/useMinuteTick'
-import { searchCities } from '@/engine/resolver'
+import { loadNames } from '@/engine/city-table'
+import { normalize, searchCities } from '@/engine/resolver'
 import { Popover } from '@/components/ui/Popover'
 import { MenuDivider, Segmented } from '@/components/ui/MenuControls'
 import { navigate } from '@/lib/navigate'
@@ -33,10 +34,21 @@ function CityField({ detected, dropUp }: { detected: string; dropUp: boolean }) 
   const [suggestions, setSuggestions] = useState<{ city: string; country: string; iana: string }[]>([])
   const blurTimeout = useRef<ReturnType<typeof setTimeout>>(undefined)
 
+  const draftRef = useRef('')
+  const suggest = (text: string) => {
+    const typed = text.trim()
+    draftRef.current = typed
+    const show = () => { if (draftRef.current === typed) setSuggestions(typed.length >= 2 ? searchCities(typed) : []) }
+    show()
+    // Offline, the big cities are still offered.
+    if (typed.length >= 2) loadNames([normalize(typed)])?.then(show, () => {})
+  }
+
   const value = draft ?? homeCity?.city ?? ''
 
   const select = (s: { city: string; country: string; iana: string }) => {
     clearTimeout(blurTimeout.current)
+    draftRef.current = ''
     setHomeCity({ city: s.city, iana: s.iana, country: s.country })
     setDraft(null)
     setSuggestions([])
@@ -66,10 +78,11 @@ function CityField({ detected, dropUp }: { detected: string; dropUp: boolean }) 
           value={value}
           onChange={(e) => {
             setDraft(e.target.value)
-            setSuggestions(e.target.value.trim().length >= 2 ? searchCities(e.target.value.trim()) : [])
+            suggest(e.target.value)
           }}
           onBlur={() => {
             blurTimeout.current = setTimeout(() => {
+              draftRef.current = ''
               setSuggestions([])
               setDraft(null)
             }, 150)
