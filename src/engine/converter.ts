@@ -78,16 +78,28 @@ function getDstNote(sourceDt: DateTime, targetDt: DateTime): string | null {
 }
 
 /**
- * The date a swapped query has to name. A bare time reads as its next
+ * The question that has `sourceDt` for its moment. A bare time reads as its next
  * occurrence, so the date is left out only when the user named none and the
  * bare time already lands on the same instant.
  */
-function swappedDate(sourceDt: DateTime, original: ConversionIntent, bare: ConversionIntent): AbsoluteDate | null {
-  if (original.dateModifier === null) {
-    const landed = DateTime.fromISO(convert(bare).sourceDateTime)
-    if (landed.startOf('minute').toMillis() === sourceDt.startOf('minute').toMillis()) return null
+function intentAt(sourceDt: DateTime, source: LocationRef, target: LocationRef, dateWasNamed: boolean): ConversionIntent {
+  const bare: ConversionIntent = {
+    source,
+    target,
+    time: { type: 'absolute', hour: sourceDt.hour, minute: sourceDt.minute },
+    dateModifier: null,
   }
-  return { type: 'date', year: sourceDt.year, month: sourceDt.month, day: sourceDt.day }
+  if (!dateWasNamed) {
+    const landed = DateTime.fromISO(convert(bare).sourceDateTime)
+    if (landed.startOf('minute').toMillis() === sourceDt.startOf('minute').toMillis()) return bare
+  }
+  return { ...bare, dateModifier: { type: 'date', year: sourceDt.year, month: sourceDt.month, day: sourceDt.day } }
+}
+
+/** The same two places at another moment, or now. Their names are not read again. */
+export function moveResult({ intent, source }: ConversionResult, to: DateTime | null): ConversionResult {
+  if (!to) return convert({ ...intent, time: { type: 'now' }, dateModifier: null })
+  return convert(intentAt(to.setZone(source.iana), intent.source, intent.target, intent.dateModifier !== null))
 }
 
 export function swapResult(original: ConversionResult): ConversionResult {
@@ -109,14 +121,8 @@ export function swapResult(original: ConversionResult): ConversionResult {
     relativeTime = targetDt.toRelative() ?? null
   }
 
-  // Build swapped intent: swap source/target, preserve the known time
-  const swappedIntent: ConversionIntent = {
-    source: original.intent.target,
-    target: original.intent.source,
-    time: { type: 'absolute', hour: sourceDt.hour, minute: sourceDt.minute },
-    dateModifier: null,
-  }
-  swappedIntent.dateModifier = swappedDate(sourceDt, original.intent, swappedIntent)
+  const { intent } = original
+  const swappedIntent = intentAt(sourceDt, intent.target, intent.source, intent.dateModifier !== null)
 
   return {
     intent: swappedIntent,

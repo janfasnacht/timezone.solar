@@ -57,7 +57,7 @@ const layerHidden = { opacity: 0, scale: 0.98, transitionEnd: { visibility: 'hid
 
 function App() {
   const path = usePath()
-  const { result, error, isUsingCurrentTime, matchType, isLoading, runConversion, runLink, swapConversion, clear } = useConversion()
+  const { result, error, isUsingCurrentTime, matchType, isLoading, runConversion, runLink, swapConversion, moveConversion, clear } = useConversion()
   const { queries: recentQueries, addQuery, removeQuery } = useRecentQueries()
   const { query: urlQuery, canonicalQuery, setQuery: setUrlQuery, replaceQuery: replaceUrlQuery, replaceWithCanonical, view, setView } = useUrlState()
   const { use24h, homeCity } = usePreferences()
@@ -149,7 +149,7 @@ function App() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [canonicalQuery])
 
-  // After a submitted/swapped conversion, replace URL with canonical form if possible
+  // After a submitted, swapped or moved conversion, replace URL with canonical form if possible
   useEffect(() => {
     if (!result || !shouldCanonicalizeRef.current) return
     shouldCanonicalizeRef.current = false
@@ -205,42 +205,27 @@ function App() {
   }, [result, currentInputValue, handleSubmit])
 
   /**
-   * Rebuild the query with a different time. Nudging is an edit to the question,
-   * not a lens over the answer — so it goes through the same pipeline as typing,
-   * and the search bar and URL stay a complete description of what is shown.
+   * Shows another moment, or now. The search bar is rewritten to match, but the
+   * places are kept rather than read back from it: not every name survives that.
    */
-  const applyTime = useCallback((time: string | null) => {
+  const moveTo = useCallback((to: DateTime | null) => {
     if (!result) return
-    const { from, to } = queryWords(result)
-    const query = time ? `${time} ${from} to ${to}` : `${from} to ${to}`
-    setInputValue(query)
-    setCurrentInputValue(query)
+    const { from, to: target } = queryWords(result)
+    const zone = result.source.iana
+    const when = to ? `${verifiedWhenPhrase(to, DateTime.now().setZone(zone), use24h, from, target, zone)} ` : ''
+    const display = `${when}${from} to ${target}`
+    setInputValue(display)
+    setCurrentInputValue(display)
     shouldCanonicalizeRef.current = true
-    // Replace rather than push: a run of nudges shouldn't flood history.
-    replaceUrlQuery(query)
-    runConversion(query)
-  }, [result, replaceUrlQuery, runConversion])
+    moveConversion(to)
+    // URL update is handled by the result effect above, without a history entry.
+  }, [result, use24h, moveConversion])
 
   const nudgeTime = useCallback((deltaMinutes: number) => {
     if (!result) return
-    const next = DateTime.fromISO(result.sourceDateTime)
-      .setZone(result.source.iana)
-      .plus({ minutes: deltaMinutes })
-    if (!next.isValid) return
-    // Re-parsed before it is written, so a nudge back past now says "today"
-    // rather than quietly meaning tomorrow.
-    const { from, to } = queryWords(result)
-    applyTime(
-      verifiedWhenPhrase(
-        next,
-        DateTime.now().setZone(result.source.iana),
-        use24h,
-        from,
-        to,
-        result.source.iana,
-      ),
-    )
-  }, [result, use24h, applyTime])
+    const next = DateTime.fromISO(result.sourceDateTime, { zone: result.source.iana }).plus({ minutes: deltaMinutes })
+    if (next.isValid) moveTo(next)
+  }, [result, moveTo])
 
   const handleValueChange = useCallback((value: string) => {
     setCurrentInputValue(value)
@@ -400,7 +385,7 @@ function App() {
                 <TimeControl
                   isLive={isUsingCurrentTime}
                   onNudge={nudgeTime}
-                  onReset={() => applyTime(null)}
+                  onReset={() => moveTo(null)}
                   anchor={anchorDateTime}
                   use24h={use24h}
                 />

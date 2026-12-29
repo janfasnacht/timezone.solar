@@ -1,8 +1,9 @@
 import { useState, useCallback, useRef } from 'react'
+import type { DateTime } from 'luxon'
 import { loadPlacesFor, readQuery } from '@/engine/read-query'
 import type { MatchType } from '@/engine/confidence'
 import { resolveLocation, resolvePlaceId } from '@/engine/resolver'
-import { convert, swapResult } from '@/engine/converter'
+import { convert, moveResult, swapResult } from '@/engine/converter'
 import { suggestPlace } from '@/engine/place-choices'
 import { loadLinkParts, placeOfZone, resolveLinkPart } from '@/engine/place-link'
 import type { CanonicalQuery } from '@/lib/canonicalUrl'
@@ -22,6 +23,8 @@ interface UseConversionReturn {
   /** Opens a shared link. `onAnswer` gets the result unless it found no place. */
   runLink: (link: CanonicalQuery, onAnswer: (result: ConversionResult) => void) => void
   swapConversion: () => void
+  /** Moves the answer to another moment, or back to now. */
+  moveConversion: (to: DateTime | null) => void
   clear: () => void
 }
 
@@ -74,6 +77,13 @@ export function useConversion(): UseConversionReturn {
     const swapped = swapResult(result)
     setResult(swapped)
     setIsUsingCurrentTime(false)
+  }, [result, startRun])
+
+  const moveConversion = useCallback((to: DateTime | null) => {
+    if (!result) return
+    startRun()
+    setResult(moveResult(result, to))
+    setIsUsingCurrentTime(to === null)
   }, [result, startRun])
 
   const clear = useCallback(() => {
@@ -205,6 +215,7 @@ export function useConversion(): UseConversionReturn {
     runConversion,
     runLink,
     swapConversion,
+    moveConversion,
     clear,
   }
 }

@@ -71,6 +71,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   emptied the search, is gone
 - Menu highlights cut into the text at their edges. Keyboard focus shows one ring
   in the site's own color, and a recent search opens from anywhere on its row
+- Changing the time could switch the place or lose it, when the app could not read
+  back the name it had written. The places now stay, and stepping through the
+  hours no longer fills the recent searches
 - The About page credited city icons the site no longer ships
 - Swapping showed both times in the browser's own timezone. From Zurich, the
   swap of `3pm nyc to tokyo` read 21:00 on both sides

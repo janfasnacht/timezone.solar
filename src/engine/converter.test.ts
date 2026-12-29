@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
-import { Settings } from 'luxon'
+import { DateTime, Settings } from 'luxon'
 import { placeLabel } from './place-label'
-import { convert, swapResult } from './converter'
+import { convert, moveResult, swapResult } from './converter'
 import type { LocationRef, ConversionIntent, TimeRef } from './types'
 
 // Helper to build a minimal LocationRef
@@ -371,6 +371,36 @@ describe('converter', () => {
     it('names the capital, whose time it is', () => {
       expect(labelFor(country('America/Sao_Paulo', 'Brazil'))).toBe('Brasília, Brazil')
       expect(labelFor(country('Asia/Tokyo', 'Japan'))).toBe('Japan')
+    })
+  })
+
+  // --- moveResult ---
+
+  describe('moveResult', () => {
+    // Read as text, `At Taj` is another place.
+    const AT_TAJ = { ...loc('Africa/Tripoli', 'At Taj'), placeId: 88562 }
+
+    beforeEach(() => { Settings.now = () => Date.parse('2026-12-29T20:00:00Z') })
+    afterEach(() => { Settings.now = () => Date.now() })
+
+    it('keeps both places and moves the moment', () => {
+      const moved = moveResult(convert(intent(AT_TAJ, TOKYO)), DateTime.fromISO('2026-12-29T21:30:00Z'))
+      expect([moved.intent.source, moved.intent.target]).toEqual([AT_TAJ, TOKYO])
+      expect([moved.source.formattedTime24, moved.target.formattedTime24]).toEqual(['23:30', '06:30'])
+      expect(moved.intent.dateModifier).toBeNull()
+    })
+
+    it('names the day where a bare time would mean another', () => {
+      // 14:00 today has passed in Tripoli, and bare would be tomorrow's.
+      const earlier = moveResult(convert(intent(AT_TAJ, TOKYO)), DateTime.fromISO('2026-12-29T12:00:00Z'))
+      expect(earlier.intent.dateModifier).toEqual({ type: 'date', year: 2026, month: 12, day: 29 })
+      expect(convert(earlier.intent).sourceDateTime).toBe('2026-12-29T14:00:00.000+02:00')
+    })
+
+    it('goes back to now, and drops the date', () => {
+      const now = moveResult(convert(intent(AT_TAJ, TOKYO, { type: 'absolute', hour: 15, minute: 0 }, 'tomorrow')), null)
+      expect(now.intent).toEqual(intent(AT_TAJ, TOKYO))
+      expect(now.source.formattedTime24).toBe('22:00')
     })
   })
 
