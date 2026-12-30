@@ -55,6 +55,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the first place to the second: longer for a longer way, in one stroke across the
   date line, with the offset and the second card arriving as the line gets there.
   With reduced motion set, nothing moves
+- When the time changes, the part that changed rolls in: from below for later, from
+  above for earlier
 
 ### Removed
 
