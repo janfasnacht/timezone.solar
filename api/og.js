@@ -1778,7 +1778,7 @@ var PIECES_VERSION = "fb3031e933";
 var PLAIN = { \u00E6: "ae", \u0153: "oe", \u00F8: "o", \u00DF: "ss", \u0142: "l", \u0111: "d", \u00F0: "d", \u00FE: "th", \u0131: "i" };
 var SHORT_FOR = { st: "saint", ste: "sainte", ft: "fort", mt: "mount" };
 function normalize(input) {
-  return input.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[æœøßłđðþı]/g, (letter) => PLAIN[letter]).replace(/[\p{Pd}\s]+/gu, " ").replace(/[^a-z0-9 ]/g, "").replace(/ +/g, " ").trim().replace(/\b(?:ste?|ft|mt)(?= )/g, (word) => SHORT_FOR[word]);
+  return input.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[æœøßłđðþı]/g, (letter) => PLAIN[letter]).replace(/[\p{Pd}\s]+/gu, " ").replace(/[^a-z0-9 ]/g, "").replace(/ +/g, " ").trim().replace(/\b(?:ste?|ft|mt)(?= )/g, (word2) => SHORT_FOR[word2]);
 }
 
 // src/engine/city-table.ts
@@ -6912,6 +6912,7 @@ var MONTH_NAMES = {
   dec: 12
 };
 var MONTH_PATTERN = Object.keys(MONTH_NAMES).sort((a, b) => b.length - a.length).join("|");
+var word = (pattern, flags) => new RegExp(`(?<![\\p{L}\\p{M}\\d_])(?:${pattern})(?![\\p{L}\\p{M}\\d_])`, `${flags}u`);
 var ISO_DATE = /\b(\d{4})-(\d{2})-(\d{2})\b/;
 var NUMERIC_DATE = /\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/;
 var dayFirstOverride = null;
@@ -6932,8 +6933,8 @@ function expandYear(raw) {
   const n2 = Number(raw);
   return raw.length === 2 ? 2e3 + n2 : n2;
 }
-var DAY_MONTH = new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MONTH_PATTERN})\\b(?:,?\\s*(\\d{4}))?`, "i");
-var MONTH_DAY = new RegExp(`\\b(${MONTH_PATTERN})\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?:,?\\s*(\\d{4}))?`, "i");
+var DAY_MONTH = word(`(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MONTH_PATTERN})(?:,?\\s*(\\d{4}))?`, "i");
+var MONTH_DAY = word(`(${MONTH_PATTERN})\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s*(\\d{4}))?`, "i");
 function validDate(year, month, day) {
   if (month < 1 || month > 12 || day < 1 || day > 31) return null;
   return { type: "date", year, month, day };
@@ -7012,9 +7013,9 @@ function extractRelativeTime(input) {
   }
   return { cleaned: input, relativeMinutes: null };
 }
-var FULL_DAYS = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi;
-var SHORT_DAYS_NO_SUN = /\b(mon|tue|tues|wed|thu|thur|thurs|fri|sat)\b/gi;
-var PREFIX_DAY = /\b(next|this|last)\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)\b/gi;
+var FULL_DAYS = word("monday|tuesday|wednesday|thursday|friday|saturday|sunday", "gi");
+var SHORT_DAYS_NO_SUN = word("mon|tue|tues|wed|thu|thur|thurs|fri|sat", "gi");
+var PREFIX_DAY = word("(?:next|this|last)\\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)", "gi");
 var DAY_NAME_MAP = {
   monday: "monday",
   mon: "monday",
@@ -7254,8 +7255,8 @@ var ALSO_VILLAGES = /* @__PURE__ */ new Set([
   "old",
   "world"
 ]);
-function isEverydayWord(word) {
-  return ALSO_VILLAGES.has(word) || classifyToken(word) !== "LOCATION";
+function isEverydayWord(word2) {
+  return ALSO_VILLAGES.has(word2) || classifyToken(word2) !== "LOCATION";
 }
 function classifyToken(raw) {
   const lower = raw.toLowerCase();
@@ -7943,11 +7944,11 @@ function matchAliasPhrase(parts, from) {
   }
   return 0;
 }
-function tokenize(input) {
+function tokenize(input, nameAt) {
   const parts = input.trim().split(/\s+/).filter(Boolean);
   const tokens = [];
   for (let i = 0; i < parts.length; i++) {
-    const span = matchAliasPhrase(parts, i);
+    const span = matchAliasPhrase(parts, i) || nameAt(parts, i);
     if (span > 0) {
       const value = parts.slice(i, i + span).join(" ");
       tokens.push({ type: "LOCATION", value, raw: value, index: i, endIndex: i + span - 1 });
@@ -8024,12 +8025,17 @@ function greedyExtract(tokens) {
     time
   };
 }
-function parse(input) {
+function isAskedBackwards(tokens) {
+  const when = tokens.findIndex((t, i) => /^(when|if)$/i.test(t.value) && tokens.slice(0, i).some((before) => before.type === "LOCATION"));
+  const after = when < 0 ? [] : tokens.slice(when).map((t) => t.type);
+  return after.includes("TIME") && after.includes("LOCATION");
+}
+function parse(input, nameAt = () => 0) {
   const raw = input.trim();
   if (!raw) return { parsed: null, matchType: "none", noiseCount: 0 };
   const { cleaned, relativeMinutes, dayOfWeek: dayOfWeek2, absoluteDate } = preprocess(raw);
   if (!cleaned) return { parsed: null, matchType: "none", noiseCount: 0 };
-  const allTokens = tokenize(cleaned);
+  const allTokens = tokenize(cleaned, nameAt);
   let dateModifier = null;
   const afterDateMod = allTokens.filter((t) => {
     if (t.type === "DATE_MODIFIER") {
@@ -8050,11 +8056,12 @@ function parse(input) {
   const baseTokens = toBaseTokens(signalTokens);
   const merged = mergeLocationTokens(baseTokens);
   const cleanedTokens = stripLeadingConnectors(removeConnectorBeforeTime(merged));
+  const isBackwards = isAskedBackwards(allTokens);
   const patternResult = tryPatternMatch(cleanedTokens);
   if (patternResult) {
     const matchType = noiseCount === 0 ? "exact" : "exact-noisy";
     return {
-      parsed: buildParsedQuery(patternResult, relativeMinutes, dateModifier),
+      parsed: buildParsedQuery(isBackwards ? backwards(patternResult) : patternResult, relativeMinutes, dateModifier),
       matchType,
       noiseCount
     };
@@ -8062,12 +8069,16 @@ function parse(input) {
   const greedyResult = greedyExtract(signalTokens);
   if (greedyResult) {
     return {
-      parsed: buildParsedQuery(greedyResult, relativeMinutes, dateModifier),
+      parsed: buildParsedQuery(isBackwards ? backwards(greedyResult) : greedyResult, relativeMinutes, dateModifier),
       matchType: "greedy",
       noiseCount
     };
   }
   return { parsed: null, matchType: "none", noiseCount };
+}
+function backwards(found) {
+  if (found.sourceLocation === null) return found;
+  return { ...found, sourceLocation: found.targetLocation, targetLocation: found.sourceLocation };
 }
 function buildParsedQuery(extracted, relativeMinutes, dateModifier) {
   let timeRef;
@@ -8236,6 +8247,11 @@ function matchQualified(normalizedKey) {
     const entries = lookupCities(key);
     if (!entries) continue;
     const matched = entries.filter((e) => matchesQualifier(e, qualifier));
+    const state = SUBNATIONAL_ABBREVIATIONS[qualifier];
+    if (state && matched.length > 0 && !isOwnName(key, matched[0])) {
+      const inState = matched.filter((e) => normalize(e.province) === state && isOwnName(key, e));
+      if (inState.length > 0) return { matched: inState, sameNamed: entries, key };
+    }
     if (matched.length > 0) return { matched, sameNamed: entries, key };
     if (isStrongQualifier(qualifier)) return REFUSED;
   }
@@ -8452,21 +8468,85 @@ function splitAdjacentPlaces(parsed) {
   if (words.length < 2 || resolveLocation(joined) || suggestPlace(joined)) return parsed;
   return splitWhere(areTwoPlaces) ?? splitWhere(isPlaceAndNearMiss) ?? parsed;
 }
+var isName = (word2) => classifyToken(word2) === "LOCATION";
+var isMeaningful = (word2) => !isName(word2) && classifyToken(word2) !== "NOISE";
+function coreOf(words) {
+  if (isMeaningful(words[0])) return coreOf(words.slice(1));
+  if (isMeaningful(words[words.length - 1])) return coreOf(words.slice(0, -1));
+  return words;
+}
+function weightOfName(words) {
+  const key = normalize(words.join(" "));
+  const row = key ? lookupCities(key)?.[0] : void 0;
+  return row ? weightOf(key, row) : 0;
+}
+function isWellKnownText(words) {
+  const joint = words.findIndex(isMeaningful);
+  if (joint > 0) return isWellKnownText(words.slice(0, joint)) && isWellKnownText(words.slice(joint + 1));
+  const ref = resolveExactly(words.join(" "))?.primary;
+  return !!ref && isWellKnown(ref);
+}
+function couldBeName(words) {
+  if (words.every(isName) || !words.some(isName)) return false;
+  if (!words.every((word2) => normalize(word2))) return false;
+  return !words.some(isMeaningful) || !isWellKnownText(coreOf(words));
+}
+var isPostalCode = (word2) => /^(IN|OK|HI|ME|me)$/.test(word2);
+function endsInPostalCode(words, next) {
+  const code = words[words.length - 1];
+  return isPostalCode(code) && words.slice(0, -1).every(isName) && !(classifyToken(code) === "CONNECTOR" && next && isName(next));
+}
+var LONGEST_NAME = 6;
+function spansFrom(words, from) {
+  const longest = Math.min(LONGEST_NAME, words.length - from);
+  return Array.from({ length: Math.max(longest - 1, 0) }, (_, i) => words.slice(from, from + longest - i));
+}
+function widen(words, from, to) {
+  while (from > 0 && isName(words[from - 1])) from--;
+  while (to < words.length && isName(words[to])) to++;
+  return words.slice(from, to);
+}
+function cutsName(words, from, to) {
+  const weight = weightOfName(words.slice(from, to));
+  const isCut = (at, edge) => {
+    const name = isName(words[at]) && isName(words[edge]) ? widen(words, at, at + 1) : [];
+    return weightOfName(name) > weight;
+  };
+  return from > 0 && isCut(from - 1, from) || to < words.length && isCut(to, to - 1);
+}
+var knownNameAt = (words, from) => {
+  const found = spansFrom(words, from).find((span) => {
+    const to = from + span.length;
+    const isKnown = endsInPostalCode(span, words[to]) ? resolveExactly(span.join(" ")) !== null : couldBeName(span) && weightOfName(span) > 0 && weightOfName(span) * CLEARLY_LARGER >= weightOfName(span.filter(isName));
+    return isKnown && !cutsName(words, from, to);
+  });
+  return found?.length ?? 0;
+};
 function readQuery(input) {
-  const result = parse(input);
+  const result = parse(input, knownNameAt);
   return result.parsed ? { ...result, parsed: splitAdjacentPlaces(result.parsed) } : result;
 }
 function runsOf(location) {
   const words = normalize(location).split(" ");
   return words.flatMap((_, from) => words.slice(from).map((_2, i) => words.slice(from, from + i + 1).join(" ")));
 }
+var PARTICLES = /* @__PURE__ */ new Set(["a", "an", "can", "do", "i", "my", "so", "the"]);
+var isNamePart = (word2) => classifyToken(word2) !== "NOISE" || PARTICLES.has(word2.toLowerCase()) || isUnpronounceable(word2);
 function loadPlacesFor(input) {
-  const { parsed } = parse(input);
+  const spans = [];
+  const { parsed } = parse(input, (words, from) => {
+    for (const span of spansFrom(words, from)) {
+      const whole = widen(words, from, from + span.length);
+      if (endsInPostalCode(span, words[from + span.length])) spans.push(normalize(span.slice(0, -1).join(" ")));
+      else if (span.every(isNamePart) && couldBeName(span) && couldBeName(whole)) spans.push(normalize(span.join(" ")));
+    }
+    return knownNameAt(words, from);
+  });
   if (!parsed) return null;
   const names = [parsed.sourceLocation, parsed.targetLocation].flatMap(
     (location) => !location || resolveExactly(location) ? [] : runsOf(location)
   );
-  return loadNames(names);
+  return loadNames([...names, ...spans]);
 }
 
 // node_modules/luxon/build/es6/luxon.mjs
