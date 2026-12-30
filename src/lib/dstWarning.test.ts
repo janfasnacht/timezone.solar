@@ -125,6 +125,21 @@ describe('dstWarning', () => {
     })
   })
 
+  // --- The day named ---
+
+  describe('the day the clocks change', () => {
+    // Sampled a day at a time, a moment before the change would name the day after.
+    it.each([
+      ['New York, asked at midnight', NYC, LONDON, '2026-11-01T00:00:00-04:00', 'November 1'],
+      ['New York, asked in the evening', NYC, LONDON, '2026-10-30T22:00:00-04:00', 'November 1'],
+      ['London, asked just before', TOKYO, LONDON, '2026-10-25T00:59:00Z', 'October 25'],
+      // 16:00 UTC on April 4 is already April 5 in Sydney.
+      ['Sydney, by its own calendar', LONDON, SYDNEY, '2026-04-02T12:00:00Z', 'April 5'],
+    ])('%s', (_, source, target, at, expected) => {
+      expect(getDstWarning(source, target, DateTime.fromISO(at, { zone: 'UTC' }))).toContain(`Clocks change ${expected} `)
+    })
+  })
+
   // --- Message content ---
 
   describe('message content', () => {
