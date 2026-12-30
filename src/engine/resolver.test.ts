@@ -441,6 +441,14 @@ describe('qualified place names', () => {
     expect(resolveLocation('newcastle nsw')?.primary.iana).toBe('Australia/Sydney')
   })
 
+  it('puts a town of the state before a place once called that in the country with the same code', async () => {
+    await loadNames(['salem', 'elsinore'])
+    expect(resolveLocation('salem il')?.primary.region).toBe('Illinois')
+    expect(resolveLocation('jerusalem il')?.primary.iana).toBe('Asia/Jerusalem')
+    // Lake Elsinore, not the Elsinore in Canada.
+    expect(resolveLocation('elsinore ca')?.primary.region).toBe('California')
+  })
+
   it('accepts a country, a country alias and an ISO code', () => {
     expect(resolveLocation('Athens Greece')?.primary.iana).toBe('Europe/Athens')
     expect(resolveLocation('Athens Georgia')?.primary.iana).toBe('America/New_York')

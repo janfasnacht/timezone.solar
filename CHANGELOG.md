@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- About 2,300 places are found under their own name, such as `Can Tho`, `Caxias do Sul`
+  and `Sector 3` in Bucharest. A word like `can`, `do` or `the` was dropped, or the
+  number taken for an hour, before anyone looked the name up
+- `Belfast ME`, `Warsaw IN` and `Newcastle OK` are the towns in Maine, Indiana and
+  Oklahoma, and `Salem IL` is no longer Jerusalem
+- `tokyo when it is 3pm in zurich` gives the 3pm to Zurich
+
 ## [1.8.0] - 2026-12-30
 
 ### Added
