@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Cities carry their accents: Bogotá, Málaga and Gdańsk, as São Paulo already did.
+  Typing them without still works
+
 ## [1.8.0] - 2026-12-30
 
 ### Added

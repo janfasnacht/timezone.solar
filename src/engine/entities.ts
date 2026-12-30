@@ -549,7 +549,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'bogota',
-    displayName: 'Bogota',
+    displayName: 'Bogotá',
     country: 'Colombia',
     countryCode: 'CO',
     iana: 'America/Bogota',
@@ -585,7 +585,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'cordoba-argentina',
-    displayName: 'Cordoba',
+    displayName: 'Córdoba',
     country: 'Argentina',
     countryCode: 'AR',
     iana: 'America/Argentina/Cordoba',
@@ -621,7 +621,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'brasilia',
-    displayName: 'Brasilia',
+    displayName: 'Brasília',
     country: 'Brazil',
     countryCode: 'BR',
     iana: 'America/Sao_Paulo',
@@ -645,7 +645,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'valparaiso',
-    displayName: 'Valparaiso',
+    displayName: 'Valparaíso',
     country: 'Chile',
     countryCode: 'CL',
     iana: 'America/Santiago',
@@ -669,7 +669,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'medellin',
-    displayName: 'Medellin',
+    displayName: 'Medellín',
     country: 'Colombia',
     countryCode: 'CO',
     iana: 'America/Bogota',
@@ -983,7 +983,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'reykjavik',
-    displayName: 'Reykjavik',
+    displayName: 'Reykjavík',
     country: 'Iceland',
     countryCode: 'IS',
     iana: 'Atlantic/Reykjavik',
@@ -1223,7 +1223,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'giessen',
-    displayName: 'Giessen',
+    displayName: 'Gießen',
     country: 'Germany',
     countryCode: 'DE',
     iana: 'Europe/Berlin',
@@ -1343,7 +1343,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'cordoba-spain',
-    displayName: 'Cordoba',
+    displayName: 'Córdoba',
     country: 'Spain',
     countryCode: 'ES',
     iana: 'Europe/Madrid',
@@ -1355,7 +1355,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'a-coruna',
-    displayName: 'A Coruna',
+    displayName: 'A Coruña',
     country: 'Spain',
     countryCode: 'ES',
     iana: 'Europe/Madrid',
@@ -1367,7 +1367,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'gijon',
-    displayName: 'Gijon',
+    displayName: 'Gijón',
     country: 'Spain',
     countryCode: 'ES',
     iana: 'Europe/Madrid',
@@ -1391,7 +1391,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'malaga',
-    displayName: 'Malaga',
+    displayName: 'Málaga',
     country: 'Spain',
     countryCode: 'ES',
     iana: 'Europe/Madrid',
@@ -1883,7 +1883,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'gdansk',
-    displayName: 'Gdansk',
+    displayName: 'Gdańsk',
     country: 'Poland',
     countryCode: 'PL',
     iana: 'Europe/Warsaw',
@@ -1895,7 +1895,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'poznan',
-    displayName: 'Poznan',
+    displayName: 'Poznań',
     country: 'Poland',
     countryCode: 'PL',
     iana: 'Europe/Warsaw',
@@ -1907,7 +1907,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'swiebodzin',
-    displayName: 'Swiebodzin',
+    displayName: 'Świebodzin',
     country: 'Poland',
     countryCode: 'PL',
     iana: 'Europe/Warsaw',
@@ -1919,7 +1919,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'wroclaw',
-    displayName: 'Wroclaw',
+    displayName: 'Wrocław',
     country: 'Poland',
     countryCode: 'PL',
     iana: 'Europe/Warsaw',
@@ -1979,7 +1979,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'guimaraes',
-    displayName: 'Guimaraes',
+    displayName: 'Guimarães',
     country: 'Portugal',
     countryCode: 'PT',
     iana: 'Europe/Lisbon',
@@ -2015,7 +2015,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'nazare',
-    displayName: 'Nazare',
+    displayName: 'Nazaré',
     country: 'Portugal',
     countryCode: 'PT',
     iana: 'Europe/Lisbon',
@@ -3691,7 +3691,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'noumea',
-    displayName: 'Noumea',
+    displayName: 'Nouméa',
     country: 'New Caledonia',
     countryCode: 'NC',
     iana: 'Pacific/Noumea',
@@ -3909,7 +3909,7 @@ const CITY_DATA: readonly Omit<CityEntity, 'kind'>[] = [
   },
   {
     slug: 'soufriere',
-    displayName: 'Soufriere',
+    displayName: 'Soufrière',
     country: 'Saint Lucia',
     countryCode: 'LC',
     iana: 'America/St_Lucia',

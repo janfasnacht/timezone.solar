@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from 'vitest'
 import { buildCityData } from '../../scripts/lib/city-table'
 import { geoPlaces } from '../../scripts/lib/geonames'
+import { getAllEntities, isAt } from './entities'
+import { normalize } from './normalize'
 import { getHeadCities, getQualifierVocabulary, isContestedName, loadNames, lookupCities } from './city-table'
 
 describe('the bundled places', () => {
@@ -26,6 +28,24 @@ describe('the bundled places', () => {
   it('know countries, ISO codes and regions', () => {
     for (const word of ['japan', 'jp', 'jpn', 'maine']) expect(getQualifierVocabulary().has(word)).toBe(true)
     expect(getQualifierVocabulary().has('')).toBe(false)
+  })
+})
+
+describe('the names we give cities ourselves', () => {
+  /** Names in their own right in English, though they are the local one without its marks. */
+  const ENGLISH = ['Montreal', 'Samarra', 'Vung Tau', 'Zurich']
+
+  it('carry the accents GeoNames writes', () => {
+    // Punctuation may differ: Port Vila, Port-Vila.
+    const letters = (name: string) => name.toLowerCase().replace(/[^\p{L}]/gu, '')
+    const spellings = getAllEntities().flatMap((e) => {
+      if (e.kind !== 'city' || ENGLISH.includes(e.displayName)) return []
+      const key = normalize(e.displayName)
+      const place = lookupCities(key)?.find((row) => normalize(row.city) === key && isAt(e, row))
+      return place && !e.displayName.startsWith('St.') ? [[letters(e.displayName), letters(place.city)]] : []
+    })
+    expect(spellings.length).toBeGreaterThan(250)
+    for (const [ours, theirs] of spellings) expect(ours).toBe(theirs)
   })
 })
 
