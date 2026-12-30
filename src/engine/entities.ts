@@ -26,6 +26,8 @@ interface BaseEntity {
 export interface CityEntity extends BaseEntity {
   kind: 'city'
   vibes: string[] | null
+  /** The GeoNames ID, on a city that is not curated. */
+  placeId?: number
 }
 
 export interface AirportEntity extends BaseEntity {

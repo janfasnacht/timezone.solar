@@ -17,8 +17,8 @@ import {
   MINOR_RANK,
   type Box,
 } from '@/engine/map-density'
-import { normalize } from '@/engine/resolver'
 import type { Entity } from '@/engine/entities'
+import type { LocationRef } from '@/engine/types'
 import type { HomeCity } from '@/lib/preferences'
 import { type EntityRole } from './EntityDot'
 import { EntityLayer, LabelLayer, type PlacedLabel, type ProjectedEntity } from './EntityLayer'
@@ -102,6 +102,8 @@ const DETAIL_ZOOM = 1.25
 export interface MapConversion {
   sourceCity: string
   targetCity: string
+  source: LocationRef
+  target: LocationRef
   sourceIana: string
   targetIana: string
   sourceTime: string
@@ -121,7 +123,7 @@ interface WorldMapProps {
   use24h: boolean
   homeCity: HomeCity | null
   conversion?: MapConversion | null
-  onCityClick?: (cityName: string) => void
+  onPlaceClick: (entity: Entity) => void
   showTimezones?: boolean
   showBorders?: boolean
   showGrid?: boolean
@@ -149,7 +151,7 @@ export function WorldMap({
   use24h,
   homeCity,
   conversion,
-  onCityClick,
+  onPlaceClick,
   showTimezones = false,
   showBorders = false,
   showGrid = true,
@@ -298,13 +300,6 @@ export function WorldMap({
 
   const { data: tzData } = useTimezoneData(showTimezones)
 
-  // Asking about the city you are in is a valid query. Only the arc is
-  // meaningless there, so the pin and label still render.
-  const isSameCity = conversion
-    ? normalize(conversion.sourceCity) === normalize(conversion.targetCity) &&
-      conversion.sourceIana === conversion.targetIana
-    : false
-
   // Deliberately not keyed on the transform: pan/zoom only change which points
   // are picked, so re-projecting thousands of coordinates per wheel tick buys nothing.
   // Split by kind because each layer draws from its own budget — folded into one
@@ -358,21 +353,25 @@ export function WorldMap({
   }, [containerRect, cover, frame, committed])
 
   // Drawn whatever the density pass decides.
-  const { sourceProjected, targetProjected, pinnedProjected } = useMemo(() => {
-    const pin = (name: string, iana: string): ProjectedEntity | null => {
-      const entity = findEntityForMap(name, iana)
+  const { sourceProjected, targetProjected, isSameCity, pinnedProjected } = useMemo(() => {
+    const pin = (name: string, iana: string, place: LocationRef): ProjectedEntity | null => {
+      const entity = findEntityForMap(name, iana, place)
       const point = entity && projection([entity.lng, entity.lat])
       return point ? { entity, rank: Infinity, x: point[0], y: point[1] } : null
     }
-    const source = conversion ? pin(conversion.sourceCity, conversion.sourceIana) : null
-    const target = conversion ? pin(conversion.targetCity, conversion.targetIana) : null
+    const source = conversion ? pin(conversion.sourceCity, conversion.sourceIana, conversion.source) : null
+    const target = conversion ? pin(conversion.targetCity, conversion.targetIana, conversion.target) : null
+    // Asking about the city you are in is a valid query. Only the arc is
+    // meaningless there, so the pin and label still render.
+    const isSameCity = source !== null && source.entity.slug === target?.entity.slug
     const both = isSameCity ? [source] : [source, target]
     return {
       sourceProjected: source,
       targetProjected: target,
+      isSameCity,
       pinnedProjected: both.filter((p): p is ProjectedEntity => p !== null),
     }
-  }, [conversion, isSameCity, projection])
+  }, [conversion, projection])
 
   /**
    * Frame units to container pixels, transform included — the exact inverse of
@@ -955,14 +954,10 @@ export function WorldMap({
 
   const handleClick = useCallback(
     (entity: Entity) => {
-      if (draggedRef.current) return
-      if (onCityClick) {
-        onCityClick(entity.displayName)
-      } else {
-        window.location.href = `/?q=${encodeURIComponent(entity.displayName)}`
-      }
+      const isInQuery = pinnedProjected.some((p) => p.entity.slug === entity.slug)
+      if (!draggedRef.current && !isInQuery) onPlaceClick(entity)
     },
-    [onCityClick]
+    [onPlaceClick, pinnedProjected]
   )
 
   // Two entries, looked up by slug — cheaper than normalizing a name per dot.
@@ -1189,6 +1184,7 @@ export function WorldMap({
             size="full"
             pinnedTime={hoveredPin?.time}
             onHoverChange={(over) => handleHover(over ? openCard : null)}
+            onClick={hoveredPin ? undefined : () => onPlaceClick(openCard)}
             now={now}
             use24h={use24h}
             homeCity={homeCity}

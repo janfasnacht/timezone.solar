@@ -4,6 +4,7 @@ import { MapLayersControl, type MapLayers } from '@/components/map/MapLayersCont
 import { useMinuteTick } from '@/hooks/useMinuteTick'
 import { WorldMap, type MapConversion } from '@/components/map/WorldMap'
 import type { HighlightedZone } from '@/components/map/TimezoneOverlay'
+import type { Entity } from '@/engine/entities'
 import type { ConversionResult } from '@/engine/types'
 import type { HomeCity } from '@/lib/preferences'
 
@@ -13,7 +14,7 @@ interface MapViewProps {
   use24h: boolean
   /** True when the query asked for no time, so the map should follow the clock. */
   isLive: boolean
-  onCityClick: (cityName: string) => void
+  onPlaceClick: (entity: Entity) => void
   isMobile?: boolean
 }
 
@@ -22,7 +23,7 @@ export default function MapView({
   homeCity,
   use24h,
   isLive,
-  onCityClick,
+  onPlaceClick,
   isMobile = false,
 }: MapViewProps) {
   const liveTick = useMinuteTick()
@@ -85,6 +86,8 @@ export default function MapView({
     return {
       sourceCity: result.source.capital ?? result.source.city,
       targetCity: result.target.capital ?? result.target.city,
+      source: result.intent.source,
+      target: result.intent.target,
       sourceIana: result.source.iana,
       targetIana: result.target.iana,
       sourceTime: result.source[timeKey],
@@ -100,7 +103,7 @@ export default function MapView({
         use24h={use24h}
         homeCity={homeCity}
         conversion={conversion}
-        onCityClick={onCityClick}
+        onPlaceClick={onPlaceClick}
         showTimezones={layers.showTimezones}
         showBorders={layers.showBorders}
         showGrid={layers.showGrid}

@@ -61,6 +61,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Clicking a dot on the map works with its card open. The card lay over the dot
+  and swallowed the click
+- A click answers for the very city clicked. It used to search for the name, which
+  could lead to a namesake elsewhere or to nothing
+- Every city of 100,000 people can appear on the map. 130 were missing because
+  another city has the same name, such as Tripoli in Libya and Suzhou in Jiangsu
 - Two places side by side were read as one name and found nothing. `London NYC`,
   `3pm berlin new york` and `est pst` now convert from the first to the second
 - `Romania` answered with a city in Brazil, `Algeria` with one in Spain and

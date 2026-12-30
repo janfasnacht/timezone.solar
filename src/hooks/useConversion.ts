@@ -23,6 +23,8 @@ interface UseConversionReturn {
   runConversion: (query: string) => void
   /** Opens a shared link. `onAnswer` gets the result unless it found no place. */
   runLink: (link: CanonicalQuery, onAnswer: (result: ConversionResult) => void) => void
+  /** Answers for a place that is already known, from here and now. */
+  runPlace: (place: LocationRef) => void
   /** Shows an answer made from the last one, without reading a query. */
   showResult: (result: ConversionResult) => void
   clear: () => void
@@ -194,6 +196,13 @@ export function useConversion(): UseConversionReturn {
     })
   }, [whenLoaded])
 
+  const runPlace = useCallback((place: LocationRef) => {
+    clear()
+    setIsImplicitLocal(true)
+    setMatchType('exact')
+    setAnswered(convert({ source: getLocalTimezone(), target: place, time: { type: 'now' }, dateModifier: null }))
+  }, [clear])
+
   return {
     result,
     error,
@@ -203,6 +212,7 @@ export function useConversion(): UseConversionReturn {
     isLoading,
     runConversion,
     runLink,
+    runPlace,
     showResult,
     clear,
   }

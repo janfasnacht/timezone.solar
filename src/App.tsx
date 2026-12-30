@@ -13,6 +13,8 @@ import { SunDialLogo } from '@/components/SunDialLogo'
 import { ViewToggle } from '@/components/ViewToggle'
 import { TimeControl } from '@/components/TimeControl'
 import { moveResult, refreshResult, replaceInResult, swapResult } from '@/engine/converter'
+import type { Entity } from '@/engine/entities'
+import { placeOfDot } from '@/engine/place-link'
 import { resolveExactly } from '@/engine/resolver'
 import { useConversion } from '@/hooks/useConversion'
 import { useRecentQueries } from '@/hooks/useRecentQueries'
@@ -55,7 +57,7 @@ const layerHidden = { opacity: 0, scale: 0.98, transitionEnd: { visibility: 'hid
 
 function App() {
   const path = usePath()
-  const { result, error, isUsingCurrentTime, matchType, isLoading, runConversion, runLink, showResult, clear } = useConversion()
+  const { result, error, isUsingCurrentTime, matchType, isLoading, runConversion, runLink, runPlace, showResult, clear } = useConversion()
   const { queries: recentQueries, addQuery, removeQuery } = useRecentQueries()
   const { query: urlQuery, canonicalQuery, setQuery: setUrlQuery, replaceQuery: replaceUrlQuery, replaceWithCanonical, view, setView } = useUrlState()
   const { use24h, homeCity } = usePreferences()
@@ -172,16 +174,21 @@ function App() {
     }
   }, [handleClear, setView])
 
-  const handleSubmit = useCallback((query: string) => {
+  /** Puts a query in the search bar, the URL and the recent searches. */
+  const showQuery = useCallback((query: string) => {
     debouncedRef.current.cancel()
     setIsDebouncing(false)
     setUrlQuery(query)
     setInputValue(query)
     setCurrentInputValue(query)
     shouldCanonicalizeRef.current = true
-    runConversion(query)
     addQuery(query)
-  }, [setUrlQuery, runConversion, addQuery])
+  }, [setUrlQuery, addQuery])
+
+  const handleSubmit = useCallback((query: string) => {
+    showQuery(query)
+    runConversion(query)
+  }, [showQuery, runConversion])
 
   const handleSwap = useCallback(() => {
     if (!result) return
@@ -212,13 +219,9 @@ function App() {
         : null)
     if (!place || !query) return
     answeredQueryRef.current = query
-    setUrlQuery(query)
-    setInputValue(query)
-    setCurrentInputValue(query)
-    shouldCanonicalizeRef.current = true
+    showQuery(query)
     showResult(replaceInResult(refreshResult(result), side, { ...place, input: name }))
-    addQuery(query)
-  }, [result, currentInputValue, setUrlQuery, showResult, addQuery])
+  }, [result, currentInputValue, showQuery, showResult])
 
   /**
    * Shows another moment, or now. The search bar is rewritten to match, but the
@@ -268,9 +271,14 @@ function App() {
     advanceExample()
   }, [getCurrentExample, handleSubmit, advanceExample])
 
-  const handleCityClick = useCallback((cityName: string) => {
-    handleSubmit(cityName)
-  }, [handleSubmit])
+  /** Answers for the dot itself. Its name is only shown, since it can mean another place. */
+  const handlePlaceClick = useCallback((entity: Entity) => {
+    const place = placeOfDot(entity)
+    const query = place.input ?? place.displayName
+    answeredQueryRef.current = query
+    showQuery(query)
+    runPlace({ ...place, input: query })
+  }, [showQuery, runPlace])
 
 
   const layerTransition = reduceMotion
@@ -326,7 +334,7 @@ function App() {
                     homeCity={homeCity}
                     use24h={use24h}
                     isLive={isUsingCurrentTime}
-                    onCityClick={handleCityClick}
+                    onPlaceClick={handlePlaceClick}
                     isMobile={isMobile}
                   />
                 </Suspense>

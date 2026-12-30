@@ -1,4 +1,6 @@
-import { loadNames } from './city-table'
+import { getHeadCities, loadNames } from './city-table'
+import { normalize } from './normalize'
+import { linkPart, placeOfDot, resolveLinkPart } from './place-link'
 import { describe, it, expect } from 'vitest'
 import {
   getRankedMapEntities,
@@ -109,6 +111,17 @@ describe('getRankedMapEntities', () => {
   it('covers the curated set and the long tail', () => {
     expect(ranked.length).toBeGreaterThan(7000)
     for (const slug of MAP_CITY_SLUGS) expect(bySlug.has(slug)).toBe(true)
+  })
+
+  it('has a dot for every city of 100,000 people, namesakes included', () => {
+    const drawn = new Set(ranked.map(({ entity }) => placeOfDot(entity).placeId))
+    const missing = getHeadCities().filter((row) => row.pop >= 100_000 && !drawn.has(row.id))
+    expect(missing.map((row) => row.city)).toEqual([])
+  })
+
+  it('draws a city once, however its name is spelled', () => {
+    const bogota = ranked.filter(({ entity }) => entity.kind === 'city' && normalize(entity.displayName) === 'bogota')
+    expect(bogota.map(({ entity }) => entity.slug)).toEqual(['bogota'])
   })
 
   it('has no duplicate slugs', () => {
@@ -256,6 +269,22 @@ describe('indexDots', () => {
     ])
     expect(index.radii[0]).toBe(12)
     expect(index.nearest(25, 25, 1)).toBe(0)
+  })
+})
+
+describe('a click on a dot', () => {
+  it('answers for that place, marks it, and links back to it', () => {
+    for (const { entity } of getRankedMapEntities()) {
+      const place = placeOfDot(entity)
+      expect(findEntityForMap(place.displayName, place.iana, place)?.slug, entity.slug).toBe(entity.slug)
+      const reopened = resolveLinkPart(linkPart(place))
+      expect([reopened?.iana, reopened?.placeId], entity.slug).toEqual([place.iana, place.placeId ?? reopened?.placeId])
+    }
+  })
+
+  it('tells places apart that share a name', () => {
+    const zones = getRankedMapEntities().filter(({ entity }) => entity.displayName === 'Tripoli').map(({ entity }) => placeOfDot(entity).iana)
+    expect(zones.sort()).toEqual(['Africa/Tripoli', 'Asia/Beirut'])
   })
 })
 
