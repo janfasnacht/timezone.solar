@@ -223,7 +223,7 @@ export function cellKey(gx: number, gy: number): number {
   return gx * 2 ** 21 + gy
 }
 
-function intersects(a: Box, b: Box): boolean {
+export function intersects(a: Box, b: Box): boolean {
   return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
 }
 

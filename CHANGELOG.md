@@ -82,6 +82,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `in 5 hours` read "in 4 hours" on the card
 - The notice about a coming clock change could name the day after it
 - Swapping keeps the names as typed: `nyc to london` becomes `london to nyc`
+- On a phone the map showed a city's card over the wrong part of the world while
+  the city was off screen: Beijing over the Black Sea. The map now opens on the
+  two places, and one still out of view gets a marker at the edge that points to
+  it and, when tapped, goes there. Cards no longer cover each other or city names
 - The About page credited city icons the site no longer ships
 - Swapping showed both times in the browser's own timezone. From Zurich, the
   swap of `3pm nyc to tokyo` read 21:00 on both sides
