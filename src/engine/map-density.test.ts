@@ -286,6 +286,11 @@ describe('a click on a dot', () => {
     const zones = getRankedMapEntities().filter(({ entity }) => entity.displayName === 'Tripoli').map(({ entity }) => placeOfDot(entity).iana)
     expect(zones.sort()).toEqual(['Africa/Tripoli', 'Asia/Beirut'])
   })
+
+  it('puts a city before a part of it, whatever the source counts there', () => {
+    const names = getRankedMapEntities().map(({ entity }) => entity.displayName)
+    expect(names.indexOf('Memphis')).toBeLessThan(names.indexOf('New South Memphis'))
+  })
 })
 
 describe('findEntityForMap', () => {

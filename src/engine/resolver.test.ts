@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest'
 import { DateTime } from 'luxon'
 import { getHeadCities, loadNames } from './city-table'
 import { loadPlacesFor } from './read-query'
-import { resolveExactly, resolveLocation, suggestCity } from './resolver'
+import { normalize, resolveExactly, resolveLocation, searchCities, suggestCity } from './resolver'
 import { convert } from './converter'
 
 describe('resolver', () => {
@@ -511,5 +511,34 @@ describe('everyday words that are also villages', () => {
     expect(resolveLocation('best')).toBeNull()
     expect(resolveLocation('best netherlands')?.primary.iana).toBe('Europe/Amsterdam')
     expect(resolveLocation('time norway')?.primary.iana).toBe('Europe/Oslo')
+  })
+})
+
+describe('searchCities', () => {
+  const offered = async (typed: string) => {
+    await loadNames([normalize(typed)])
+    return searchCities(typed).map(({ city, region, country }) => [city, region, country].filter(Boolean).join(', '))
+  }
+
+  it('puts large cities that start this way before villages called just that', async () => {
+    expect(await offered('par')).toContain('Paris, France')
+    expect((await offered('port'))[0]).toBe('Port Harcourt, Nigeria')
+    expect((await offered('bath'))[0]).toBe('Bath, United Kingdom')
+  })
+
+  it('tells namesakes apart', async () => {
+    expect((await offered('portland')).slice(0, 2)).toEqual(['Portland, Oregon, USA', 'Portland, Maine, USA'])
+  })
+
+  it('leaves out the districts of a city it offers', async () => {
+    expect((await offered('zur')).filter((label) => label.startsWith('Zürich'))).toEqual(['Zürich, Switzerland'])
+  })
+
+  it('takes abbreviations, translations and slips', async () => {
+    expect((await offered('nyc'))[0]).toBe('New York City, USA')
+    expect((await offered('londr'))[0]).toBe('London, United Kingdom')
+    expect(await offered('zrich')).toEqual(['Zürich, Switzerland'])
+    // Also called New York van Java.
+    expect(await offered('new')).not.toContain('Jakarta, Indonesia')
   })
 })

@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Under "Your city" in the settings, `port` offers Port Harcourt and Porto Alegre
+  before villages, namesakes show their state, and a misspelled `zrich` finds Zürich
+- The map names Memphis, not its suburb New South Memphis
 - About 2,300 places are found under their own name, such as `Can Tho`, `Caxias do Sul`
   and `Sector 3` in Bucharest. A word like `can`, `do` or `the` was dropped, or the
   number taken for an hour, before anyone looked the name up. `Buôn Ma Thuột` lost

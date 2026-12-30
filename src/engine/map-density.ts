@@ -1,4 +1,4 @@
-import { getHeadCities } from './city-table'
+import { getHeadCities, weigh } from './city-table'
 import { getAllEntities, type Entity } from './entities'
 import { FAMILIAR_AIRPORT_IATA, FAMILIAR_CITY_SLUGS } from './familiar-cities'
 import { ANCHOR_CITY_SLUGS, dotOf, MAP_CITY_SLUGS } from './map-entities'
@@ -78,7 +78,7 @@ export function getRankedMapEntities(): readonly RankedEntity[] {
   const out: RankedEntity[] = curated.map((entity) => ({ entity, rank: rankOf(entity, cityNameBySlug) }))
 
   for (const row of getHeadCities()) {
-    if (!getCuratedCity(row.id)) out.push({ rank: TIER.tailCity + popScore(row.pop), entity: dotOf(row) })
+    if (!getCuratedCity(row.id)) out.push({ rank: TIER.tailCity + popScore(weigh(row.pop, 'own', row.district)), entity: dotOf(row) })
   }
 
   out.sort((a, b) => b.rank - a.rank)
