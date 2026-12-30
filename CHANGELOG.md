@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- 65,000 smaller places, down to 500 people: `Giverny`, `Big Sur`, `Lake Louise`. One
+  that shares its name with a larger place or an English word, or is a slip away from
+  a big city, needs its state or country: `Quarter, Scotland`
+
 ### Fixed
 
 - Everyday questions get an answer: `what's the time in London`, `how late is it in
@@ -27,6 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   its last word to Thursday
 - `Belfast ME`, `Warsaw IN` and `Newcastle OK` are the towns in Maine, Indiana and
   Oklahoma, and `Salem IL` is no longer Jerusalem
+- `Monroe, North Carolina` and `Camden, South Carolina` are found. The last word
+  alone was taken for the state
 - `tokyo when it is 3pm in zurich` gives the 3pm to Zurich
 
 ## [1.8.0] - 2026-12-30

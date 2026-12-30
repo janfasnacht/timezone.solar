@@ -1,5 +1,5 @@
 /**
- * Reduces GeoNames' daily dump to what we use: every place in `cities1000` and
+ * Reduces GeoNames' daily dump to what we use: every place in `cities500` and
  * its names. Usual names are those in the languages of its country and in six
  * languages many people search in. Rare ones are the names filed under no
  * language and, for a big city, former names and those in any other language.
@@ -28,7 +28,7 @@ const languages = new Map(
   countries.map((f) => [f[0], new Set([...WIDELY_SEARCHED, ...f[15].split(',').map((code) => code.split('-')[0])])]),
 )
 const regions = new Map(records('admin1CodesASCII.txt').map((f) => [f[0], f[1]]))
-const cities = records('cities1000.txt').sort((a, b) => Number(a[0]) - Number(b[0]))
+const cities = records('cities500.txt').sort((a, b) => Number(a[0]) - Number(b[0]))
 
 const usual = new Map(cities.map((f) => [f[0], new Set<string>()]))
 const rare = new Map(cities.map((f) => [f[0], new Set<string>()]))

@@ -1,5 +1,5 @@
 import type { DateTime } from 'luxon'
-import { getHeadCities, isContestedName, isLikely, loadNames, lookupCities, type CityRow } from './city-table'
+import { getHeadCities, isContestedName, isLikely, loadNames, lookupAllCities, lookupCities, type CityRow } from './city-table'
 import { countryLabel, lookupCountry, type Country } from './countries'
 import { getEntityBySlug } from './entities'
 import { normalize } from './normalize'
@@ -54,7 +54,7 @@ function sameNamed(ref: LocationRef): PlaceChoice[] {
   const zones = new Set<string>()
   const { displayName } = ref
   const key = normalize(displayName)
-  return (lookupCities(key) ?? []).flatMap((row) => {
+  return (lookupAllCities(key) ?? []).flatMap((row) => {
     const sameZone = row.timezone === ref.iana
     if (zones.has(row.timezone) || !(sameZone || isLikely(key, row))) return []
     // Two in one zone: the card names this one, so the menu must too.

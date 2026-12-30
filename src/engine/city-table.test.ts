@@ -3,7 +3,7 @@ import { buildCityData } from '../../scripts/lib/city-table'
 import { geoPlaces } from '../../scripts/lib/geonames'
 import { getAllEntities, isAt } from './entities'
 import { normalize } from './normalize'
-import { getHeadCities, getQualifierVocabulary, isContestedName, loadNames, lookupCities } from './city-table'
+import { getHeadCities, getQualifierVocabulary, isContestedName, loadNames, lookupAllCities, lookupCities } from './city-table'
 
 describe('the bundled places', () => {
   it('include every city of 100,000 people or more', () => {
@@ -18,7 +18,7 @@ describe('the bundled places', () => {
       const place = source.get(row.id)
       if (!place) continue // named by the timezone database alone
       expect([row.city, row.iso2, row.province, row.timezone, row.pop]).toEqual([
-        place.name, place.country.iso2, place.region, place.zone, Math.round(place.pop / 1000) * 1000,
+        place.name, place.country.iso2, place.region, place.zone, place.hamlet ? 0 : Math.round(place.pop / 1000) * 1000,
       ])
       expect(Math.abs(row.lat - place.lat)).toBeLessThanOrEqual(0.0051)
       expect(Math.abs(row.lng - place.lng)).toBeLessThanOrEqual(0.0051)
@@ -122,7 +122,7 @@ describe('loading the other places', () => {
   it('has a piece for every name of every place', async () => {
     const places = geoPlaces().filter((_, i) => i % 97 === 0)
     await loadNames(places.flatMap((p) => p.ownKeys))
-    const lost = places.filter((p) => p.ownKeys.some((key) => !lookupCities(key)?.some((row) => row.id === p.id)))
+    const lost = places.filter((p) => p.ownKeys.some((key) => !lookupAllCities(key)?.some((row) => row.id === p.id)))
     expect(lost.map((p) => p.name)).toEqual([])
   })
 })

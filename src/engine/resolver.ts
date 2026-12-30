@@ -9,6 +9,7 @@ import {
   getHeadCities,
   getNameIndex,
   getQualifierVocabulary,
+  lookupAllCities,
   lookupCities,
   lookupCityById,
   getCityTableVersion,
@@ -25,7 +26,7 @@ export { normalize }
  * Damerau-Levenshtein: an adjacent swap counts as one edit, because a typed
  * transposition is one slip.
  */
-function editDistance(a: string, b: string): number {
+export function editDistance(a: string, b: string): number {
   const m = a.length
   const n = b.length
   const d: number[][] = Array.from({ length: m + 1 }, (_, i) => [i, ...new Array<number>(n).fill(0)])
@@ -47,7 +48,7 @@ function editDistance(a: string, b: string): number {
  * nearly all with one slip and over half with two. In a shorter word a slip more
  * often makes a city of something else: `Zulu` is one from Oulu.
  */
-const slipsAllowed = (key: string) => (key.length < 5 ? 0 : key.length < 8 ? 1 : 2)
+export const slipsAllowed = (key: string) => (key.length < 5 ? 0 : key.length < 8 ? 1 : 2)
 
 let bigCityNames: { name: string; row: CityRow }[] | null = null
 
@@ -239,13 +240,15 @@ function matchQualified(normalizedKey: string): { matched: CityRow[]; sameNamed:
   const words = normalizedKey.split(' ')
   if (words.length < 2) return null
 
-  for (let take = 1; take <= MAX_QUALIFIER_WORDS && take < words.length; take++) {
+  let contradicted = false
+  // `Red Hill South Carolina` is in South Carolina, not a Red Hill South in Carolina.
+  for (let take = Math.min(MAX_QUALIFIER_WORDS, words.length - 1); take > 0; take--) {
     const cut = words.length - take
     const qualifier = words.slice(cut).join(' ')
     if (!looksLikeQualifier(qualifier)) continue
 
     const key = words.slice(0, cut).join(' ')
-    const entries = lookupCities(key)
+    const entries = lookupAllCities(key)
     if (!entries) continue
 
     const matched = entries.filter((e) => matchesQualifier(e, qualifier))
@@ -256,10 +259,10 @@ function matchQualified(normalizedKey: string): { matched: CityRow[]; sameNamed:
       if (inState.length > 0) return { matched: inState, sameNamed: entries, key }
     }
     if (matched.length > 0) return { matched, sameNamed: entries, key }
-    if (isStrongQualifier(qualifier)) return REFUSED
+    contradicted ||= isStrongQualifier(qualifier)
   }
 
-  return null
+  return contradicted ? REFUSED : null
 }
 
 // --- Main resolver ---
@@ -336,7 +339,7 @@ export function resolvePlaceId(id: number): LocationRef | null {
   const row = lookupCityById(id)
   if (!row) return null
   const key = normalize(row.city)
-  const sameNamed = lookupCities(key) ?? [row]
+  const sameNamed = lookupAllCities(key) ?? [row]
   const listed = sameNamed.find((other) => other.id === id) ?? row
   return cityRowsToResolveResult([listed], 'qualified', key, sameNamed).primary
 }

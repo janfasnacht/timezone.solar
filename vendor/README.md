@@ -113,11 +113,11 @@ npm run vendor:check -- --write
 
 ## geonames-places.tsv.gz
 
-Source: [GeoNames](https://www.geonames.org) daily dump, taken 2026-12-29
+Source: [GeoNames](https://www.geonames.org) daily dump, taken 2026-12-30
 License: CC BY 4.0, credited on the About page
 
 GeoNames publishes no versions, so the pin is this file. It is a reduced extract:
-every place in `cities1000` with its region, population, zone and names in Latin
+every place in `cities500` with its region, population, zone and names in Latin
 script, after one line per country. `scripts/extract-geonames.ts` says which names.
 
 Generates `src/engine/city-data.generated.ts` via `npm run cities:generate`, and
@@ -154,9 +154,10 @@ Then set the new release in `manifest.json`.
 
 ## npm-sourced data
 
-`world-atlas` and `geo-tz` are pinned to exact versions in
-`package.json`. `geo-tz` is a development dependency: it runs when generating and
-testing, and never ships. `vendor:check` fails if either grows a range or if the installed
+`world-atlas`, `geo-tz` and `wordlist-english` are pinned to exact versions in
+`package.json`. The last two are development dependencies: they run when generating
+and testing, and never ship. `wordlist-english` holds SCOWL's English words, which
+keep a hamlet called Quarter from answering for the word. `vendor:check` fails if one grows a range or if the installed
 version disagrees with the manifest; `src/engine/city-count.test.ts` separately
 guards the city count the docs claim.
 

@@ -26,7 +26,7 @@ export interface CityRow {
   timezone: string
   lat: number
   lng: number
-  /** To the nearest thousand. */
+  /** To the nearest thousand, and 0 for a hamlet. */
   pop: number
   /** Part of a larger city. */
   district: boolean
@@ -56,16 +56,22 @@ export const CLEARLY_LARGER = 10
 // --- Name index ---
 
 const byName = new Map<string, CityRow[]>()
+/** Hamlets by a name that means something else when it stands alone. */
+const byNameAndWhere = new Map<string, CityRow[]>()
 const byId = new Map<number, CityRow>()
 /** For each name, the places that have it other than as their own. */
 const translations = new Map<string, Map<CityRow, NameKind>>()
 const qualifiers = new Set<string>()
 
-function file(key: string, row: CityRow, kind: NameKind): void {
-  if (kind !== 'own') translations.set(key, (translations.get(key) ?? new Map()).set(row, kind))
-  const rows = byName.get(key)
-  if (!rows) byName.set(key, [row])
+/** `*` marks a name that needs a state or country beside it, `~` a rare one. */
+function file(marked: string, row: CityRow, kind: NameKind): string {
+  const [, needsWhere, isRare, key] = marked.match(/^(\*?)(~?)(.*)$/)!
+  if (kind !== 'own') translations.set(key, (translations.get(key) ?? new Map()).set(row, isRare ? 'rare' : kind))
+  const index = needsWhere ? byNameAndWhere : byName
+  const rows = index.get(key)
+  if (!rows) index.set(key, [row])
   else rows.push(row)
+  return key
 }
 
 /** The rank of a place among all found by this name. */
@@ -88,7 +94,7 @@ function add(blob: string): CityRow[] {
     const row: CityRow = {
       id: parseInt(id, 36),
       city,
-      cityAscii: own.at(-1) ?? city,
+      cityAscii: own.at(-1)?.replace('*', '') ?? city,
       country,
       iso2,
       iso3,
@@ -100,21 +106,14 @@ function add(blob: string): CityRow[] {
       district: district === '1',
     }
     if (row.id && !byId.has(row.id)) byId.set(row.id, row)
-    const names: [string, NameKind][] = [
-      ...own.map((key) => [key, 'own'] as [string, NameKind]),
-      ...(otherKeys ? otherKeys.split('|') : []).map((key): [string, NameKind] =>
-        key[0] === '~' ? [key.slice(1), 'rare'] : [key, 'usual'],
-      ),
-    ]
-    for (const [key, kind] of names) {
-      file(key, row, kind)
-      touched.add(key)
-    }
+    for (const key of own) touched.add(file(key, row, 'own'))
+    for (const key of otherKeys ? otherKeys.split('|') : []) touched.add(file(key, row, 'usual'))
     return row
   })
   for (const key of touched) {
-    const bucket = byName.get(key)!
-    if (bucket.length > 1) bucket.sort((a, b) => weightOf(key, b) - weightOf(key, a) || a.id - b.id)
+    for (const index of [byName, byNameAndWhere]) {
+      index.get(key)?.sort((a, b) => weightOf(key, b) - weightOf(key, a) || a.id - b.id)
+    }
   }
   return rows
 }
@@ -127,10 +126,16 @@ export function getHeadCities(): readonly CityRow[] {
   return head
 }
 
-/** The places known by this name so far, the likeliest first. */
+/** The places this name alone means so far, the likeliest first. */
 export function lookupCities(normalizedKey: string): readonly CityRow[] | undefined {
   getHeadCities()
   return byName.get(normalizedKey)
+}
+
+/** Also those that need their state or country beside the name, which come last. */
+export function lookupAllCities(normalizedKey: string): readonly CityRow[] | undefined {
+  const [found, hamlets] = [lookupCities(normalizedKey), byNameAndWhere.get(normalizedKey)]
+  return found && hamlets ? [...found, ...hamlets] : (found ?? hamlets)
 }
 
 /** The place with this GeoNames ID, if it has loaded. */
@@ -226,7 +231,7 @@ export function idIndexName(id: number): string {
 /** Whether a place is here under its own name, and so beside its namesakes. */
 function isLoaded(id: number): boolean {
   const row = lookupCityById(id)
-  return row !== undefined && lookupCities(normalize(row.city))?.some((other) => other.id === id) === true
+  return row !== undefined && lookupAllCities(normalize(row.city))?.some((other) => other.id === id) === true
 }
 
 /**
@@ -251,8 +256,9 @@ async function fetchCityById(id: number, name: string): Promise<void> {
 
 /** Whether a place found by this name could well be the one meant: really called that, and not `CLEARLY_LARGER` times smaller than the likeliest. */
 export function isLikely(normalizedKey: string, row: CityRow): boolean {
-  const [first] = lookupCities(normalizedKey) ?? []
-  return row === first || (isOwnName(normalizedKey, row) && weightOf(normalizedKey, row) * CLEARLY_LARGER >= weightOf(normalizedKey, first))
+  const rows = lookupCities(normalizedKey) ?? []
+  const [first] = rows
+  return row === first || (rows.includes(row) && isOwnName(normalizedKey, row) && weightOf(normalizedKey, row) * CLEARLY_LARGER >= weightOf(normalizedKey, first))
 }
 
 let contested: Set<string> | null = null
