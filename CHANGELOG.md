@@ -7,69 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-
-- A link names the place, not only its timezone. `Portland, Maine` used to reopen
-  as New York; now a shared or reloaded link shows the same places, on the card,
-  in the search box and in the preview
-- When a name could well mean several cities, or a country keeps several times,
-  the card offers the others. Choosing one changes that name in the search and
-  keeps the rest as typed. A city less than a tenth the size of the largest is
-  not offered, but its name with the state or country finds it: `paris texas`
-
-- 172,000 cities, towns and villages from GeoNames, up from 7,300, under their
-  local and translated names too: `München`, `Londres`, `Zermatt`. Small places
-  load only when a search names one, so the first visit downloads about as much
-  as before
-- A country's menu offers a place for every time it keeps, such as Lord Howe
-  Island and Fernando de Noronha
-- The time between the hour buttons can be typed over: `17:30`, `5pm`, `noon`. It
-  keeps the day and both places
-
-### Changed
-
-- Third-party data is pinned to a commit or an exact version, with its license
-  and attribution recorded in `vendor/manifest.json`. CI fails if a vendored
-  file changes without the record changing, or if a generated artifact no
-  longer regenerates from the input it names, and a weekly job reports when a
-  pin has fallen behind upstream
-- A country answers with the time in its capital, under its own name: `Japan`
-  reads Japan, not Tokyo. Where the country keeps several times the card names
-  the capital: "Brasília, Brazil"
-- The times a country keeps come from the IANA time zone database instead of a
-  list kept by hand. China now also offers Urumqi's time, and Ukraine that of Crimea
-- Every city and airport takes its timezone from a map of timezone boundaries,
-  which corrects dozens of cities, among them Lhasa and Ciudad Juárez. CI
-  fails on a new disagreement, and a weekly job reports which places a new
-  timezone release would change
-- Places are written one way everywhere, with the country always last. A city
-  that shares its name adds its state or province: "Portland, Oregon, USA".
-  Airports follow suit, and each country has one spelling
-
-- On a touch screen every control can be hit within 44 px, up from 28 for the time
-  buttons and 24 for the choices in the menus. With a mouse nothing changes
-- The map draws everything by one size rule. Dots, the arc and its offset used to
-  grow with the window while city names and cards stayed small. A name now stands
-  clear of its own dot, moves to another side where it would touch something, and
-  its dot is drawn stronger
-- The map moves instead of jumping. The zoom buttons, a double-click and the reset
-  glide, cards and the timezone layer fade, and a new search draws its arc from
-  the first place to the second: longer for a longer way, in one stroke across the
-  date line, with the offset and the second card arriving as the line gets there.
-  With reduced motion set, nothing moves
-- Clicking a city on the map changes only the second place of the search. It used to
-  replace the whole search, and with it the first place and the time
-- On the map, the card of the first and second place grows into the detailed one when
-  pointed at, instead of being covered by it. With a card open, the next one follows
-  sooner
-- When the time changes, the digits that changed roll in: from below for later, from
-  above for earlier
-
-### Removed
-
-- The redirect from `/map`; the map opens at `/?view=map`
-- The preview image's `src` and `fmt` options, which nothing used
-
 ### Fixed
 
 - About 2,300 places are found under their own name, such as `Can Tho`, `Caxias do Sul`
@@ -78,58 +15,78 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Belfast ME`, `Warsaw IN` and `Newcastle OK` are the towns in Maine, Indiana and
   Oklahoma, and `Salem IL` is no longer Jerusalem
 - `tokyo when it is 3pm in zurich` gives the 3pm to Zurich
-- On December 31 a place where it is already January 1 reads "tomorrow", not
-  "+2 days", and the other way round "yesterday"
-- Clicking a dot on the map works with its card open. The card lay over the dot
-  and swallowed the click
-- A click answers for the very city clicked. It used to search for the name, which
-  could lead to a namesake elsewhere or to nothing
-- Every city of 100,000 people can appear on the map. 130 were missing because
-  another city has the same name, such as Tripoli in Libya and Suzhou in Jiangsu
-- Two places side by side were read as one name and found nothing. `London NYC`,
-  `3pm berlin new york` and `est pst` now convert from the first to the second
-- `Romania` answered with a city in Brazil, `Algeria` with one in Spain and
-  `Yemen` with one in China. About 150 more countries, `Ukraine`, `Iceland` and
-  `United Kingdom` among them, found nothing
+
+## [1.8.0] - 2026-12-30
+
+### Added
+
+- 172,000 cities, towns and villages, up from 7,300, under their local and
+  translated names too: `München`, `Londres`, `Zermatt`. Small places load only
+  when a search names one, so the first visit downloads about as much as before
+- When a name could well mean several cities, or a country keeps several times,
+  the card offers the others. A much smaller namesake is found by its state or
+  country: `paris texas`
+- A link names the place, not only its timezone. `Portland, Maine` used to reopen
+  as New York
+- The time between the hour buttons can be typed over: `17:30`, `5pm`, `noon`
+
+### Changed
+
+- A country answers with the time in its capital, under its own name: `Japan`
+  reads Japan, not Tokyo
+- Timezones come from a map of timezone boundaries and the IANA time zone
+  database instead of lists kept by hand, which corrects dozens of cities, among
+  them Lhasa and Ciudad Juárez
+- Places are written one way everywhere, with the country last. A city that shares
+  its name adds its state or province: "Portland, Oregon, USA"
+- The map moves instead of jumping: zooming glides, cards fade, and a new search
+  draws its arc from the first place to the second. With reduced motion set,
+  nothing moves
+- Dots, names and cards on the map follow one size rule, and a name stands clear
+  of its own dot
+- Clicking a city on the map changes only the second place, and keeps the first
+  place and the time
+- On the map, the card of the first or second place grows into the detailed one
+  when pointed at, instead of being covered by it
+- When the time changes, the digits that changed roll in
+- On a touch screen every control can be hit within 44 px
+
+### Removed
+
+- The redirect from `/map`; the map opens at `/?view=map`
+- The preview image's `src` and `fmt` options, which nothing used
+
+### Fixed
+
+- About 150 countries, `Ukraine` and `United Kingdom` among them, found nothing,
+  and `Romania` answered with a city in Brazil
+- Two places side by side were read as one name. `London NYC` and `est pst` now
+  convert from the first to the second
 - A US state after a city means that state, not its timezone: `athens michigan`
   no longer answers with Athens, Georgia
-- A name is found however it is written: `Rostov on Don` or `Rostov-on-Don`,
-  `Ft Myers`, `St Moritz`, `Tromso`
-- The map put `portland maine` in Oregon. It now picks the place in the zone the
-  card shows
-- More misspelled cities are understood: `Sydeny`, `Mumabi`, `Mosocw`. When the app
-  picks the closest name to what was typed, the card now says so
-- A misspelled name beside another place is understood too: `London Zrich`
-- "Did you mean Chicago?" can be clicked, and corrects only that name in the
-  search. It is right about twice as often, and works beside a state or country:
-  `cambridge massachusets`. The "View supported formats" link, which only
-  emptied the search, is gone
-- Menu highlights cut into the text at their edges. Keyboard focus shows one ring
-  in the site's own color, and a recent search opens from anywhere on its row
-- Changing the time could switch the place or lose it, when the app could not read
-  back the name it had written. The places now stay, and stepping through the
-  hours no longer fills the recent searches
-- Choosing a place from the card's menu could change the other place as well, and
-  did nothing for the home city when the search left it out
-- On a page left open, the date, the offset and the time buttons stayed at the
-  moment of the search while the clocks moved on. All of it now keeps up
-- "1 hour later" got stuck when the clocks go back, at the hour that comes twice
-- `in 5 hours` read "in 4 hours" on the card
-- The notice about a coming clock change could name the day after it
-- Swapping keeps the names as typed: `nyc to london` becomes `london to nyc`
+- A name is found however it is written: `Rostov on Don`, `Ft Myers`, `Tromso`
+- More misspelled cities are understood, and the card says when it guessed. "Did
+  you mean Chicago?" can be clicked and corrects only that name
+- Swapping showed both times in the browser's own timezone, and lost the date and
+  the names as typed
+- Changing the time or choosing another place could switch or lose the other one,
+  and stepping through the hours filled the recent searches
+- The day was wrong in several places: across New Year, on the card and in copied
+  text past midnight, in the notice about a clock change, and in the preview image
+  of a link with a date
+- On a page left open, the date, the offset and the time buttons stayed behind
+  while the clocks moved on
+- "1 hour later" got stuck when the clocks go back, and `in 5 hours` read "in 4
+  hours"
+- A click on the map answers for the very city clicked, also with its card open,
+  not for a namesake
+- 130 large cities were missing from the map because another city has the same
+  name, such as Tripoli in Libya
 - On a phone the map showed a city's card over the wrong part of the world while
-  the city was off screen: Beijing over the Black Sea. The map now opens on the
-  two places, and one still out of view gets a marker at the edge that points to
-  it and, when tapped, goes there. Cards no longer cover each other or city names
-- A city's card on the map could stay open after zooming, wherever the pointer went
-- The About page credited city icons the site no longer ships
-- Swapping showed both times in the browser's own timezone. From Zurich, the
-  swap of `3pm nyc to tokyo` read 21:00 on both sides
-- The date on the card and the weekday in copied text were the browser's, a day
-  off when the other place had already passed midnight
-- A swapped conversion keeps its date, in the search box and in the link, and
-  names the day it is in the new starting place
-- The preview image of a link with a calendar date ignored the date
+  the city was off screen. It now opens on both places, and a marker at the edge
+  leads to one out of view
+- A city's card on the map could stay open after zooming
+- Menu highlights cut into the text at their edges
 
 ## [1.7.0] - 2026-09-06
 

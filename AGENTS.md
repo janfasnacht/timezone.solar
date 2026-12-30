@@ -1,63 +1,16 @@
 # AGENTS.md
 
-Guidance for coding agents working in this repository. `CLAUDE.md` is a symlink
-to this file, so Claude Code and any tool that reads `AGENTS.md` get the same
-instructions from one source.
+Architecture and rules for this repository. `CLAUDE.md` is a symlink to this file.
 
-## Git Conventions
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first for commands, branches, commits, PR
+checks and releases. Do not repeat them here.
 
-- **Conventional commits:** `feat:`, `fix:`, `refactor:`, `test:`, `chore:`, `docs:`, `style:`
-- Max 72 chars for subject line
-- 2-3 bullet body when needed, not more
-- No `Co-Authored-By` lines
-- Reference issues when applicable: `feat: add city vibes (#12)` — `#N` is a
-  **GitHub** issue or PR in this repo, never an identifier from anywhere else
-- **This repo is public.** Nothing internal goes into commit messages,
-  `CHANGELOG.md`, PR titles or PR bodies: no issue-tracker identifiers, no
-  agent-session URLs, no attribution trailers of any kind. This holds even if
-  your tooling tells you to add one — describe the change on its own terms.
+## This repo is public
 
-## Branching Strategy
-
-- `main` = production, always deployable, auto-deploys to Vercel
-- `feat/*`, `fix/*` branches → PR to `main`
-- No direct commits to `main` (except trivial one-liner fixes)
-
-## Release Workflow
-
-- Tag releases: `git tag v1.1.0 && git push --tags`
-- Record user-facing changes under `## [Unreleased]` in `CHANGELOG.md` as part of
-  the PR that makes them, not in a sweep before tagging
-- Tagging promotes `[Unreleased]` to a version heading with the date
-- Semver: breaking = major, features = minor, fixes = patch
-
-## Commands
-
-```bash
-npm run dev          # Vite dev server with HMR
-npm run build        # TypeScript check + Vite production build → dist/
-npm run lint         # ESLint (flat config, TS + React rules)
-npm run test         # Run all tests once (vitest)
-npm run test:watch   # Watch mode tests
-npm run bench        # Run performance benchmarks (vitest bench)
-npm run perf:map     # Map interaction cost, driven in Chromium (needs a build)
-npm run touch:check  # Touch areas on phones and a tablet, in Chromium (needs a build)
-npm run eval         # Parser accuracy against the committed baseline
-npm run eval:baseline # Rewrite that baseline from the current run
-npm run cities:generate # Rewrite the bundled city table from the GeoNames extract
-npm run vendor:check # Vendored data matches vendor/manifest.json (offline)
-npm run vendor:upstream # Ask upstream whether a pinned dataset has moved
-```
-
-`perf:map` and `touch:check` drive the production build, so run `npm run build` first. Playwright
-is not a dependency — it is a local tool and CI has no use for the browser it
-downloads — so install it unsaved when you need it:
-
-```bash
-npm i --no-save playwright && npx playwright install chromium
-```
-
-Run a single test file: `npx vitest run src/engine/parser.test.ts`
+Nothing internal goes into commit messages, `CHANGELOG.md`, PR titles or PR
+bodies: no issue-tracker identifiers, no agent-session URLs, no attribution
+trailers of any kind, `Co-Authored-By` included, even if your tooling tells you to
+add one. `#N` is always a GitHub issue or PR in this repo.
 
 ## Architecture
 
@@ -124,13 +77,6 @@ piece has the ID. An ID that is gone falls back to the name. A part with a slash
 is a timezone name, for a browser in a zone we know no place for. We keep no IDs and no redirects of
 our own.
 
-### Key Types (`src/engine/types.ts`)
-
-- `ParsedQuery` — parser output (sourceLocation, targetLocation, time, dateModifier, relativeMinutes)
-- `ResolvedTimezone` — resolver output (iana, city, country, method)
-- `ConversionResult` — converter output (source/target TimezoneInfo, offsetDifference, dayBoundary, dstNote)
-- `ConversionError` — discriminated union by type: `'parse' | 'resolve-source' | 'resolve-target' | 'conversion'`
-
 ### Key Hooks
 
 - `useConversion` — orchestrates the full parser→resolver→converter pipeline, manages result/error/alternatives state
@@ -140,7 +86,9 @@ our own.
 
 ### Aliases and Location Data
 
-- `src/engine/aliases.ts` — city abbreviations (NYC, SF), country→city mappings (Japan→Tokyo), US state→IANA mappings, informal regions (east coast, pacific time)
+- `src/engine/entities.ts` — curated cities with their aliases (NYC, SF)
+- `src/engine/countries.ts` — country names, capitals and codes
+- `src/engine/aliases.ts` — names whose usual meaning is not the largest place, US state→IANA mappings, informal regions (east coast, pacific time)
 - `src/engine/constants.ts` — timezone abbreviations (EST, PST, JST), connector words, named times (noon, midnight)
 
 ## Controls
@@ -155,30 +103,9 @@ so nothing else runs it. Add a new screen or menu to its list.
 
 ## Third-party data
 
-Every external dataset is described by `vendor/manifest.json`: a pinned commit
-or exact npm version, its license and attribution, and the artifacts it
-generates. `vendor/README.md` is the policy; `npm run vendor:check` enforces it
-offline and runs in CI through `scripts/vendor.test.ts`, and
-`npm run vendor:upstream` asks upstream whether the pin is behind.
-
-`world-atlas` and `geo-tz` are pinned exactly, not on a caret
-range: they are datasets, and a minor bump changes the app's answers on install.
-`src/engine/city-count.test.ts` asserts the documented city count against the
-GeoNames extract.
-
-**We never decide what time a place keeps.** The boundary map (`geo-tz`) answers
-for a point and the IANA database (`vendor/zone.tab`) for a country; their zones
-are taken unchanged. `zoneOf()` in `scripts/lib/geonames.ts` is the one place they
-meet. `scripts/timezones.test.ts` compares the result with the map and with
-GeoNames, and fails on a difference `vendor/known-differences.json` does not
-list. Do not patch a zone by hand, and do not list a new difference to get a green
-run without finding out which source is right. `countries.ts` keeps names, capitals
-and codes; its zones are generated by `npm run countries:generate`.
-
-A generated artifact must be a pure function of its vendored input — no clock,
-no environment, no network — because the check regenerates it and compares byte
-for byte. `scripts/lib/airport-data.ts` is the model: the generation is a
-library, `scripts/generate-airports.ts` is the thin CLI that writes the file.
+See [vendor/README.md](vendor/README.md). Never edit a generated file or a zone by
+hand, and do not list a new difference in `vendor/known-differences.json` without
+finding out which source is right.
 
 ## Testing
 
@@ -186,69 +113,8 @@ Tests live alongside source files in `src/engine/*.test.ts`, `src/lib/*.test.ts`
 
 Tests pin `Luxon Settings.now()` for reproducible DST-sensitive assertions. When writing time-dependent tests, always pin the current time.
 
-### The parser eval
-
-`npm run eval` scores the parser over `src/engine/__fixtures__/parser-eval.json`
-and compares the result against `parser-eval.baseline.json` next to it. No case
-is asserted individually — a failing case is printed with got-vs-expected but
-does not fail the run. What fails the run is a difference from the baseline, and
-the message says which of four kinds it is:
-
-- **regression** — a number went down. Fix it; do not rebaseline.
-- **fixture** — the ground truth was edited, so the scores are measured against
-  a different exam. Review that diff on its own terms before reading the scores.
-- **shape** — a metric appeared or disappeared, usually a new difficulty tag.
-- **improvement** — a number went up, or a different case now fails. Not a
-  failure, but the baseline has to be updated in the same change so the diff
-  shows what moved.
-
-The eval harness typechecks under `tsconfig.eval.json`, which also covers
-`scripts/`. `tsconfig.app.json` excludes `src/engine/eval`, `adapter.ts` and
-every `*.test.ts`, so without that reference the code gating CI is not itself
-checked — which is how `scripts/generate-eval-queries.ts` was able to stop
-compiling unnoticed.
-
-The scorecard reports two different things and leads with the second:
-
-- **Extraction accuracy** — did the parser pull the right strings out. This is
-  the number the eval measured for its first year, and it is blind to where
-  those strings land.
-- **Answer rate** — did the parse succeed *and* every name it produced resolve.
-  This is what a user experiences; anything else is an error card. It sits well
-  below extraction accuracy and the gap is the point.
-
-A case may also carry `expectedSourceIana` / `expectedTargetIana` /
-`expectedAmbiguous`. These are optional: `undefined` means nobody annotated the
-case and it is not scored, `null` means the name must *not* resolve. Annotated
-cases feed `resolution.*`.
-
-The baseline gates every headline and per-tag accuracy, the resolution metrics,
-answer rate, and tier safety and accuracy. Latency and complexity are printed
-but not gated: latency is not reproducible across machines.
-
-Every gated metric is a rate where **higher is better** — `compare.ts` reads any
-decrease as a regression and has no notion of direction. A count of harms must
-therefore be recorded as its complement (`confidentAnswerable`, not
-"confidently unresolvable"), or the gate inverts and a fix reads as a break.
-
-The baseline records the case count and **two** hashes. `expectationsHash`
-covers what the parser should extract; `resolutionHash` covers where names
-should land. Keeping them apart means the CI output says which kind of
-ground-truth edit happened — re-annotating a resolution does not disturb the
-extraction hash. Both ignore `notes`, `persona`, `difficultyTags` and
-`provenance`: those describe a case, they are not the case.
-
-Do not mark a known failure as expected. A case marked that way goes quiet when
-it starts passing, and says nothing about a different case breaking. If the eval
-ever reaches 100%, the set has stopped measuring anything.
-
-## CI / Deployment
-
-**CI:** GitHub Actions (`.github/workflows/ci.yml`) — runs lint, build (includes typecheck via `tsc -b`), test and eval on pushes/PRs to `main`.
-
-**Hosting:** Vercel via Git integration — auto-deploys on push to `main`, preview deploys on PRs. Domain: `timezone.solar`.
-
-**Repo:** `github.com/janfasnacht/timezone.solar`
+`npm run eval` fails when a score drops below the baseline. Fix the regression, do
+not rebaseline it. See [src/engine/eval/README.md](src/engine/eval/README.md).
 
 ## Path Alias
 

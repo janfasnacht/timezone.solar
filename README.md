@@ -19,9 +19,7 @@ npm install
 npm run dev
 ```
 
-Open [localhost:5173](http://localhost:5173).
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) to work on it, and [AGENTS.md](AGENTS.md) for how the engine fits together.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to work on it, and [CHANGELOG.md](CHANGELOG.md) for what changed.
 
 ## License
 

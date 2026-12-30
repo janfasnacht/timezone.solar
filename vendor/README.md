@@ -16,6 +16,10 @@ data rather than code — has an entry in `manifest.json` carrying:
   from the URL it came from.
 - **Its generated artifacts**, and the command that rebuilds them.
 
+A generated artifact must depend only on its vendored input, not on the clock, the
+environment or the network, because the check regenerates it and compares byte for
+byte. Follow `scripts/lib/airport-data.ts` and `scripts/generate-airports.ts`.
+
 ## Where a zone comes from
 
 We do not decide what time a place keeps. Two sources do, and their zones are
@@ -38,7 +42,8 @@ of its own within a few kilometers of a border.
 A city or airport takes the map's zone if `zone.tab` lists it for the country, and
 the first listed where the map records several in use, as in Xinjiang. Close to a
 border the map can land in the neighbor's zone; then the zone GeoNames files
-decides, if `zone.tab` lists it. Otherwise the map stands.
+decides, if `zone.tab` lists it. Otherwise the map stands. `zoneOf()` in
+`scripts/lib/geonames.ts` implements this.
 
 `known-differences.json` lists where that differs from the map, where it differs
 from GeoNames, and which times of a country no place in GeoNames keeps.
