@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/Button'
 import { useState, useRef } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { RecentSearches } from '@/components/RecentSearches'
@@ -178,10 +179,9 @@ export function QueryInput({
           {placeholder}
         </span>
       )}
-      <button
-        type="button"
+      <Button
         onClick={handleSubmitClick}
-        className={`absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-2.5 text-muted-foreground transition-all duration-200 hover:bg-accent hover:text-accent-foreground ${
+        className={`absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-2.5 text-muted-foreground transition-all duration-200 hover:bg-accent hover:text-accent-foreground ${
           isFocused && value.trim() ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         aria-label="Convert"
@@ -194,7 +194,7 @@ export function QueryInput({
         ) : (
           <ArrowRight size={18} />
         )}
-      </button>
+      </Button>
       {dropdownOpen && recentQueries.length > 0 && (
         <RecentSearches
           queries={recentQueries}

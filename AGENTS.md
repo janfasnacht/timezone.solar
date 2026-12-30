@@ -41,6 +41,7 @@ npm run test         # Run all tests once (vitest)
 npm run test:watch   # Watch mode tests
 npm run bench        # Run performance benchmarks (vitest bench)
 npm run perf:map     # Map interaction cost, driven in Chromium (needs a build)
+npm run touch:check  # Touch areas on phones and a tablet, in Chromium (needs a build)
 npm run eval         # Parser accuracy against the committed baseline
 npm run eval:baseline # Rewrite that baseline from the current run
 npm run cities:generate # Rewrite the bundled city table from the GeoNames extract
@@ -48,7 +49,7 @@ npm run vendor:check # Vendored data matches vendor/manifest.json (offline)
 npm run vendor:upstream # Ask upstream whether a pinned dataset has moved
 ```
 
-`perf:map` drives the production build, so run `npm run build` first. Playwright
+`perf:map` and `touch:check` drive the production build, so run `npm run build` first. Playwright
 is not a dependency — it is a local tool and CI has no use for the browser it
 downloads — so install it unsaved when you need it:
 
@@ -141,6 +142,16 @@ our own.
 
 - `src/engine/aliases.ts` — city abbreviations (NYC, SF), country→city mappings (Japan→Tokyo), US state→IANA mappings, informal regions (east coast, pacific time)
 - `src/engine/constants.ts` — timezone abbreviations (EST, PST, JST), connector words, named times (noon, midnight)
+
+## Controls
+
+Every button and link comes from `src/components/ui/Button.tsx`: `Button`,
+`StepButton`, `ActionLink`, or `TextLink` for a link inside a sentence. On touch
+screens they can be hit within at least 44 px, whatever their visual size, and
+lint rejects a plain `<button>` or `<a>` in any other file. Lint cannot see two
+areas that overlap; give close neighbors a `pointer-coarse:` size and run
+`npm run touch:check` after changing a control's size or place. CI has no browser,
+so nothing else runs it. Add a new screen or menu to its list.
 
 ## Third-party data
 

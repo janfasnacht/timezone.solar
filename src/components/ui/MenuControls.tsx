@@ -1,3 +1,5 @@
+import { ActionLink, Button } from '@/components/ui/Button'
+
 /**
  * The shared vocabulary of the popover menus. Settings and map layers are the
  * same surface, so a label, a choice and a toggle look and measure the same in
@@ -5,7 +7,7 @@
  */
 
 /** One row shape for every control: what it is on the left, what it does on the right. */
-const ROW = 'flex h-8 items-center justify-between gap-2'
+const ROW = 'flex h-8 pointer-coarse:h-11 items-center justify-between gap-2'
 const LABEL = 'truncate text-[0.8rem] text-muted-foreground'
 
 /** Groups within a panel are named quietly; the divider does the separating. */
@@ -40,21 +42,20 @@ export function Segmented<T extends string>({
         className="inline-flex h-7 shrink-0 items-center rounded-lg border border-border p-0.5"
       >
         {options.map((opt) => (
-          <button
+          <Button
             key={opt.value}
-            type="button"
             aria-label={opt.title}
             aria-pressed={value === opt.value}
             disabled={disabled}
             onClick={() => onChange(opt.value)}
-            className={`flex h-6 cursor-pointer items-center justify-center rounded-md px-2 text-[0.8rem] transition-colors disabled:cursor-default ${
+            className={`flex h-6 items-center justify-center rounded-md px-2 text-[0.8rem] transition-colors pointer-coarse:min-w-11 ${
               value === opt.value
                 ? 'bg-accent-soft text-accent'
                 : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             {opt.label}
-          </button>
+          </Button>
         ))}
       </div>
     </div>
@@ -132,18 +133,18 @@ export function MenuAction({
   )
 
   const className =
-    'group flex min-h-8 w-full cursor-pointer items-center gap-2.5 rounded-md px-2 py-1 text-left transition-colors hover:bg-muted focus-visible:-outline-offset-2 disabled:cursor-default disabled:opacity-40'
+    'group flex min-h-8 pointer-coarse:min-h-11 w-full items-center gap-2.5 rounded-md px-2 py-1 text-left transition-colors hover:bg-muted focus-visible:-outline-offset-2 disabled:opacity-40'
 
   if (href) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" title={title} className={className}>
+      <ActionLink href={href} target="_blank" rel="noopener noreferrer" title={title} className={className}>
         {inner}
-      </a>
+      </ActionLink>
     )
   }
   return (
-    <button type="button" onClick={onClick} disabled={disabled} title={title} className={className}>
+    <Button onClick={onClick} disabled={disabled} title={title} className={className}>
       {inner}
-    </button>
+    </Button>
   )
 }

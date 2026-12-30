@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/Button'
 import { useMemo } from 'react'
 import { ArrowUpDown } from 'lucide-react'
 import { DateTime } from 'luxon'
@@ -74,16 +75,16 @@ export function ResultCard({ result, matchType, onSwap, onChoosePlace }: ResultC
         </div>
 
         {/* Divider + Swap — gradient lines per mockup C */}
-        <div className="my-3 md:my-[1.2rem] flex items-center gap-4">
+        <div className="my-3 md:my-[1.2rem] pointer-coarse:my-[1.4rem] flex items-center gap-4">
           <div className="h-px flex-1 bg-gradient-to-r from-surface via-border to-surface" />
-          <button
+          <Button
             onClick={onSwap}
-            className="-m-2 flex h-10 w-10 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-accent"
+            className="-m-2 flex h-10 w-10 items-center justify-center text-muted-foreground transition-colors hover:text-accent"
             aria-label="Swap source and target"
             title={`Swap — show ${targetLabel} time in ${sourceLabel}`}
           >
             <ArrowUpDown size={15} />
-          </button>
+          </Button>
           <div className="h-px flex-1 bg-gradient-to-r from-surface via-border to-surface" />
         </div>
 

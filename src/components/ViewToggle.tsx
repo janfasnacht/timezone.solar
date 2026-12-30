@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/Button'
 import { CardIcon, MapIcon } from '@/components/ViewIcons'
 import type { ViewMode } from '@/hooks/useUrlState'
 
@@ -26,18 +27,17 @@ export function ViewToggle({ view, onChange, className }: ViewToggleProps) {
       {OPTIONS.map(({ value, label, Icon }) => {
         const active = view === value
         return (
-          <button
+          <Button
             key={value}
-            type="button"
             aria-pressed={active}
             onClick={() => onChange(value)}
-            className={`flex h-8 w-[76px] cursor-pointer items-center justify-center gap-1.5 rounded-full text-[0.8rem] font-medium transition-colors duration-200 ${
+            className={`flex h-8 w-[76px] items-center justify-center gap-1.5 rounded-full text-[0.8rem] font-medium transition-colors duration-200 ${
               active ? 'bg-muted text-foreground' : 'text-muted-foreground/70 hover:text-foreground'
             }`}
           >
             <Icon size={14} strokeWidth={active ? 1.6 : 1.2} />
             {label}
-          </button>
+          </Button>
         )
       })}
     </div>

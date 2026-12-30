@@ -1,3 +1,4 @@
+import { Button, TextLink } from '@/components/ui/Button'
 import { SunDialLogo } from '@/components/SunDialLogo'
 import { navigate } from '@/lib/navigate'
 
@@ -35,33 +36,33 @@ export function AboutPage({ onRunQuery }: AboutPageProps) {
 
       <div className="mt-7 flex flex-wrap justify-center gap-1.5">
         {EXAMPLES.map((ex) => (
-          <button
+          <Button
             key={ex}
             onClick={() => runQuery(ex)}
-            className="cursor-pointer rounded-lg border border-border bg-surface px-2.5 py-1 font-mono text-[0.75rem] text-muted-foreground transition-colors hover:border-accent/40 hover:text-foreground"
+            className="rounded-lg border border-border bg-surface px-2.5 py-1 pointer-coarse:min-h-11 font-mono text-[0.75rem] text-muted-foreground transition-colors hover:border-accent/40 hover:text-foreground"
           >
             {ex}
-          </button>
+          </Button>
         ))}
       </div>
 
       <p className="mt-10 text-[0.7rem] leading-relaxed text-muted-foreground/60">
         The source is on{' '}
-        <a href="https://github.com/janfasnacht/timezone.solar" target="_blank" rel="noopener noreferrer" className="text-accent/70 hover:text-accent">
+        <TextLink href="https://github.com/janfasnacht/timezone.solar">
           GitHub
-        </a>
+        </TextLink>
         . Places from{' '}
-        <a href="https://www.geonames.org" target="_blank" rel="noopener noreferrer" className="text-accent/70 hover:text-accent">
+        <TextLink href="https://www.geonames.org">
           GeoNames
-        </a>{' '}
+        </TextLink>{' '}
         (
-        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="text-accent/70 hover:text-accent">
+        <TextLink href="https://creativecommons.org/licenses/by/4.0/">
           CC BY 4.0
-        </a>
+        </TextLink>
         ), timezone boundaries ©{' '}
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="text-accent/70 hover:text-accent">
+        <TextLink href="https://www.openstreetmap.org/copyright">
           OpenStreetMap contributors
-        </a>
+        </TextLink>
         .
       </p>
     </div>

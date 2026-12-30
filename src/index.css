@@ -105,6 +105,23 @@ body {
   }
 }
 
+/**
+ * What a finger can hit, at least 44 px each way and centered on the control.
+ * In a layer, so a control that is `absolute` stays so.
+ */
+@layer components {
+  @media (pointer: coarse) {
+    .touch-target {
+      position: relative;
+    }
+    .touch-target::after {
+      content: '';
+      position: absolute;
+      inset: min(0px, calc((100% - 44px) / 2));
+    }
+  }
+}
+
 /* Page glow effect — radial gradient behind logo area */
 .page-glow::before {
   content: '';

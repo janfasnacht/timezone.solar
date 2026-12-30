@@ -1,4 +1,5 @@
 import { Minus, Plus } from 'lucide-react'
+import { Button, StepButton } from '@/components/ui/Button'
 import { Tooltip } from '@/components/ui/Tooltip'
 
 interface MapZoomControlProps {
@@ -9,8 +10,7 @@ interface MapZoomControlProps {
   onReset: () => void
 }
 
-const ICON_BUTTON =
-  'flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground'
+const QUIET = 'text-muted-foreground hover:text-foreground'
 
 /** At rest the read-out only reads out; zoomed in, it is also the way back. */
 function ResetOrReadout({ active, children }: { active: boolean; children: React.ReactNode }) {
@@ -29,24 +29,24 @@ export function MapZoomControl({ zoom, min, onZoom, onReset }: MapZoomControlPro
   const atRest = zoom <= min + 0.001
 
   return (
-    <div className="flex h-10 items-center gap-0.5 rounded-full border border-border bg-surface/60 px-1.5 backdrop-blur-sm">
-      <button onClick={() => onZoom(-1)} className={ICON_BUTTON} aria-label="Zoom out">
+    <div className="flex h-10 items-center gap-0.5 pointer-coarse:h-11 rounded-full border border-border bg-surface/60 px-1.5 pointer-coarse:gap-0 pointer-coarse:px-0 backdrop-blur-sm">
+      <StepButton onClick={() => onZoom(-1)} className={QUIET} aria-label="Zoom out">
         <Minus className="h-4 w-4" />
-      </button>
+      </StepButton>
       <ResetOrReadout active={!atRest}>
-        <button
+        <Button
           onClick={onReset}
           aria-label={atRest ? 'Zoom level' : 'Reset zoom'}
-          className={`flex h-7 min-w-[2.9rem] cursor-pointer items-center justify-center rounded-full px-1 font-mono text-sm leading-none font-medium transition-colors ${
+          className={`flex h-7 min-w-[2.9rem] pointer-coarse:h-11 items-center justify-center rounded-full px-1 font-mono text-sm leading-none font-medium transition-colors ${
             atRest ? 'text-muted-foreground' : 'text-foreground hover:bg-muted'
           }`}
         >
           {zoom.toFixed(1)}×
-        </button>
+        </Button>
       </ResetOrReadout>
-      <button onClick={() => onZoom(1)} className={ICON_BUTTON} aria-label="Zoom in">
+      <StepButton onClick={() => onZoom(1)} className={QUIET} aria-label="Zoom in">
         <Plus className="h-4 w-4" />
-      </button>
+      </StepButton>
     </div>
   )
 }
