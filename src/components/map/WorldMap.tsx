@@ -1136,6 +1136,7 @@ export function WorldMap({
             <EdgeMarker
               name={name}
               time={time}
+              at={now.getTime()}
               box={placement.box}
               step={step}
               angle={placement.angle}

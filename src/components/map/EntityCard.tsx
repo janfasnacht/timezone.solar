@@ -1,5 +1,6 @@
 import { m, useReducedMotion } from 'motion/react'
 import type { Entity } from '@/engine/entities'
+import { RollingTime } from '@/components/ui/RollingTime'
 import { placeLabel } from '@/engine/place-label'
 import { placeOfDot } from '@/engine/place-link'
 import { zoneClock } from '@/lib/zoneClock'
@@ -114,7 +115,7 @@ export function EntityCard({
           <span
             className={`font-mono font-medium leading-tight text-foreground ${isFull ? 'text-base' : 'text-sm'}`}
           >
-            {time}
+            <RollingTime time={time} at={now.getTime()} />
           </span>
           {isFull && (
             <span className="font-mono text-[0.65rem] text-muted-foreground">{clock.utc}</span>

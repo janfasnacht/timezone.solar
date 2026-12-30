@@ -3,6 +3,7 @@ import { useMemo } from 'react'
 import { ArrowUpDown } from 'lucide-react'
 import { DateTime } from 'luxon'
 import { PlaceLabel } from '@/components/PlaceLabel'
+import { RollingTime } from '@/components/ui/RollingTime'
 import { usePreferences } from '@/hooks/usePreferences'
 import { getDstWarning } from '@/lib/dstWarning'
 import { shortPlaceLabel } from '@/engine/place-label'
@@ -44,6 +45,8 @@ export function ResultCard({ result, matchType, onSwap, onChoosePlace }: ResultC
     return { time: match[1], period: ' ' + match[2] }
   }, [targetHeroTime, use24h])
 
+  const at = Date.parse(result.sourceDateTime)
+
   const isNotSameDay = dayBoundary !== 'same day'
 
   // Highlight style for offset chip and non-same-day chip (per mockup C)
@@ -66,7 +69,7 @@ export function ResultCard({ result, matchType, onSwap, onChoosePlace }: ResultC
           />
           <div className="text-right">
             <span className="text-[1.1rem] md:text-[1.3rem] font-semibold">
-              {source[timeKey]}
+              <RollingTime key={sourceLabel} time={source[timeKey]} at={at} />
             </span>
             <span className="ml-1 text-[0.7rem] font-mono font-normal text-muted-foreground">
               {source.abbreviation}
@@ -100,9 +103,11 @@ export function ResultCard({ result, matchType, onSwap, onChoosePlace }: ResultC
           </div>
           <div className="flex items-baseline gap-[0.6rem]">
             <span className="font-serif text-[2.25rem] sm:text-[2.75rem] md:text-[4rem] font-semibold leading-none tracking-[-0.03em] text-accent">
-              {targetTimeParts.time}
+              <RollingTime key={targetLabel} time={targetTimeParts.time} at={at} />
               {targetTimeParts.period && (
-                <span className="text-[0.9rem] sm:text-[1rem] md:text-[1.4rem] font-light opacity-70">{targetTimeParts.period}</span>
+                <span className="text-[0.9rem] sm:text-[1rem] md:text-[1.4rem] font-light opacity-70">
+                  <RollingTime key={targetLabel} time={targetTimeParts.period} at={at} />
+                </span>
               )}
             </span>
           </div>
