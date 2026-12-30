@@ -37,6 +37,7 @@ const STATES = [
   { name: 'landing', url: '/' },
   { name: 'card', url: '/?q=portland to tokyo' },
   { name: 'another time', url: '/?q=3pm portland to tokyo tomorrow' },
+  { name: 'typing a time', url: '/?q=3pm portland to tokyo tomorrow', act: press(/change the time$/) },
   { name: 'typing', url: '/?q=portland to tokyo', act: (page) => page.locator('input').first().tap() },
   { name: 'place menu', url: '/?q=portland to tokyo', act: press(/— change$/) },
   { name: 'share', url: '/?q=portland to tokyo', act: press('Share') },

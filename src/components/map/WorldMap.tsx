@@ -607,8 +607,10 @@ export function WorldMap({
   const svgRef = useRef<SVGSVGElement>(null)
 
   // Hover intent both ways: opening waits so sweeping the map doesn't strobe
-  // cards, closing waits so the cursor can reach the card it opened.
+  // cards, closing waits so the cursor can reach the card it opened. The wait is
+  // short where a card is there already, to grow or to take over from.
   const OPEN_DELAY = 220
+  const QUICK_DELAY = 80
   const CLOSE_DELAY = 160
   const [settledEntity, setSettledEntity] = useState<Entity | null>(null)
   const hoverTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -619,7 +621,8 @@ export function WorldMap({
       clearTimeout(hoverTimer.current)
       if (entity) {
         setHoveredEntity(entity)
-        hoverTimer.current = setTimeout(() => setSettledEntity(entity), OPEN_DELAY)
+        const isQuick = settledEntity || pinnedProjected.some((p) => p.entity.slug === entity.slug)
+        hoverTimer.current = setTimeout(() => setSettledEntity(entity), isQuick ? QUICK_DELAY : OPEN_DELAY)
         syncRect()
       } else {
         hoverTimer.current = setTimeout(() => {
@@ -628,16 +631,16 @@ export function WorldMap({
         }, CLOSE_DELAY)
       }
     },
-    [syncRect]
+    [syncRect, settledEntity, pinnedProjected]
   )
 
   // Derived rather than captured on hover, so the card tracks its dot while the
   // map is panned or zoomed underneath it.
-  const hoverPos = useMemo(() => {
-    if (!hoveredEntity) return null
-    const projected = projectedEntities.find((c) => c.entity.slug === hoveredEntity.slug)
+  const cardPos = useMemo(() => {
+    if (!settledEntity) return null
+    const projected = projectedEntities.find((c) => c.entity.slug === settledEntity.slug)
     return projected ? toScreen(projected) : null
-  }, [hoveredEntity, projectedEntities, toScreen])
+  }, [settledEntity, projectedEntities, toScreen])
 
   useEffect(() => {
     window.addEventListener('resize', syncRect)
@@ -954,12 +957,20 @@ export function WorldMap({
     [zoomAt, resetZoom]
   )
 
+  const [clickedSlug, setClickedSlug] = useState<string | null>(null)
+  const choose = useCallback(
+    (entity: Entity) => {
+      setClickedSlug(entity.slug)
+      onPlaceClick(entity)
+    },
+    [onPlaceClick]
+  )
   const handleClick = useCallback(
     (entity: Entity) => {
       const isInQuery = pinnedProjected.some((p) => p.entity.slug === entity.slug)
-      if (!draggedRef.current && !isInQuery) onPlaceClick(entity)
+      if (!draggedRef.current && !isInQuery) choose(entity)
     },
-    [onPlaceClick, pinnedProjected]
+    [choose, pinnedProjected]
   )
 
   // Two entries, looked up by slug — cheaper than normalizing a name per dot.
@@ -985,12 +996,12 @@ export function WorldMap({
   const arcOpacity = 0.45
 
   // The open card says the name already.
-  const cardSlug = settledEntity && hoveredEntity?.slug
+  const cardSlug = settledEntity?.slug
   const shownLabels = useMemo(() => cityLabels.filter((label) => label.slug !== cardSlug), [cityLabels, cardSlug])
 
-  // Source and target open their card at once, any other dot once the cursor has settled.
-  const hoveredPin = placed.find(({ projected }) => projected.entity.slug === hoveredEntity?.slug)
-  const openCard = hoveredEntity && hoverPos && area && (settledEntity || hoveredPin) ? hoveredEntity : null
+  // Source and target have a card already, which grows. Any other dot gets one.
+  const openPin = placed.find(({ projected }) => projected.entity.slug === cardSlug)
+  const openCard = cardPos && area && openPin?.placement.kind !== 'card' ? settledEntity : null
 
   /**
    * A zoom takes hit areas out from under the pointer, and the browser never
@@ -1122,15 +1133,19 @@ export function WorldMap({
 
       </div>
 
-      {/* Source and target keep their card on screen; pointing at one fades in
-          the full card over it, on the same anchor. */}
+      {/* Source and target keep their card on screen; it grows when pointed at. */}
       {placed.map(({ projected: { entity, ...point }, x, y, name, time, placement }) => (
         // The target's arrives with the line, also when the map moves meanwhile
-        // and a marker makes way for the card.
+        // and a marker makes way for the card. That of a dot just clicked was open
+        // and stays.
         <div
           key={entity.slug}
           className="map-fade"
-          style={{ animationDelay: `${arcData && entity.slug === targetProjected?.entity.slug ? arcData.ms * LANDED : 0}ms` }}
+          style={
+            entity.slug === clickedSlug
+              ? ({ '--fade-ms': '0ms' } as React.CSSProperties)
+              : { animationDelay: `${arcData && entity.slug === targetProjected?.entity.slug ? arcData.ms * LANDED : 0}ms` }
+          }
         >
           {placement.kind === 'marker' ? (
             <EdgeMarker
@@ -1154,7 +1169,7 @@ export function WorldMap({
               containerHeight={area!.height}
               side={placement.side}
               step={step}
-              size="compact"
+              expanded={entity.slug === cardSlug}
               pinnedTime={time}
               onHoverChange={(over) => handleHover(over ? entity : null)}
               now={now}
@@ -1177,23 +1192,22 @@ export function WorldMap({
         </div>
       )}
 
-      {/* The card of the dot under the cursor. One card for all of them, so a
-          sweep over several dots changes it and never leaves a trail. */}
+      {/* The card of the dot under the cursor. Each place has its own, so one fades
+          into the next. The wait to open keeps a sweep from leaving a trail. */}
       <AnimatePresence>
         {openCard && (
           <EntityCard
-            key="open"
+            key={openCard.slug}
             entity={openCard}
-            x={hoverPos!.x}
-            y={hoverPos!.y}
+            x={cardPos!.x}
+            y={cardPos!.y}
             containerWidth={area!.width}
             containerHeight={area!.height}
-            side={hoveredPin?.placement.kind === 'card' ? hoveredPin.placement.side : sideFor(hoverPos!, area!)}
+            side={sideFor(cardPos!, area!)}
             step={step}
-            size="full"
-            pinnedTime={hoveredPin?.time}
+            expanded
             onHoverChange={(over) => handleHover(over ? openCard : null)}
-            onClick={hoveredPin ? undefined : () => onPlaceClick(openCard)}
+            onClick={openPin ? undefined : () => choose(openCard)}
             now={now}
             use24h={use24h}
             homeCity={homeCity}

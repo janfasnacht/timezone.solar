@@ -125,7 +125,17 @@ body {
 /* How things on the map arrive. Each ends at the element's own style. */
 @media (prefers-reduced-motion: no-preference) {
   .map-fade {
-    animation: map-fade 150ms ease-out backwards;
+    animation: map-fade var(--fade-ms, 150ms) ease-out backwards;
+  }
+  /* A card growing in place. */
+  .map-card {
+    transition: padding 180ms ease-out, font-size 180ms ease-out, box-shadow 180ms ease-out;
+  }
+  .map-reveal {
+    transition: grid-template 180ms ease-out, opacity 180ms ease-out;
+  }
+  .map-reveal[data-open] > * {
+    animation: map-reveal 180ms;
   }
   .map-grow {
     animation: map-grow 150ms ease-out;
@@ -135,6 +145,31 @@ body {
   .map-draw {
     animation: map-draw var(--draw-ms) cubic-bezier(0.3, 0, 0.3, 1);
   }
+}
+/* A track of 0fr is as wide or high as nothing, one of 1fr as its text. */
+.map-reveal {
+  display: grid;
+  min-width: 0;
+  grid-template: auto / 0fr;
+  opacity: 0;
+}
+.map-reveal[data-axis='xy'] {
+  grid-template: 0fr / 0fr;
+}
+.map-reveal[data-open] {
+  grid-template: auto / 1fr;
+  opacity: 1;
+}
+.map-reveal[data-axis='xy'][data-open] {
+  grid-template: 1fr / 1fr;
+}
+.map-reveal > * {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.map-reveal[data-open] > * {
+  text-overflow: ellipsis;
 }
 /* How much of the arc is drawn. One number moves all its parts, and at rest it is 1. */
 @property --drawn {
@@ -152,6 +187,10 @@ body {
 }
 @keyframes map-fade {
   from { opacity: 0; }
+}
+/* No ellipsis while there is still room to come. */
+@keyframes map-reveal {
+  from, to { text-overflow: clip; }
 }
 @keyframes map-grow {
   from { transform: scale(0.7); }

@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   as before
 - A country's menu offers a place for every time it keeps, such as Lord Howe
   Island and Fernando de Noronha
+- The time between the hour buttons can be typed over: `17:30`, `5pm`, `noon`. It
+  keeps the day and both places
 
 ### Changed
 
@@ -55,7 +57,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the first place to the second: longer for a longer way, in one stroke across the
   date line, with the offset and the second card arriving as the line gets there.
   With reduced motion set, nothing moves
-- When the time changes, the part that changed rolls in: from below for later, from
+- On the map, the card of the first and second place grows into the detailed one when
+  pointed at, instead of being covered by it. With a card open, the next one follows
+  sooner
+- When the time changes, the digits that changed roll in: from below for later, from
   above for earlier
 
 ### Removed
