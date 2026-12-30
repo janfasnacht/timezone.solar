@@ -1,8 +1,9 @@
 import { getHeadCities } from './city-table'
 import { getAllEntities, type Entity } from './entities'
 import { FAMILIAR_AIRPORT_IATA, FAMILIAR_CITY_SLUGS } from './familiar-cities'
-import { ANCHOR_CITY_SLUGS, MAP_CITY_SLUGS } from './map-entities'
+import { ANCHOR_CITY_SLUGS, dotOf, MAP_CITY_SLUGS } from './map-entities'
 import { normalize } from './normalize'
+import { getCuratedCity } from './resolver'
 
 /** A tier base picks the band; log-population orders within it. Bands are wide
  *  enough that population never promotes a tail city past a curated one. */
@@ -73,30 +74,11 @@ let ranked: readonly RankedEntity[] | null = null
 export function getRankedMapEntities(): readonly RankedEntity[] {
   if (ranked) return ranked
   const curated = getAllEntities()
-  const seen = new Set(curated.map((e) => e.slug))
   const cityNameBySlug = new Map(curated.map((e) => [e.slug, e.displayName]))
   const out: RankedEntity[] = curated.map((entity) => ({ entity, rank: rankOf(entity, cityNameBySlug) }))
 
   for (const row of getHeadCities()) {
-    const slug = row.city.toLowerCase().replace(/\s+/g, '-')
-    if (seen.has(slug)) continue
-    seen.add(slug)
-    out.push({
-      rank: TIER.tailCity + popScore(row.pop),
-      entity: {
-        kind: 'city',
-        slug,
-        displayName: row.city,
-        country: row.country,
-        countryCode: row.iso2,
-        iana: row.timezone,
-        lat: row.lat,
-        lng: row.lng,
-        aliases: [],
-        wikidataId: null,
-        vibes: null,
-      },
-    })
+    if (!getCuratedCity(row.id)) out.push({ rank: TIER.tailCity + popScore(row.pop), entity: dotOf(row) })
   }
 
   out.sort((a, b) => b.rank - a.rank)

@@ -1,6 +1,7 @@
 import { m, useReducedMotion } from 'motion/react'
 import type { Entity } from '@/engine/entities'
 import { placeLabel } from '@/engine/place-label'
+import { placeOfDot } from '@/engine/place-link'
 import { zoneClock } from '@/lib/zoneClock'
 import type { HomeCity } from '@/lib/preferences'
 import { CARD_GAP, CARD_MARGIN, CARD_MAX_WIDTH, TOP_SAFE_PX, type Side } from './cardPlacement'
@@ -27,6 +28,8 @@ interface EntityCardProps {
   pinnedTime?: string
   /** Keeps the dot lit while the cursor is on the card. */
   onHoverChange?: (hovered: boolean) => void
+  /** The card lies over its dot, so it takes the dot's clicks. Absent for a place already asked about. */
+  onClick?: () => void
 }
 
 /**
@@ -49,6 +52,7 @@ export function EntityCard({
   homeCity,
   pinnedTime,
   onHoverChange,
+  onClick,
 }: EntityCardProps) {
   const reduceMotion = useReducedMotion()
   const clock = zoneClock(entity.iana, now, use24h, {
@@ -62,9 +66,8 @@ export function EntityCard({
 
   // An airport's code says neither where it is nor what it serves, so it names
   // its city too. Compact has room for the name and nothing else.
-  const title = isFull
-    ? placeLabel({ city: entity.displayName, country: entity.country, entitySlug: entity.slug })
-    : entity.displayName
+  const place = placeOfDot(entity)
+  const title = isFull ? placeLabel({ ...place, city: place.displayName }) : entity.displayName
   const time = isFull ? clock.time : pinnedTime ?? clock.time
 
   // Percentages in a translate are of the card itself, whatever its text made it.
@@ -82,7 +85,7 @@ export function EntityCard({
   return (
     <m.div
       data-keeps-hover
-      className={`absolute top-0 left-0 z-30 flex justify-center ${isFull ? '' : 'map-fade'} ${onHoverChange ? 'pointer-events-auto cursor-pointer' : 'pointer-events-none'}`}
+      className={`absolute top-0 left-0 z-30 flex justify-center ${isFull ? '' : 'map-fade'} ${onHoverChange ? 'pointer-events-auto' : 'pointer-events-none'} ${onClick ? 'cursor-pointer' : ''}`}
       initial={isFull ? { opacity: 0 } : false}
       animate={{ opacity: 1, pointerEvents: 'auto' }}
       // On its way out a card must not catch the pointer and open itself again.
@@ -90,6 +93,7 @@ export function EntityCard({
       transition={{ duration: reduceMotion ? 0 : 0.15 }}
       onMouseEnter={() => onHoverChange?.(true)}
       onMouseLeave={() => onHoverChange?.(false)}
+      onClick={onClick}
       style={{
         transform: `translate(${shift.x}, ${shift.y})`,
         [shift.gap]: CARD_GAP,

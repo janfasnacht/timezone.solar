@@ -1,9 +1,9 @@
 import { IANAZone } from 'luxon'
 import { loadCityById, loadNames, lookupCityById } from './city-table'
-import { getAllEntities, getEntityBySlug } from './entities'
+import { getEntityBySlug, type Entity } from './entities'
 import { normalize } from './normalize'
 import { wordsFor } from './place-choices'
-import { parseUtcOffset, resolveEntity, resolveExactly, resolveLocation, resolvePlaceId } from './resolver'
+import { getCuratedCity, parseUtcOffset, resolveEntity, resolveExactly, resolveLocation, resolvePlaceId } from './resolver'
 import type { LocationRef } from './types'
 
 /**
@@ -18,21 +18,16 @@ const PLACE_ID = /^(.*)-(\d+)$/
 const slugify = (name: string) => normalize(name).replaceAll(' ', '-')
 const unslug = (part: string) => part.replaceAll('-', ' ').trim()
 
-let slugByPlaceId: Map<number, string> | null = null
-
 /** However a curated city was asked for, it has one link. */
 function curatedSlug(ref: LocationRef): string | undefined {
-  slugByPlaceId ??= new Map(getAllEntities().flatMap((entity) => {
-    const place = entity.kind === 'city' ? resolveEntity(entity).primary : null
-    return place?.placeId && place.entitySlug ? [[place.placeId, entity.slug]] : []
-  }))
-  return ref.placeId ? slugByPlaceId.get(ref.placeId) : ref.entitySlug
+  return ref.placeId ? getCuratedCity(ref.placeId)?.slug : ref.entitySlug
 }
 
 export function linkPart(ref: LocationRef): string {
   const slug = curatedSlug(ref)
-  // Vatican City is also a country, and is read as one.
-  if (slug && resolveLinkPart(slug)?.placeId === ref.placeId) return slug
+  // Vatican City is also a country, and `ist` a timezone. They are read as those.
+  const read = slug ? resolveLinkPart(slug) : null
+  if (slug && read?.placeId === ref.placeId && read?.iana === ref.iana) return slug
   if (ref.placeId) return `${slugify(ref.displayName)}-${ref.placeId}`
   if (ref.kind === 'city') return ref.iana
   return ref.resolveMethod === 'utc-offset' ? ref.displayName.toLowerCase() : slugify(ref.displayName)
@@ -60,6 +55,14 @@ export function placeOfZone(iana: string): LocationRef {
 function withWords(ref: LocationRef): LocationRef {
   const row = ref.placeId && lookupCityById(ref.placeId)
   return row ? { ...ref, input: wordsFor(row, ref.displayName) } : ref
+}
+
+/** The place a dot on the map stands for. Its name alone can mean another. */
+export function placeOfDot(entity: Entity): LocationRef {
+  if (entity.kind !== 'city' || entity.placeId === undefined) return withWords(resolveEntity(entity).primary)
+  const { iana, displayName, country } = entity
+  // A few places come from the timezone database and have no number.
+  return withWords(resolvePlaceId(entity.placeId) ?? { iana, displayName, country, kind: 'city', resolveMethod: 'city-db' })
 }
 
 /** Null when it names nothing we know. Load first, or a small place is missed. */

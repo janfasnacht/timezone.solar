@@ -3,7 +3,7 @@ import type { LocationRef, LocationKind, ResolveResult } from './types'
 import { CITY_ALIASES, US_STATE_TIMEZONES, SUBNATIONAL_ABBREVIATIONS } from './aliases'
 import { TZ_ABBREVIATIONS, TZ_ABBREVIATION_LABELS } from './constants'
 import { countryLabel, lookupCountry } from './countries'
-import { isAt, lookupEntity, type Entity } from './entities'
+import { getAllEntities, isAt, lookupEntity, type Entity } from './entities'
 import { isEverydayWord } from './noise-words'
 import { normalize } from './normalize'
 import {
@@ -328,6 +328,17 @@ export function resolveEntity(entity: Entity, normalizedKey?: string): ResolveRe
     result.primary.entitySlug = entity.slug
   }
   return result
+}
+
+let curatedByPlaceId: Map<number, Entity> | null = null
+
+/** The curated city that is the place with this GeoNames ID. */
+export function getCuratedCity(placeId: number): Entity | undefined {
+  curatedByPlaceId ??= new Map(getAllEntities().flatMap((entity) => {
+    const place = entity.kind === 'city' ? resolveEntity(entity).primary : null
+    return place?.placeId && place.entitySlug ? [[place.placeId, entity]] : []
+  }))
+  return curatedByPlaceId.get(placeId)
 }
 
 /** The place with this GeoNames ID, if it has loaded. */

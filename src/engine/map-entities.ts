@@ -1,6 +1,8 @@
-import { lookupCities } from './city-table'
-import { lookupEntity, type Entity } from './entities'
+import { lookupCities, lookupCityById, type CityRow } from './city-table'
+import { getEntityBySlug, lookupEntity, type Entity } from './entities'
 import { normalize } from './normalize'
+import { getCuratedCity } from './resolver'
+import type { LocationRef } from './types'
 
 /**
  * Curated set of ~90 city slugs that carry the world map.
@@ -158,34 +160,41 @@ export const ANCHOR_CITY_SLUGS: ReadonlySet<string> = new Set([
   'sydney', 'melbourne', 'auckland', 'perth',
 ])
 
-/**
- * An entity by name for map rendering: curated entities first, then the same
- * population-ordered bucket the resolver answers from, so the dot on the map is
- * the city on the card. Used for a conversion's source and target, which are
- * drawn whatever the density pass decides. The zone picks between places that
- * share a name: San José is a capital and a city in California.
- */
-export function findEntityForMap(name: string, iana: string): Entity | null {
-  const entity = lookupEntity(name)
-  if (entity?.iana === iana) return entity
-
-  const results = lookupCities(normalize(name)) ?? []
-  const inZone = results.find((row) => row.timezone === iana)
-  if (!inZone && entity) return entity
-  const best = inZone ?? results[0]
-  if (!best) return null
+/** A city that is not curated, as a dot. */
+export function dotOf(row: CityRow): Entity {
   return {
     kind: 'city',
-    // Two Portlands in one conversion are two marks.
-    slug: best.city.toLowerCase().replace(/\s+/g, '-') + (entity || best !== results[0] ? `@${best.timezone}` : ''),
-    displayName: best.city,
-    country: best.country,
-    countryCode: best.iso2,
-    iana: best.timezone,
-    lat: best.lat,
-    lng: best.lng,
+    // Names repeat, numbers do not.
+    slug: `${normalize(row.city).replaceAll(' ', '-')}-${row.id}`,
+    placeId: row.id,
+    displayName: row.city,
+    country: row.country,
+    countryCode: row.iso2,
+    iana: row.timezone,
+    lat: row.lat,
+    lng: row.lng,
     aliases: [],
     wikidataId: null,
     vibes: null,
   }
+}
+
+/**
+ * The dot of a conversion's source or target, drawn whatever the density pass
+ * decides. A country or a timezone is no one place and goes by its capital or
+ * its name; the zone then picks between places that share it.
+ */
+export function findEntityForMap(name: string, iana: string, place?: Pick<LocationRef, 'placeId' | 'entitySlug'>): Entity | null {
+  const row = place?.placeId && lookupCityById(place.placeId)
+  if (row) return getCuratedCity(row.id) ?? dotOf(row)
+  const airport = getEntityBySlug(place?.entitySlug ?? '')
+  if (airport) return airport
+
+  const entity = lookupEntity(name)
+  if (entity?.iana === iana) return entity
+  const results = lookupCities(normalize(name)) ?? []
+  const inZone = results.find((row) => row.timezone === iana)
+  if (!inZone && entity) return entity
+  const best = inZone ?? results[0]
+  return best ? getCuratedCity(best.id) ?? dotOf(best) : null
 }
