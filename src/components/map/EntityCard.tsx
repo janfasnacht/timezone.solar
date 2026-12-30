@@ -1,3 +1,4 @@
+import { m, useReducedMotion } from 'motion/react'
 import type { Entity } from '@/engine/entities'
 import { placeLabel } from '@/engine/place-label'
 import { zoneClock } from '@/lib/zoneClock'
@@ -31,8 +32,8 @@ interface EntityCardProps {
 /**
  * The card on the map, at both sizes. It hangs from its dot and slides along it
  * at the edge of the screen, by a transform that knows the card's real size, so
- * growing to `full` extends it rather than moving it. The gap is padding on the
- * wrapper, so there is no dead space between dot and card.
+ * the `full` one covers the `compact` one of the same dot. The gap is padding on
+ * the wrapper, so there is no dead space between dot and card.
  */
 export function EntityCard({
   entity,
@@ -49,6 +50,7 @@ export function EntityCard({
   pinnedTime,
   onHoverChange,
 }: EntityCardProps) {
+  const reduceMotion = useReducedMotion()
   const clock = zoneClock(entity.iana, now, use24h, {
     iana: homeCity?.iana ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
     name: homeCity?.city ?? 'you',
@@ -78,8 +80,14 @@ export function EntityCard({
   }[side]
 
   return (
-    <div
-      className={`absolute top-0 left-0 z-30 flex justify-center ${onHoverChange ? 'pointer-events-auto cursor-pointer' : 'pointer-events-none'}`}
+    <m.div
+      data-keeps-hover
+      className={`absolute top-0 left-0 z-30 flex justify-center ${isFull ? '' : 'map-fade'} ${onHoverChange ? 'pointer-events-auto cursor-pointer' : 'pointer-events-none'}`}
+      initial={isFull ? { opacity: 0 } : false}
+      animate={{ opacity: 1, pointerEvents: 'auto' }}
+      // On its way out a card must not catch the pointer and open itself again.
+      exit={{ opacity: 0, pointerEvents: 'none' }}
+      transition={{ duration: reduceMotion ? 0 : 0.15 }}
       onMouseEnter={() => onHoverChange?.(true)}
       onMouseLeave={() => onHoverChange?.(false)}
       style={{
@@ -117,6 +125,6 @@ export function EntityCard({
           <div className="truncate text-[0.7rem] text-muted-foreground">{clock.offset}</div>
         )}
       </div>
-    </div>
+    </m.div>
   )
 }

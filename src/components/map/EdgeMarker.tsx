@@ -20,7 +20,7 @@ export function EdgeMarker({ name, time, box, step, angle, onClick }: EdgeMarker
     <Button
       onClick={onClick}
       aria-label={`Show ${name} on the map`}
-      className={`absolute top-0 left-0 z-30 flex items-center justify-between gap-2 rounded-full border border-border bg-surface/90 px-3 text-left backdrop-blur-sm transition-colors hover:border-accent-border ${
+      className={`map-fade absolute top-0 left-0 z-30 flex items-center justify-between gap-2 rounded-full border border-border bg-surface/90 px-3 text-left backdrop-blur-sm transition-colors hover:border-accent-border ${
         pointsLeft ? '' : 'flex-row-reverse'
       }`}
       style={{

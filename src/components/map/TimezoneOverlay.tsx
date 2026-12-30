@@ -1,5 +1,6 @@
 import { memo, useMemo, useState, useCallback } from 'react'
 import { IANAZone } from 'luxon'
+import { m, useReducedMotion } from 'motion/react'
 import type { Feature, FeatureCollection, Geometry, GeoJsonProperties } from 'geojson'
 import type { GeoPath, GeoPermissibleObjects } from 'd3-geo'
 
@@ -116,6 +117,7 @@ export function TimezoneOverlay({
   px,
   highlight = NO_HIGHLIGHT,
 }: TimezoneOverlayProps) {
+  const reduceMotion = useReducedMotion()
   const [hoveredOffset, setHoveredOffset] = useState<number | null>(null)
   const [mousePos, setMousePos] = useState<{ x: number; y: number } | null>(null)
 
@@ -187,7 +189,13 @@ export function TimezoneOverlay({
   const gap = 14 * px
 
   return (
-    <g className="timezone-overlay" style={{ transition: 'opacity 200ms ease-out' }}>
+    <m.g
+      className="timezone-overlay"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.2 }}
+    >
       <Bands
         zones={mergedZones}
         hoveredOffset={hoveredOffset}
@@ -254,6 +262,6 @@ export function TimezoneOverlay({
           </text>
         </g>
       )}
-    </g>
+    </m.g>
   )
 }

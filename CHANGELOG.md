@@ -50,6 +50,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   grow with the window while city names and cards stayed small. A name now stands
   clear of its own dot, moves to another side where it would touch something, and
   its dot is drawn stronger
+- The map moves instead of jumping. The zoom buttons, a double-click and the reset
+  glide, cards and the timezone layer fade, and a new search draws its arc from
+  the first place to the second. With reduced motion set, nothing does
 
 ### Removed
 
@@ -93,6 +96,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the city was off screen: Beijing over the Black Sea. The map now opens on the
   two places, and one still out of view gets a marker at the edge that points to
   it and, when tapped, goes there. Cards no longer cover each other or city names
+- A city's card on the map could stay open after zooming, wherever the pointer went
 - The About page credited city icons the site no longer ships
 - Swapping showed both times in the browser's own timezone. From Zurich, the
   swap of `3pm nyc to tokyo` read 21:00 on both sides
