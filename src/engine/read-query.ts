@@ -56,19 +56,20 @@ function splitAdjacentPlaces(parsed: ParsedQuery): ParsedQuery {
   const joined = parsed.targetLocation
   if (parsed.sourceLocation !== null || resolveExactly(joined)) return parsed
 
-  const words = joined.split(' ')
+  // `London-Tokyo` and `London/Tokyo` too.
+  const cuts = [...joined.matchAll(/[\s,/–-]+/g)].filter(({ index }) => index > 0)
   const splitWhere = (test: (first: string, second: string) => boolean): ParsedQuery | null => {
-    for (let cut = 1; cut < words.length; cut++) {
-      const first = words.slice(0, cut).join(' ')
-      const second = words.slice(cut).join(' ')
-      if (test(first, second)) return { ...parsed, sourceLocation: first, targetLocation: second }
+    for (const { 0: gap, index } of cuts) {
+      const first = joined.slice(0, index)
+      const second = joined.slice(index + gap.length)
+      if (second && test(first, second)) return { ...parsed, sourceLocation: first, targetLocation: second }
     }
     return null
   }
 
   const certain = splitWhere(areBothWellKnown)
   if (certain) return certain
-  if (words.length < 2 || resolveLocation(joined) || suggestPlace(joined)) return parsed
+  if (cuts.length === 0 || resolveLocation(joined) || suggestPlace(joined)) return parsed
   return splitWhere(areTwoPlaces) ?? splitWhere(isPlaceAndNearMiss) ?? parsed
 }
 
@@ -88,7 +89,8 @@ function weightOfName(words: string[]): number {
   const key = normalize(words.join(' '))
   // Names in other scripts are filed under nothing.
   const row = key ? lookupCities(key)?.[0] : undefined
-  return row ? weightOf(key, row) : 0
+  // A place of unknown size is still one.
+  return row ? weightOf(key, row) + 1 : 0
 }
 
 /** A well-known place, or two with a connector between them. */
@@ -144,8 +146,14 @@ function cutsName(words: string[], from: number, to: number): boolean {
   return (from > 0 && isCut(from - 1, from)) || (to < words.length && isCut(to, to - 1))
 }
 
+/** `Best Netherlands`, with nothing else asked: a town, though `best` is a filler word. */
+function isPlaceInCountry(words: string[]): boolean {
+  return words.length > 1 && classifyToken(words[0]) === 'NOISE' && getQualifierVocabulary().has(normalize(words[words.length - 1]))
+}
+
 /** The longest name we know. `The Valley` holds against Valley unless that is clearly larger. */
 const knownNameAt: NameAt = (words, from) => {
+  if (from === 0 && isPlaceInCountry(words) && resolveExactly(words.join(' '))) return words.length
   const found = spansFrom(words, from).find((span) => {
     const to = from + span.length
     const isKnown = endsInPostalCode(span, words[to])
@@ -172,7 +180,10 @@ function runsOf(location: string): string[] {
  * The filler words that occur in names, the only ones worth a fetch: `london
  * time` and `show me london` should be answered at once.
  */
-const PARTICLES = new Set(['a', 'an', 'can', 'do', 'i', 'my', 'so', 'the'])
+const PARTICLES = new Set([
+  'a', 'am', 'an', 'be', 'best', 'by', 'can', 'day', 'do', 'end', 'far', 'good', 'had', 'i', 'just', 'land', 'last', 'let',
+  'my', 'of', 'on', 'over', 'so', 'start', 'than', 'the', 'why',
+])
 
 const isNamePart = (word: string) => classifyToken(word) !== 'NOISE' || PARTICLES.has(word.toLowerCase()) || isUnpronounceable(word)
 
@@ -183,6 +194,7 @@ const isNamePart = (word: string) => classifyToken(word) !== 'NOISE' || PARTICLE
 export function loadPlacesFor(input: string): Promise<void> | null {
   const spans: string[] = []
   const { parsed } = parse(input, (words, from) => {
+    if (from === 0 && isPlaceInCountry(words) && words.every(isNamePart)) spans.push(normalize(words.slice(0, -1).join(' ')))
     for (const span of spansFrom(words, from)) {
       const whole = widen(words, from, from + span.length)
       if (endsInPostalCode(span, words[from + span.length])) spans.push(normalize(span.slice(0, -1).join(' ')))

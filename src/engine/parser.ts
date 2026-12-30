@@ -7,7 +7,7 @@ import {
   removeConnectorBeforeTime,
   stripLeadingConnectors,
 } from './parser-utils'
-import { classifyToken, type TokenTypeExtended } from './noise-words'
+import { classifyToken, stemOf, type TokenTypeExtended } from './noise-words'
 import { CITY_ALIASES, US_STATE_TIMEZONES } from './aliases'
 import { COUNTRY_PHRASES } from './countries'
 import type { MatchType } from './confidence'
@@ -176,10 +176,18 @@ function greedyExtract(tokens: ExtendedToken[]): {
   }
 }
 
-/** `tokyo when it is 3pm in zurich`: the time belongs to the place after `when`. */
+/**
+ * `tokyo when it is 3pm in zurich`: the time belongs to the place after `when`.
+ * `what time is it in tokyo at 3pm zurich`: to the place right after it.
+ */
 function isAskedBackwards(tokens: ExtendedToken[]): boolean {
-  const when = tokens.findIndex((t, i) => /^(when|if)$/i.test(t.value) && tokens.slice(0, i).some((before) => before.type === 'LOCATION'))
-  const after = when < 0 ? [] : tokens.slice(when).map((t) => t.type)
+  const place = tokens.findIndex((t) => t.type === 'LOCATION')
+  if (place < 0) return false
+  const asksTime = tokens.slice(0, place).some((t) => t.value.toLowerCase() === 'time')
+  const from = tokens.findIndex((t, i) => i > place && (
+    /^(when|if)$/i.test(t.value) || (asksTime && t.type === 'TIME' && tokens[i + 1]?.type === 'LOCATION')
+  ))
+  const after = from < 0 ? [] : tokens.slice(from).map((t) => t.type)
   return after.includes('TIME') && after.includes('LOCATION')
 }
 
@@ -198,7 +206,7 @@ export function parse(input: string, nameAt: NameAt = () => 0): ParseResult {
   let dateModifier: ParsedQuery['dateModifier'] = null
   const afterDateMod = allTokens.filter((t) => {
     if (t.type === 'DATE_MODIFIER') {
-      dateModifier = DATE_MODIFIERS[t.value.toLowerCase()] ?? null
+      dateModifier = DATE_MODIFIERS[stemOf(t.value)] ?? null
       return false
     }
     return true
@@ -267,9 +275,11 @@ function buildParsedQuery(
     timeRef = { type: 'now' }
   }
 
+  // `it's 3pm in London, what time is it in Tokyo`
+  const withoutComma = (name: string) => name.replace(/[,;:!]+$/, '')
   return {
-    sourceLocation: extracted.sourceLocation,
-    targetLocation: extracted.targetLocation,
+    sourceLocation: extracted.sourceLocation && withoutComma(extracted.sourceLocation),
+    targetLocation: withoutComma(extracted.targetLocation),
     time: timeRef,
     dateModifier,
   }
