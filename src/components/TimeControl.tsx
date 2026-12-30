@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react'
 import { DateTime } from 'luxon'
 import { StepButton } from '@/components/ui/Button'
+import { RollingTime } from '@/components/ui/RollingTime'
 import { Tooltip } from '@/components/ui/Tooltip'
 
 interface TimeControlProps {
@@ -68,7 +69,9 @@ export function TimeControl({
           isLive ? 'text-muted-foreground' : 'text-foreground'
         }`}
       >
-        <span className="font-mono text-sm leading-none font-medium">{time}</span>
+        <span className="font-mono text-sm leading-none font-medium">
+          {anchor ? <RollingTime key={anchor.zoneName} time={time} at={anchor.toMillis()} /> : time}
+        </span>
         {dayLabel && <span className="text-[0.7rem] leading-none text-muted-foreground">{dayLabel}</span>}
       </span>
       <Tooltip label="1 hour later">
