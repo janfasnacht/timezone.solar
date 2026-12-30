@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/Button'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import { DateTime } from 'luxon'
 import { MenuAction } from '@/components/ui/MenuControls'
@@ -35,6 +35,8 @@ export function PlaceLabel({ place, location, at, onChoose }: PlaceLabelProps) {
     return () => { current = false }
   }, [location, moment])
 
+  const parts = label.split(/(?<=,) /)
+
   // The name was not known. It may be a slip, or a place we lack.
   const guess = location.resolveMethod === 'fuzzy' && location.input && (
     <div className="mt-0.5 text-[0.75rem] text-muted-foreground/80 italic">closest name to “{location.input}”</div>
@@ -59,14 +61,22 @@ export function PlaceLabel({ place, location, at, onChoose }: PlaceLabelProps) {
         trigger={
           <Button
             onClick={() => setOpen((v) => !v)}
-            className={`-mx-2 -my-2 flex items-center gap-1 rounded-md px-2 py-2 text-left text-[0.85rem] transition-colors ${
+            className={`-mx-2 -my-2 block rounded-md px-2 py-2 text-left text-balance text-[0.85rem] transition-colors ${
               open ? 'text-accent' : 'text-muted-foreground hover:text-foreground'
             }`}
             aria-label={`${label} — change`}
             aria-expanded={open}
           >
-            {label}
-            <ChevronDown size={13} className="shrink-0" aria-hidden />
+            {/* Breaks after a comma, and the arrow stays with the last part. */}
+            {parts.map((part, i) => (
+              <Fragment key={i}>
+                {i > 0 && ' '}
+                <span className="inline-block">
+                  {part}
+                  {i === parts.length - 1 && <ChevronDown size={13} className="ml-1 inline align-[-0.15em]" aria-hidden />}
+                </span>
+              </Fragment>
+            ))}
           </Button>
         }
       >

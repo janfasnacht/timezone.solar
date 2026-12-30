@@ -1,5 +1,6 @@
 import { ActionLink, Button } from '@/components/ui/Button'
 import { useState, useRef, useCallback } from 'react'
+import { Settings } from 'lucide-react'
 import { DateTime } from 'luxon'
 import { usePreferences } from '@/hooks/usePreferences'
 import { useLiveClock } from '@/hooks/useLiveClock'
@@ -76,6 +77,9 @@ function CityField({ detected, dropUp }: { detected: string; dropUp: boolean }) 
         <input
           type="text"
           aria-label="Your city"
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
           value={value}
           onChange={(e) => {
             setDraft(e.target.value)
@@ -89,7 +93,8 @@ function CityField({ detected, dropUp }: { detected: string; dropUp: boolean }) 
             }, 150)
           }}
           placeholder={detected}
-          className="h-8 pointer-coarse:h-11 w-full rounded-lg border border-border bg-transparent px-2.5 font-serif text-[0.95rem] text-foreground outline-none transition-colors placeholder:font-sans placeholder:text-[0.8rem] placeholder:text-muted-foreground/50 focus:border-accent"
+          // iOS zooms the page into a field with text smaller than 16 px.
+          className="h-8 pointer-coarse:h-11 w-full rounded-lg border border-border bg-transparent px-2.5 font-serif text-[0.95rem] pointer-coarse:text-base text-foreground outline-none transition-colors placeholder:font-sans placeholder:text-[0.8rem] placeholder:text-muted-foreground/50 focus:border-accent"
         />
         {suggestions.length > 0 && (
           <div className={`absolute inset-x-0 z-10 overflow-hidden rounded-lg border border-border bg-surface shadow-lg ${dropUp ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
@@ -159,15 +164,6 @@ function SettingsPanel({ iana, detected, dropUp, onNavigate }: { iana: string; d
   )
 }
 
-function GearIcon() {
-  return (
-    <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M6.86 1.45a1.2 1.2 0 0 1 2.28 0l.2.6a1.2 1.2 0 0 0 1.55.7l.58-.23a1.2 1.2 0 0 1 1.61 1.14l-.02.62a1.2 1.2 0 0 0 1.02 1.22l.61.1a1.2 1.2 0 0 1 .8 2.03l-.44.44a1.2 1.2 0 0 0-.15 1.58l.35.52a1.2 1.2 0 0 1-.57 1.84l-.58.2a1.2 1.2 0 0 0-.78 1.38l.12.61a1.2 1.2 0 0 1-1.72 1.22l-.52-.33a1.2 1.2 0 0 0-1.53.24l-.38.49a1.2 1.2 0 0 1-2.14-.43l-.13-.61a1.2 1.2 0 0 0-1.28-.95l-.62.05a1.2 1.2 0 0 1-1.18-1.58l.22-.58a1.2 1.2 0 0 0-.65-1.52l-.56-.26a1.2 1.2 0 0 1-.24-2.1l.5-.37a1.2 1.2 0 0 0 .43-1.5l-.28-.56a1.2 1.2 0 0 1 1.1-1.72h.62a1.2 1.2 0 0 0 1.17-.88l.14-.61Z" />
-      <circle cx="8" cy="8" r="2.5" />
-    </svg>
-  )
-}
-
 /** "Europe/Zurich" is a database key; "Zürich" is where you are. */
 function cityFromZone(iana: string) {
   return iana.split('/').pop()?.replace(/_/g, ' ') ?? iana
@@ -215,7 +211,7 @@ export function SettingsMenu({ open, onOpenChange, asButton = false }: SettingsM
         open ? 'border-accent/40 text-accent' : 'border-border text-muted-foreground'
       }`}
     >
-      <GearIcon />
+      <Settings size={17} strokeWidth={1.5} />
     </Button>
   ) : (
     <Button
