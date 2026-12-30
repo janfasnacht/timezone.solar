@@ -76,7 +76,7 @@ export function EntityCard({
 
   return (
     <div
-      className={`absolute top-0 left-0 z-50 flex justify-center ${onHoverChange ? 'pointer-events-auto cursor-pointer' : 'pointer-events-none'}`}
+      className={`absolute top-0 left-0 z-30 flex justify-center ${onHoverChange ? 'pointer-events-auto cursor-pointer' : 'pointer-events-none'}`}
       onMouseEnter={() => onHoverChange?.(true)}
       onMouseLeave={() => onHoverChange?.(false)}
       style={{
