@@ -52,7 +52,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   its dot is drawn stronger
 - The map moves instead of jumping. The zoom buttons, a double-click and the reset
   glide, cards and the timezone layer fade, and a new search draws its arc from
-  the first place to the second. With reduced motion set, nothing does
+  the first place to the second: longer for a longer way, in one stroke across the
+  date line, with the offset and the second card arriving as the line gets there.
+  With reduced motion set, nothing moves
 
 ### Removed
 

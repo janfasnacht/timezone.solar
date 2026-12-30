@@ -125,17 +125,30 @@ body {
 /* How things on the map arrive. Each ends at the element's own style. */
 @media (prefers-reduced-motion: no-preference) {
   .map-fade {
-    animation: map-fade 150ms ease-out;
+    animation: map-fade 150ms ease-out backwards;
   }
   .map-grow {
     animation: map-grow 150ms ease-out;
     transform-box: fill-box;
     transform-origin: center;
   }
-  /* On a path with pathLength 1. */
   .map-draw {
-    animation: map-draw 600ms ease-out;
+    animation: map-draw var(--draw-ms) cubic-bezier(0.3, 0, 0.3, 1);
   }
+}
+/* How much of the arc is drawn. One number moves all its parts, and at rest it is 1. */
+@property --drawn {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+/* The dash is a little over the whole arc, so no rounding leaves a gap at its end. */
+.map-arc {
+  stroke-dasharray: 1.02 3;
+  stroke-dashoffset: calc(((1 - var(--drawn)) * 1.02 + var(--start)) * 1px);
+}
+.map-arc-label {
+  opacity: clamp(0, (var(--drawn) - var(--start)) * 6, 1);
 }
 @keyframes map-fade {
   from { opacity: 0; }
@@ -144,8 +157,7 @@ body {
   from { transform: scale(0.7); }
 }
 @keyframes map-draw {
-  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  from { --drawn: 0; }
 }
 
 /* Page glow effect — radial gradient behind logo area */

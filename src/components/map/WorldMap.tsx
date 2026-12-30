@@ -1,6 +1,6 @@
-import { Fragment, useMemo, useState, useRef, useCallback, useEffect, useLayoutEffect } from 'react'
+import { useMemo, useState, useRef, useCallback, useEffect, useLayoutEffect } from 'react'
 import { AnimatePresence } from 'motion/react'
-import { geoNaturalEarth1, geoPath, geoGraticule10, geoInterpolate } from 'd3-geo'
+import { geoNaturalEarth1, geoPath, geoDistance, geoGraticule10, geoInterpolate } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { Topology, GeometryCollection } from 'topojson-specification'
 import type { Feature, LineString } from 'geojson'
@@ -25,6 +25,7 @@ import { EntityLayer, LabelLayer, type PlacedLabel, type ProjectedEntity } from 
 import { BaseLayers, TerminatorLayer } from './BaseLayers'
 import { EntityCard } from './EntityCard'
 import { EdgeMarker } from './EdgeMarker'
+import { arcPieces, drawMs, LANDED } from './arcMotion'
 import { panToCenter, panToShow, placePins, sideFor, TOP_SAFE_PX, type Area, type Point } from './cardPlacement'
 import { airportMarkSize, ARC_PX, cityDotRadius, NAME_GAP_PX, NAME_PX, OFFSET_PX, sizeStep } from './markStyle'
 import { dotCounter, placeName, type PlacedName } from './namePlacement'
@@ -494,7 +495,8 @@ export function WorldMap({
       const at = projection(c)
       return at ? [{ x: at[0], y: at[1] }] : []
     })
-    return { d, points, midX: midProjected[0], midY: midProjected[1] }
+    const [midX, midY] = midProjected
+    return { ...arcPieces(d, { x: midX, y: midY }), ms: drawMs(geoDistance(a, b)), points, midX, midY }
   }, [sourceProjected, targetProjected, isSameCity, pathGenerator, projection])
 
   /**
@@ -1057,33 +1059,33 @@ export function WorldMap({
 
         {/* Great-circle connection arc. A new pair draws it, from source to target. */}
         {arcData && (
-          <Fragment key={pair}>
-            <path
-              className="map-draw"
-              pathLength={1}
-              d={arcData.d}
-              fill="none"
-              stroke="var(--color-accent)"
-              strokeWidth={ARC_PX.glow * px}
-              strokeOpacity={arcOpacity * 0.3}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              className="map-draw"
-              pathLength={1}
-              d={arcData.d}
-              fill="none"
-              stroke="var(--color-accent)"
-              strokeWidth={ARC_PX.line * px}
-              strokeOpacity={arcOpacity}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            {/* Offset label — sits on the geodesic midpoint */}
+          <g key={pair} className="map-draw" style={{ '--draw-ms': `${arcData.ms}ms` } as React.CSSProperties}>
+            {arcData.pieces.flatMap(({ d, start, length }) =>
+              [
+                { width: ARC_PX.glow, opacity: arcOpacity * 0.3 },
+                { width: ARC_PX.line, opacity: arcOpacity },
+              ].map(({ width, opacity }) => (
+                <path
+                  key={`${start} ${width}`}
+                  className="map-arc"
+                  // A length of 1 is the whole arc, whichever stretch this is.
+                  pathLength={length}
+                  style={{ '--start': start } as React.CSSProperties}
+                  d={d}
+                  fill="none"
+                  stroke="var(--color-accent)"
+                  strokeWidth={width * px}
+                  strokeOpacity={opacity}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              ))
+            )}
+            {/* Offset label — sits on the geodesic midpoint, and comes as the line passes */}
             {arcLabelIsClear && conversion?.offsetDifference && (
               <text
-                className="map-fade"
+                className="map-fade map-arc-label"
+                style={{ '--start': arcData.midAt } as React.CSSProperties}
                 x={arcData.midX}
                 y={arcData.midY - 8 * px}
                 textAnchor="middle"
@@ -1098,7 +1100,7 @@ export function WorldMap({
                 {conversion.offsetDifference}
               </text>
             )}
-          </Fragment>
+          </g>
         )}
 
         {/* Entity markers (cities and airports) */}
@@ -1122,39 +1124,45 @@ export function WorldMap({
 
       {/* Source and target keep their card on screen; pointing at one fades in
           the full card over it, on the same anchor. */}
-      {placed.map(({ projected: { entity, ...point }, x, y, name, time, placement }) =>
-        placement.kind === 'marker' ? (
-          <EdgeMarker
-            key={entity.slug}
-            name={name}
-            time={time}
-            box={placement.box}
-            step={step}
-            angle={placement.angle}
-            onClick={() => {
-              const at = toScreenAt(point, transformRef.current)
-              if (at && area) panBy(panToCenter(at, area), true)
-            }}
-          />
-        ) : (
-          <EntityCard
-            key={entity.slug}
-            entity={entity}
-            x={x}
-            y={y}
-            containerWidth={area!.width}
-            containerHeight={area!.height}
-            side={placement.side}
-            step={step}
-            size="compact"
-            pinnedTime={time}
-            onHoverChange={(over) => handleHover(over ? entity : null)}
-            now={now}
-            use24h={use24h}
-            homeCity={homeCity}
-          />
-        )
-      )}
+      {placed.map(({ projected: { entity, ...point }, x, y, name, time, placement }) => (
+        // The target's arrives with the line, also when the map moves meanwhile
+        // and a marker makes way for the card.
+        <div
+          key={entity.slug}
+          className="map-fade"
+          style={{ animationDelay: `${arcData && entity.slug === targetProjected?.entity.slug ? arcData.ms * LANDED : 0}ms` }}
+        >
+          {placement.kind === 'marker' ? (
+            <EdgeMarker
+              name={name}
+              time={time}
+              box={placement.box}
+              step={step}
+              angle={placement.angle}
+              onClick={() => {
+                const at = toScreenAt(point, transformRef.current)
+                if (at && area) panBy(panToCenter(at, area), true)
+              }}
+            />
+          ) : (
+            <EntityCard
+              entity={entity}
+              x={x}
+              y={y}
+              containerWidth={area!.width}
+              containerHeight={area!.height}
+              side={placement.side}
+              step={step}
+              size="compact"
+              pinnedTime={time}
+              onHoverChange={(over) => handleHover(over ? entity : null)}
+              now={now}
+              use24h={use24h}
+              homeCity={homeCity}
+            />
+          )}
+        </div>
+      ))}
 
       {/* Above the layers button; bottom-right belongs to the time control. */}
       {!isMobile && (
