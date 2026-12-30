@@ -11,7 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Everyday questions get an answer: `what's the time in London`, `how late is it in
   Tokyo`, `London local time`, `it's 3pm in London, what time is it in Tokyo`.
-  `what's` and `late` were taken for places
+  `what's` and `late` were taken for places. `give me the time in Paris`,
+  `what timezone is Los Angeles in` and `eastern standard time` work too
 - `London-Tokyo` and `London/Tokyo` are two places
 - Spoken times are read: `half past 3`, `quarter to 4`, `2 hours from now`, and `8 in
   the evening`, which used to mean 8 in the morning

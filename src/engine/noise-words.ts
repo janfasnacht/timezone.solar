@@ -23,7 +23,7 @@ export const NOISE_WORDS = new Set([
   // Politeness
   'pls', 'plz', 'thanks', 'thx', 'thank', 'sorry',
   // The app's own vocabulary
-  'timezone', 'timezones', 'converter', 'conversion', 'search', 'query',
+  'timezone', 'timezones', 'zones', 'converter', 'conversion', 'search', 'query',
   'help', 'random', 'test',
   // Deixis and quantity
   'there', 'here', 'about', 'many', 'much', 'hours', 'hour', 'ahead',
@@ -39,13 +39,13 @@ export const NOISE_WORDS = new Set([
   'of', 'on', 'by', 'with', 'than', 'but', 'not', 'until', 'till', 'over', 'both', 'too', 'same',
   'still', 'already', 'just', 'exactly', 'exact', 'yet', 'like',
   // Words about time itself
-  'late', 'later', 'early', 'earlier', 'far', 'currently', 'local', 'day', 'date', 'week', 'weekend',
+  'late', 'later', 'early', 'earlier', 'far', 'currently', 'present', 'local', 'day', 'date', 'week', 'weekend',
   'next', 'last', 'start', 'starts', 'end', 'ends', 'moment', 'offset', "o'clock", 'o’clock',
 ])
 
-/** The word itself of `what's`, `it’s`, `i'm`, `we'll` or `tomorrow's`, in lower case. */
+/** The word itself of `what's`, `i'm`, `tomorrow's` or `timezone,`, in lower case. */
 export function stemOf(raw: string): string {
-  return raw.toLowerCase().replace(/(?<=^\p{L}+)['’](?:s|m|re|ve|ll|d)$/u, '')
+  return raw.toLowerCase().replace(/[,;:!]+$/, '').replace(/(?<=^\p{L}+)['’](?:s|m|re|ve|ll|d)$/u, '')
 }
 
 /** A bare letter, or a token with no letters. No place name takes that shape. */

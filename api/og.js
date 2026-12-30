@@ -7125,12 +7125,9 @@ function removeConnectorBeforeTime(tokens) {
   }
   return result;
 }
-function stripLeadingConnectors(tokens) {
-  let start = 0;
-  while (start < tokens.length && tokens[start].type === "CONNECTOR") {
-    start++;
-  }
-  return start > 0 ? tokens.slice(start) : tokens;
+function stripOuterConnectors(tokens) {
+  const inner = tokens.flatMap((t, i) => t.type === "CONNECTOR" ? [] : [i]);
+  return inner.length === 0 ? [] : tokens.slice(inner[0], inner[inner.length - 1] + 1);
 }
 
 // src/engine/noise-words.ts
@@ -7207,6 +7204,7 @@ var NOISE_WORDS = /* @__PURE__ */ new Set([
   // The app's own vocabulary
   "timezone",
   "timezones",
+  "zones",
   "converter",
   "conversion",
   "search",
@@ -7237,8 +7235,8 @@ var NOISE_WORDS = /* @__PURE__ */ new Set([
   "business",
   "office",
   "overlap",
-  // The small words of any question: `what will the time be`, `is Tokyo ahead of London`.
-  // Not `us` and `or`, which are the USA and Oregon.
+  // Function words: pronouns, auxiliaries, prepositions, conjunctions, degree. Not
+  // `us` and `or`, which are the USA and Oregon.
   "are",
   "was",
   "were",
@@ -7251,8 +7249,6 @@ var NOISE_WORDS = /* @__PURE__ */ new Set([
   "should",
   "let",
   "lets",
-  "meet",
-  "say",
   "we",
   "our",
   "they",
@@ -7264,6 +7260,7 @@ var NOISE_WORDS = /* @__PURE__ */ new Set([
   "who",
   "which",
   "why",
+  "anyone",
   "of",
   "on",
   "by",
@@ -7273,65 +7270,43 @@ var NOISE_WORDS = /* @__PURE__ */ new Set([
   "not",
   "until",
   "till",
-  // How late it is, and which day
-  "late",
-  "later",
-  "early",
-  "earlier",
-  "far",
+  "over",
+  "both",
+  "too",
+  "same",
   "still",
   "already",
   "just",
   "exactly",
   "exact",
+  "yet",
+  "like",
+  // Words about time itself
+  "late",
+  "later",
+  "early",
+  "earlier",
+  "far",
   "currently",
+  "present",
   "local",
   "day",
   "date",
-  "good",
-  "best",
-  "yet",
-  "over",
-  "same",
-  "dark",
-  "next",
-  "last",
   "week",
   "weekend",
-  "equals",
+  "next",
+  "last",
   "start",
   "starts",
   "end",
   "ends",
-  "open",
-  "too",
-  "both",
-  "awake",
-  "like",
   "moment",
-  "o'clock",
-  "o\u2019clock",
-  "live",
-  "flying",
-  "people",
-  // What is asked about, or happens at that time
-  "anyone",
-  "question",
   "offset",
-  "flight",
-  "land",
-  "lands",
-  "webinar",
-  "standup",
-  "kickoff",
-  "deadline",
-  "interview",
-  "appointment",
-  "event",
-  "game"
+  "o'clock",
+  "o\u2019clock"
 ]);
 function stemOf(raw) {
-  return raw.toLowerCase().replace(/(?<=^\p{L}+)['’](?:s|m|re|ve|ll|d)$/u, "");
+  return raw.toLowerCase().replace(/[,;:!]+$/, "").replace(/(?<=^\p{L}+)['’](?:s|m|re|ve|ll|d)$/u, "");
 }
 function isUnpronounceable(raw) {
   const letters = raw.replace(/[^\p{L}]/gu, "");
@@ -7349,6 +7324,7 @@ var CONNECTORS_EXTENDED = /* @__PURE__ */ new Set([
 ]);
 var ALSO_VILLAGES = /* @__PURE__ */ new Set([
   "home",
+  "best",
   "one",
   "man",
   "mon",
@@ -7357,7 +7333,10 @@ var ALSO_VILLAGES = /* @__PURE__ */ new Set([
   "march",
   "may",
   "august",
+  "live",
   "now",
+  "open",
+  "good",
   "new",
   "old",
   "world"
@@ -7384,6 +7363,7 @@ var CITY_ALIASES = {
   victoria: "victoria british columbia",
   orleans: "orleans france"
 };
+var spokenZone = (name, iana) => Object.fromEntries([" time", " standard", " standard time", " daylight", " daylight time"].map((suffix) => [name + suffix, iana]));
 var US_STATE_TIMEZONES = {
   "california": "America/Los_Angeles",
   "ca": "America/Los_Angeles",
@@ -7441,10 +7421,12 @@ var US_STATE_TIMEZONES = {
   "pacific": "America/Los_Angeles",
   "eastern": "America/New_York",
   "central": "America/Chicago",
-  "mountain time": "America/Denver",
-  "pacific time": "America/Los_Angeles",
-  "eastern time": "America/New_York",
-  "central time": "America/Chicago"
+  ...spokenZone("eastern", "America/New_York"),
+  ...spokenZone("central", "America/Chicago"),
+  ...spokenZone("mountain", "America/Denver"),
+  ...spokenZone("pacific", "America/Los_Angeles"),
+  ...spokenZone("alaska", "America/Anchorage"),
+  ...spokenZone("hawaii", "Pacific/Honolulu")
 };
 var SUBNATIONAL_ABBREVIATIONS = {
   // United States
@@ -8052,7 +8034,7 @@ function matchAliasPhrase(parts, from) {
   }
   return 0;
 }
-function tokenize(input, nameAt) {
+function tokenize(input, nameAt, isFiller) {
   const parts = input.trim().split(/\s+/).filter(Boolean);
   const tokens = [];
   for (let i = 0; i < parts.length; i++) {
@@ -8063,7 +8045,8 @@ function tokenize(input, nameAt) {
       i += span - 1;
       continue;
     }
-    tokens.push({ type: classifyToken(parts[i]), value: parts[i], raw: parts[i], index: i });
+    const type = classifyToken(parts[i]);
+    tokens.push({ type: type === "LOCATION" && isFiller(parts, i) ? "NOISE" : type, value: parts[i], raw: parts[i], index: i });
   }
   return tokens;
 }
@@ -8141,12 +8124,12 @@ function isAskedBackwards(tokens) {
   const after = from < 0 ? [] : tokens.slice(from).map((t) => t.type);
   return after.includes("TIME") && after.includes("LOCATION");
 }
-function parse(input, nameAt = () => 0) {
+function parse(input, nameAt = () => 0, isFiller = () => false) {
   const raw = input.trim();
   if (!raw) return { parsed: null, matchType: "none", noiseCount: 0 };
   const { cleaned, relativeMinutes, dayOfWeek: dayOfWeek2, absoluteDate } = preprocess(raw);
   if (!cleaned) return { parsed: null, matchType: "none", noiseCount: 0 };
-  const allTokens = tokenize(cleaned, nameAt);
+  const allTokens = tokenize(cleaned, nameAt, isFiller);
   let dateModifier = null;
   const afterDateMod = allTokens.filter((t) => {
     if (t.type === "DATE_MODIFIER") {
@@ -8166,7 +8149,7 @@ function parse(input, nameAt = () => 0) {
   const noiseCount = noiseTokens.length;
   const baseTokens = toBaseTokens(signalTokens);
   const merged = mergeLocationTokens(baseTokens);
-  const cleanedTokens = stripLeadingConnectors(removeConnectorBeforeTime(merged));
+  const cleanedTokens = stripOuterConnectors(removeConnectorBeforeTime(merged));
   const isBackwards = isAskedBackwards(allTokens);
   const patternResult = tryPatternMatch(cleanedTokens);
   if (patternResult) {
@@ -8177,7 +8160,7 @@ function parse(input, nameAt = () => 0) {
       noiseCount
     };
   }
-  const greedyResult = greedyExtract(signalTokens);
+  const greedyResult = greedyExtract(cleanedTokens);
   if (greedyResult) {
     return {
       parsed: buildParsedQuery(isBackwards ? backwards(greedyResult) : greedyResult, relativeMinutes, dateModifier),
@@ -8626,11 +8609,12 @@ function cutsName(words, from, to) {
   };
   return from > 0 && isCut(from - 1, from) || to < words.length && isCut(to, to - 1);
 }
-function isPlaceInCountry(words) {
-  return words.length > 1 && classifyToken(words[0]) === "NOISE" && getQualifierVocabulary().has(normalize(words[words.length - 1]));
+function isNamedWithCountry(words, from) {
+  const country = words[from + 1];
+  return words[from].endsWith(",") && !isName(words[from]) && country !== void 0 && getQualifierVocabulary().has(normalize(country));
 }
 var knownNameAt = (words, from) => {
-  if (from === 0 && isPlaceInCountry(words) && resolveExactly(words.join(" "))) return words.length;
+  if (isNamedWithCountry(words, from) && resolveExactly(words.slice(from, from + 2).join(" "))) return 2;
   const found = spansFrom(words, from).find((span) => {
     const to = from + span.length;
     const isKnown = endsInPostalCode(span, words[to]) ? resolveExactly(span.join(" ")) !== null : couldBeName(span) && weightOfName(span) > 0 && weightOfName(span) * CLEARLY_LARGER >= weightOfName(span.filter(isName));
@@ -8638,8 +8622,40 @@ var knownNameAt = (words, from) => {
   });
   return found?.length ?? 0;
 };
+var ASKS_TIME = /^(time|timezones?|zones?)$/i;
+var BEFORE_PLACE = /^(is|are|does|do|of|than|and|when|if)$/i;
+var AFTER_PLACE = /^(to|and|is|time|timezone)$/i;
+var isFillerOfQuestion = (words, at) => {
+  if (!words.some((word2) => ASKS_TIME.test(word2))) return false;
+  let from = at;
+  let to = at + 1;
+  while (from > 0 && isName(words[from - 1])) from--;
+  while (to < words.length && isName(words[to])) to++;
+  const run = words.slice(from, to);
+  const holdsKnown = run.some((_, i) => run.slice(i).some((_2, j) => isWellKnownText(run.slice(i, i + j + 1))));
+  if (holdsKnown) return false;
+  const before = words[from - 1];
+  const after = words[to];
+  const isPlaceSlot = before !== void 0 && (isMeaningful(before) || BEFORE_PLACE.test(before)) || after !== void 0 && AFTER_PLACE.test(after) && !(before !== void 0 && after === "to") || before === void 0 && (after === void 0 || isMeaningful(after));
+  if (isPlaceSlot) return false;
+  const nextToConnector = [before, after].some((word2) => word2 !== void 0 && isMeaningful(word2));
+  if (nextToConnector && resolveExactly(run.join(" "))) return false;
+  return words.some((word2, i) => (i < from || i >= to) && isName(word2) && isWellKnownText(widen(words, i, i + 1)));
+};
+function withoutPossessive(name) {
+  const owner = name.replace(/['’]s$/i, "");
+  return owner !== name && !isWellKnownText([name]) && isWellKnownText([owner]) ? owner : name;
+}
 function readQuery(input) {
-  const result = parse(input, knownNameAt);
+  const result = parse(input, knownNameAt, isFillerOfQuestion);
+  if (result.parsed) {
+    const { sourceLocation: source, targetLocation } = result.parsed;
+    result.parsed = {
+      ...result.parsed,
+      sourceLocation: source && withoutPossessive(source),
+      targetLocation: withoutPossessive(targetLocation)
+    };
+  }
   return result.parsed ? { ...result, parsed: splitAdjacentPlaces(result.parsed) } : result;
 }
 function runsOf(location) {
@@ -8651,18 +8667,15 @@ var PARTICLES = /* @__PURE__ */ new Set([
   "am",
   "an",
   "be",
-  "best",
   "by",
   "can",
   "day",
   "do",
   "end",
   "far",
-  "good",
   "had",
   "i",
   "just",
-  "land",
   "last",
   "let",
   "my",
@@ -8679,7 +8692,7 @@ var isNamePart = (word2) => classifyToken(word2) !== "NOISE" || PARTICLES.has(wo
 function loadPlacesFor(input) {
   const spans = [];
   const { parsed } = parse(input, (words, from) => {
-    if (from === 0 && isPlaceInCountry(words) && words.every(isNamePart)) spans.push(normalize(words.slice(0, -1).join(" ")));
+    if (isNamedWithCountry(words, from)) spans.push(normalize(words[from]));
     for (const span of spansFrom(words, from)) {
       const whole = widen(words, from, from + span.length);
       if (endsInPostalCode(span, words[from + span.length])) spans.push(normalize(span.slice(0, -1).join(" ")));

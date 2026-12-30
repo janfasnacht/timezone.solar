@@ -107,6 +107,25 @@ describe('two names with a hyphen or a slash between them', () => {
   })
 })
 
+describe('what belongs to the question', () => {
+  it.each([
+    ['give me the time in Tanzania', null, 'Tanzania'],
+    ['can you change my timezone from Paris to Tokyo', 'Paris', 'Tokyo'],
+    ['what timezone is Los Angeles in', null, 'Los Angeles'],
+    ['in the Berlin timezone, what time is it', null, 'Berlin'],
+    ['France’s timezone', null, 'France'],
+    ['what time is it in eastern standard time', null, 'eastern standard time'],
+    ['Same, Tanzania to Tokyo', 'Same, Tanzania', 'Tokyo'],
+    // Where a place would stand, a word we do not know is named in the error.
+    ['what time is it in Xyzzy when it is 3pm in Paris', 'Paris', 'Xyzzy'],
+    ['Xyzzy time to Paris time', 'Xyzzy', 'Paris'],
+    ['is Zermatt ahead of Tokyo time', 'Zermatt', 'Tokyo'],
+  ])('%s', async (input, source, target) => {
+    await loadPlacesFor(input)
+    expect(places(input)).toEqual([source, target])
+  })
+})
+
 describe('the small words of a question', () => {
   it.each([
     // The village of Over, and Same in Tanzania, used to answer.

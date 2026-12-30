@@ -12,11 +12,11 @@
   },
   "metrics": {
     "accuracy.overall": {
-      "value": 0.8909,
+      "value": 0.8965,
       "n": 715
     },
     "accuracy.set.realistic": {
-      "value": 0.9532,
+      "value": 0.9666,
       "n": 299
     },
     "accuracy.set.edge": {
@@ -28,11 +28,11 @@
       "n": 181
     },
     "accuracy.field.source": {
-      "value": 0.9343,
+      "value": 0.9399,
       "n": 715
     },
     "accuracy.field.target": {
-      "value": 0.9399,
+      "value": 0.9385,
       "n": 715
     },
     "accuracy.field.time": {
@@ -144,15 +144,15 @@
       "n": 5
     },
     "accuracy.tag.everyday-question": {
-      "value": 0.7407,
+      "value": 0.8148,
       "n": 54
     },
     "tierSafety": {
-      "value": 0.9127,
+      "value": 0.9195,
       "n": 584
     },
     "tierAccuracy": {
-      "value": 0.8182,
+      "value": 0.8252,
       "n": 715
     },
     "accuracy.provenance.generated-from-parser": {
@@ -160,7 +160,7 @@
       "n": 243
     },
     "accuracy.provenance.hand-written": {
-      "value": 0.9381,
+      "value": 0.9519,
       "n": 291
     },
     "accuracy.provenance.adversarial": {
@@ -168,7 +168,7 @@
       "n": 181
     },
     "resolution.answerRate": {
-      "value": 0.8382,
+      "value": 0.8426,
       "n": 680
     },
     "resolution.confidentAnswerable": {
@@ -176,19 +176,19 @@
       "n": 680
     },
     "resolution.accuracy": {
-      "value": 0.7358,
+      "value": 0.739,
       "n": 318
     },
     "resolution.field.source": {
-      "value": 0.8836,
+      "value": 0.8868,
       "n": 318
     },
     "resolution.field.target": {
-      "value": 0.7956,
+      "value": 0.7925,
       "n": 318
     },
     "resolution.set.realistic": {
-      "value": 0.9286,
+      "value": 0.9464,
       "n": 56
     },
     "resolution.set.edge": {
@@ -200,7 +200,7 @@
       "n": 181
     },
     "resolution.confidentCorrect": {
-      "value": 0.9791,
+      "value": 0.9845,
       "n": 318
     },
     "resolution.ambiguityRecall": {
@@ -478,10 +478,6 @@
       "input": "how big is the time difference between London and Tokyo"
     },
     {
-      "id": 699,
-      "input": "my flight lands at 3pm London time"
-    },
-    {
       "id": 700,
       "input": "3pm in Tokyo equals what in London"
     },
@@ -494,24 +490,12 @@
       "input": "webinar 3pm London time"
     },
     {
-      "id": 707,
-      "input": "I live in London what time is it in Tokyo"
-    },
-    {
       "id": 710,
       "input": "my boss is in London, what time is it there"
     },
     {
       "id": 711,
       "input": "what time does London wake up"
-    },
-    {
-      "id": 712,
-      "input": "quick question what's the time in London"
-    },
-    {
-      "id": 713,
-      "input": "wow what time is it in London"
     },
     {
       "id": 716,

@@ -10,6 +10,10 @@ export const CITY_ALIASES: Record<string, string> = {
 }
 
 /** US states -> IANA timezone (for the primary/most populous city) */
+/** `eastern time` and `eastern standard`, in summer too, as people say it. */
+const spokenZone = (name: string, iana: string) =>
+  Object.fromEntries([' time', ' standard', ' standard time', ' daylight', ' daylight time'].map((suffix) => [name + suffix, iana]))
+
 export const US_STATE_TIMEZONES: Record<string, string> = {
   'california': 'America/Los_Angeles',
   'ca': 'America/Los_Angeles',
@@ -67,10 +71,12 @@ export const US_STATE_TIMEZONES: Record<string, string> = {
   'pacific': 'America/Los_Angeles',
   'eastern': 'America/New_York',
   'central': 'America/Chicago',
-  'mountain time': 'America/Denver',
-  'pacific time': 'America/Los_Angeles',
-  'eastern time': 'America/New_York',
-  'central time': 'America/Chicago',
+  ...spokenZone('eastern', 'America/New_York'),
+  ...spokenZone('central', 'America/Chicago'),
+  ...spokenZone('mountain', 'America/Denver'),
+  ...spokenZone('pacific', 'America/Los_Angeles'),
+  ...spokenZone('alaska', 'America/Anchorage'),
+  ...spokenZone('hawaii', 'Pacific/Honolulu'),
 }
 
 /**

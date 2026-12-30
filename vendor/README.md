@@ -159,3 +159,16 @@ Then set the new release in `manifest.json`.
 testing, and never ships. `vendor:check` fails if either grows a range or if the installed
 version disagrees with the manifest; `src/engine/city-count.test.ts` separately
 guards the city count the docs claim.
+
+## questions-massive.json, questions-clinc.json
+
+Sources: [MASSIVE](https://github.com/alexa/massive) 1.1 (CC BY 4.0) and
+[CLINC150](https://github.com/clinc/oos-eval) (CC BY 3.0). Changed: only the
+questions about the time in some place are kept, with labels of our own.
+
+Questions people wrote for a voice assistant, 441 in all. A language model that had
+not seen the parser labeled the places and the time in each. Left out are those that
+spell a time as speech, `ten p. m.`, and those that name the assistant.
+
+`npm run eval` reads them as a holdout, see `src/engine/eval/README.md`. **Do not
+read the questions marked `sealed`.** Tests only; none of it ships.

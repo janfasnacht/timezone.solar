@@ -5,7 +5,7 @@ import {
   preprocess,
   mergeLocationTokens,
   removeConnectorBeforeTime,
-  stripLeadingConnectors,
+  stripOuterConnectors,
 } from './parser-utils'
 import { classifyToken, stemOf, type TokenTypeExtended } from './noise-words'
 import { CITY_ALIASES, US_STATE_TIMEZONES } from './aliases'
@@ -58,7 +58,10 @@ function matchAliasPhrase(parts: string[], from: number): number {
  */
 export type NameAt = (words: string[], from: number) => number
 
-function tokenize(input: string, nameAt: NameAt): ExtendedToken[] {
+/** Whether the word at `at` belongs to the question and names no place, also asked of the caller. */
+export type IsFiller = (words: string[], at: number) => boolean
+
+function tokenize(input: string, nameAt: NameAt, isFiller: IsFiller): ExtendedToken[] {
   const parts = input.trim().split(/\s+/).filter(Boolean)
   const tokens: ExtendedToken[] = []
   for (let i = 0; i < parts.length; i++) {
@@ -69,7 +72,8 @@ function tokenize(input: string, nameAt: NameAt): ExtendedToken[] {
       i += span - 1
       continue
     }
-    tokens.push({ type: classifyToken(parts[i]), value: parts[i], raw: parts[i], index: i })
+    const type = classifyToken(parts[i])
+    tokens.push({ type: type === 'LOCATION' && isFiller(parts, i) ? 'NOISE' : type, value: parts[i], raw: parts[i], index: i })
   }
   return tokens
 }
@@ -152,7 +156,7 @@ function tryPatternMatch(tokens: Token[]): {
   return null
 }
 
-function greedyExtract(tokens: ExtendedToken[]): {
+function greedyExtract(tokens: Token[]): {
   sourceLocation: string | null
   targetLocation: string
   time: TimeValueInternal | null
@@ -191,7 +195,7 @@ function isAskedBackwards(tokens: ExtendedToken[]): boolean {
   return after.includes('TIME') && after.includes('LOCATION')
 }
 
-export function parse(input: string, nameAt: NameAt = () => 0): ParseResult {
+export function parse(input: string, nameAt: NameAt = () => 0, isFiller: IsFiller = () => false): ParseResult {
   const raw = input.trim()
   if (!raw) return { parsed: null, matchType: 'none', noiseCount: 0 }
 
@@ -200,7 +204,7 @@ export function parse(input: string, nameAt: NameAt = () => 0): ParseResult {
   if (!cleaned) return { parsed: null, matchType: 'none', noiseCount: 0 }
 
   // Tokenize with extended classifier
-  const allTokens = tokenize(cleaned, nameAt)
+  const allTokens = tokenize(cleaned, nameAt, isFiller)
 
   // Extract date modifiers — token-based (tomorrow/yesterday/today) takes priority over day-of-week
   let dateModifier: ParsedQuery['dateModifier'] = null
@@ -229,7 +233,7 @@ export function parse(input: string, nameAt: NameAt = () => 0): ParseResult {
   // Convert signal tokens to base Token type for cleanup/pattern matching
   const baseTokens = toBaseTokens(signalTokens)
   const merged = mergeLocationTokens(baseTokens)
-  const cleanedTokens = stripLeadingConnectors(removeConnectorBeforeTime(merged))
+  const cleanedTokens = stripOuterConnectors(removeConnectorBeforeTime(merged))
 
   // Pass 1: exact pattern match on cleaned signal tokens
   const isBackwards = isAskedBackwards(allTokens)
@@ -243,8 +247,8 @@ export function parse(input: string, nameAt: NameAt = () => 0): ParseResult {
     }
   }
 
-  // Pass 2: greedy extraction from unmerged signal tokens
-  const greedyResult = greedyExtract(signalTokens)
+  // Pass 2: the first and the last place, whatever stands between them
+  const greedyResult = greedyExtract(cleanedTokens)
   if (greedyResult) {
     return {
       parsed: buildParsedQuery(isBackwards ? backwards(greedyResult) : greedyResult, relativeMinutes, dateModifier),

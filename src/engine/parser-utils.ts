@@ -401,11 +401,8 @@ export function removeConnectorBeforeTime(tokens: Token[]): Token[] {
   return result
 }
 
-/** Strip leading CONNECTOR tokens (handles "from Boston to LA", "in Tokyo" after relative time extraction) */
-export function stripLeadingConnectors(tokens: Token[]): Token[] {
-  let start = 0
-  while (start < tokens.length && tokens[start].type === 'CONNECTOR') {
-    start++
-  }
-  return start > 0 ? tokens.slice(start) : tokens
+/** `from Boston to LA`, and `what timezone is LA in`. */
+export function stripOuterConnectors(tokens: Token[]): Token[] {
+  const inner = tokens.flatMap((t, i) => (t.type === 'CONNECTOR' ? [] : [i]))
+  return inner.length === 0 ? [] : tokens.slice(inner[0], inner[inner.length - 1] + 1)
 }
