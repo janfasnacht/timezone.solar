@@ -35,19 +35,8 @@
   --radius-lg: 0.75rem;
 }
 
-/* The map's marks lie on day and night alike, so the light theme needs a deeper
-   orange there than elsewhere, and a night thin enough to read it on. */
-:root {
-  --map-mark: #854a00;
-  --map-dot-opacity: 0.8;
-  --map-night: rgba(0, 0, 0, 0.12);
-}
-
 @media (prefers-color-scheme: dark) {
   html:not(.light):not(.dark) {
-    --map-mark: var(--color-accent);
-    --map-dot-opacity: 0.55;
-    --map-night: rgba(0, 0, 0, 0.4);
     --color-background: #110f0c;
     --color-foreground: #e8e0d4;
     --color-surface: #1c1915;
@@ -65,9 +54,6 @@
 }
 
 html.dark {
-  --map-mark: var(--color-accent);
-  --map-dot-opacity: 0.55;
-  --map-night: rgba(0, 0, 0, 0.4);
   --color-background: #110f0c;
   --color-foreground: #e8e0d4;
   --color-surface: #1c1915;

@@ -49,7 +49,7 @@ export const EntityDot = memo(function EntityDot({
     return (
       <path
         d={PLANE_PATH}
-        fill="var(--map-mark)"
+        fill="var(--color-accent)"
         transform={`translate(${x} ${y}) scale(${scale}) translate(-12 -12)`}
         style={{ opacity, pointerEvents: 'none' }}
       />
@@ -61,7 +61,7 @@ export const EntityDot = memo(function EntityDot({
       cx={x}
       cy={y}
       r={cityDotRadius(role, minor, hovered) * px}
-      fill="var(--map-mark)"
+      fill="var(--color-accent)"
       className="transition-opacity duration-150"
       style={{ opacity, pointerEvents: 'none' }}
     />

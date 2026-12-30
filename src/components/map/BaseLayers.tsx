@@ -64,7 +64,8 @@ export const TerminatorLayer = memo(function TerminatorLayer({ d }: { d: string 
   return (
     <path
       d={d}
-      fill="var(--map-night)"
+      fill="rgba(0, 0, 0, 0.25)"
+      className="dark:fill-[rgba(0,0,0,0.4)]"
       style={{ pointerEvents: 'none' }}
     />
   )

@@ -34,11 +34,8 @@ export function airportMarkSize(role: EntityRole, minor: boolean, hovered: boole
   return grows(role, hovered) ? base * 1.45 : base
 }
 
-/**
- * How faint a mark is drawn: solid for the ones that answer the query, nearly so
- * for one with its name beside it. The rest depends on the theme.
- */
-export function dotOpacity(role: EntityRole, minor: boolean, hovered: boolean, named: boolean): number | string {
+/** How faint a mark is drawn: solid for the query's own and for one with its name beside it. */
+export function dotOpacity(role: EntityRole, minor: boolean, hovered: boolean, named: boolean): number {
   if (role !== 'none' || hovered || named) return 1
-  return minor ? 0.25 : 'var(--map-dot-opacity)'
+  return minor ? 0.25 : 0.5
 }

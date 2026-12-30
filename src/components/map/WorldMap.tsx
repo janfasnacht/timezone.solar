@@ -1042,7 +1042,7 @@ export function WorldMap({
             <path
               d={arcData.d}
               fill="none"
-              stroke="var(--map-mark)"
+              stroke="var(--color-accent)"
               strokeWidth={ARC_PX.glow * px}
               strokeOpacity={arcOpacity * 0.3}
               strokeLinecap="round"
@@ -1051,7 +1051,7 @@ export function WorldMap({
             <path
               d={arcData.d}
               fill="none"
-              stroke="var(--map-mark)"
+              stroke="var(--color-accent)"
               strokeWidth={ARC_PX.line * px}
               strokeOpacity={arcOpacity}
               strokeLinecap="round"
@@ -1063,7 +1063,7 @@ export function WorldMap({
                 x={arcData.midX}
                 y={arcData.midY - 8 * px}
                 textAnchor="middle"
-                fill="var(--map-mark)"
+                fill="var(--color-accent)"
                 stroke="var(--color-background)"
                 strokeOpacity={0.5}
                 strokeWidth={OFFSET_PX * 0.2 * px}

@@ -37,7 +37,7 @@ interface Bulk {
   /** Path data for every dot of this tier, drawn as one element. */
   d: string
   radius: number
-  opacity: number | string
+  opacity: number
 }
 
 /**
@@ -170,7 +170,7 @@ export const EntityLayer = memo(function EntityLayer({
           key={tier}
           d={d}
           fill="none"
-          stroke="var(--map-mark)"
+          stroke="var(--color-accent)"
           strokeWidth={radius * 2}
           strokeLinecap="round"
           style={{ opacity, pointerEvents: 'none' }}

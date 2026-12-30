@@ -49,8 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The map draws everything by one size rule. Dots, the arc and its offset used to
   grow with the window while city names and cards stayed small. A name now stands
   clear of its own dot, moves to another side where it would touch something, and
-  its dot is drawn stronger. In the light theme the marks are a deeper orange and
-  the night is lighter, so the offset can be read on it
+  its dot is drawn stronger
 
 ### Removed
 
