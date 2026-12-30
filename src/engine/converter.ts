@@ -37,9 +37,8 @@ function formatOffsetDifference(sourceOffset: number, targetOffset: number): str
 
 function getDayBoundary(sourceDt: DateTime, targetDt: DateTime): ConversionResult['dayBoundary'] {
   // Compare calendar days (ignoring timezone offsets)
-  const sourceDay = sourceDt.ordinal + (sourceDt.year * 366)
-  const targetDay = targetDt.ordinal + (targetDt.year * 366)
-  const diff = targetDay - sourceDay
+  const dayOf = (dt: DateTime) => Date.UTC(dt.year, dt.month - 1, dt.day) / 86_400_000
+  const diff = dayOf(targetDt) - dayOf(sourceDt)
 
   if (diff === 0) return 'same day'
   if (diff === 1) return 'tomorrow'

@@ -15007,9 +15007,8 @@ function formatOffsetDifference(sourceOffset, targetOffset) {
   return `${sign}${hours}h ${minutes}m`;
 }
 function getDayBoundary(sourceDt, targetDt) {
-  const sourceDay = sourceDt.ordinal + sourceDt.year * 366;
-  const targetDay = targetDt.ordinal + targetDt.year * 366;
-  const diff2 = targetDay - sourceDay;
+  const dayOf = (dt) => Date.UTC(dt.year, dt.month - 1, dt.day) / 864e5;
+  const diff2 = dayOf(targetDt) - dayOf(sourceDt);
   if (diff2 === 0) return "same day";
   if (diff2 === 1) return "tomorrow";
   if (diff2 === -1) return "yesterday";

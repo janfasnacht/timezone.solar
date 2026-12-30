@@ -63,6 +63,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- On December 31 a place where it is already January 1 reads "tomorrow", not
+  "+2 days", and the other way round "yesterday"
 - Clicking a dot on the map works with its card open. The card lay over the dot
   and swallowed the click
 - A click answers for the very city clicked. It used to search for the name, which
