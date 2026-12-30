@@ -88,11 +88,16 @@ function TimeField({ time, anchor, use24h, onSet, onClose }: TimeFieldProps) {
         close(true)
       }}
       onBlur={() => submit(false)}
-      style={widthOf(use24h)}
+      // The line is a background because a text underline is clipped, and a border
+      // runs into the pill's edge on touch. It is dashed when the time can't be read.
+      style={{
+        ...widthOf(use24h),
+        background: `${
+          isUnread ? 'repeating-linear-gradient(90deg, currentcolor 0 3px, transparent 3px 6px)' : 'linear-gradient(var(--color-accent) 0 0)'
+        } 0 calc(50% + 0.8em) / 100% 1px no-repeat`,
+      }}
       // iOS zooms the page into a field with smaller text than this.
-      className={`h-7 bg-transparent text-center text-foreground underline underline-offset-4 outline-none pointer-coarse:h-11 pointer-coarse:text-base ${
-        isUnread ? 'decoration-wavy' : 'decoration-accent'
-      }`}
+      className="h-7 text-center text-foreground outline-none pointer-coarse:h-11 pointer-coarse:text-base"
     />
   )
 }
