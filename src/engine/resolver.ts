@@ -1,4 +1,3 @@
-import Fuse from 'fuse.js'
 import type { LocationRef, LocationKind, ResolveResult } from './types'
 import { CITY_ALIASES, US_STATE_TIMEZONES, SUBNATIONAL_ABBREVIATIONS } from './aliases'
 import { TZ_ABBREVIATIONS, TZ_ABBREVIATION_LABELS } from './constants'
@@ -13,6 +12,7 @@ import {
   lookupCities,
   lookupCityById,
   getCityTableVersion,
+  CLEARLY_LARGER,
   isContestedName,
   isOwnName,
   weightOf,
@@ -20,22 +20,6 @@ import {
 } from './city-table'
 
 export { normalize }
-
-// --- Lazy Fuse.js ---
-
-let fuseInstance: Fuse<CityRow> | null = null
-
-/** Only big cities, and of two equally close the bigger: a village would hide the city meant. */
-function getFuse(): Fuse<CityRow> {
-  if (!fuseInstance) {
-    fuseInstance = new Fuse(getHeadCities().filter((row) => row.pop >= 100_000).sort((a, b) => b.pop - a.pop), {
-      keys: ['city', 'cityAscii'],
-      threshold: 0.3,
-      includeScore: true,
-    })
-  }
-  return fuseInstance
-}
 
 /**
  * Damerau-Levenshtein: an adjacent swap counts as one edit, because a typed
@@ -470,88 +454,54 @@ export function isNearly(input: string, name: string): boolean {
   return editDistance(key, normalize(name)) <= slipsAllowed(key) + 1
 }
 
-export type CitySuggestion = { id: number; city: string; country: string; iana: string }
+export interface CitySuggestion {
+  id: number
+  city: string
+  /** Its state, where the name leaves doubt. */
+  region?: string
+  country: string
+  iana: string
+}
 
-/** Search cities for autocomplete — returns up to `limit` matches with city, country, and IANA timezone */
+/**
+ * Cities to offer for what has been typed so far. A city of exactly this name goes
+ * ahead of a larger one that only starts this way, unless it is clearly smaller:
+ * `port` is Port Harcourt and Porto Alegre before a village called Port. One with
+ * a later word that starts this way, `francisco`, comes last.
+ */
 export function searchCities(input: string, limit = 6): CitySuggestion[] {
   const trimmed = input.trim()
-  if (!trimmed) return []
+  const typed = normalize(trimmed)
+  if (!typed) return []
 
-  const normalizedKey = normalize(trimmed)
-  const results: CitySuggestion[] = []
-  const seen = new Set<string>()
-
-  // Check entity lookup first
-  const entity = lookupEntity(trimmed)
-  if (entity) {
-    const entries = lookupCities(normalize(entity.displayName))
-    if (entries) {
-      for (const e of entries) {
-        const key = `${e.city}|${e.timezone}`
-        if (!seen.has(key)) {
-          seen.add(key)
-          results.push({ id: e.id, city: e.city, country: countryLabel(e.country), iana: e.timezone })
-        }
-        if (results.length >= limit) return results
-      }
+  // `nyc` stands for a name.
+  const known = lookupEntity(trimmed)?.displayName ?? CITY_ALIASES[trimmed.toLowerCase()]
+  const meant = known ? normalize(known) : typed
+  const found: { row: CityRow; weight: number }[] = []
+  for (const [key, rows] of getNameIndex()) {
+    const fit = key === meant ? CLEARLY_LARGER : key.startsWith(typed) ? 1 : key.includes(` ${typed}`) ? 1 / CLEARLY_LARGER : 0
+    if (!fit) continue
+    // Of another name only the last word may be missing: Jakarta is also New York van Java.
+    const isNearlyTyped = !key.slice(key.indexOf(typed) + typed.length).includes(' ')
+    for (const row of rows) {
+      if (key === meant || isNearlyTyped || isOwnName(key, row)) found.push({ row, weight: weightOf(key, row) * fit })
     }
   }
+  found.sort((a, b) => b.weight - a.weight)
 
-  // Check aliases (legacy fallback)
-  const alias = CITY_ALIASES[trimmed.toLowerCase()]
-  if (alias) {
-    const entries = lookupCities(normalize(alias))
-    if (entries) {
-      for (const e of entries) {
-        const key = `${e.city}|${e.timezone}`
-        if (!seen.has(key)) {
-          seen.add(key)
-          results.push({ id: e.id, city: e.city, country: countryLabel(e.country), iana: e.timezone })
-        }
-        if (results.length >= limit) return results
-      }
-    }
+  const guess = found.length === 0 && suggestCity(trimmed)
+  const offered: CityRow[] = guess ? [guess] : []
+  for (const { row } of found) {
+    if (offered.length === limit) break
+    // The same time under the same name, or a part of it: `Paris 15 Vaugirard`.
+    const isCovered = offered.some((o) => o.timezone === row.timezone && `${normalize(row.city)} `.startsWith(`${normalize(o.city)} `))
+    if (!isCovered) offered.push(row)
   }
-
-  // Exact normalized match
-  const exact = lookupCities(normalizedKey)
-  if (exact) {
-    for (const e of exact) {
-      const key = `${e.city}|${e.timezone}`
-      if (!seen.has(key)) {
-        seen.add(key)
-        results.push({ id: e.id, city: e.city, country: countryLabel(e.country), iana: e.timezone })
-      }
-      if (results.length >= limit) return results
-    }
-  }
-
-  // Everything that starts this way, the likeliest first
-  const longer = [...getNameIndex()].flatMap(([key, entries]) =>
-    key.startsWith(normalizedKey) && key !== normalizedKey ? entries.map((e) => ({ e, weight: weightOf(key, e) })) : [],
-  )
-  for (const { e } of longer.sort((a, b) => b.weight - a.weight)) {
-    const k = `${e.city}|${e.timezone}`
-    if (!seen.has(k)) {
-      seen.add(k)
-      results.push({ id: e.id, city: e.city, country: countryLabel(e.country), iana: e.timezone })
-    }
-    if (results.length >= limit) return results
-  }
-
-  // Fuzzy fallback
-  if (results.length < limit) {
-    const fuse = getFuse()
-    const fuzzy = fuse.search(trimmed.toLowerCase(), { limit: limit - results.length })
-    for (const r of fuzzy) {
-      const e = r.item
-      const k = `${e.city}|${e.timezone}`
-      if (!seen.has(k)) {
-        seen.add(k)
-        results.push({ id: e.id, city: e.city, country: countryLabel(e.country), iana: e.timezone })
-      }
-    }
-  }
-
-  return results
+  return offered.map(({ id, city, country, timezone }) => ({
+    id,
+    city,
+    region: resolvePlaceId(id)?.region,
+    country: countryLabel(country),
+    iana: timezone,
+  }))
 }

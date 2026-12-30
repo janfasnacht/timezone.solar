@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Under "Your city" in the settings, `port` offers Port Harcourt and Porto Alegre
+  before villages, namesakes show their state, and a misspelled `zrich` finds Zürich
+- The map names Memphis, not its suburb New South Memphis
+
 ## [1.8.0] - 2026-12-30
 
 ### Added

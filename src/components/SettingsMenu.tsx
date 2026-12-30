@@ -95,7 +95,7 @@ function CityField({ detected, dropUp }: { detected: string; dropUp: boolean }) 
           <div className={`absolute inset-x-0 z-10 overflow-hidden rounded-lg border border-border bg-surface shadow-lg ${dropUp ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
             {suggestions.map((s) => (
               <Button
-                key={`${s.city}-${s.iana}`}
+                key={`${s.id}-${s.iana}`}
                 className="flex w-full items-center px-2.5 py-2 pointer-coarse:min-h-11 text-left transition-colors hover:bg-muted"
                 onMouseDown={(e) => {
                   e.preventDefault()
@@ -103,7 +103,7 @@ function CityField({ detected, dropUp }: { detected: string; dropUp: boolean }) 
                 }}
               >
                 <span className="font-serif text-[0.95rem] text-accent">{s.city}</span>
-                <span className="ml-1.5 text-[0.7rem] text-muted-foreground">{s.country}</span>
+                <span className="ml-1.5 text-[0.7rem] text-muted-foreground">{[s.region, s.country].filter(Boolean).join(', ')}</span>
               </Button>
             ))}
           </div>
