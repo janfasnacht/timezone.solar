@@ -249,6 +249,12 @@ function matchQualified(normalizedKey: string): { matched: CityRow[]; sameNamed:
     if (!entries) continue
 
     const matched = entries.filter((e) => matchesQualifier(e, qualifier))
+    // `IL` is Illinois and Israel: Salem in the one, not Jerusalem, once called that, in the other.
+    const state = SUBNATIONAL_ABBREVIATIONS[qualifier]
+    if (state && matched.length > 0 && !isOwnName(key, matched[0])) {
+      const inState = matched.filter((e) => normalize(e.province) === state && isOwnName(key, e))
+      if (inState.length > 0) return { matched: inState, sameNamed: entries, key }
+    }
     if (matched.length > 0) return { matched, sameNamed: entries, key }
     if (isStrongQualifier(qualifier)) return REFUSED
   }

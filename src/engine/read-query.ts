@@ -1,7 +1,8 @@
 import type { LocationRef, ParsedQuery } from './types'
-import { getQualifierVocabulary, loadNames, lookupCities } from './city-table'
+import { CLEARLY_LARGER, getQualifierVocabulary, loadNames, lookupCities, weightOf } from './city-table'
 import { lookupEntity } from './entities'
-import { parse, type ParseResult } from './parser'
+import { classifyToken, isUnpronounceable } from './noise-words'
+import { parse, type NameAt, type ParseResult } from './parser'
 import { suggestPlace } from './place-choices'
 import { normalize, resolveExactly, resolveLocation, suggestCity } from './resolver'
 
@@ -71,9 +72,93 @@ function splitAdjacentPlaces(parsed: ParsedQuery): ParsedQuery {
   return splitWhere(areTwoPlaces) ?? splitWhere(isPlaceAndNearMiss) ?? parsed
 }
 
+const isName = (word: string) => classifyToken(word) === 'LOCATION'
+
+/** A time, a day or a connector, which mean something where a filler word means nothing. */
+const isMeaningful = (word: string) => !isName(word) && classifyToken(word) !== 'NOISE'
+
+/** `Sector` of `Sector 3`: the words without the meaningful ones at either end. */
+function coreOf(words: string[]): string[] {
+  if (isMeaningful(words[0])) return coreOf(words.slice(1))
+  if (isMeaningful(words[words.length - 1])) return coreOf(words.slice(0, -1))
+  return words
+}
+
+function weightOfName(words: string[]): number {
+  const key = normalize(words.join(' '))
+  // Names in other scripts are filed under nothing.
+  const row = key ? lookupCities(key)?.[0] : undefined
+  return row ? weightOf(key, row) : 0
+}
+
+/** A well-known place, or two with a connector between them. */
+function isWellKnownText(words: string[]): boolean {
+  const joint = words.findIndex(isMeaningful)
+  if (joint > 0) return isWellKnownText(words.slice(0, joint)) && isWellKnownText(words.slice(joint + 1))
+  const ref = resolveExactly(words.join(' '))?.primary
+  return !!ref && isWellKnown(ref)
+}
+
+/**
+ * Whether the words could be one name although the parser would drop or misread
+ * some. `Paris 17`, `in London` and `Zurich in Tokyo` could not: a time, a day or a
+ * connector next to a well-known place is meant as one.
+ */
+function couldBeName(words: string[]): boolean {
+  if (words.every(isName) || !words.some(isName)) return false
+  // A word in another script leaves nothing to look up, so the rest would pass for the name.
+  if (!words.every((word) => normalize(word))) return false
+  return !words.some(isMeaningful) || !isWellKnownText(coreOf(words))
+}
+
+/** The postal codes that are also words. `me` after a place is hardly ever the pronoun. */
+const isPostalCode = (word: string) => /^(IN|OK|HI|ME|me)$/.test(word)
+
+/** `Belfast ME`, but not `WARSAW IN TOKYO`. */
+function endsInPostalCode(words: string[], next: string | undefined): boolean {
+  const code = words[words.length - 1]
+  return isPostalCode(code) && words.slice(0, -1).every(isName) && !(classifyToken(code) === 'CONNECTOR' && next && isName(next))
+}
+
+const LONGEST_NAME = 6
+
+function spansFrom(words: string[], from: number): string[][] {
+  const longest = Math.min(LONGEST_NAME, words.length - from)
+  return Array.from({ length: Math.max(longest - 1, 0) }, (_, i) => words.slice(from, from + longest - i))
+}
+
+/** The words `from` to `to`, and the names that go on at either side. */
+function widen(words: string[], from: number, to: number): string[] {
+  while (from > 0 && isName(words[from - 1])) from--
+  while (to < words.length && isName(words[to])) to++
+  return words.slice(from, to)
+}
+
+/** `the Cape` of `the Cape Town`, or `York ME` of `New York ME`: it cuts a larger name in two. */
+function cutsName(words: string[], from: number, to: number): boolean {
+  const weight = weightOfName(words.slice(from, to))
+  const isCut = (at: number, edge: number) => {
+    const name = isName(words[at]) && isName(words[edge]) ? widen(words, at, at + 1) : []
+    return weightOfName(name) > weight
+  }
+  return (from > 0 && isCut(from - 1, from)) || (to < words.length && isCut(to, to - 1))
+}
+
+/** The longest name we know. `The Valley` holds against Valley unless that is clearly larger. */
+const knownNameAt: NameAt = (words, from) => {
+  const found = spansFrom(words, from).find((span) => {
+    const to = from + span.length
+    const isKnown = endsInPostalCode(span, words[to])
+      ? resolveExactly(span.join(' ')) !== null
+      : couldBeName(span) && weightOfName(span) > 0 && weightOfName(span) * CLEARLY_LARGER >= weightOfName(span.filter(isName))
+    return isKnown && !cutsName(words, from, to)
+  })
+  return found?.length ?? 0
+}
+
 /** Parse a query, settling with the resolver what the parser cannot know alone. */
 export function readQuery(input: string): ParseResult {
-  const result = parse(input)
+  const result = parse(input, knownNameAt)
   return result.parsed ? { ...result, parsed: splitAdjacentPlaces(result.parsed) } : result
 }
 
@@ -84,14 +169,30 @@ function runsOf(location: string): string[] {
 }
 
 /**
+ * The filler words that occur in names, the only ones worth a fetch: `london
+ * time` and `show me london` should be answered at once.
+ */
+const PARTICLES = new Set(['a', 'an', 'can', 'do', 'i', 'my', 'so', 'the'])
+
+const isNamePart = (word: string) => classifyToken(word) !== 'NOISE' || PARTICLES.has(word.toLowerCase()) || isUnpronounceable(word)
+
+/**
  * Fetches the places a query names and the bundled table lacks. Null when it can
  * be answered at once, which is so for any name the bundled table has.
  */
 export function loadPlacesFor(input: string): Promise<void> | null {
-  const { parsed } = parse(input)
+  const spans: string[] = []
+  const { parsed } = parse(input, (words, from) => {
+    for (const span of spansFrom(words, from)) {
+      const whole = widen(words, from, from + span.length)
+      if (endsInPostalCode(span, words[from + span.length])) spans.push(normalize(span.slice(0, -1).join(' ')))
+      else if (span.every(isNamePart) && couldBeName(span) && couldBeName(whole)) spans.push(normalize(span.join(' ')))
+    }
+    return knownNameAt(words, from)
+  })
   if (!parsed) return null
   const names = [parsed.sourceLocation, parsed.targetLocation].flatMap((location) =>
     !location || resolveExactly(location) ? [] : runsOf(location),
   )
-  return loadNames(names)
+  return loadNames([...names, ...spans])
 }

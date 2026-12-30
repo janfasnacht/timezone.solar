@@ -1,5 +1,5 @@
 import { DateTime } from 'luxon'
-import { parse } from '@/engine/parser'
+import { readQuery } from '@/engine/read-query'
 import { convert } from '@/engine/converter'
 import type { ConversionIntent, LocationRef } from '@/engine/types'
 
@@ -62,7 +62,7 @@ function stubLocation(iana: string, displayName: string): LocationRef {
  * resolved.
  */
 function roundTrip(query: string, from: string, to: string, sourceIana: string): DateTime | null {
-  const { parsed } = parse(query)
+  const { parsed } = readQuery(query)
   if (!parsed) return null
   // A query that reads back with different places is not the same question.
   if ((parsed.sourceLocation ?? '').toLowerCase() !== from.toLowerCase()) return null

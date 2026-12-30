@@ -68,6 +68,10 @@ describe('verifiedWhenPhrase — the shortest phrase that provably round-trips',
     expect(verify(at('2026-09-15T17:00'))).toBe('5pm')
   })
 
+  it('keeps it beside a name with a word the parser would drop', () => {
+    expect(verifiedWhenPhrase(at('2026-09-15T17:00'), now, false, 'Caxias do Sul', 'Can Tho', zone)).toBe('5pm')
+  })
+
   it('climbs to "today" when a bare time would be anchored to tomorrow', () => {
     // 9am has already passed. `whenPhrase` alone writes "9am", which the
     // converter would read as tomorrow — a nudge backwards that jumps a day.

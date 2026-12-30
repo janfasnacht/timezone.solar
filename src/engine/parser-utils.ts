@@ -100,6 +100,9 @@ const MONTH_NAMES: Record<string, number> = {
 
 const MONTH_PATTERN = Object.keys(MONTH_NAMES).sort((a, b) => b.length - a.length).join('|')
 
+/** A whole word. `\b` takes a letter with an accent for its end, and found a Thursday in `Thuột`. */
+const word = (pattern: string, flags: string) => new RegExp(`(?<![\\p{L}\\p{M}\\d_])(?:${pattern})(?![\\p{L}\\p{M}\\d_])`, `${flags}u`)
+
 const ISO_DATE = /\b(\d{4})-(\d{2})-(\d{2})\b/
 /**
  * Slash-separated only. `.` is a legitimate European date separator but also how
@@ -138,8 +141,8 @@ function expandYear(raw: string | undefined): number | null {
   const n = Number(raw)
   return raw.length === 2 ? 2000 + n : n
 }
-const DAY_MONTH = new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MONTH_PATTERN})\\b(?:,?\\s*(\\d{4}))?`, 'i')
-const MONTH_DAY = new RegExp(`\\b(${MONTH_PATTERN})\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?:,?\\s*(\\d{4}))?`, 'i')
+const DAY_MONTH = word(`(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MONTH_PATTERN})(?:,?\\s*(\\d{4}))?`, 'i')
+const MONTH_DAY = word(`(${MONTH_PATTERN})\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s*(\\d{4}))?`, 'i')
 
 function validDate(year: number | null, month: number, day: number): AbsoluteDate | null {
   if (month < 1 || month > 12 || day < 1 || day > 31) return null
@@ -250,10 +253,10 @@ export function extractRelativeTime(input: string): RelativeTimeResult {
 
 // Day-of-week names — full names always stripped, short names stripped standalone
 // "sun" only stripped when preceded by a day prefix to avoid colliding with location "Sun City"
-const FULL_DAYS = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi
-const SHORT_DAYS_NO_SUN = /\b(mon|tue|tues|wed|thu|thur|thurs|fri|sat)\b/gi
+const FULL_DAYS = word('monday|tuesday|wednesday|thursday|friday|saturday|sunday', 'gi')
+const SHORT_DAYS_NO_SUN = word('mon|tue|tues|wed|thu|thur|thurs|fri|sat', 'gi')
 // Prefixes only stripped when followed by a day name (full or short including sun)
-const PREFIX_DAY = /\b(next|this|last)\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)\b/gi
+const PREFIX_DAY = word('(?:next|this|last)\\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)', 'gi')
 
 const DAY_NAME_MAP: Record<string, DayOfWeek> = {
   monday: 'monday', mon: 'monday',
