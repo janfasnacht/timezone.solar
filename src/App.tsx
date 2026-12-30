@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/Button'
 import { useState, useCallback, useEffect, useRef, lazy, Suspense } from 'react'
 import { DateTime } from 'luxon'
 import { LazyMotion, m, useReducedMotion } from 'motion/react'
@@ -369,7 +370,7 @@ function App() {
                 control: z-40 there caps the share popover, which opens over it. */}
             {hasResult && (
               <div
-                className="pointer-events-none absolute inset-x-0 z-50 flex justify-center"
+                className="pointer-events-none absolute inset-x-0 z-50 flex justify-center max-[360px]:pr-2"
                 style={{ bottom: isMobile ? 'calc(env(safe-area-inset-bottom) + 0.75rem)' : '1rem' }}
               >
                 {/* A peer of the switcher, not a segment in it: the two views are
@@ -464,12 +465,12 @@ function App() {
                     {/* One voice — the card's serif italic — so these read as two
                         halves of a sentence, broken by the "or" and the space. */}
                     <span className="font-serif text-[0.95rem] italic text-muted-foreground/40" aria-hidden="true">or</span>
-                    <button
+                    <Button
                       onClick={() => setView('map')}
-                      className="cursor-pointer justify-self-start font-serif text-[0.95rem] italic text-muted-foreground transition-colors hover:text-accent"
+                      className="justify-self-start font-serif text-[0.95rem] italic text-muted-foreground transition-colors hover:text-accent"
                     >
                       explore the map
-                    </button>
+                    </Button>
                   </div>
                 )}
               </div>

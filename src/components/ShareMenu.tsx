@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/Button'
 import { useState, useCallback, useMemo } from 'react'
 import { Copy, Link, Share2, Check, CalendarPlus, CalendarDays } from 'lucide-react'
 import { Popover } from '@/components/ui/Popover'
@@ -67,16 +68,16 @@ export function ShareMenu({ result, query, use24h }: ShareMenuProps) {
       onClose={close}
       anchor="bottom-right"
       trigger={
-        <button
+        <Button
           onClick={() => setOpen((v) => !v)}
-          className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border bg-surface/60 backdrop-blur-sm transition-colors ${
+          className={`flex h-10 w-10 items-center justify-center rounded-full border bg-surface/60 backdrop-blur-sm transition-colors ${
             open ? 'border-accent/40 text-accent' : 'border-border text-muted-foreground hover:text-foreground'
           }`}
           aria-label="Share"
           aria-expanded={open}
         >
           <Share2 className="h-4 w-4" />
-        </button>
+        </Button>
       }
     >
       <div className="-m-2 flex flex-col">

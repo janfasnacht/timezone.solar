@@ -1,3 +1,4 @@
+import { ActionLink, Button } from '@/components/ui/Button'
 import { useState, useRef, useCallback } from 'react'
 import { DateTime } from 'luxon'
 import { usePreferences } from '@/hooks/usePreferences'
@@ -59,22 +60,22 @@ function CityField({ detected, dropUp }: { detected: string; dropUp: boolean }) 
       <div className="mb-1.5 flex items-center justify-between">
         <span className="text-[0.8rem] text-muted-foreground">Your city</span>
         {homeCity && (
-          <button
-            type="button"
+          <Button
             onClick={() => {
               setHomeCity(null)
               setDraft(null)
               setSuggestions([])
             }}
-            className="cursor-pointer text-[0.7rem] text-muted-foreground/60 transition-colors hover:text-foreground"
+            className="pointer-coarse:h-11 text-[0.7rem] text-muted-foreground/60 transition-colors hover:text-foreground"
           >
             Clear
-          </button>
+          </Button>
         )}
       </div>
       <div className="relative">
         <input
           type="text"
+          aria-label="Your city"
           value={value}
           onChange={(e) => {
             setDraft(e.target.value)
@@ -88,15 +89,14 @@ function CityField({ detected, dropUp }: { detected: string; dropUp: boolean }) 
             }, 150)
           }}
           placeholder={detected}
-          className="h-8 w-full rounded-lg border border-border bg-transparent px-2.5 font-serif text-[0.95rem] text-accent outline-none transition-colors placeholder:font-sans placeholder:text-[0.8rem] placeholder:text-muted-foreground/50 focus:border-accent"
+          className="h-8 pointer-coarse:h-11 w-full rounded-lg border border-border bg-transparent px-2.5 font-serif text-[0.95rem] text-accent outline-none transition-colors placeholder:font-sans placeholder:text-[0.8rem] placeholder:text-muted-foreground/50 focus:border-accent"
         />
         {suggestions.length > 0 && (
           <div className={`absolute inset-x-0 z-10 overflow-hidden rounded-lg border border-border bg-surface shadow-lg ${dropUp ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
             {suggestions.map((s) => (
-              <button
+              <Button
                 key={`${s.city}-${s.iana}`}
-                type="button"
-                className="flex w-full cursor-pointer items-center px-2.5 py-2 text-left transition-colors hover:bg-muted"
+                className="flex w-full items-center px-2.5 py-2 pointer-coarse:min-h-11 text-left transition-colors hover:bg-muted"
                 onMouseDown={(e) => {
                   e.preventDefault()
                   select(s)
@@ -104,7 +104,7 @@ function CityField({ detected, dropUp }: { detected: string; dropUp: boolean }) 
               >
                 <span className="font-serif text-[0.95rem] text-accent">{s.city}</span>
                 <span className="ml-1.5 text-[0.7rem] text-muted-foreground">{s.country}</span>
-              </button>
+              </Button>
             ))}
           </div>
         )}
@@ -144,17 +144,17 @@ function SettingsPanel({ iana, detected, dropUp, onNavigate }: { iana: string; d
         onChange={setTheme}
       />
       <MenuDivider />
-      <a
+      <ActionLink
         href="/about"
         onClick={(e) => {
           e.preventDefault()
           onNavigate()
           navigate('/about')
         }}
-        className="text-[0.8rem] text-muted-foreground transition-colors hover:text-foreground"
+        className="flex items-center text-[0.8rem] text-muted-foreground transition-colors hover:text-foreground pointer-coarse:min-h-11"
       >
         Usage
-      </a>
+      </ActionLink>
     </div>
   )
 }
@@ -207,24 +207,22 @@ export function SettingsMenu({ open, onOpenChange, asButton = false }: SettingsM
   const close = useCallback(() => onOpenChange(false), [onOpenChange])
 
   const trigger = asButton ? (
-    <button
-      type="button"
+    <Button
       onClick={() => onOpenChange(!open)}
       aria-label="Settings"
       aria-expanded={open}
-      className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border bg-surface/80 shadow-lg backdrop-blur-md transition-colors ${
+      className={`flex h-10 w-10 items-center justify-center rounded-full border bg-surface/80 shadow-lg backdrop-blur-md transition-colors ${
         open ? 'border-accent/40 text-accent' : 'border-border text-muted-foreground'
       }`}
     >
       <GearIcon />
-    </button>
+    </Button>
   ) : (
-    <button
-      type="button"
+    <Button
       onClick={() => onOpenChange(!open)}
       aria-label={`${time} in ${place} — open settings`}
       aria-expanded={open}
-      className={`flex h-10 cursor-pointer items-center gap-1.5 rounded-lg px-2 transition-colors ${
+      className={`flex h-10 items-center gap-1.5 rounded-lg px-2 transition-colors ${
         open ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
       }`}
     >
@@ -234,7 +232,7 @@ export function SettingsMenu({ open, onOpenChange, asButton = false }: SettingsM
       <span className="hidden max-w-[7rem] truncate text-[0.85rem] leading-none lg:inline">
         {place}
       </span>
-    </button>
+    </Button>
   )
 
   return (

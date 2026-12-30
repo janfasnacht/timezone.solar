@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/Button'
 import { useState, useCallback } from 'react'
 import { Layers } from 'lucide-react'
 import { Popover } from '@/components/ui/Popover'
@@ -37,18 +38,19 @@ export function MapLayersControl({ layers, onChange }: MapLayersControlProps) {
       open={open}
       onClose={close}
       anchor="bottom-left"
+      wide="touch"
       trigger={
         <Tooltip label="Map layers" side="right">
-          <button
+          <Button
             onClick={() => setOpen((v) => !v)}
-            className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border bg-surface/60 backdrop-blur-sm transition-colors ${
+            className={`flex h-10 w-10 items-center justify-center rounded-full border bg-surface/60 backdrop-blur-sm transition-colors ${
               open ? 'border-accent/40 text-accent' : 'border-border text-muted-foreground hover:text-foreground'
             }`}
             aria-label="Map layers"
             aria-expanded={open}
           >
             <Layers className="h-4 w-4" />
-          </button>
+          </Button>
         </Tooltip>
       }
     >

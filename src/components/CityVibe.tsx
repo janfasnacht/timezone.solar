@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/Button'
 import { useState, useMemo } from 'react'
 import { getVibes } from '@/engine/entities'
 
@@ -19,15 +20,15 @@ export function CityVibe({ entitySlug, fallbackFeelingWord, onClick, onHoverChan
   }, [entitySlug, fallbackFeelingWord, vibeIndex])
 
   return (
-    <button
+    <Button
       onClick={onClick}
       onMouseEnter={() => onHoverChange?.(true)}
       onMouseLeave={() => onHoverChange?.(false)}
       onFocus={() => onHoverChange?.(true)}
       onBlur={() => onHoverChange?.(false)}
-      className="cursor-pointer font-serif text-[0.95rem] font-normal italic text-muted-foreground transition-colors hover:text-accent"
+      className="font-serif text-[0.95rem] font-normal italic text-muted-foreground transition-colors hover:text-accent"
     >
       feeling {word}?
-    </button>
+    </Button>
   )
 }

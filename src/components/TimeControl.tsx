@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react'
 import { DateTime } from 'luxon'
+import { StepButton } from '@/components/ui/Button'
 import { Tooltip } from '@/components/ui/Tooltip'
 
 interface TimeControlProps {
@@ -14,9 +15,7 @@ interface TimeControlProps {
   className?: string
 }
 
-const ICON_BUTTON =
-  'flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-muted'
-const STEP_BUTTON = `${ICON_BUTTON} text-muted-foreground hover:text-foreground`
+const QUIET = 'text-muted-foreground hover:text-foreground'
 
 /**
  * The moment, and a way to move it by an hour.
@@ -50,19 +49,19 @@ export function TimeControl({
 
   return (
     <div
-      className={`flex h-10 items-center gap-0.5 rounded-full border border-border bg-surface/60 px-1.5 backdrop-blur-sm${className ? ` ${className}` : ''}`}
+      className={`flex h-10 items-center gap-0.5 pointer-coarse:h-11 rounded-full border border-border bg-surface/60 px-1.5 pointer-coarse:gap-0 pointer-coarse:px-0 backdrop-blur-sm${className ? ` ${className}` : ''}`}
     >
       {!isLive && (
         <Tooltip label="Back to now">
-          <button onClick={onReset} className={`${ICON_BUTTON} text-accent`} aria-label="Back to now">
+          <StepButton onClick={onReset} className="text-accent" aria-label="Back to now">
             <RotateCcw className="h-4 w-4" />
-          </button>
+          </StepButton>
         </Tooltip>
       )}
       <Tooltip label="1 hour earlier">
-        <button onClick={() => onNudge(-60)} className={STEP_BUTTON} aria-label="1 hour earlier">
+        <StepButton onClick={() => onNudge(-60)} className={QUIET} aria-label="1 hour earlier">
           <ChevronLeft className="h-4 w-4" />
-        </button>
+        </StepButton>
       </Tooltip>
       <span
         className={`flex min-w-[3.5rem] items-baseline justify-center gap-1.5 px-1 ${
@@ -73,9 +72,9 @@ export function TimeControl({
         {dayLabel && <span className="text-[0.7rem] leading-none text-muted-foreground">{dayLabel}</span>}
       </span>
       <Tooltip label="1 hour later">
-        <button onClick={() => onNudge(60)} className={STEP_BUTTON} aria-label="1 hour later">
+        <StepButton onClick={() => onNudge(60)} className={QUIET} aria-label="1 hour later">
           <ChevronRight className="h-4 w-4" />
-        </button>
+        </StepButton>
       </Tooltip>
     </div>
   )

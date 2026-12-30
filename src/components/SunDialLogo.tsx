@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/Button'
+
 interface SunDialLogoProps {
   onClick: () => void
   /** Row mode: just the mark, wordmark cross-faded out. */
@@ -6,7 +8,7 @@ interface SunDialLogoProps {
 
 export function SunDialLogo({ onClick, compact = false }: SunDialLogoProps) {
   return (
-    <button
+    <Button
       onClick={onClick}
       className="group flex flex-col items-center"
       aria-label="Back to start — timezone.solar"
@@ -24,6 +26,6 @@ export function SunDialLogo({ onClick, compact = false }: SunDialLogoProps) {
       >
         <span className="not-italic font-semibold text-foreground">timezone</span>.solar
       </div>
-    </button>
+    </Button>
   )
 }

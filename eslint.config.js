@@ -20,4 +20,14 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    files: ['src/**/*.tsx'],
+    ignores: ['src/components/ui/Button.tsx'],
+    rules: {
+      'no-restricted-syntax': ['error', {
+        selector: 'JSXOpeningElement[name.name=/^(button|a)$/]',
+        message: 'Use Button, StepButton, ActionLink or TextLink from components/ui/Button: they are large enough to touch.',
+      }],
+    },
+  },
 ])

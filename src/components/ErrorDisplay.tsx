@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/Button'
 import type { ConversionError } from '@/engine/types'
 
 interface ErrorDisplayProps {
@@ -18,12 +19,12 @@ export function ErrorDisplay({ error, onRunQuery }: ErrorDisplayProps) {
         {suggestion && (
           <p className="mt-3 text-[0.9rem] text-muted-foreground">
             Did you mean{' '}
-            <button
+            <Button
               onClick={() => onRunQuery(suggestion.query)}
-              className="cursor-pointer text-foreground underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-offset-0"
+              className="text-foreground underline decoration-accent/50 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-offset-0"
             >
               {suggestion.label}
-            </button>
+            </Button>
             ?
           </p>
         )}

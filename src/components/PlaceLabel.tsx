@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/Button'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import { DateTime } from 'luxon'
@@ -56,10 +57,9 @@ export function PlaceLabel({ place, location, at, onChoose }: PlaceLabelProps) {
         anchor="top-left"
         wide
         trigger={
-          <button
-            type="button"
+          <Button
             onClick={() => setOpen((v) => !v)}
-            className={`-mx-2 -my-2 flex cursor-pointer items-center gap-1 rounded-md px-2 py-2 text-left text-[0.85rem] transition-colors ${
+            className={`-mx-2 -my-2 flex items-center gap-1 rounded-md px-2 py-2 text-left text-[0.85rem] transition-colors ${
               open ? 'text-accent' : 'text-muted-foreground hover:text-foreground'
             }`}
             aria-label={`${label} — change`}
@@ -67,7 +67,7 @@ export function PlaceLabel({ place, location, at, onChoose }: PlaceLabelProps) {
           >
             {label}
             <ChevronDown size={13} className="shrink-0" aria-hidden />
-          </button>
+          </Button>
         }
       >
         <div className="-m-2 max-h-[13rem] overflow-y-auto">

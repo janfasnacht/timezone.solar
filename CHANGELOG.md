@@ -44,6 +44,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that shares its name adds its state or province: "Portland, Oregon, USA".
   Airports follow suit, and each country has one spelling
 
+- On a touch screen every control can be hit within 44 px, up from 28 for the time
+  buttons and 24 for the choices in the menus. With a mouse nothing changes
+
 ### Removed
 
 - The redirect from `/map`; the map opens at `/?view=map`
