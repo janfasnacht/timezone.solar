@@ -57,6 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the first place to the second: longer for a longer way, in one stroke across the
   date line, with the offset and the second card arriving as the line gets there.
   With reduced motion set, nothing moves
+- Clicking a city on the map changes only the second place of the search. It used to
+  replace the whole search, and with it the first place and the time
 - On the map, the card of the first and second place grows into the detailed one when
   pointed at, instead of being covered by it. With a card open, the next one follows
   sooner

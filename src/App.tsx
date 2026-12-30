@@ -52,6 +52,15 @@ function queryWords(result: ConversionResult) {
   }
 }
 
+/** An answer as a search that leads back to it. */
+function writeQuery(result: ConversionResult, use24h: boolean) {
+  const { from, to } = queryWords(result)
+  if (result.intent.time.type === 'now') return `${from} to ${to}`
+  const zone = result.source.iana
+  const at = DateTime.fromISO(result.sourceDateTime, { zone })
+  return `${verifiedWhenPhrase(at, DateTime.now().setZone(zone), use24h, from, to, zone)} ${from} to ${to}`
+}
+
 const layerVisible = { opacity: 1, scale: 1, visibility: 'visible' } as const
 const layerHidden = { opacity: 0, scale: 0.98, transitionEnd: { visibility: 'hidden' } } as const
 
@@ -140,13 +149,8 @@ function App() {
   // Load from canonical URL params (?from=&to=&t=)
   useEffect(() => {
     if (!canonicalQuery) return
-    const isNow = canonicalQuery.hour === null
     runLink(canonicalQuery, (linked) => {
-      const { from, to } = queryWords(linked)
-      const zone = linked.source.iana
-      const at = DateTime.fromISO(linked.sourceDateTime, { zone })
-      const when = isNow ? '' : `${verifiedWhenPhrase(at, DateTime.now().setZone(zone), use24h, from, to, zone)} `
-      const display = `${when}${from} to ${to}`
+      const display = writeQuery(linked, use24h)
       setInputValue(display)
       setCurrentInputValue(display)
     })
@@ -190,55 +194,50 @@ function App() {
     runConversion(query)
   }, [showQuery, runConversion])
 
-  const handleSwap = useCallback(() => {
-    if (!result) return
-    const swapped = swapResult(refreshResult(result))
-    const { from, to } = queryWords(swapped)
-    const zone = swapped.source.iana
-    const at = DateTime.fromISO(swapped.sourceDateTime, { zone })
-    if (!at.isValid) return
-    const when = verifiedWhenPhrase(at, DateTime.now().setZone(zone), use24h, from, to, zone)
-    const display = `${when} ${from} to ${to}`
+  /** Shows an answer made from the last one, and writes the search bar to match. */
+  const showRewritten = useCallback((next: ConversionResult) => {
+    const display = writeQuery(next, use24h)
     setInputValue(display)
     setCurrentInputValue(display)
     shouldCanonicalizeRef.current = true
-    showResult(swapped)
-    // URL update is handled by the result effect above
-  }, [result, use24h, showResult])
+    showResult(next)
+    // URL update is handled by the result effect above, without a history entry.
+  }, [use24h, showResult])
+
+  const handleSwap = useCallback(() => {
+    if (result) showRewritten(swapResult(refreshResult(result)))
+  }, [result, showRewritten])
 
   /** Changes one place. The other is kept, not read back from the search bar. */
-  const handleChoosePlace = useCallback((side: 'source' | 'target', name: string) => {
+  const changePlace = useCallback((side: 'source' | 'target', place: LocationRef, name: string) => {
     if (!result) return
-    const place = resolveExactly(name)?.primary
     const { source, target } = result.intent
+    const next = replaceInResult(refreshResult(result), side, { ...place, input: name })
     const written = ({ input, displayName }: LocationRef) => [input ?? '', displayName]
     const query = replacePlace(currentInputValue, side, written(result.intent[side]), name)
       // The home city is a source nobody typed, so it goes in front of the target.
       ?? (side === 'source' && !source.input
         ? replacePlace(currentInputValue, 'target', written(target), `${name} to ${queryWords(result).to}`)
         : null)
-    if (!place || !query) return
+      // Not there while the search bar is being edited.
+      ?? writeQuery(next, use24h)
     answeredQueryRef.current = query
     showQuery(query)
-    showResult(replaceInResult(refreshResult(result), side, { ...place, input: name }))
-  }, [result, currentInputValue, showQuery, showResult])
+    showResult(next)
+  }, [result, currentInputValue, use24h, showQuery, showResult])
+
+  const handleChoosePlace = useCallback((side: 'source' | 'target', name: string) => {
+    const place = resolveExactly(name)?.primary
+    if (place) changePlace(side, place, name)
+  }, [changePlace])
 
   /**
    * Shows another moment, or now. The search bar is rewritten to match, but the
    * places are kept rather than read back from it: not every name survives that.
    */
   const moveTo = useCallback((to: DateTime | null) => {
-    if (!result) return
-    const { from, to: target } = queryWords(result)
-    const zone = result.source.iana
-    const when = to ? `${verifiedWhenPhrase(to, DateTime.now().setZone(zone), use24h, from, target, zone)} ` : ''
-    const display = `${when}${from} to ${target}`
-    setInputValue(display)
-    setCurrentInputValue(display)
-    shouldCanonicalizeRef.current = true
-    showResult(moveResult(result, to))
-    // URL update is handled by the result effect above, without a history entry.
-  }, [result, use24h, showResult])
+    if (result) showRewritten(moveResult(result, to))
+  }, [result, showRewritten])
 
   const nudgeTime = useCallback((deltaMinutes: number) => {
     if (!result) return
@@ -271,14 +270,18 @@ function App() {
     advanceExample()
   }, [getCurrentExample, handleSubmit, advanceExample])
 
-  /** Answers for the dot itself. Its name is only shown, since it can mean another place. */
+  /**
+   * Answers for the dot itself: as the second place of the search, or from here
+   * when there is none. Its name is only shown, since it can mean another place.
+   */
   const handlePlaceClick = useCallback((entity: Entity) => {
     const place = placeOfDot(entity)
-    const query = place.input ?? place.displayName
-    answeredQueryRef.current = query
-    showQuery(query)
-    runPlace({ ...place, input: query })
-  }, [showQuery, runPlace])
+    const name = place.input ?? place.displayName
+    if (result) return changePlace('target', place, name)
+    answeredQueryRef.current = name
+    showQuery(name)
+    runPlace({ ...place, input: name })
+  }, [result, changePlace, showQuery, runPlace])
 
 
   const layerTransition = reduceMotion
