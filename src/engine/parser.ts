@@ -5,9 +5,9 @@ import {
   preprocess,
   mergeLocationTokens,
   removeConnectorBeforeTime,
-  stripLeadingConnectors,
+  stripOuterConnectors,
 } from './parser-utils'
-import { classifyToken, type TokenTypeExtended } from './noise-words'
+import { classifyToken, stemOf, type TokenTypeExtended } from './noise-words'
 import { CITY_ALIASES, US_STATE_TIMEZONES } from './aliases'
 import { COUNTRY_PHRASES } from './countries'
 import type { MatchType } from './confidence'
@@ -58,7 +58,10 @@ function matchAliasPhrase(parts: string[], from: number): number {
  */
 export type NameAt = (words: string[], from: number) => number
 
-function tokenize(input: string, nameAt: NameAt): ExtendedToken[] {
+/** Whether the word at `at` belongs to the question and names no place, also asked of the caller. */
+export type IsFiller = (words: string[], at: number) => boolean
+
+function tokenize(input: string, nameAt: NameAt, isFiller: IsFiller): ExtendedToken[] {
   const parts = input.trim().split(/\s+/).filter(Boolean)
   const tokens: ExtendedToken[] = []
   for (let i = 0; i < parts.length; i++) {
@@ -69,7 +72,8 @@ function tokenize(input: string, nameAt: NameAt): ExtendedToken[] {
       i += span - 1
       continue
     }
-    tokens.push({ type: classifyToken(parts[i]), value: parts[i], raw: parts[i], index: i })
+    const type = classifyToken(parts[i])
+    tokens.push({ type: type === 'LOCATION' && isFiller(parts, i) ? 'NOISE' : type, value: parts[i], raw: parts[i], index: i })
   }
   return tokens
 }
@@ -152,7 +156,7 @@ function tryPatternMatch(tokens: Token[]): {
   return null
 }
 
-function greedyExtract(tokens: ExtendedToken[]): {
+function greedyExtract(tokens: Token[]): {
   sourceLocation: string | null
   targetLocation: string
   time: TimeValueInternal | null
@@ -176,14 +180,22 @@ function greedyExtract(tokens: ExtendedToken[]): {
   }
 }
 
-/** `tokyo when it is 3pm in zurich`: the time belongs to the place after `when`. */
+/**
+ * `tokyo when it is 3pm in zurich`: the time belongs to the place after `when`.
+ * `what time is it in tokyo at 3pm zurich`: to the place right after it.
+ */
 function isAskedBackwards(tokens: ExtendedToken[]): boolean {
-  const when = tokens.findIndex((t, i) => /^(when|if)$/i.test(t.value) && tokens.slice(0, i).some((before) => before.type === 'LOCATION'))
-  const after = when < 0 ? [] : tokens.slice(when).map((t) => t.type)
+  const place = tokens.findIndex((t) => t.type === 'LOCATION')
+  if (place < 0) return false
+  const asksTime = tokens.slice(0, place).some((t) => t.value.toLowerCase() === 'time')
+  const from = tokens.findIndex((t, i) => i > place && (
+    /^(when|if)$/i.test(t.value) || (asksTime && t.type === 'TIME' && tokens[i + 1]?.type === 'LOCATION')
+  ))
+  const after = from < 0 ? [] : tokens.slice(from).map((t) => t.type)
   return after.includes('TIME') && after.includes('LOCATION')
 }
 
-export function parse(input: string, nameAt: NameAt = () => 0): ParseResult {
+export function parse(input: string, nameAt: NameAt = () => 0, isFiller: IsFiller = () => false): ParseResult {
   const raw = input.trim()
   if (!raw) return { parsed: null, matchType: 'none', noiseCount: 0 }
 
@@ -192,13 +204,13 @@ export function parse(input: string, nameAt: NameAt = () => 0): ParseResult {
   if (!cleaned) return { parsed: null, matchType: 'none', noiseCount: 0 }
 
   // Tokenize with extended classifier
-  const allTokens = tokenize(cleaned, nameAt)
+  const allTokens = tokenize(cleaned, nameAt, isFiller)
 
   // Extract date modifiers — token-based (tomorrow/yesterday/today) takes priority over day-of-week
   let dateModifier: ParsedQuery['dateModifier'] = null
   const afterDateMod = allTokens.filter((t) => {
     if (t.type === 'DATE_MODIFIER') {
-      dateModifier = DATE_MODIFIERS[t.value.toLowerCase()] ?? null
+      dateModifier = DATE_MODIFIERS[stemOf(t.value)] ?? null
       return false
     }
     return true
@@ -221,7 +233,7 @@ export function parse(input: string, nameAt: NameAt = () => 0): ParseResult {
   // Convert signal tokens to base Token type for cleanup/pattern matching
   const baseTokens = toBaseTokens(signalTokens)
   const merged = mergeLocationTokens(baseTokens)
-  const cleanedTokens = stripLeadingConnectors(removeConnectorBeforeTime(merged))
+  const cleanedTokens = stripOuterConnectors(removeConnectorBeforeTime(merged))
 
   // Pass 1: exact pattern match on cleaned signal tokens
   const isBackwards = isAskedBackwards(allTokens)
@@ -235,8 +247,8 @@ export function parse(input: string, nameAt: NameAt = () => 0): ParseResult {
     }
   }
 
-  // Pass 2: greedy extraction from unmerged signal tokens
-  const greedyResult = greedyExtract(signalTokens)
+  // Pass 2: the first and the last place, whatever stands between them
+  const greedyResult = greedyExtract(cleanedTokens)
   if (greedyResult) {
     return {
       parsed: buildParsedQuery(isBackwards ? backwards(greedyResult) : greedyResult, relativeMinutes, dateModifier),
@@ -267,9 +279,11 @@ function buildParsedQuery(
     timeRef = { type: 'now' }
   }
 
+  // `it's 3pm in London, what time is it in Tokyo`
+  const withoutComma = (name: string) => name.replace(/[,;:!]+$/, '')
   return {
-    sourceLocation: extracted.sourceLocation,
-    targetLocation: extracted.targetLocation,
+    sourceLocation: extracted.sourceLocation && withoutComma(extracted.sourceLocation),
+    targetLocation: withoutComma(extracted.targetLocation),
     time: timeRef,
     dateModifier,
   }

@@ -13367,5 +13367,483 @@
     "provenance": "hand-written",
     "expectedSourceIana": "Europe/London",
     "expectedTargetIana": "Asia/Tokyo"
+  },
+  {
+    "id": 695,
+    "input": "what's the time over in London",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 696,
+    "input": "is it the same day in Tokyo",
+    "expectedSource": null,
+    "expectedTarget": "Tokyo",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Asia/Tokyo"
+  },
+  {
+    "id": 697,
+    "input": "is it dark in London",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 698,
+    "input": "how big is the time difference between London and Tokyo",
+    "expectedSource": "London",
+    "expectedTarget": "Tokyo",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "Europe/London",
+    "expectedTargetIana": "Asia/Tokyo"
+  },
+  {
+    "id": 699,
+    "input": "my flight lands at 3pm London time",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 15,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 700,
+    "input": "3pm in Tokyo equals what in London",
+    "expectedSource": "Tokyo",
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 15,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "Asia/Tokyo",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 701,
+    "input": "London vs. Tokyo",
+    "expectedSource": "London",
+    "expectedTarget": "Tokyo",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "Europe/London",
+    "expectedTargetIana": "Asia/Tokyo"
+  },
+  {
+    "id": 702,
+    "input": "best time to call London",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 703,
+    "input": "I need to call London at 9am, when is that in Tokyo",
+    "expectedSource": "London",
+    "expectedTarget": "Tokyo",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 9,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "Europe/London",
+    "expectedTargetIana": "Asia/Tokyo"
+  },
+  {
+    "id": 704,
+    "input": "is it too late to call London",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 705,
+    "input": "webinar 3pm London time",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 15,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 706,
+    "input": "what's the time in London at the moment",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 707,
+    "input": "I live in London what time is it in Tokyo",
+    "expectedSource": "London",
+    "expectedTarget": "Tokyo",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedSourceIana": "Europe/London",
+    "expectedTargetIana": "Asia/Tokyo"
+  },
+  {
+    "id": 708,
+    "input": "It's 5 o'clock in London",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 5,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 709,
+    "input": "2 hours from now in London",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "relative",
+      "minutes": 120
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 710,
+    "input": "my boss is in London, what time is it there",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 711,
+    "input": "what time does London wake up",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 712,
+    "input": "quick question what's the time in London",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 713,
+    "input": "wow what time is it in London",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 714,
+    "input": "half past 3 in London",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 3,
+      "minute": 30
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 715,
+    "input": "quarter past 3 London",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 3,
+      "minute": 15
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 716,
+    "input": "the time in the city of London",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 717,
+    "input": "sunrise in London",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
+  },
+  {
+    "id": 718,
+    "input": "8 in the evening London",
+    "expectedSource": null,
+    "expectedTarget": "London",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 20,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "everyday-question"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written",
+    "expectedTargetIana": "Europe/London"
   }
 ]

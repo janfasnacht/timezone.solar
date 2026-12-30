@@ -9,7 +9,9 @@ interface TimeValueInternal {
   minute: number
 }
 
-export function parseTimeToken(value: string): TimeValueInternal | null {
+export function parseTimeToken(raw: string): TimeValueInternal | null {
+  // `London at 9am, when is that in Tokyo`
+  const value = raw.replace(/[,;]$/, '')
   const lower = value.toLowerCase()
 
   // Named times
@@ -322,6 +324,34 @@ export function normalizeMeridiem(input: string): string {
   )
 }
 
+const DAYTIME: Record<string, (hour: number) => 'am' | 'pm'> = {
+  'in the morning': () => 'am',
+  'in the afternoon': () => 'pm',
+  'in the evening': () => 'pm',
+  tonight: (hour) => (hour === 12 ? 'am' : 'pm'),
+  // One at night is after midnight, ten is before.
+  'at night': (hour) => (hour < 6 || hour === 12 ? 'am' : 'pm'),
+}
+
+/** `half past 3`, `quarter to 4pm`, `8 in the evening`, as figures a token can hold. */
+export function normalizeSpokenTime(input: string): string {
+  return input
+    .replace(/\b(half|quarter)\s+(past|to)\s+(\d{1,2})(?![\d:.])/gi, (whole, part: string, side: string, digits: string) => {
+      const hour = Number(digits)
+      const isTo = side.toLowerCase() === 'to'
+      if (hour < 1 || hour > 23 || (isTo && part.toLowerCase() === 'half')) return whole
+      // `quarter to 1pm` is 12:45pm. To twelve, am and pm would swap, so that is left as it is.
+      if (isTo && hour === 12) return whole
+      if (isTo) return `${hour === 1 ? 12 : hour - 1}:45`
+      return `${hour}:${part.toLowerCase() === 'half' ? '30' : '15'}`
+    })
+    .replace(/\b(\d{1,2})(:\d{2})?(?:\s+o['’]?clock)?\s+(in the (?:morning|afternoon|evening)|at night|tonight)\b/gi,
+      (whole, digits: string, minutes: string | undefined, when: string) => {
+        const hour = Number(digits)
+        return hour < 1 || hour > 12 ? whole : `${hour}${minutes ?? ''}${DAYTIME[when.toLowerCase()](hour)}`
+      })
+}
+
 export function preprocess(input: string): PreprocessResult {
   let cleaned = input
 
@@ -329,7 +359,10 @@ export function preprocess(input: string): PreprocessResult {
   cleaned = cleaned.replace(/\?+$/, '').trim()
 
   // Join a number to a detached meridiem before anything tries to tokenize it
-  cleaned = normalizeMeridiem(cleaned)
+  cleaned = normalizeSpokenTime(normalizeMeridiem(cleaned))
+
+  // `2 hours from now` is `in 2 hours`, not two o'clock
+  cleaned = cleaned.replace(/\b((?:\d+(?:\.\d+)?|an?|half an?)\s*(?:hours?|hrs?|h|minutes?|mins?))\s+from\s+now\b/i, 'in $1')
 
   // Extract relative time expressions (before tokenization so "in" isn't eaten as connector)
   const { cleaned: afterRelative, relativeMinutes } = extractRelativeTime(cleaned)
@@ -368,11 +401,8 @@ export function removeConnectorBeforeTime(tokens: Token[]): Token[] {
   return result
 }
 
-/** Strip leading CONNECTOR tokens (handles "from Boston to LA", "in Tokyo" after relative time extraction) */
-export function stripLeadingConnectors(tokens: Token[]): Token[] {
-  let start = 0
-  while (start < tokens.length && tokens[start].type === 'CONNECTOR') {
-    start++
-  }
-  return start > 0 ? tokens.slice(start) : tokens
+/** `from Boston to LA`, and `what timezone is LA in`. */
+export function stripOuterConnectors(tokens: Token[]): Token[] {
+  const inner = tokens.flatMap((t, i) => (t.type === 'CONNECTOR' ? [] : [i]))
+  return inner.length === 0 ? [] : tokens.slice(inner[0], inner[inner.length - 1] + 1)
 }

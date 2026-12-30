@@ -23,7 +23,7 @@ export const NOISE_WORDS = new Set([
   // Politeness
   'pls', 'plz', 'thanks', 'thx', 'thank', 'sorry',
   // The app's own vocabulary
-  'timezone', 'timezones', 'converter', 'conversion', 'search', 'query',
+  'timezone', 'timezones', 'zones', 'converter', 'conversion', 'search', 'query',
   'help', 'random', 'test',
   // Deixis and quantity
   'there', 'here', 'about', 'many', 'much', 'hours', 'hour', 'ahead',
@@ -32,7 +32,21 @@ export const NOISE_WORDS = new Set([
   'morning', 'afternoon', 'evening', 'night', 'tonight',
   // Business-hours phrasing; the range itself is not parsed
   'working', 'work', 'business', 'office', 'overlap',
+  // Function words: pronouns, auxiliaries, prepositions, conjunctions, degree. Not
+  // `us` and `or`, which are the USA and Oregon.
+  'are', 'was', 'were', 'be', 'been', 'am', 'did', 'has', 'had', 'should', 'let', 'lets',
+  'we', 'our', 'they', 'he', 'she', 'this', 'these', 'those', 'who', 'which', 'why', 'anyone',
+  'of', 'on', 'by', 'with', 'than', 'but', 'not', 'until', 'till', 'over', 'both', 'too', 'same',
+  'still', 'already', 'just', 'exactly', 'exact', 'yet', 'like',
+  // Words about time itself
+  'late', 'later', 'early', 'earlier', 'far', 'currently', 'present', 'local', 'day', 'date', 'week', 'weekend',
+  'next', 'last', 'start', 'starts', 'end', 'ends', 'moment', 'offset', "o'clock", 'o’clock',
 ])
+
+/** The word itself of `what's`, `i'm`, `tomorrow's` or `timezone,`, in lower case. */
+export function stemOf(raw: string): string {
+  return raw.toLowerCase().replace(/[,;:!]+$/, '').replace(/(?<=^\p{L}+)['’](?:s|m|re|ve|ll|d)$/u, '')
+}
 
 /** A bare letter, or a token with no letters. No place name takes that shape. */
 export function isUnpronounceable(raw: string): boolean {
@@ -43,7 +57,7 @@ export function isUnpronounceable(raw: string): boolean {
 
 export const CONNECTORS_EXTENDED = new Set([
   ...CONNECTORS,
-  'and', 'between', 'vs', 'versus', 'for',
+  'and', 'between', 'vs', 'vs.', 'versus', 'for',
 ])
 
 /**
@@ -51,8 +65,8 @@ export const CONNECTORS_EXTENDED = new Set([
  * Kept apart from the noise words, which the parser drops wherever they stand.
  */
 const ALSO_VILLAGES = new Set([
-  'home', 'best', 'one', 'man', 'early', 'late', 'date', 'of', 'than', 'mon', 'sun', 'day', 'week',
-  'year', 'march', 'may', 'august', 'local', 'live', 'now', 'next', 'start', 'end', 'open', 'good', 'new', 'old', 'world',
+  'home', 'best', 'one', 'man', 'mon', 'sun', 'year', 'march', 'may', 'august', 'live', 'now', 'open', 'good', 'new',
+  'old', 'world',
 ])
 
 /** Too common to mean a small place on its own; `Best, Netherlands` still does. */
@@ -62,11 +76,12 @@ export function isEverydayWord(word: string): boolean {
 
 export function classifyToken(raw: string): TokenTypeExtended {
   const lower = raw.toLowerCase()
+  const word = stemOf(raw)
   if (CONNECTORS_EXTENDED.has(lower)) return 'CONNECTOR'
   if (NAMED_TIMES[lower]) return 'TIME'
   if (parseTimeToken(raw) !== null) return 'TIME'
-  if (DATE_MODIFIERS[lower]) return 'DATE_MODIFIER'
-  if (NOISE_WORDS.has(lower)) return 'NOISE'
+  if (DATE_MODIFIERS[word]) return 'DATE_MODIFIER'
+  if (NOISE_WORDS.has(lower) || NOISE_WORDS.has(word)) return 'NOISE'
   if (isUnpronounceable(raw)) return 'NOISE'
   return 'LOCATION'
 }

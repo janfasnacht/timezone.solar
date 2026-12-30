@@ -114,7 +114,8 @@ Tests live alongside source files in `src/engine/*.test.ts`, `src/lib/*.test.ts`
 Tests pin `Luxon Settings.now()` for reproducible DST-sensitive assertions. When writing time-dependent tests, always pin the current time.
 
 `npm run eval` fails when a score drops below the baseline. Fix the regression, do
-not rebaseline it. See [src/engine/eval/README.md](src/engine/eval/README.md).
+not rebaseline it. Do not write a rule for one question: a parser change has to help
+the holdout, and its sealed questions are not to be read. See [src/engine/eval/README.md](src/engine/eval/README.md).
 
 ## Path Alias
 

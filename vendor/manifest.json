@@ -110,6 +110,51 @@
         "src/engine/country-zones.generated.ts"
       ],
       "regenerate": "npm run countries:generate"
+    },
+    {
+      "id": "questions-massive",
+      "title": "MASSIVE, questions about the time",
+      "source": {
+        "kind": "download",
+        "url": "https://amazon-massive-nlu-dataset.s3.amazonaws.com/",
+        "files": [
+          "amazon-massive-dataset-1.1.tar.gz"
+        ],
+        "date": "2026-12-30"
+      },
+      "license": {
+        "spdx": "CC-BY-4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "attribution": "MASSIVE, © Amazon.com, Inc. or its affiliates; contains text from SLURP (CC BY 4.0)"
+      },
+      "vendored": {
+        "path": "vendor/questions-massive.json",
+        "sha256": "9bffd9f28a6a2b4a5d79b2836a79507263bc9bc1052a000d2d781b67f067a541"
+      },
+      "generates": [],
+      "regenerate": "edit the labels by hand, see vendor/README.md"
+    },
+    {
+      "id": "questions-clinc",
+      "title": "CLINC150, questions about the time",
+      "source": {
+        "kind": "github",
+        "repo": "clinc/oos-eval",
+        "path": "data/data_full.json",
+        "commit": "48a0e1cff8f43dd4d0836ecb4ed5df08733e3d2e",
+        "commitDate": "2019-09-06"
+      },
+      "license": {
+        "spdx": "CC-BY-3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/",
+        "attribution": "CLINC150, Larson et al. 2019, Clinc, Inc."
+      },
+      "vendored": {
+        "path": "vendor/questions-clinc.json",
+        "sha256": "d009ef28fdb25a38810b1d887e6ddc82bbe7eb0ef776b6196bf13361e2c55cde"
+      },
+      "generates": [],
+      "regenerate": "edit the labels by hand, see vendor/README.md"
     }
   ]
 }

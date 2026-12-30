@@ -54,3 +54,15 @@ Do not mark a known failure as expected. A case marked that way goes quiet when
 it starts passing, and says nothing about a different case breaking. If the eval
 ever reaches 100%, the set has stopped measuring anything.
 
+## The holdout
+
+The cases above are written by whoever changes the parser, so a rule made for one
+question passes the case made from it. `holdout.eval.ts` therefore scores questions
+that other people wrote (`vendor/questions-*.json`), split by a hash of their text:
+
+- **Tuning half:** failures are printed. Read them and fix causes that repeat.
+- **Sealed half:** only the counts are printed. Do not read the questions, and do not
+  score each small edit against them. If the tuning half improves and this does not,
+  the change fits the questions and should go.
+
+A change to the parser belongs in only if it helps questions nobody wrote it for.

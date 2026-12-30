@@ -2,7 +2,7 @@ import type { LocationRef, ParsedQuery } from './types'
 import { CLEARLY_LARGER, getQualifierVocabulary, loadNames, lookupCities, weightOf } from './city-table'
 import { lookupEntity } from './entities'
 import { classifyToken, isUnpronounceable } from './noise-words'
-import { parse, type NameAt, type ParseResult } from './parser'
+import { parse, type IsFiller, type NameAt, type ParseResult } from './parser'
 import { suggestPlace } from './place-choices'
 import { normalize, resolveExactly, resolveLocation, suggestCity } from './resolver'
 
@@ -56,19 +56,20 @@ function splitAdjacentPlaces(parsed: ParsedQuery): ParsedQuery {
   const joined = parsed.targetLocation
   if (parsed.sourceLocation !== null || resolveExactly(joined)) return parsed
 
-  const words = joined.split(' ')
+  // `London-Tokyo` and `London/Tokyo` too.
+  const cuts = [...joined.matchAll(/[\s,/–-]+/g)].filter(({ index }) => index > 0)
   const splitWhere = (test: (first: string, second: string) => boolean): ParsedQuery | null => {
-    for (let cut = 1; cut < words.length; cut++) {
-      const first = words.slice(0, cut).join(' ')
-      const second = words.slice(cut).join(' ')
-      if (test(first, second)) return { ...parsed, sourceLocation: first, targetLocation: second }
+    for (const { 0: gap, index } of cuts) {
+      const first = joined.slice(0, index)
+      const second = joined.slice(index + gap.length)
+      if (second && test(first, second)) return { ...parsed, sourceLocation: first, targetLocation: second }
     }
     return null
   }
 
   const certain = splitWhere(areBothWellKnown)
   if (certain) return certain
-  if (words.length < 2 || resolveLocation(joined) || suggestPlace(joined)) return parsed
+  if (cuts.length === 0 || resolveLocation(joined) || suggestPlace(joined)) return parsed
   return splitWhere(areTwoPlaces) ?? splitWhere(isPlaceAndNearMiss) ?? parsed
 }
 
@@ -88,7 +89,8 @@ function weightOfName(words: string[]): number {
   const key = normalize(words.join(' '))
   // Names in other scripts are filed under nothing.
   const row = key ? lookupCities(key)?.[0] : undefined
-  return row ? weightOf(key, row) : 0
+  // A place of unknown size is still one.
+  return row ? weightOf(key, row) + 1 : 0
 }
 
 /** A well-known place, or two with a connector between them. */
@@ -144,8 +146,15 @@ function cutsName(words: string[], from: number, to: number): boolean {
   return (from > 0 && isCut(from - 1, from)) || (to < words.length && isCut(to, to - 1))
 }
 
+/** `Same, Tanzania`, `Over, UK`: how to ask for a place that is called like a filler word. */
+function isNamedWithCountry(words: string[], from: number): boolean {
+  const country = words[from + 1]
+  return words[from].endsWith(',') && !isName(words[from]) && country !== undefined && getQualifierVocabulary().has(normalize(country))
+}
+
 /** The longest name we know. `The Valley` holds against Valley unless that is clearly larger. */
 const knownNameAt: NameAt = (words, from) => {
+  if (isNamedWithCountry(words, from) && resolveExactly(words.slice(from, from + 2).join(' '))) return 2
   const found = spansFrom(words, from).find((span) => {
     const to = from + span.length
     const isKnown = endsInPostalCode(span, words[to])
@@ -156,9 +165,58 @@ const knownNameAt: NameAt = (words, from) => {
   return found?.length ?? 0
 }
 
+const ASKS_TIME = /^(time|timezones?|zones?)$/i
+/** After one of these stands a place, also one we do not know. */
+const BEFORE_PLACE = /^(is|are|does|do|of|than|and|when|if)$/i
+/** And in front of one of these. */
+const AFTER_PLACE = /^(to|and|is|time|timezone)$/i
+
+/**
+ * `give` of `give me the time in Paris`, `use` of `what timezone do they use in
+ * Paris`: in a question about the time, beside a place we know well, a word is
+ * part of the question unless it stands where a place would. `Xyzzy to Paris`
+ * has no such word, so the error can name Xyzzy.
+ */
+const isFillerOfQuestion: IsFiller = (words, at) => {
+  if (!words.some((word) => ASKS_TIME.test(word))) return false
+  let from = at
+  let to = at + 1
+  while (from > 0 && isName(words[from - 1])) from--
+  while (to < words.length && isName(words[to])) to++
+  const run = words.slice(from, to)
+  const holdsKnown = run.some((_, i) => run.slice(i).some((_, j) => isWellKnownText(run.slice(i, i + j + 1))))
+  if (holdsKnown) return false
+
+  const before = words[from - 1]
+  const after = words[to]
+  const isPlaceSlot =
+    (before !== undefined && (isMeaningful(before) || BEFORE_PLACE.test(before))) ||
+    (after !== undefined && AFTER_PLACE.test(after) && !(before !== undefined && after === 'to')) ||
+    (before === undefined && (after === undefined || isMeaningful(after)))
+  if (isPlaceSlot) return false
+  // A small place counts beside a connector, but not among filler words: `can you change my timezone`.
+  const nextToConnector = [before, after].some((word) => word !== undefined && isMeaningful(word))
+  if (nextToConnector && resolveExactly(run.join(' '))) return false
+  return words.some((word, i) => (i < from || i >= to) && isName(word) && isWellKnownText(widen(words, i, i + 1)))
+}
+
+/** `France` of `France's timezone`, although there is a place called Frances. */
+function withoutPossessive(name: string): string {
+  const owner = name.replace(/['’]s$/i, '')
+  return owner !== name && !isWellKnownText([name]) && isWellKnownText([owner]) ? owner : name
+}
+
 /** Parse a query, settling with the resolver what the parser cannot know alone. */
 export function readQuery(input: string): ParseResult {
-  const result = parse(input, knownNameAt)
+  const result = parse(input, knownNameAt, isFillerOfQuestion)
+  if (result.parsed) {
+    const { sourceLocation: source, targetLocation } = result.parsed
+    result.parsed = {
+      ...result.parsed,
+      sourceLocation: source && withoutPossessive(source),
+      targetLocation: withoutPossessive(targetLocation),
+    }
+  }
   return result.parsed ? { ...result, parsed: splitAdjacentPlaces(result.parsed) } : result
 }
 
@@ -172,7 +230,10 @@ function runsOf(location: string): string[] {
  * The filler words that occur in names, the only ones worth a fetch: `london
  * time` and `show me london` should be answered at once.
  */
-const PARTICLES = new Set(['a', 'an', 'can', 'do', 'i', 'my', 'so', 'the'])
+const PARTICLES = new Set([
+  'a', 'am', 'an', 'be', 'by', 'can', 'day', 'do', 'end', 'far', 'had', 'i', 'just', 'last', 'let', 'my', 'of', 'on',
+  'over', 'so', 'start', 'than', 'the', 'why',
+])
 
 const isNamePart = (word: string) => classifyToken(word) !== 'NOISE' || PARTICLES.has(word.toLowerCase()) || isUnpronounceable(word)
 
@@ -183,6 +244,7 @@ const isNamePart = (word: string) => classifyToken(word) !== 'NOISE' || PARTICLE
 export function loadPlacesFor(input: string): Promise<void> | null {
   const spans: string[] = []
   const { parsed } = parse(input, (words, from) => {
+    if (isNamedWithCountry(words, from)) spans.push(normalize(words[from]))
     for (const span of spansFrom(words, from)) {
       const whole = widen(words, from, from + span.length)
       if (endsInPostalCode(span, words[from + span.length])) spans.push(normalize(span.slice(0, -1).join(' ')))

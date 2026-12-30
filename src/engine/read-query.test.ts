@@ -96,6 +96,74 @@ describe('the place after `when` has the time', () => {
   })
 })
 
+describe('two names with a hyphen or a slash between them', () => {
+  it.each([
+    ['London-Tokyo', 'London', 'Tokyo'],
+    ['3pm Los Angeles/New York', 'Los Angeles', 'New York'],
+    ['Winston-Salem', null, 'Winston-Salem'],
+    ['Port-au-Prince-Tokyo', 'Port-au-Prince', 'Tokyo'],
+  ])('%s', (input, source, target) => {
+    expect(places(input)).toEqual([source, target])
+  })
+})
+
+describe('what belongs to the question', () => {
+  it.each([
+    ['give me the time in Tanzania', null, 'Tanzania'],
+    ['can you change my timezone from Paris to Tokyo', 'Paris', 'Tokyo'],
+    ['what timezone is Los Angeles in', null, 'Los Angeles'],
+    ['in the Berlin timezone, what time is it', null, 'Berlin'],
+    ['France’s timezone', null, 'France'],
+    ['what time is it in eastern standard time', null, 'eastern standard time'],
+    ['Same, Tanzania to Tokyo', 'Same, Tanzania', 'Tokyo'],
+    // Where a place would stand, a word we do not know is named in the error.
+    ['what time is it in Xyzzy when it is 3pm in Paris', 'Paris', 'Xyzzy'],
+    ['Xyzzy time to Paris time', 'Xyzzy', 'Paris'],
+    ['is Zermatt ahead of Tokyo time', 'Zermatt', 'Tokyo'],
+  ])('%s', async (input, source, target) => {
+    await loadPlacesFor(input)
+    expect(places(input)).toEqual([source, target])
+  })
+})
+
+describe('the small words of a question', () => {
+  it.each([
+    // The village of Over, and Same in Tanzania, used to answer.
+    ["what's the time over in London", null, 'London'],
+    ['is it the same day in Tokyo', null, 'Tokyo'],
+    // But they stay where they are part of a name.
+    ['City of Ligao', null, 'City of Ligao'],
+    ['3pm Kirchberg am Walde to London', 'Kirchberg am Walde', 'London'],
+    ['Big Bend to Tokyo', 'Big Bend', 'Tokyo'],
+    // A word we do not know may be a place, so the error names it.
+    ['3pm Xyzzyplugh to London', 'Xyzzyplugh', 'London'],
+  ])('%s', async (input, source, target) => {
+    await loadPlacesFor(input)
+    expect(places(input)).toEqual([source, target])
+  })
+
+  it.each([
+    ['2 hours from now in London', { type: 'relative', minutes: 120 }],
+    ['London at 9am, when is that in Tokyo', { type: 'absolute', hour: 9, minute: 0 }],
+    ['half past 3 in London', { type: 'absolute', hour: 3, minute: 30 }],
+    ['quarter past 3pm London', { type: 'absolute', hour: 15, minute: 15 }],
+    ['quarter to 1pm London', { type: 'absolute', hour: 12, minute: 45 }],
+    ['8 in the evening London', { type: 'absolute', hour: 20, minute: 0 }],
+    ["5 o'clock in the morning in London", { type: 'absolute', hour: 5, minute: 0 }],
+    ['1 at night in London', { type: 'absolute', hour: 1, minute: 0 }],
+    ['11 at night in London', { type: 'absolute', hour: 23, minute: 0 }],
+    ['12 in the afternoon London', { type: 'absolute', hour: 12, minute: 0 }],
+    ['12 tonight in London', { type: 'absolute', hour: 0, minute: 0 }],
+    ['8:30 tonight in London', { type: 'absolute', hour: 20, minute: 30 }],
+  ])('%s keeps its time', (input, time) => {
+    expect(readQuery(input).parsed?.time).toEqual(time)
+  })
+
+  it('reads the day in `tomorrow’s`', () => {
+    expect(readQuery('tomorrow’s 3pm London').parsed?.dateModifier).toBe('tomorrow')
+  })
+})
+
 describe('places the bundled table lacks', () => {
   it.each([
     ['3pm Zermatt to Banff', 'Zermatt', 'Banff'],
