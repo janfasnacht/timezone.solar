@@ -1,4 +1,4 @@
-import { useMemo, useState, useRef, useCallback, useEffect } from 'react'
+import { useMemo, useState, useRef, useCallback, useEffect, useLayoutEffect } from 'react'
 import { geoNaturalEarth1, geoPath, geoGraticule10, geoInterpolate } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { Topology, GeometryCollection } from 'topojson-specification'
@@ -12,6 +12,7 @@ import {
   selectSpaced,
   rankFloor,
   indexDots,
+  intersects,
   MINOR_RANK,
   type Box,
 } from '@/engine/map-density'
@@ -22,6 +23,8 @@ import { type EntityRole } from './EntityDot'
 import { EntityLayer, LabelLayer, type PlacedLabel, type ProjectedEntity } from './EntityLayer'
 import { BaseLayers, TerminatorLayer } from './BaseLayers'
 import { EntityCard } from './EntityCard'
+import { EdgeMarker } from './EdgeMarker'
+import { panToCenter, panToShow, placePins, sideFor, type Area, type Point } from './cardPlacement'
 import { TimezoneOverlay, type HighlightedZone } from './TimezoneOverlay'
 import { MapZoomControl } from './MapZoomControl'
 import { useTimezoneData } from '@/hooks/useTimezoneData'
@@ -64,6 +67,8 @@ const BUDGET = {
 const lerp = (range: readonly [number, number], t: number) => range[0] + (range[1] - range[0]) * t
 
 const LABEL_PX = 10.5
+/** The offset on the arc, in frame units at the resting view. */
+const ARC_LABEL = 8
 
 /**
  * Pan and zoom run at two speeds: the transform follows the gesture frame by
@@ -78,6 +83,9 @@ const COMMIT_MAX_STALE_MS = 200
 const COMMIT_DRIFT = 0.12
 /** How far past the viewport edge the picks reach, as a fraction of the view. */
 const OVERSCAN = 0.15
+
+/** How long the map takes to bring a place into view. */
+const GLIDE_MS = 400
 
 /** The most marks the 'all' scale will draw at once, whatever the pool holds. */
 const ALL_CEILING = 20000
@@ -248,7 +256,7 @@ export function WorldMap({
     const pad = vpH > NORTH_HEADROOM_PX * 2 ? (h * NORTH_HEADROOM_PX) / (vpH - NORTH_HEADROOM_PX) : 0
     return { x: x0, y: y0 - pad, w, h: h + pad }
   }, [pathGenerator, landGeoJson, vpH])
-  useEffect(() => {
+  useLayoutEffect(() => {
     frameRef.current = frame
   }, [frame])
 
@@ -296,8 +304,6 @@ export function WorldMap({
     ? normalize(conversion.sourceCity) === normalize(conversion.targetCity) &&
       conversion.sourceIana === conversion.targetIana
     : false
-
-  const effectiveConversion = conversion
 
   // Deliberately not keyed on the transform: pan/zoom only change which points
   // are picked, so re-projecting thousands of coordinates per wheel tick buys nothing.
@@ -367,6 +373,47 @@ export function WorldMap({
       pinnedProjected: both.filter((p): p is ProjectedEntity => p !== null),
     }
   }, [conversion, isSameCity, projection])
+
+  /**
+   * Frame units to container pixels, transform included — the exact inverse of
+   * `view`. Every HTML overlay is positioned through this and rendered outside
+   * the transformed wrapper, so its size and its gap from the dot are plain
+   * screen pixels at any zoom.
+   */
+  const toScreenAt = useCallback(
+    (p: Point, { x: tx, y: ty, scale }: Transform): Point | null => {
+      if (!containerRect || !cover) return null
+      const left = (containerRect.width - frame.w * cover) / 2
+      const top = (containerRect.height - frame.h * cover) / 2
+      return {
+        x: ((p.x - frame.x) * cover + left) * scale + tx,
+        y: ((p.y - frame.y) * cover + top) * scale + ty,
+      }
+    },
+    [containerRect, cover, frame]
+  )
+  const toScreen = useCallback((p: Point) => toScreenAt(p, live), [toScreenAt, live])
+
+  const area = useMemo<Area | null>(
+    () => containerRect && { width: containerRect.width, height: containerRect.height, bottom: isMobile ? 112 : 64 },
+    [containerRect, isMobile]
+  )
+
+  /** The query's places, each with a card on it or a marker toward it. */
+  const placedAt = useCallback(
+    (transform: Transform) => {
+      if (!conversion || !area) return []
+      const pins = pinnedProjected.flatMap((projected) => {
+        const at = toScreenAt(projected, transform)
+        const time = projected === sourceProjected ? conversion.sourceTime : conversion.targetTime
+        return at ? [{ ...at, projected, name: projected.entity.displayName, time }] : []
+      })
+      const placements = placePins(pins, area)
+      return pins.map((pin, i) => ({ ...pin, placement: placements[i] }))
+    },
+    [conversion, area, pinnedProjected, sourceProjected, toScreenAt]
+  )
+  const placed = useMemo(() => placedAt(live), [placedAt, live])
 
   const projectedEntities = useMemo(() => {
     if (!view) return pinnedProjected
@@ -442,7 +489,15 @@ export function WorldMap({
     // Rough advance width for the label font; only the collision test reads it.
     const widthOf = (text: string) => text.length * font * 0.52
 
-    const placed = new Map<string, Omit<PlacedLabel, 'slug'>>()
+    // The cards go first; a name under one could not be read.
+    const cards = placedAt(committed).map(({ placement: { box } }) => ({
+      x: view.x0 + box.x / view.ppu,
+      y: view.y0 + box.y / view.ppu,
+      w: box.w / view.ppu,
+      h: box.h / view.ppu,
+    }))
+
+    const spots = new Map<string, Omit<PlacedLabel, 'slug'>>()
 
     const chosen = selectSpaced(projectedEntities, {
       limit,
@@ -459,7 +514,9 @@ export function WorldMap({
         const w = widthOf(text)
         const flip = p.x + gap + w > view.x1
         const left = flip ? p.x - gap - w : p.x + gap
-        placed.set(p.entity.slug, {
+        const words = { x: left - gap, y: p.y - font, w: w + gap * 2, h: font * 2 }
+        if (cards.some((card) => intersects(card, words))) return null
+        spots.set(p.entity.slug, {
           text,
           x: flip ? p.x - gap : p.x + gap,
           y: p.y + font * 0.36,
@@ -469,8 +526,8 @@ export function WorldMap({
       },
     })
 
-    return chosen.map((p) => ({ slug: p.entity.slug, ...placed.get(p.entity.slug)! }))
-  }, [labelDensity, view, projectedEntities, pinnedProjected])
+    return chosen.map((p) => ({ slug: p.entity.slug, ...spots.get(p.entity.slug)! }))
+  }, [labelDensity, view, projectedEntities, pinnedProjected, placedAt, committed])
 
   /** Label size in map units at the resting view; the live zoom divides it down. */
   const labelUnits = LABEL_PX / (cover ?? 1)
@@ -507,25 +564,6 @@ export function WorldMap({
 
   const svgRef = useRef<SVGSVGElement>(null)
 
-  /**
-   * Frame units to container pixels, transform included — the exact inverse of
-   * `view`. Every HTML overlay is positioned through this and rendered outside
-   * the transformed wrapper, so its size and its gap from the dot are plain
-   * screen pixels at any zoom.
-   */
-  const toScreen = useCallback(
-    (p: { x: number; y: number }) => {
-      if (!containerRect || !cover) return null
-      const { x: tx, y: ty, scale } = live
-      const left = (containerRect.width - frame.w * cover) / 2
-      const top = (containerRect.height - frame.h * cover) / 2
-      return {
-        x: ((p.x - frame.x) * cover + left) * scale + tx,
-        y: ((p.y - frame.y) * cover + top) * scale + ty,
-      }
-    },
-    [containerRect, cover, frame, live]
-  )
   // Hover intent both ways: opening waits so sweeping the map doesn't strobe
   // cards, closing waits so the cursor can reach the card it opened.
   const OPEN_DELAY = 220
@@ -640,7 +678,51 @@ export function WorldMap({
     []
   )
 
+  const glideRef = useRef(0)
+  useEffect(() => () => cancelAnimationFrame(glideRef.current), [])
+
+  /** Moves the map by itself, until a hand takes over. */
+  const panBy = useCallback(
+    ({ x, y }: Point, glide: boolean) => {
+      cancelAnimationFrame(glideRef.current)
+      const from = transformRef.current
+      const to = clampTransform({ ...from, x: from.x + x, y: from.y + y })
+      if (!glide || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        transformRef.current = to
+        setLive(to)
+        commit()
+        return
+      }
+      const start = performance.now()
+      const step = (now: number) => {
+        const t = Math.max(0, Math.min(1, (now - start) / GLIDE_MS))
+        const eased = 1 - (1 - t) ** 3
+        updateTransform({ ...to, x: lerp([from.x, to.x], eased), y: lerp([from.y, to.y], eased) })
+        if (t < 1) glideRef.current = requestAnimationFrame(step)
+      }
+      glideRef.current = requestAnimationFrame(step)
+    },
+    [clampTransform, commit, updateTransform]
+  )
+
+  // A phone shows a third of the world, so a new pair of places brings itself
+  // into view. The same pair a minute later leaves the map where it was put.
+  const pair = pinnedProjected.map((p) => p.entity.slug).join(' ')
+  const shownPair = useRef('')
+  useLayoutEffect(() => {
+    if (!area || pair === shownPair.current) return
+    const isFirst = shownPair.current === ''
+    shownPair.current = pair
+    const at = pinnedProjected.map((p) => toScreenAt(p, transformRef.current))
+    const source = at[0]
+    const target = at[at.length - 1]
+    if (!source || !target) return
+    const by = panToShow(source, target, area)
+    if (by.x || by.y) panBy(by, !isFirst)
+  }, [area, pair, pinnedProjected, toScreenAt, panBy])
+
   const handleMapTouchStart = useCallback((e: React.TouchEvent) => {
+    cancelAnimationFrame(glideRef.current)
     const t = transformRef.current
     if (e.touches.length === 2) {
       const dist = Math.hypot(
@@ -723,6 +805,7 @@ export function WorldMap({
   /** Scale about a point in container coords, so what you point at stays put. */
   const zoomAt = useCallback(
     (factor: number, cx: number, cy: number) => {
+      cancelAnimationFrame(glideRef.current)
       const t = transformRef.current
       const scale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, t.scale * factor))
       if (scale === t.scale) return
@@ -733,7 +816,10 @@ export function WorldMap({
   )
 
   const resetZoom = useCallback(
-    () => updateTransform({ x: 0, y: 0, scale: MIN_ZOOM }),
+    () => {
+      cancelAnimationFrame(glideRef.current)
+      updateTransform({ x: 0, y: 0, scale: MIN_ZOOM })
+    },
     [updateTransform]
   )
 
@@ -770,6 +856,7 @@ export function WorldMap({
   const handleMouseDown = useCallback(
     (e: React.MouseEvent) => {
       if (e.button !== 0) return
+      cancelAnimationFrame(glideRef.current)
       draggedRef.current = false
       const startX = e.clientX
       const startY = e.clientY
@@ -846,50 +933,19 @@ export function WorldMap({
   const labelOpacity = 0.75
 
   // Check if hovered city is a pinned city (source or target)
-  const hoveredIsPinned = hoveredEntity && effectiveConversion
-    ? normalize(hoveredEntity.displayName) === normalize(effectiveConversion.sourceCity) ||
-      normalize(hoveredEntity.displayName) === normalize(effectiveConversion.targetCity)
+  const hoveredIsPinned = hoveredEntity && conversion
+    ? normalize(hoveredEntity.displayName) === normalize(conversion.sourceCity) ||
+      normalize(hoveredEntity.displayName) === normalize(conversion.targetCity)
     : false
 
-  // Compute screen positions for pinned city labels
-  const pinnedLabels = useMemo(() => {
-    if (!effectiveConversion || !containerRect) return null
-    const vpW = containerRect.width
-    const vpH = containerRect.height
-
-    const src = sourceProjected ? { ...toScreen(sourceProjected)!, city: effectiveConversion.sourceCity, time: effectiveConversion.sourceTime, entity: sourceProjected.entity } : null
-    // One place, one label — two would stack exactly.
-    const tgt = targetProjected && !isSameCity
-      ? { ...toScreen(targetProjected)!, city: effectiveConversion.targetCity, time: effectiveConversion.targetTime, entity: targetProjected.entity }
-      : null
-
-    // Smart placement: if both exist, place them on opposite sides to avoid overlap
-    let srcPlacement: 'above' | 'below' = 'above'
-    let tgtPlacement: 'above' | 'below' = 'above'
-    if (src && tgt) {
-      // If they're close vertically, stagger them
-      if (Math.abs(src.y - tgt.y) < 60) {
-        // Put the higher one above, lower one below
-        if (src.y <= tgt.y) {
-          srcPlacement = 'above'
-          tgtPlacement = 'below'
-        } else {
-          srcPlacement = 'below'
-          tgtPlacement = 'above'
-        }
-      }
-    }
-
-    return { src, tgt, srcPlacement, tgtPlacement, containerWidth: vpW, containerHeight: vpH }
-  }, [effectiveConversion, sourceProjected, targetProjected, isSameCity, toScreen, containerRect])
-
-  // Determine variant for each pinned label
-  const srcIsHovered = hoveredEntity && pinnedLabels?.src?.entity
-    ? hoveredEntity.slug === pinnedLabels.src.entity.slug
-    : false
-  const tgtIsHovered = hoveredEntity && pinnedLabels?.tgt?.entity
-    ? hoveredEntity.slug === pinnedLabels.tgt.entity.slug
-    : false
+  // The label on the arc sits at its middle, which for two close places is under a card.
+  const arcLabelAt = arcData && toScreen({ x: arcData.midX, y: arcData.midY })
+  const arcFont = ARC_LABEL * (cover ?? 1)
+  const arcLabelIsClear =
+    arcLabelAt &&
+    !placed.some(({ placement }) =>
+      intersects(placement.box, { x: arcLabelAt.x - arcFont * 1.5, y: arcLabelAt.y - arcFont * 2, w: arcFont * 3, h: arcFont * 2 })
+    )
 
   return (
     <div ref={containerRef} className="relative w-full h-full overflow-hidden">
@@ -959,17 +1015,17 @@ export function WorldMap({
               strokeLinejoin="round"
             />
             {/* Offset label — sits on the geodesic midpoint */}
-            {effectiveConversion && effectiveConversion.offsetDifference && (
+            {arcLabelIsClear && conversion?.offsetDifference && (
               <text
                 x={arcData.midX}
                 y={arcData.midY - 5 * zoomInv}
                 textAnchor="middle"
                 fill="var(--color-accent)"
-                fontSize={8 * zoomInv}
+                fontSize={ARC_LABEL * zoomInv}
                 fontFamily="var(--font-mono)"
                 opacity={labelOpacity}
               >
-                {effectiveConversion.offsetDifference}
+                {conversion.offsetDifference}
               </text>
             )}
           </>
@@ -995,37 +1051,36 @@ export function WorldMap({
       {/* Source and target keep their card on screen; pointing at one grows it.
           Same component and anchor as any other dot's card, so clicking a dot
           to convert it doesn't swap one card for another. */}
-      {pinnedLabels?.src && pinnedLabels.src.city && pinnedLabels.src.time && (
-        <EntityCard
-          entity={pinnedLabels.src.entity}
-          x={pinnedLabels.src.x}
-          y={pinnedLabels.src.y}
-          containerWidth={pinnedLabels.containerWidth}
-          containerHeight={pinnedLabels.containerHeight}
-          placement={pinnedLabels.srcPlacement}
-          size={srcIsHovered ? 'full' : 'compact'}
-          pinnedTime={pinnedLabels.src.time}
-          onHoverChange={(over) => handleHover(over ? pinnedLabels.src!.entity : null)}
-          now={now}
-          use24h={use24h === true}
-          homeCity={homeCity}
-        />
-      )}
-      {pinnedLabels?.tgt && pinnedLabels.tgt.city && pinnedLabels.tgt.time && (
-        <EntityCard
-          entity={pinnedLabels.tgt.entity}
-          x={pinnedLabels.tgt.x}
-          y={pinnedLabels.tgt.y}
-          containerWidth={pinnedLabels.containerWidth}
-          containerHeight={pinnedLabels.containerHeight}
-          placement={pinnedLabels.tgtPlacement}
-          size={tgtIsHovered ? 'full' : 'compact'}
-          pinnedTime={pinnedLabels.tgt.time}
-          onHoverChange={(over) => handleHover(over ? pinnedLabels.tgt!.entity : null)}
-          now={now}
-          use24h={use24h === true}
-          homeCity={homeCity}
-        />
+      {placed.map(({ projected: { entity, ...point }, x, y, name, time, placement }) =>
+        placement.kind === 'marker' ? (
+          <EdgeMarker
+            key={entity.slug}
+            name={name}
+            time={time}
+            box={placement.box}
+            angle={placement.angle}
+            onClick={() => {
+              const at = toScreenAt(point, transformRef.current)
+              if (at && area) panBy(panToCenter(at, area), true)
+            }}
+          />
+        ) : (
+          <EntityCard
+            key={entity.slug}
+            entity={entity}
+            x={x}
+            y={y}
+            containerWidth={area!.width}
+            containerHeight={area!.height}
+            side={placement.side}
+            size={hoveredEntity?.slug === entity.slug ? 'full' : 'compact'}
+            pinnedTime={time}
+            onHoverChange={(over) => handleHover(over ? entity : null)}
+            now={now}
+            use24h={use24h}
+            homeCity={homeCity}
+          />
+        )
       )}
 
       {/* Above the layers button; bottom-right belongs to the time control. */}
@@ -1041,14 +1096,14 @@ export function WorldMap({
       )}
 
       {/* Any other dot, once the cursor has settled. */}
-      {settledEntity && hoveredEntity && hoverPos && containerRect && !hoveredIsPinned && (
+      {settledEntity && hoveredEntity && hoverPos && area && !hoveredIsPinned && (
         <EntityCard
           entity={hoveredEntity}
           x={hoverPos.x}
           y={hoverPos.y}
-          containerWidth={containerRect.width}
-          containerHeight={containerRect.height}
-          placement="above"
+          containerWidth={area.width}
+          containerHeight={area.height}
+          side={sideFor(hoverPos, area)}
           size="full"
           onHoverChange={(over) => handleHover(over ? hoveredEntity : null)}
           now={now}

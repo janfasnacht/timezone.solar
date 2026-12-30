@@ -2,7 +2,7 @@ import type { Entity } from '@/engine/entities'
 import { placeLabel } from '@/engine/place-label'
 import { zoneClock } from '@/lib/zoneClock'
 import type { HomeCity } from '@/lib/preferences'
-import { CARD_GAP, CARD_MAX_HEIGHT, CARD_MAX_WIDTH, TOP_SAFE_PX } from './cardPlacement'
+import { CARD_GAP, CARD_MARGIN, CARD_MAX_WIDTH, TOP_SAFE_PX, type Side } from './cardPlacement'
 
 /** `compact` is the resting label on the source and target; `full` is any card being pointed at. */
 export type CardSize = 'compact' | 'full'
@@ -14,8 +14,8 @@ interface EntityCardProps {
   y: number
   containerWidth: number
   containerHeight: number
-  /** Preferred side. Flipped only to stay clear of the search bar or the floor. */
-  placement: 'above' | 'below'
+  /** Which side of the dot it hangs on. See cardPlacement.ts. */
+  side: Side
   size: CardSize
   now: Date
   use24h: boolean
@@ -27,9 +27,10 @@ interface EntityCardProps {
 }
 
 /**
- * The card on the map, at both sizes. It hangs from its dot, centered by
- * transform, so growing to `full` extends it rather than moving it. The gap is
- * padding on the wrapper, so there is no dead space between dot and card.
+ * The card on the map, at both sizes. It hangs from its dot and slides along it
+ * at the edge of the screen, by a transform that knows the card's real size, so
+ * growing to `full` extends it rather than moving it. The gap is padding on the
+ * wrapper, so there is no dead space between dot and card.
  */
 export function EntityCard({
   entity,
@@ -37,7 +38,7 @@ export function EntityCard({
   y,
   containerWidth,
   containerHeight,
-  placement,
+  side,
   size,
   now,
   use24h,
@@ -61,25 +62,26 @@ export function EntityCard({
     : entity.displayName
   const time = isFull ? clock.time : pinnedTime ?? clock.time
 
-  // Both sizes flip on the tallest, so pointing at a card never moves it.
-  let above = placement === 'above'
-  if (above && y - CARD_GAP - CARD_MAX_HEIGHT < TOP_SAFE_PX) above = false
-  if (!above && y + CARD_GAP + CARD_MAX_HEIGHT > containerHeight - 8) above = true
-
-  // Clamped on the widest, for the same reason.
-  const half = CARD_MAX_WIDTH / 2
-  const left = Math.min(Math.max(x, half + 4), Math.max(half + 4, containerWidth - half - 4))
+  // Percentages in a translate are of the card itself, whatever its text made it.
+  const lastX = `calc(${containerWidth - CARD_MARGIN}px - 100%)`
+  const lastY = `calc(${containerHeight - 8}px - 100%)`
+  const centeredX = `clamp(${CARD_MARGIN}px, calc(${x}px - 50%), ${lastX})`
+  const centeredY = `clamp(${TOP_SAFE_PX}px, calc(${y}px - 50%), ${lastY})`
+  const shift = {
+    above: { x: centeredX, y: `max(${TOP_SAFE_PX}px, calc(${y}px - 100%))`, gap: 'paddingBottom' },
+    below: { x: centeredX, y: `min(${y}px, ${lastY})`, gap: 'paddingTop' },
+    left: { x: `max(${CARD_MARGIN}px, calc(${x}px - 100%))`, y: centeredY, gap: 'paddingRight' },
+    right: { x: `min(${x}px, ${lastX})`, y: centeredY, gap: 'paddingLeft' },
+  }[side]
 
   return (
     <div
-      className={`absolute z-50 flex justify-center ${onHoverChange ? 'pointer-events-auto cursor-pointer' : 'pointer-events-none'}`}
+      className={`absolute top-0 left-0 z-50 flex justify-center ${onHoverChange ? 'pointer-events-auto cursor-pointer' : 'pointer-events-none'}`}
       onMouseEnter={() => onHoverChange?.(true)}
       onMouseLeave={() => onHoverChange?.(false)}
       style={{
-        left,
-        top: y,
-        transform: above ? 'translate(-50%, -100%)' : 'translate(-50%, 0)',
-        [above ? 'paddingBottom' : 'paddingTop']: CARD_GAP,
+        transform: `translate(${shift.x}, ${shift.y})`,
+        [shift.gap]: CARD_GAP,
       }}
     >
       <div
