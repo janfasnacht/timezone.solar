@@ -58,6 +58,9 @@ describe('names with a word the parser would drop or misread', () => {
     ['the valley to london', 'the valley', 'london'],
     ['Lake in the Hills', null, 'Lake in the Hills'],
     ['time in in salah', null, 'in salah'],
+    // `Thu` and `sat` are days, but not before a letter with an accent.
+    ['3pm Buôn Ma Thuột', null, 'Buôn Ma Thuột'],
+    ['Bārāsat to nyc', 'Bārāsat', 'nyc'],
     // Postal codes.
     ['Belfast ME', null, 'Belfast ME'],
     ['Portland OR to Portland ME', 'Portland OR', 'Portland ME'],

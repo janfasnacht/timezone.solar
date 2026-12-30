@@ -1778,7 +1778,7 @@ var PIECES_VERSION = "fb3031e933";
 var PLAIN = { \u00E6: "ae", \u0153: "oe", \u00F8: "o", \u00DF: "ss", \u0142: "l", \u0111: "d", \u00F0: "d", \u00FE: "th", \u0131: "i" };
 var SHORT_FOR = { st: "saint", ste: "sainte", ft: "fort", mt: "mount" };
 function normalize(input) {
-  return input.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[æœøßłđðþı]/g, (letter) => PLAIN[letter]).replace(/[\p{Pd}\s]+/gu, " ").replace(/[^a-z0-9 ]/g, "").replace(/ +/g, " ").trim().replace(/\b(?:ste?|ft|mt)(?= )/g, (word) => SHORT_FOR[word]);
+  return input.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[æœøßłđðþı]/g, (letter) => PLAIN[letter]).replace(/[\p{Pd}\s]+/gu, " ").replace(/[^a-z0-9 ]/g, "").replace(/ +/g, " ").trim().replace(/\b(?:ste?|ft|mt)(?= )/g, (word2) => SHORT_FOR[word2]);
 }
 
 // src/engine/city-table.ts
@@ -6912,6 +6912,7 @@ var MONTH_NAMES = {
   dec: 12
 };
 var MONTH_PATTERN = Object.keys(MONTH_NAMES).sort((a, b) => b.length - a.length).join("|");
+var word = (pattern, flags) => new RegExp(`(?<![\\p{L}\\p{M}\\d_])(?:${pattern})(?![\\p{L}\\p{M}\\d_])`, `${flags}u`);
 var ISO_DATE = /\b(\d{4})-(\d{2})-(\d{2})\b/;
 var NUMERIC_DATE = /\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/;
 var dayFirstOverride = null;
@@ -6932,8 +6933,8 @@ function expandYear(raw) {
   const n2 = Number(raw);
   return raw.length === 2 ? 2e3 + n2 : n2;
 }
-var DAY_MONTH = new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MONTH_PATTERN})\\b(?:,?\\s*(\\d{4}))?`, "i");
-var MONTH_DAY = new RegExp(`\\b(${MONTH_PATTERN})\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?:,?\\s*(\\d{4}))?`, "i");
+var DAY_MONTH = word(`(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MONTH_PATTERN})(?:,?\\s*(\\d{4}))?`, "i");
+var MONTH_DAY = word(`(${MONTH_PATTERN})\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s*(\\d{4}))?`, "i");
 function validDate(year, month, day) {
   if (month < 1 || month > 12 || day < 1 || day > 31) return null;
   return { type: "date", year, month, day };
@@ -7012,9 +7013,9 @@ function extractRelativeTime(input) {
   }
   return { cleaned: input, relativeMinutes: null };
 }
-var FULL_DAYS = /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi;
-var SHORT_DAYS_NO_SUN = /\b(mon|tue|tues|wed|thu|thur|thurs|fri|sat)\b/gi;
-var PREFIX_DAY = /\b(next|this|last)\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)\b/gi;
+var FULL_DAYS = word("monday|tuesday|wednesday|thursday|friday|saturday|sunday", "gi");
+var SHORT_DAYS_NO_SUN = word("mon|tue|tues|wed|thu|thur|thurs|fri|sat", "gi");
+var PREFIX_DAY = word("(?:next|this|last)\\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)", "gi");
 var DAY_NAME_MAP = {
   monday: "monday",
   mon: "monday",
@@ -7254,8 +7255,8 @@ var ALSO_VILLAGES = /* @__PURE__ */ new Set([
   "old",
   "world"
 ]);
-function isEverydayWord(word) {
-  return ALSO_VILLAGES.has(word) || classifyToken(word) !== "LOCATION";
+function isEverydayWord(word2) {
+  return ALSO_VILLAGES.has(word2) || classifyToken(word2) !== "LOCATION";
 }
 function classifyToken(raw) {
   const lower = raw.toLowerCase();
@@ -8467,8 +8468,8 @@ function splitAdjacentPlaces(parsed) {
   if (words.length < 2 || resolveLocation(joined) || suggestPlace(joined)) return parsed;
   return splitWhere(areTwoPlaces) ?? splitWhere(isPlaceAndNearMiss) ?? parsed;
 }
-var isName = (word) => classifyToken(word) === "LOCATION";
-var isMeaningful = (word) => !isName(word) && classifyToken(word) !== "NOISE";
+var isName = (word2) => classifyToken(word2) === "LOCATION";
+var isMeaningful = (word2) => !isName(word2) && classifyToken(word2) !== "NOISE";
 function coreOf(words) {
   if (isMeaningful(words[0])) return coreOf(words.slice(1));
   if (isMeaningful(words[words.length - 1])) return coreOf(words.slice(0, -1));
@@ -8487,10 +8488,10 @@ function isWellKnownText(words) {
 }
 function couldBeName(words) {
   if (words.every(isName) || !words.some(isName)) return false;
-  if (!words.every((word) => normalize(word))) return false;
+  if (!words.every((word2) => normalize(word2))) return false;
   return !words.some(isMeaningful) || !isWellKnownText(coreOf(words));
 }
-var isPostalCode = (word) => /^(IN|OK|HI|ME|me)$/.test(word);
+var isPostalCode = (word2) => /^(IN|OK|HI|ME|me)$/.test(word2);
 function endsInPostalCode(words, next) {
   const code = words[words.length - 1];
   return isPostalCode(code) && words.slice(0, -1).every(isName) && !(classifyToken(code) === "CONNECTOR" && next && isName(next));
@@ -8530,7 +8531,7 @@ function runsOf(location) {
   return words.flatMap((_, from) => words.slice(from).map((_2, i) => words.slice(from, from + i + 1).join(" ")));
 }
 var PARTICLES = /* @__PURE__ */ new Set(["a", "an", "can", "do", "i", "my", "so", "the"]);
-var isNamePart = (word) => classifyToken(word) !== "NOISE" || PARTICLES.has(word.toLowerCase()) || isUnpronounceable(word);
+var isNamePart = (word2) => classifyToken(word2) !== "NOISE" || PARTICLES.has(word2.toLowerCase()) || isUnpronounceable(word2);
 function loadPlacesFor(input) {
   const spans = [];
   const { parsed } = parse(input, (words, from) => {
