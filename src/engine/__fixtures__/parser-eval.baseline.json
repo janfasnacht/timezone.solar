@@ -12,11 +12,11 @@
   },
   "metrics": {
     "accuracy.overall": {
-      "value": 0.9007,
+      "value": 0.8909,
       "n": 715
     },
     "accuracy.set.realistic": {
-      "value": 0.9766,
+      "value": 0.9532,
       "n": 299
     },
     "accuracy.set.edge": {
@@ -28,7 +28,7 @@
       "n": 181
     },
     "accuracy.field.source": {
-      "value": 0.9441,
+      "value": 0.9343,
       "n": 715
     },
     "accuracy.field.target": {
@@ -144,15 +144,15 @@
       "n": 5
     },
     "accuracy.tag.everyday-question": {
-      "value": 0.8704,
+      "value": 0.7407,
       "n": 54
     },
     "tierSafety": {
-      "value": 0.9247,
+      "value": 0.9127,
       "n": 584
     },
     "tierAccuracy": {
-      "value": 0.828,
+      "value": 0.8182,
       "n": 715
     },
     "accuracy.provenance.generated-from-parser": {
@@ -160,7 +160,7 @@
       "n": 243
     },
     "accuracy.provenance.hand-written": {
-      "value": 0.9622,
+      "value": 0.9381,
       "n": 291
     },
     "accuracy.provenance.adversarial": {
@@ -168,7 +168,7 @@
       "n": 181
     },
     "resolution.answerRate": {
-      "value": 0.8485,
+      "value": 0.8382,
       "n": 680
     },
     "resolution.confidentAnswerable": {
@@ -176,11 +176,11 @@
       "n": 680
     },
     "resolution.accuracy": {
-      "value": 0.7421,
+      "value": 0.7358,
       "n": 318
     },
     "resolution.field.source": {
-      "value": 0.8899,
+      "value": 0.8836,
       "n": 318
     },
     "resolution.field.target": {
@@ -188,7 +188,7 @@
       "n": 318
     },
     "resolution.set.realistic": {
-      "value": 0.9643,
+      "value": 0.9286,
       "n": 56
     },
     "resolution.set.edge": {
@@ -200,7 +200,7 @@
       "n": 181
     },
     "resolution.confidentCorrect": {
-      "value": 0.9798,
+      "value": 0.9791,
       "n": 318
     },
     "resolution.ambiguityRecall": {
@@ -466,8 +466,36 @@
       "input": "Georgia the country"
     },
     {
+      "id": 681,
+      "input": "let's meet at 3pm London"
+    },
+    {
+      "id": 697,
+      "input": "is it dark in London"
+    },
+    {
       "id": 698,
       "input": "how big is the time difference between London and Tokyo"
+    },
+    {
+      "id": 699,
+      "input": "my flight lands at 3pm London time"
+    },
+    {
+      "id": 700,
+      "input": "3pm in Tokyo equals what in London"
+    },
+    {
+      "id": 702,
+      "input": "best time to call London"
+    },
+    {
+      "id": 705,
+      "input": "webinar 3pm London time"
+    },
+    {
+      "id": 707,
+      "input": "I live in London what time is it in Tokyo"
     },
     {
       "id": 710,

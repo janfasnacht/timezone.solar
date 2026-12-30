@@ -32,19 +32,15 @@ export const NOISE_WORDS = new Set([
   'morning', 'afternoon', 'evening', 'night', 'tonight',
   // Business-hours phrasing; the range itself is not parsed
   'working', 'work', 'business', 'office', 'overlap',
-  // The small words of any question: `what will the time be`, `is Tokyo ahead of London`.
-  // Not `us` and `or`, which are the USA and Oregon.
-  'are', 'was', 'were', 'be', 'been', 'am', 'did', 'has', 'had', 'should', 'let', 'lets', 'meet', 'say',
-  'we', 'our', 'they', 'he', 'she', 'this', 'these', 'those', 'who', 'which', 'why',
-  'of', 'on', 'by', 'with', 'than', 'but', 'not', 'until', 'till',
-  // How late it is, and which day
-  'late', 'later', 'early', 'earlier', 'far', 'still', 'already', 'just', 'exactly', 'exact',
-  'currently', 'local', 'day', 'date', 'good', 'best', 'yet', 'over', 'same', 'dark', 'next', 'last',
-  'week', 'weekend', 'equals', 'start', 'starts', 'end', 'ends', 'open', 'too', 'both', 'awake',
-  'like', 'moment', "o'clock", 'o’clock', 'live', 'flying', 'people',
-  // What is asked about, or happens at that time
-  'anyone', 'question', 'offset', 'flight', 'land', 'lands', 'webinar', 'standup', 'kickoff',
-  'deadline', 'interview', 'appointment', 'event', 'game',
+  // Function words: pronouns, auxiliaries, prepositions, conjunctions, degree. Not
+  // `us` and `or`, which are the USA and Oregon.
+  'are', 'was', 'were', 'be', 'been', 'am', 'did', 'has', 'had', 'should', 'let', 'lets',
+  'we', 'our', 'they', 'he', 'she', 'this', 'these', 'those', 'who', 'which', 'why', 'anyone',
+  'of', 'on', 'by', 'with', 'than', 'but', 'not', 'until', 'till', 'over', 'both', 'too', 'same',
+  'still', 'already', 'just', 'exactly', 'exact', 'yet', 'like',
+  // Words about time itself
+  'late', 'later', 'early', 'earlier', 'far', 'currently', 'local', 'day', 'date', 'week', 'weekend',
+  'next', 'last', 'start', 'starts', 'end', 'ends', 'moment', 'offset', "o'clock", 'o’clock',
 ])
 
 /** The word itself of `what's`, `it’s`, `i'm`, `we'll` or `tomorrow's`, in lower case. */
@@ -69,7 +65,8 @@ export const CONNECTORS_EXTENDED = new Set([
  * Kept apart from the noise words, which the parser drops wherever they stand.
  */
 const ALSO_VILLAGES = new Set([
-  'home', 'one', 'man', 'mon', 'sun', 'year', 'march', 'may', 'august', 'now', 'new', 'old', 'world',
+  'home', 'best', 'one', 'man', 'mon', 'sun', 'year', 'march', 'may', 'august', 'live', 'now', 'open', 'good', 'new',
+  'old', 'world',
 ])
 
 /** Too common to mean a small place on its own; `Best, Netherlands` still does. */

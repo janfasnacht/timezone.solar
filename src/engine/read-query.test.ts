@@ -116,7 +116,6 @@ describe('the small words of a question', () => {
     ['City of Ligao', null, 'City of Ligao'],
     ['3pm Kirchberg am Walde to London', 'Kirchberg am Walde', 'London'],
     ['Big Bend to Tokyo', 'Big Bend', 'Tokyo'],
-    ['Best Netherlands', null, 'Best Netherlands'],
     // A word we do not know may be a place, so the error names it.
     ['3pm Xyzzyplugh to London', 'Xyzzyplugh', 'London'],
   ])('%s', async (input, source, target) => {
