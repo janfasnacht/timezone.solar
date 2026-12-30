@@ -22,10 +22,10 @@ export const ARC_PX = { glow: 4.6, line: 1.7 }
  */
 const grows = (role: EntityRole, hovered: boolean) => hovered && role === 'none'
 
-/** Visible radius of a city dot, in px. */
+/** Visible radius of a city dot, in px. A hovered one stays smaller than the query's own. */
 export function cityDotRadius(role: EntityRole, minor: boolean, hovered: boolean): number {
-  const base = role !== 'none' ? 6.5 : minor ? 1.6 : 3.5
-  return grows(role, hovered) ? base * 1.8 : base
+  if (grows(role, hovered)) return 5
+  return role !== 'none' ? 6.5 : minor ? 1.6 : 3.5
 }
 
 /** The size of a plane, on the same terms. */

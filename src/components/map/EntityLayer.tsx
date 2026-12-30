@@ -199,6 +199,7 @@ export const EntityLayer = memo(function EntityLayer({
           stroke="transparent"
           strokeWidth={(radius * 2) / zoom}
           strokeLinecap="round"
+          data-keeps-hover
           className="cursor-pointer"
           style={{ pointerEvents: 'stroke' }}
           onMouseMove={handleMove}

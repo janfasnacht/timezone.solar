@@ -62,7 +62,7 @@ export const EntityDot = memo(function EntityDot({
       cy={y}
       r={cityDotRadius(role, minor, hovered) * px}
       fill="var(--color-accent)"
-      className="transition-opacity duration-150"
+      className={hovered && role === 'none' ? 'map-grow' : undefined}
       style={{ opacity, pointerEvents: 'none' }}
     />
   )

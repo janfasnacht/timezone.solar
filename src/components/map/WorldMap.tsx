@@ -1,4 +1,5 @@
-import { useMemo, useState, useRef, useCallback, useEffect, useLayoutEffect } from 'react'
+import { Fragment, useMemo, useState, useRef, useCallback, useEffect, useLayoutEffect } from 'react'
+import { AnimatePresence } from 'motion/react'
 import { geoNaturalEarth1, geoPath, geoGraticule10, geoInterpolate } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { Topology, GeometryCollection } from 'topojson-specification'
@@ -718,15 +719,20 @@ export function WorldMap({
     []
   )
 
-  const glideRef = useRef(0)
-  useEffect(() => () => cancelAnimationFrame(glideRef.current), [])
+  /** The glide under way, if any, and where it ends. */
+  const glideRef = useRef<{ raf: number; to: Transform } | null>(null)
+  const stopGlide = useCallback(() => {
+    if (glideRef.current) cancelAnimationFrame(glideRef.current.raf)
+    glideRef.current = null
+  }, [])
+  useEffect(() => stopGlide, [stopGlide])
 
   /** Moves the map by itself, until a hand takes over. */
-  const panBy = useCallback(
-    ({ x, y }: Point, glide: boolean) => {
-      cancelAnimationFrame(glideRef.current)
+  const moveTo = useCallback(
+    (target: Transform, glide: boolean) => {
+      stopGlide()
       const from = transformRef.current
-      const to = clampTransform({ ...from, x: from.x + x, y: from.y + y })
+      const to = clampTransform(target)
       if (!glide || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         transformRef.current = to
         setLive(to)
@@ -737,12 +743,24 @@ export function WorldMap({
       const step = (now: number) => {
         const t = Math.max(0, Math.min(1, (now - start) / GLIDE_MS))
         const eased = 1 - (1 - t) ** 3
-        updateTransform({ ...to, x: lerp([from.x, to.x], eased), y: lerp([from.y, to.y], eased) })
-        if (t < 1) glideRef.current = requestAnimationFrame(step)
+        // Zoom is a ratio, so it moves by equal ratios. The offsets follow the
+        // scale itself, which holds still the point being zoomed about.
+        const scale = from.scale * (to.scale / from.scale) ** eased
+        const along = to.scale === from.scale ? eased : (scale - from.scale) / (to.scale - from.scale)
+        updateTransform(t === 1 ? to : { scale, x: lerp([from.x, to.x], along), y: lerp([from.y, to.y], along) })
+        glideRef.current = t < 1 ? { raf: requestAnimationFrame(step), to } : null
       }
-      glideRef.current = requestAnimationFrame(step)
+      glideRef.current = { raf: requestAnimationFrame(step), to }
     },
-    [clampTransform, commit, updateTransform]
+    [clampTransform, commit, stopGlide, updateTransform]
+  )
+
+  const panBy = useCallback(
+    ({ x, y }: Point, glide: boolean) => {
+      const from = transformRef.current
+      moveTo({ ...from, x: from.x + x, y: from.y + y }, glide)
+    },
+    [moveTo]
   )
 
   // A phone shows a third of the world, so a new pair of places brings itself
@@ -762,7 +780,7 @@ export function WorldMap({
   }, [area, pair, pinnedProjected, toScreenAt, panBy])
 
   const handleMapTouchStart = useCallback((e: React.TouchEvent) => {
-    cancelAnimationFrame(glideRef.current)
+    stopGlide()
     const t = transformRef.current
     if (e.touches.length === 2) {
       const dist = Math.hypot(
@@ -785,7 +803,7 @@ export function WorldMap({
         startDist: 0, startScale: t.scale,
       }
     }
-  }, [])
+  }, [stopGlide])
 
   const handleMapTouchMove = useCallback((e: React.TouchEvent) => {
     const g = gestureRef.current
@@ -844,30 +862,27 @@ export function WorldMap({
 
   /** Scale about a point in container coords, so what you point at stays put. */
   const zoomAt = useCallback(
-    (factor: number, cx: number, cy: number) => {
-      cancelAnimationFrame(glideRef.current)
-      const t = transformRef.current
+    (factor: number, cx: number, cy: number, glide: boolean) => {
+      // A second click during a glide adds to where the first one was going.
+      const t = (glide && glideRef.current?.to) || transformRef.current
+      stopGlide()
       const scale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, t.scale * factor))
-      if (scale === t.scale) return
+      if (scale === transformRef.current.scale) return
       const ratio = scale / t.scale
-      updateTransform({ scale, x: cx - (cx - t.x) * ratio, y: cy - (cy - t.y) * ratio })
+      const to = { scale, x: cx - (cx - t.x) * ratio, y: cy - (cy - t.y) * ratio }
+      if (glide) moveTo(to, true)
+      else updateTransform(to)
     },
-    [updateTransform]
+    [moveTo, stopGlide, updateTransform]
   )
 
-  const resetZoom = useCallback(
-    () => {
-      cancelAnimationFrame(glideRef.current)
-      updateTransform({ x: 0, y: 0, scale: MIN_ZOOM })
-    },
-    [updateTransform]
-  )
+  const resetZoom = useCallback(() => moveTo({ x: 0, y: 0, scale: MIN_ZOOM }, true), [moveTo])
 
   const stepZoom = useCallback(
     (direction: number) => {
       const el = containerRef.current
       if (!el) return
-      zoomAt(direction > 0 ? 1.5 : 1 / 1.5, el.offsetWidth / 2, el.offsetHeight / 2)
+      zoomAt(direction > 0 ? 1.5 : 1 / 1.5, el.offsetWidth / 2, el.offsetHeight / 2, true)
     },
     [zoomAt]
   )
@@ -883,7 +898,7 @@ export function WorldMap({
       // Trackpad pinch arrives as ctrl+wheel with small deltas; line-mode is rows, not px.
       const delta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
       const factor = Math.exp(-delta * (e.ctrlKey ? 0.01 : 0.002))
-      zoomAt(factor, e.clientX - rect.left, e.clientY - rect.top)
+      zoomAt(factor, e.clientX - rect.left, e.clientY - rect.top, false)
     }
     el.addEventListener('wheel', onWheel, { passive: false })
     return () => el.removeEventListener('wheel', onWheel)
@@ -896,7 +911,7 @@ export function WorldMap({
   const handleMouseDown = useCallback(
     (e: React.MouseEvent) => {
       if (e.button !== 0) return
-      cancelAnimationFrame(glideRef.current)
+      stopGlide()
       draggedRef.current = false
       const startX = e.clientX
       const startY = e.clientY
@@ -920,7 +935,7 @@ export function WorldMap({
       window.addEventListener('mousemove', onMove)
       window.addEventListener('mouseup', onUp)
     },
-    [updateTransform]
+    [stopGlide, updateTransform]
   )
 
   const handleDoubleClick = useCallback(
@@ -933,7 +948,7 @@ export function WorldMap({
         return
       }
       const rect = el.getBoundingClientRect()
-      zoomAt(1.8, e.clientX - rect.left, e.clientY - rect.top)
+      zoomAt(1.8, e.clientX - rect.left, e.clientY - rect.top, true)
     },
     [zoomAt, resetZoom]
   )
@@ -976,11 +991,17 @@ export function WorldMap({
   const cardSlug = settledEntity && hoveredEntity?.slug
   const shownLabels = useMemo(() => cityLabels.filter((label) => label.slug !== cardSlug), [cityLabels, cardSlug])
 
-  // Check if hovered city is a pinned city (source or target)
-  const hoveredIsPinned = hoveredEntity && conversion
-    ? normalize(hoveredEntity.displayName) === normalize(conversion.sourceCity) ||
-      normalize(hoveredEntity.displayName) === normalize(conversion.targetCity)
-    : false
+  // Source and target open their card at once, any other dot once the cursor has settled.
+  const hoveredPin = placed.find(({ projected }) => projected.entity.slug === hoveredEntity?.slug)
+  const openCard = hoveredEntity && hoverPos && area && (settledEntity || hoveredPin) ? hoveredEntity : null
+
+  /**
+   * A zoom takes hit areas out from under the pointer, and the browser never
+   * says it left one that is gone. It does say what the pointer is over now.
+   */
+  const handleOver = (e: React.MouseEvent) => {
+    if (hoveredEntity && !(e.target as Element).closest('[data-keeps-hover]')) handleHover(null)
+  }
 
   // The label on the arc sits at its middle, which for two close places is under a card.
   const arcLabelAt = arcData && toScreen({ x: arcData.midX, y: arcData.midY })
@@ -992,7 +1013,7 @@ export function WorldMap({
     )
 
   return (
-    <div ref={containerRef} className="relative w-full h-full overflow-hidden">
+    <div ref={containerRef} className="relative w-full h-full overflow-hidden" onMouseOver={handleOver}>
       <div
         className={`relative h-full w-full select-none ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
         style={{
@@ -1025,21 +1046,26 @@ export function WorldMap({
           showBorders={showBorders}
         />
 
-        {tzData && (
-          <TimezoneOverlay
-            data={tzData}
-            pathGenerator={pathGenerator}
-            px={px}
-            highlight={highlightZones}
-          />
-        )}
+        <AnimatePresence>
+          {tzData && (
+            <TimezoneOverlay
+              key="timezones"
+              data={tzData}
+              pathGenerator={pathGenerator}
+              px={px}
+              highlight={highlightZones}
+            />
+          )}
+        </AnimatePresence>
 
         <TerminatorLayer d={terminatorPath} />
 
-        {/* Great-circle connection arc */}
+        {/* Great-circle connection arc. A new pair draws it, from source to target. */}
         {arcData && (
-          <>
+          <Fragment key={pair}>
             <path
+              className="map-draw"
+              pathLength={1}
               d={arcData.d}
               fill="none"
               stroke="var(--color-accent)"
@@ -1049,6 +1075,8 @@ export function WorldMap({
               strokeLinejoin="round"
             />
             <path
+              className="map-draw"
+              pathLength={1}
               d={arcData.d}
               fill="none"
               stroke="var(--color-accent)"
@@ -1060,6 +1088,7 @@ export function WorldMap({
             {/* Offset label — sits on the geodesic midpoint */}
             {arcLabelIsClear && conversion?.offsetDifference && (
               <text
+                className="map-fade"
                 x={arcData.midX}
                 y={arcData.midY - 8 * px}
                 textAnchor="middle"
@@ -1074,7 +1103,7 @@ export function WorldMap({
                 {conversion.offsetDifference}
               </text>
             )}
-          </>
+          </Fragment>
         )}
 
         {/* Entity markers (cities and airports) */}
@@ -1096,9 +1125,8 @@ export function WorldMap({
 
       </div>
 
-      {/* Source and target keep their card on screen; pointing at one grows it.
-          Same component and anchor as any other dot's card, so clicking a dot
-          to convert it doesn't swap one card for another. */}
+      {/* Source and target keep their card on screen; pointing at one fades in
+          the full card over it, on the same anchor. */}
       {placed.map(({ projected: { entity, ...point }, x, y, name, time, placement }) =>
         placement.kind === 'marker' ? (
           <EdgeMarker
@@ -1123,7 +1151,7 @@ export function WorldMap({
             containerHeight={area!.height}
             side={placement.side}
             step={step}
-            size={hoveredEntity?.slug === entity.slug ? 'full' : 'compact'}
+            size="compact"
             pinnedTime={time}
             onHoverChange={(over) => handleHover(over ? entity : null)}
             now={now}
@@ -1145,23 +1173,28 @@ export function WorldMap({
         </div>
       )}
 
-      {/* Any other dot, once the cursor has settled. */}
-      {settledEntity && hoveredEntity && hoverPos && area && !hoveredIsPinned && (
-        <EntityCard
-          entity={hoveredEntity}
-          x={hoverPos.x}
-          y={hoverPos.y}
-          containerWidth={area.width}
-          containerHeight={area.height}
-          side={sideFor(hoverPos, area)}
-          step={step}
-          size="full"
-          onHoverChange={(over) => handleHover(over ? hoveredEntity : null)}
-          now={now}
-          use24h={use24h === true}
-          homeCity={homeCity}
-        />
-      )}
+      {/* The card of the dot under the cursor. One card for all of them, so a
+          sweep over several dots changes it and never leaves a trail. */}
+      <AnimatePresence>
+        {openCard && (
+          <EntityCard
+            key="open"
+            entity={openCard}
+            x={hoverPos!.x}
+            y={hoverPos!.y}
+            containerWidth={area!.width}
+            containerHeight={area!.height}
+            side={hoveredPin?.placement.kind === 'card' ? hoveredPin.placement.side : sideFor(hoverPos!, area!)}
+            step={step}
+            size="full"
+            pinnedTime={hoveredPin?.time}
+            onHoverChange={(over) => handleHover(over ? openCard : null)}
+            now={now}
+            use24h={use24h}
+            homeCity={homeCity}
+          />
+        )}
+      </AnimatePresence>
     </div>
   )
 }
