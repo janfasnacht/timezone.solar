@@ -402,6 +402,7 @@ function App() {
                 <TimeControl
                   isLive={isUsingCurrentTime}
                   onNudge={nudgeTime}
+                  onSet={moveTo}
                   onReset={() => moveTo(null)}
                   anchor={anchorDateTime}
                   use24h={use24h}
