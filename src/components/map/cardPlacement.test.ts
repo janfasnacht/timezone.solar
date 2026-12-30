@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { intersects, type Box } from '@/engine/map-density'
 import { panToShow, placePins, type Area, type Pin } from './cardPlacement'
 
-const PHONE: Area = { width: 393, height: 735, bottom: 112 }
+const PHONE: Area = { width: 393, height: 735, bottom: 112, step: 1 }
 const pin = (x: number, y: number, name = 'Beijing'): Pin => ({ x, y, name, time: '05:06' })
 
 /** From a dot to the nearest point of a box. */

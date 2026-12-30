@@ -16,6 +16,8 @@ interface EntityCardProps {
   containerHeight: number
   /** Which side of the dot it hangs on. See cardPlacement.ts. */
   side: Side
+  /** How much larger it is drawn on a large screen. See `sizeStep`. */
+  step: number
   size: CardSize
   now: Date
   use24h: boolean
@@ -39,6 +41,7 @@ export function EntityCard({
   containerWidth,
   containerHeight,
   side,
+  step,
   size,
   now,
   use24h,
@@ -88,7 +91,7 @@ export function EntityCard({
         className={`rounded-lg border border-border bg-surface/90 backdrop-blur-sm ${
           isFull ? 'px-2.5 py-1.5 shadow-lg' : 'px-2 py-1 shadow-sm'
         }`}
-        style={{ maxWidth: CARD_MAX_WIDTH }}
+        style={{ maxWidth: CARD_MAX_WIDTH, zoom: step }}
       >
         <div
           className={`truncate font-serif font-medium text-accent ${isFull ? 'text-xs' : 'text-[0.7rem]'}`}
