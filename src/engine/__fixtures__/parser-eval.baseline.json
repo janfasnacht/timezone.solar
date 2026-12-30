@@ -1,23 +1,23 @@
 {
   "adapter": "v2-noise-tolerant",
   "fixture": {
-    "caseCount": 661,
-    "expectationsHash": "sha256:dd49c96405fa11ac1146cded5e5e8c2ac11ed5d871399fa39dda098bc62ff9f7",
-    "resolutionHash": "sha256:88f7c08d0f599a4842cbb36f25367f90f65af10691906e62313f73b5c89660af",
+    "caseCount": 691,
+    "expectationsHash": "sha256:fa72b08a147b3b9e4f0e090dc5603a8490b5d93b26e8f02d36bbdc3dcd1410c2",
+    "resolutionHash": "sha256:7e63008f8985f142a6450ea0687076fc61eb0c71c91e93b81fdc2cdbe5d518b4",
     "setCounts": {
-      "realistic": 245,
+      "realistic": 275,
       "edge": 235,
       "adversarial": 181
     }
   },
   "metrics": {
     "accuracy.overall": {
-      "value": 0.8971,
-      "n": 661
+      "value": 0.8625,
+      "n": 691
     },
     "accuracy.set.realistic": {
-      "value": 1,
-      "n": 245
+      "value": 0.9018,
+      "n": 275
     },
     "accuracy.set.edge": {
       "value": 0.983,
@@ -28,20 +28,20 @@
       "n": 181
     },
     "accuracy.field.source": {
-      "value": 0.941,
-      "n": 661
+      "value": 0.9103,
+      "n": 691
     },
     "accuracy.field.target": {
-      "value": 0.9334,
-      "n": 661
+      "value": 0.9262,
+      "n": 691
     },
     "accuracy.field.time": {
-      "value": 0.9773,
-      "n": 661
+      "value": 0.9783,
+      "n": 691
     },
     "accuracy.field.dateMod": {
-      "value": 0.9818,
-      "n": 661
+      "value": 0.9826,
+      "n": 691
     },
     "accuracy.tag.parse-failure": {
       "value": 1,
@@ -143,49 +143,53 @@
       "value": 1,
       "n": 5
     },
+    "accuracy.tag.everyday-question": {
+      "value": 0.1,
+      "n": 30
+    },
     "tierSafety": {
-      "value": 0.9245,
-      "n": 530
+      "value": 0.8804,
+      "n": 560
     },
     "tierAccuracy": {
-      "value": 0.8169,
-      "n": 661
+      "value": 0.7873,
+      "n": 691
     },
     "accuracy.provenance.generated-from-parser": {
       "value": 1,
       "n": 243
     },
     "accuracy.provenance.hand-written": {
-      "value": 0.9831,
-      "n": 237
+      "value": 0.8839,
+      "n": 267
     },
     "accuracy.provenance.adversarial": {
       "value": 0.6464,
       "n": 181
     },
     "resolution.answerRate": {
-      "value": 0.8355,
-      "n": 626
+      "value": 0.8049,
+      "n": 656
     },
     "resolution.confidentAnswerable": {
       "value": 1,
-      "n": 626
+      "n": 656
     },
     "resolution.accuracy": {
-      "value": 0.678,
-      "n": 264
+      "value": 0.6701,
+      "n": 294
     },
     "resolution.field.source": {
-      "value": 0.8561,
-      "n": 264
+      "value": 0.8435,
+      "n": 294
     },
     "resolution.field.target": {
-      "value": 0.7462,
-      "n": 264
+      "value": 0.7483,
+      "n": 294
     },
     "resolution.set.realistic": {
-      "value": 1,
-      "n": 2
+      "value": 0.625,
+      "n": 32
     },
     "resolution.set.edge": {
       "value": 0.9259,
@@ -196,8 +200,8 @@
       "n": 181
     },
     "resolution.confidentCorrect": {
-      "value": 0.9722,
-      "n": 264
+      "value": 0.973,
+      "n": 294
     },
     "resolution.ambiguityRecall": {
       "value": 0.8182,
@@ -476,6 +480,114 @@
     {
       "id": 598,
       "input": "Georgia the country"
+    },
+    {
+      "id": 665,
+      "input": "what's the time in London"
+    },
+    {
+      "id": 666,
+      "input": "what’s the time in London"
+    },
+    {
+      "id": 667,
+      "input": "what's the time in London right now"
+    },
+    {
+      "id": 668,
+      "input": "what's London time"
+    },
+    {
+      "id": 669,
+      "input": "how late is it in London"
+    },
+    {
+      "id": 670,
+      "input": "is it late in London"
+    },
+    {
+      "id": 671,
+      "input": "is it early in Tokyo"
+    },
+    {
+      "id": 672,
+      "input": "what day is it in Tokyo"
+    },
+    {
+      "id": 673,
+      "input": "current local time in London"
+    },
+    {
+      "id": 674,
+      "input": "local time London"
+    },
+    {
+      "id": 675,
+      "input": "London local time"
+    },
+    {
+      "id": 676,
+      "input": "what time was it in London"
+    },
+    {
+      "id": 677,
+      "input": "i'm in London"
+    },
+    {
+      "id": 678,
+      "input": "how far ahead is Tokyo"
+    },
+    {
+      "id": 679,
+      "input": "is it still morning in London"
+    },
+    {
+      "id": 680,
+      "input": "3pm our time in London"
+    },
+    {
+      "id": 681,
+      "input": "let's meet at 3pm London"
+    },
+    {
+      "id": 682,
+      "input": "what will the time be in London at 3pm Tokyo"
+    },
+    {
+      "id": 683,
+      "input": "it's 3pm in London, what time is it in Tokyo"
+    },
+    {
+      "id": 684,
+      "input": "if it's 9 am in London, what's the time in Tokyo"
+    },
+    {
+      "id": 685,
+      "input": "when it's 3pm in London what time is it in Tokyo?"
+    },
+    {
+      "id": 686,
+      "input": "what's 3pm London in Tokyo"
+    },
+    {
+      "id": 687,
+      "input": "is Tokyo ahead of London"
+    },
+    {
+      "id": 688,
+      "input": "how many hours is Tokyo ahead of London"
+    },
+    {
+      "id": 689,
+      "input": "how much later is it in Tokyo than in London"
+    },
+    {
+      "id": 690,
+      "input": "London-Tokyo"
+    },
+    {
+      "id": 691,
+      "input": "London/Tokyo"
     }
   ]
 }
