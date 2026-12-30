@@ -16,7 +16,7 @@ add one. `#N` is always a GitHub issue or PR in this repo.
 
 **timezone.solar** — a timezone conversion web app with natural language query parsing.
 
-**Stack:** React 19, TypeScript 5.9 (strict), Vite 7, Tailwind CSS 4, Luxon, GeoNames (172,000 places)
+**Stack:** React 19, TypeScript 5.9 (strict), Vite 7, Tailwind CSS 4, Luxon, GeoNames (238,000 places)
 
 ### Three-Layer Design
 
@@ -42,13 +42,13 @@ The engine is the core of the app and must stay framework-agnostic.
 
 ### The city table
 
-Every place of 1,000 people or more in GeoNames, with its other names.
+Every place in GeoNames' `cities500`, with its other names.
 `npm run cities:generate` reads `vendor/geonames-places.tsv.gz` and writes the
 **head**, `city-data.generated.ts`: every city of 100,000 people, plus the smaller
 places an answer needs before anything has loaded (capitals, curated cities, the
 largest place in each zone of a country). About 137 KB as served.
 
-All other names lie in about 3,400 **pieces** by their first letters, median 1 KB.
+All other names lie in about 4,000 **pieces** by their first letters, median 1 KB.
 `npm run build` writes them to `dist/assets/places/<version>/` and, in one file
 for the social-image function, to `api/places.bin`; the dev server makes them on
 request, and tests read them from the generator (`src/test-setup.ts`).
@@ -63,6 +63,11 @@ request, and tests read them from the generator (`src/test-setup.ts`).
   `St` or `Saint`, `ø` or `o`. Regenerate the table after changing it.
 - One tenth is also the line for doubt (`CLEARLY_LARGER`): a smaller namesake is
   neither an alternative nor in the menu, and is found by its state or country.
+- A **hamlet** (at most 1,000 people, no seat of a district) fills a gap and never
+  takes a name: not from a larger place, not from a big city one slip away, not
+  from an English word. By such a name it is found only with its state or country.
+  The generator marks these (`namesNotForHamlets`); `lookupCities` leaves them out
+  and `lookupAllCities` has them.
 - Every place keeps its GeoNames ID.
 - Cache a derivation of the table against `getCityTableVersion()`.
 

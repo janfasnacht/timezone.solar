@@ -11,10 +11,14 @@
 import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
+import commonWords from 'wordlist-english/english-words-10.json'
+import usualWords from 'wordlist-english/english-words-20.json'
+import knownWords from 'wordlist-english/english-words-35.json'
 import { COUNTRY_ROWS } from '../../src/engine/countries'
 import { getAllEntities, isAt, type Entity } from '../../src/engine/entities'
 import { normalize } from '../../src/engine/normalize'
 import { CLEARLY_LARGER, idIndexName, pieceName, weigh, type NameKind } from '../../src/engine/city-table'
+import { editDistance, slipsAllowed } from '../../src/engine/resolver'
 import { geoPlaces, HEAD_MIN_POP, type GeoPlace } from './geonames'
 import { zoneRecords } from './timezone-source'
 
@@ -35,10 +39,11 @@ interface Entry {
   other: string[]
 }
 
-/** `~` marks a rare one. */
-const mark = (p: GeoPlace, key: string) => (kindOf(p, key) === 'rare' ? `~${key}` : key)
+/** `*` marks a name that is not enough alone, `~` a rare one. */
+const mark = (p: GeoPlace, key: string) => `${needsWhere(p, key) ? '*' : ''}${kindOf(p, key) === 'rare' ? '~' : ''}${key}`
 const usualEntry = (place: GeoPlace): Entry => ({ place, own: place.ownKeys, other: place.otherKeys })
-const thousands = (p: GeoPlace) => Math.round(p.pop / POP_UNIT)
+/** None for a hamlet, so that it ranks behind every other place. */
+const thousands = (p: GeoPlace) => (p.hamlet ? 0 : Math.round(p.pop / POP_UNIT))
 const kindOf = (p: GeoPlace, key: string): NameKind =>
   p.ownKeys.includes(key) ? 'own' : p.otherKeys.includes(key) ? 'usual' : 'rare'
 const score = (p: GeoPlace, key: string) => weigh(thousands(p) * POP_UNIT, kindOf(p, key), p.district)
@@ -53,7 +58,10 @@ function encode(entries: Entry[], moreRegions: string[] = []): string {
   const columns: ((r: Entry) => string | number)[] = [
     (r) => r.place.name,
     // Empty for the usual case, that its name is its one own key.
-    (r) => (r.own.join('|') === normalize(r.place.name) ? '' : r.own.join('|') || '-'),
+    (r) => {
+      const own = r.own.map((key) => mark(r.place, key)).join('|')
+      return own === normalize(r.place.name) ? '' : own || '-'
+    },
     (r) => r.other.map((key) => mark(r.place, key)).join('|'),
     (r) => countries.get(countryField(r.place))!,
     (r) => regions.get(r.place.region)!,
@@ -95,12 +103,12 @@ function largestPerZone(places: GeoPlace[]): GeoPlace[] {
 }
 
 /**
- * For a zone no place in GeoNames is in, the place the timezone database names
+ * For a zone no town in GeoNames is in, the place the timezone database names
  * it after, such as `Australia/Lord_Howe`. Not where GeoNames has that place in
  * another zone: the map records two in use in Urumqi, and it can answer once.
  */
-function placesOnlyInZones(places: GeoPlace[]): GeoPlace[] {
-  const covered = new Set(places.map((p) => p.zone))
+function placesOnlyInZones(places: GeoPlace[], towns: GeoPlace[]): GeoPlace[] {
+  const covered = new Set(towns.map((p) => p.zone))
   const known = new Set(places.flatMap((p) => p.ownKeys.map((key) => p.country.iso2 + key)))
   const countries = new Map(places.map((p) => [p.country.iso2, p.country]))
   return zoneRecords().flatMap(({ code, zone, lat, lng }) => {
@@ -109,7 +117,7 @@ function placesOnlyInZones(places: GeoPlace[]): GeoPlace[] {
     if (!country || !COUNTRY_NAMES.has(code) || covered.has(zone) || known.has(code + normalize(name))) return []
     return [{
       id: 0, name, ownKeys: [normalize(name)], otherKeys: [], rareKeys: [], country, region: '',
-      lat, lng, pop: 0, district: false, zone, geonamesZone: zone,
+      lat, lng, pop: 0, district: false, hamlet: false, zone, geonamesZone: zone,
     }]
   })
 }
@@ -156,6 +164,38 @@ function group<T>(items: Iterable<T>, keysOf: (item: T) => Iterable<string>): Ma
   return map
 }
 
+/** SCOWL's small list, about 38,000 words: those that most people know. */
+const ENGLISH_WORDS = new Set([...commonWords, ...usualWords, ...knownWords])
+
+/** The names a hamlet does not get alone, only with its state or country. */
+let heldBack = new Set<string>()
+const needsWhere = (p: GeoPlace, key: string) => p.hamlet && heldBack.has(key)
+
+/**
+ * A hamlet fills a gap and never takes a name from anyone: not from a larger place,
+ * not from a big city that is one slip away, and not from an English word.
+ */
+function namesNotForHamlets(byKey: Map<string, GeoPlace[]>): Set<string> {
+  // Two names one slip apart are the same with a letter left out of either or both.
+  const shortened = (name: string) => [name, ...Array.from(name, (_, i) => name.slice(0, i) + name.slice(i + 1))]
+  const bigCities = [...byKey].filter(([key, rows]) => rows.some((p) => p.pop >= HEAD_MIN_POP && p.ownKeys.includes(key)))
+  const near = group(bigCities.map(([key]) => key), shortened)
+  const isSlip = (key: string) =>
+    slipsAllowed(key) > 0 && shortened(key).some((short) => near.get(short)?.some((city) => editDistance(key, city) === 1))
+  // `San Isidro Buenos Aires` is a hamlet in Mexico, and a city with its province.
+  const saysWhere = (key: string) =>
+    [...key.matchAll(/ /g)].some(({ index }) =>
+      byKey.get(key.slice(0, index))?.some((p) =>
+        !p.hamlet && [p.region, p.country.name].some((where) => normalize(where) === key.slice(index + 1))),
+    )
+  return new Set(
+    [...byKey]
+      .filter(([, rows]) => rows.some((p) => p.hamlet))
+      .filter(([key, rows]) => rows.some((p) => !p.hamlet) || saysWhere(key) || ENGLISH_WORDS.has(key) || isSlip(key))
+      .map(([key]) => key),
+  )
+}
+
 interface CityData {
   head: Entry[]
   /** Names in the head that a smaller place in another zone has too, large enough to cast doubt. */
@@ -172,23 +212,25 @@ export function buildCityData(): CityData {
   const places = withOurNames(geoPlaces())
   const allKeys = (p: GeoPlace) => [...p.ownKeys, ...p.otherKeys, ...p.rareKeys]
   const byKey = group(places, allKeys)
+  heldBack = namesNotForHamlets(byKey)
 
+  const towns = places.filter((p) => !p.hamlet)
   const head = new Map<GeoPlace, Entry>()
   for (const p of [
     ...places.filter((p) => thousands(p) * POP_UNIT >= HEAD_MIN_POP),
-    ...largestPerZone(places),
-    ...placesOnlyInZones(places),
+    ...largestPerZone(towns),
+    ...placesOnlyInZones(places, towns),
     ...namedByUs(byKey),
   ]) head.set(p, usualEntry(p))
 
   // What the head answers for a name must be final, so whoever would beat its
   // answer joins it under that name.
-  const headByKey = group(head.keys(), (p) => [...p.ownKeys, ...p.otherKeys])
+  const headByKey = group(head.keys(), (p) => [...p.ownKeys, ...p.otherKeys].filter((key) => !needsWhere(p, key)))
   const contested: string[] = []
   for (const [key, inHead] of headByKey) {
     const scoreHere = (p: GeoPlace) => score(p, key)
     const best = Math.max(...inHead.map(scoreHere))
-    const absent = (byKey.get(key) ?? []).filter((p) => !inHead.includes(p))
+    const absent = (byKey.get(key) ?? []).filter((p) => !inHead.includes(p) && !needsWhere(p, key))
     for (const p of absent.filter((p) => scoreHere(p) >= best && scoreHere(p) > 0)) {
       const entry = head.get(p) ?? { place: p, own: [], other: [] }
       const own = p.ownKeys.includes(key)

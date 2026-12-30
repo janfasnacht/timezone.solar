@@ -514,6 +514,37 @@ describe('everyday words that are also villages', () => {
   })
 })
 
+describe('a state that ends like another', () => {
+  it('is read whole, unless the city is not in it', async () => {
+    await loadNames(['monroe', 'frankston south'])
+    expect(resolveLocation('Monroe, North Carolina')?.primary.iana).toBe('America/New_York')
+    expect(resolveLocation('Frankston South, Australia')?.primary.displayName).toBe('Frankston South')
+  })
+})
+
+describe('places of fewer than 1,000 people', () => {
+  beforeAll(() => loadNames(['giverny', 'big sur', 'gordonville', 'shangji', 'quarter', 'san isidro', 'san isidro buenos aires', 'thule']) ?? undefined)
+
+  it('finds one that nothing else is called', () => {
+    expect(resolveLocation('Giverny')?.primary.iana).toBe('Europe/Paris')
+    expect(resolveLocation('Big Sur')?.primary.iana).toBe('America/Los_Angeles')
+  })
+
+  it.each([
+    ['a larger place', 'Gordonville', 'Gordonville Pennsylvania', 'Hattiesburg'],
+    ['a big city one slip away', 'Shangji', 'Shangji China', 'Changji'],
+    ['an English word', 'Quarter', 'Quarter Scotland', undefined],
+  ])('takes no name from %s, and is found with its state or country', (_, alone, inFull, meant) => {
+    expect(resolveLocation(alone)?.primary.displayName).toBe(meant)
+    expect(resolveLocation(inFull)?.primary.displayName).toBe(alone)
+  })
+
+  it('takes no name from a larger place with its state, nor from the timezone database', () => {
+    expect(resolveLocation('San Isidro, Buenos Aires')?.primary.country).toBe('Argentina')
+    expect(resolveLocation('Thule')?.primary.iana).toBe('America/Thule')
+  })
+})
+
 describe('searchCities', () => {
   const offered = async (typed: string) => {
     await loadNames([normalize(typed)])

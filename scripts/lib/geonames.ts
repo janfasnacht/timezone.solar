@@ -36,6 +36,8 @@ export interface GeoPlace {
   pop: number
   /** A part of a city, which GeoNames files as a place of its own. */
   district: boolean
+  /** At most 1,000 people, and no seat of a province or district. */
+  hamlet: boolean
   zone: string
   /** What GeoNames says, for the comparison in `timezone-checks.ts`. */
   geonamesZone: string
@@ -59,6 +61,9 @@ export function zoneOf(
     found[0]
   )
 }
+
+/** The capital of a country, or of one of the three levels below it. */
+const SEAT = /^PPL(C|G|A[23]?)$/
 
 let places: GeoPlace[] | null = null
 
@@ -97,6 +102,7 @@ export function geoPlaces(): GeoPlace[] {
       region,
       pop: Number(pop),
       district: feature === 'PPLX',
+      hamlet: Number(pop) <= 1000 && !SEAT.test(feature),
       zone: zoneOf(place, byCountry.get(iso2) ?? []),
     })
   }

@@ -32,12 +32,12 @@
         "kind": "download",
         "url": "https://download.geonames.org/export/dump/",
         "files": [
-          "cities1000.zip",
+          "cities500.zip",
           "admin1CodesASCII.txt",
           "countryInfo.txt",
           "alternateNamesV2.zip"
         ],
-        "date": "2026-12-29"
+        "date": "2026-12-30"
       },
       "license": {
         "spdx": "CC-BY-4.0",
@@ -46,7 +46,7 @@
       },
       "vendored": {
         "path": "vendor/geonames-places.tsv.gz",
-        "sha256": "b90b5b636b70db8cc56acecff608af14fe9580d29f38d22b8c880348e335564a"
+        "sha256": "3f237167a3023e28ce1591a3497b722023b6dc34fbbb22029e5eb9ec31a0293e"
       },
       "generates": [
         "src/engine/city-data.generated.ts"
@@ -110,6 +110,25 @@
         "src/engine/country-zones.generated.ts"
       ],
       "regenerate": "npm run countries:generate"
+    },
+    {
+      "id": "wordlist-english",
+      "title": "SCOWL English words, through wordlist-english",
+      "source": {
+        "kind": "npm",
+        "package": "wordlist-english",
+        "version": "1.2.1"
+      },
+      "license": {
+        "spdx": "MIT",
+        "url": "https://github.com/jacksonrayhamilton/wordlist-english/blob/master/Copyright",
+        "attribution": "SCOWL, © 2000-2016 Kevin Atkinson, under its own permissive license; the package is MIT"
+      },
+      "vendored": null,
+      "generates": [
+        "src/engine/city-data.generated.ts"
+      ],
+      "regenerate": "npm run cities:generate"
     },
     {
       "id": "questions-massive",

@@ -11732,7 +11732,7 @@
     "difficultyTags": [
       "small-place"
     ],
-    "notes": "Fewer than 1,000 people and known worldwide. Below the size the import takes.",
+    "notes": "Fewer than 1,000 people and known worldwide. Missing from GeoNames' list of places down to 500 people.",
     "set": "edge",
     "split": "dev",
     "provenance": "hand-written",
