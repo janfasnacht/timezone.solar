@@ -196,6 +196,17 @@ describe('converter', () => {
       expect(result.dayBoundary).toBe('same day')
     })
 
+    it.each([
+      // 2026 has 365 days, 2028 has 366.
+      ['December 31', 2026, LA, TOKYO, 12, 31, 'tomorrow'],
+      ['January 1', 2027, TOKYO, LA, 1, 1, 'yesterday'],
+      ['December 31 of a leap year', 2028, LA, TOKYO, 12, 31, 'tomorrow'],
+      ['January 1 after a leap year', 2029, TOKYO, LA, 1, 1, 'yesterday'],
+    ])('counts one day across New Year: %s %i', (_, year, from, to, month, day, expected) => {
+      const result = convert(intent(from, to, { type: 'absolute', hour: 12, minute: 0 }, { type: 'date', year, month, day }))
+      expect(result.dayBoundary).toBe(expected)
+    })
+
     it('shows "+N days" for multi-day difference', () => {
       // Large offset + tomorrow modifier
       const result = convert(intent(NYC, TOKYO, { type: 'absolute', hour: 15, minute: 0 }, 'tomorrow'))
