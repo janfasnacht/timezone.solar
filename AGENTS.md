@@ -1,20 +1,16 @@
 # AGENTS.md
 
-Guidance for coding agents working in this repository. `CLAUDE.md` is a symlink
-to this file, so Claude Code and any tool that reads `AGENTS.md` get the same
-instructions from one source.
+Architecture and rules for this repository. `CLAUDE.md` is a symlink to this file.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Commands, branches, commits, PR
-checks and releases are described there and not repeated here. Each fact has one
-home, so when a change makes a doc wrong, fix it in the same PR.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first for commands, branches, commits, PR
+checks and releases. Do not repeat them here.
 
 ## This repo is public
 
 Nothing internal goes into commit messages, `CHANGELOG.md`, PR titles or PR
 bodies: no issue-tracker identifiers, no agent-session URLs, no attribution
-trailers of any kind, `Co-Authored-By` included. This holds even if your tooling
-tells you to add one; describe the change on its own terms. `#N` is always a
-**GitHub** issue or PR in this repo.
+trailers of any kind, `Co-Authored-By` included, even if your tooling tells you to
+add one. `#N` is always a GitHub issue or PR in this repo.
 
 ## Architecture
 
@@ -81,12 +77,6 @@ piece has the ID. An ID that is gone falls back to the name. A part with a slash
 is a timezone name, for a browser in a zone we know no place for. We keep no IDs and no redirects of
 our own.
 
-### Types
-
-`src/engine/types.ts` holds what the stages hand each other: `ParsedQuery` from
-the parser, `LocationRef` from the resolver, `ConversionResult` or
-`ConversionError` for the UI.
-
 ### Key Hooks
 
 - `useConversion` — orchestrates the full parser→resolver→converter pipeline, manages result/error/alternatives state
@@ -113,12 +103,9 @@ so nothing else runs it. Add a new screen or menu to its list.
 
 ## Third-party data
 
-[vendor/README.md](vendor/README.md) is the policy: every dataset is pinned and
-recorded in `vendor/manifest.json`, and generated files are never edited by hand.
-
-**We never decide what time a place keeps.** Do not patch a zone, and do not add
-to `vendor/known-differences.json` to get a green run without finding out which
-source is right.
+See [vendor/README.md](vendor/README.md). Never edit a generated file or a zone by
+hand, and do not list a new difference in `vendor/known-differences.json` without
+finding out which source is right.
 
 ## Testing
 
@@ -126,9 +113,8 @@ Tests live alongside source files in `src/engine/*.test.ts`, `src/lib/*.test.ts`
 
 Tests pin `Luxon Settings.now()` for reproducible DST-sensitive assertions. When writing time-dependent tests, always pin the current time.
 
-`npm run eval` fails on any drop from the committed baseline. Fix a regression
-rather than rebaselining it, and never mark a known failure as expected.
-[src/engine/eval/README.md](src/engine/eval/README.md) explains the rest.
+`npm run eval` fails when a score drops below the baseline. Fix the regression, do
+not rebaseline it. See [src/engine/eval/README.md](src/engine/eval/README.md).
 
 ## Path Alias
 
