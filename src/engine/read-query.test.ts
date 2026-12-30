@@ -50,6 +50,49 @@ describe('two places side by side', () => {
   })
 })
 
+describe('names with a word the parser would drop or misread', () => {
+  it.each([
+    ['Caxias do Sul', null, 'Caxias do Sul'],
+    ['3pm Can Tho to The Hague', 'Can Tho', 'The Hague'],
+    ['Sector 3 to nyc', 'Sector 3', 'nyc'],
+    ['the valley to london', 'the valley', 'london'],
+    ['Lake in the Hills', null, 'Lake in the Hills'],
+    ['time in in salah', null, 'in salah'],
+    // Postal codes.
+    ['Belfast ME', null, 'Belfast ME'],
+    ['Portland OR to Portland ME', 'Portland OR', 'Portland ME'],
+    ['3pm Warsaw IN to London', 'Warsaw IN', 'London'],
+  ])('%s', async (input, source, target) => {
+    await loadPlacesFor(input)
+    expect(places(input)).toEqual([source, target])
+  })
+
+  it.each([
+    // An hour, not the arrondissement.
+    ['Paris 17', null, 'Paris'],
+    ['WARSAW IN TOKYO', 'WARSAW', 'TOKYO'],
+    ['3pm new york me', null, 'new york'],
+    // The Cape and Hoa An are villages.
+    ['the Cape Town time', null, 'Cape Town'],
+    ['Thanh Hoa an hour ahead', null, 'Thanh Hoa'],
+    ['서울 to Tokyo', '서울', 'Tokyo'],
+  ])('%s keeps its other meaning', async (input, source, target) => {
+    await loadPlacesFor(input)
+    expect(places(input)).toEqual([source, target])
+  })
+})
+
+describe('the place after `when` has the time', () => {
+  it.each([
+    ['tokyo when it is 3pm in zurich', 'zurich', 'tokyo'],
+    ['tokyo when london is 3pm', 'london', 'tokyo'],
+    ['when tokyo is 9am what is london', 'tokyo', 'london'],
+    ['tokyo when it is 3pm here', null, 'tokyo'],
+  ])('%s', (input, source, target) => {
+    expect(places(input)).toEqual([source, target])
+  })
+})
+
 describe('places the bundled table lacks', () => {
   it.each([
     ['3pm Zermatt to Banff', 'Zermatt', 'Banff'],
@@ -66,5 +109,7 @@ describe('places the bundled table lacks', () => {
     expect(loadPlacesFor('3pm nyc to londres')).toBeNull()
     expect(loadPlacesFor('brazil to est')).toBeNull()
     expect(loadPlacesFor('what time is it')).toBeNull()
+    expect(loadPlacesFor('show me the time in london at 5')).toBeNull()
+    expect(loadPlacesFor('between london and tokyo')).toBeNull()
   })
 })

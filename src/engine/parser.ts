@@ -51,11 +51,18 @@ function matchAliasPhrase(parts: string[], from: number): number {
   return 0
 }
 
-function tokenize(input: string): ExtendedToken[] {
+/**
+ * How many words from `from` on are one place name, if any of them would be
+ * dropped or read as something else on its own: `Caxias do Sul`, `Belfast ME`.
+ * Asked of the caller, who has the dictionary.
+ */
+export type NameAt = (words: string[], from: number) => number
+
+function tokenize(input: string, nameAt: NameAt): ExtendedToken[] {
   const parts = input.trim().split(/\s+/).filter(Boolean)
   const tokens: ExtendedToken[] = []
   for (let i = 0; i < parts.length; i++) {
-    const span = matchAliasPhrase(parts, i)
+    const span = matchAliasPhrase(parts, i) || nameAt(parts, i)
     if (span > 0) {
       const value = parts.slice(i, i + span).join(' ')
       tokens.push({ type: 'LOCATION', value, raw: value, index: i, endIndex: i + span - 1 })
@@ -169,7 +176,14 @@ function greedyExtract(tokens: ExtendedToken[]): {
   }
 }
 
-export function parse(input: string): ParseResult {
+/** `tokyo when it is 3pm in zurich`: the time belongs to the place after `when`. */
+function isAskedBackwards(tokens: ExtendedToken[]): boolean {
+  const when = tokens.findIndex((t, i) => /^(when|if)$/i.test(t.value) && tokens.slice(0, i).some((before) => before.type === 'LOCATION'))
+  const after = when < 0 ? [] : tokens.slice(when).map((t) => t.type)
+  return after.includes('TIME') && after.includes('LOCATION')
+}
+
+export function parse(input: string, nameAt: NameAt = () => 0): ParseResult {
   const raw = input.trim()
   if (!raw) return { parsed: null, matchType: 'none', noiseCount: 0 }
 
@@ -178,7 +192,7 @@ export function parse(input: string): ParseResult {
   if (!cleaned) return { parsed: null, matchType: 'none', noiseCount: 0 }
 
   // Tokenize with extended classifier
-  const allTokens = tokenize(cleaned)
+  const allTokens = tokenize(cleaned, nameAt)
 
   // Extract date modifiers — token-based (tomorrow/yesterday/today) takes priority over day-of-week
   let dateModifier: ParsedQuery['dateModifier'] = null
@@ -210,11 +224,12 @@ export function parse(input: string): ParseResult {
   const cleanedTokens = stripLeadingConnectors(removeConnectorBeforeTime(merged))
 
   // Pass 1: exact pattern match on cleaned signal tokens
+  const isBackwards = isAskedBackwards(allTokens)
   const patternResult = tryPatternMatch(cleanedTokens)
   if (patternResult) {
     const matchType: MatchType = noiseCount === 0 ? 'exact' : 'exact-noisy'
     return {
-      parsed: buildParsedQuery(patternResult, relativeMinutes, dateModifier),
+      parsed: buildParsedQuery(isBackwards ? backwards(patternResult) : patternResult, relativeMinutes, dateModifier),
       matchType,
       noiseCount,
     }
@@ -224,13 +239,18 @@ export function parse(input: string): ParseResult {
   const greedyResult = greedyExtract(signalTokens)
   if (greedyResult) {
     return {
-      parsed: buildParsedQuery(greedyResult, relativeMinutes, dateModifier),
+      parsed: buildParsedQuery(isBackwards ? backwards(greedyResult) : greedyResult, relativeMinutes, dateModifier),
       matchType: 'greedy',
       noiseCount,
     }
   }
 
   return { parsed: null, matchType: 'none', noiseCount }
+}
+
+function backwards<T extends { sourceLocation: string | null; targetLocation: string }>(found: T): T {
+  if (found.sourceLocation === null) return found
+  return { ...found, sourceLocation: found.targetLocation, targetLocation: found.sourceLocation }
 }
 
 function buildParsedQuery(

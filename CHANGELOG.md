@@ -72,6 +72,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- About 2,300 places are found under their own name, such as `Can Tho`, `Caxias do Sul`
+  and `Sector 3` in Bucharest. A word like `can`, `do` or `the` was dropped, or the
+  number taken for an hour, before anyone looked the name up
+- `Belfast ME`, `Warsaw IN` and `Newcastle OK` are the towns in Maine, Indiana and
+  Oklahoma, and `Salem IL` is no longer Jerusalem
+- `tokyo when it is 3pm in zurich` gives the 3pm to Zurich
 - On December 31 a place where it is already January 1 reads "tomorrow", not
   "+2 days", and the other way round "yesterday"
 - Clicking a dot on the map works with its card open. The card lay over the dot

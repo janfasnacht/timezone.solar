@@ -1,47 +1,47 @@
 {
   "adapter": "v2-noise-tolerant",
   "fixture": {
-    "caseCount": 651,
-    "expectationsHash": "sha256:b8bc8c2b92d9549ed809bbbf301bba339ec5a1f8fda85a4bbdc0131bd6d09800",
-    "resolutionHash": "sha256:bbe1f555800f4e24830f8ab775e02266cd1f0fc931a5fd21047dd7737e5816a7",
+    "caseCount": 661,
+    "expectationsHash": "sha256:dd49c96405fa11ac1146cded5e5e8c2ac11ed5d871399fa39dda098bc62ff9f7",
+    "resolutionHash": "sha256:88f7c08d0f599a4842cbb36f25367f90f65af10691906e62313f73b5c89660af",
     "setCounts": {
       "realistic": 245,
-      "edge": 225,
+      "edge": 235,
       "adversarial": 181
     }
   },
   "metrics": {
     "accuracy.overall": {
-      "value": 0.8879,
-      "n": 651
+      "value": 0.8971,
+      "n": 661
     },
     "accuracy.set.realistic": {
       "value": 1,
       "n": 245
     },
     "accuracy.set.edge": {
-      "value": 0.9644,
-      "n": 225
+      "value": 0.983,
+      "n": 235
     },
     "accuracy.set.adversarial": {
-      "value": 0.6409,
+      "value": 0.6464,
       "n": 181
     },
     "accuracy.field.source": {
-      "value": 0.9401,
-      "n": 651
+      "value": 0.941,
+      "n": 661
     },
     "accuracy.field.target": {
-      "value": 0.9247,
-      "n": 651
+      "value": 0.9334,
+      "n": 661
     },
     "accuracy.field.time": {
-      "value": 0.977,
-      "n": 651
+      "value": 0.9773,
+      "n": 661
     },
     "accuracy.field.dateMod": {
-      "value": 0.9816,
-      "n": 651
+      "value": 0.9818,
+      "n": 661
     },
     "accuracy.tag.parse-failure": {
       "value": 1,
@@ -56,12 +56,12 @@
       "n": 9
     },
     "accuracy.tag.structural-ambiguity": {
-      "value": 0.9556,
-      "n": 45
+      "value": 0.9787,
+      "n": 47
     },
     "accuracy.tag.token-ambiguity": {
-      "value": 0.8571,
-      "n": 14
+      "value": 0.9048,
+      "n": 21
     },
     "accuracy.tag.completeness": {
       "value": 0.9412,
@@ -108,7 +108,7 @@
       "n": 44
     },
     "accuracy.tag.endonym": {
-      "value": 0.7857,
+      "value": 0.8095,
       "n": 42
     },
     "accuracy.tag.search-box": {
@@ -136,68 +136,68 @@
       "n": 9
     },
     "accuracy.tag.namesake": {
-      "value": 0.8696,
-      "n": 23
+      "value": 1,
+      "n": 24
     },
     "accuracy.tag.spelling": {
       "value": 1,
       "n": 5
     },
     "tierSafety": {
-      "value": 0.9135,
-      "n": 520
+      "value": 0.9245,
+      "n": 530
     },
     "tierAccuracy": {
-      "value": 0.8095,
-      "n": 651
+      "value": 0.8169,
+      "n": 661
     },
     "accuracy.provenance.generated-from-parser": {
       "value": 1,
       "n": 243
     },
     "accuracy.provenance.hand-written": {
-      "value": 0.9648,
-      "n": 227
+      "value": 0.9831,
+      "n": 237
     },
     "accuracy.provenance.adversarial": {
-      "value": 0.6409,
+      "value": 0.6464,
       "n": 181
     },
     "resolution.answerRate": {
-      "value": 0.8328,
-      "n": 616
+      "value": 0.8355,
+      "n": 626
     },
     "resolution.confidentAnswerable": {
       "value": 1,
-      "n": 616
+      "n": 626
     },
     "resolution.accuracy": {
-      "value": 0.6457,
-      "n": 254
+      "value": 0.678,
+      "n": 264
     },
     "resolution.field.source": {
-      "value": 0.8504,
-      "n": 254
+      "value": 0.8561,
+      "n": 264
     },
     "resolution.field.target": {
-      "value": 0.7165,
-      "n": 254
+      "value": 0.7462,
+      "n": 264
     },
     "resolution.set.realistic": {
       "value": 1,
       "n": 2
     },
     "resolution.set.edge": {
-      "value": 0.8592,
-      "n": 71
+      "value": 0.9259,
+      "n": 81
     },
     "resolution.set.adversarial": {
-      "value": 0.558,
+      "value": 0.5635,
       "n": 181
     },
     "resolution.confidentCorrect": {
-      "value": 0.9474,
-      "n": 254
+      "value": 0.9722,
+      "n": 264
     },
     "resolution.ambiguityRecall": {
       "value": 0.8182,
@@ -450,10 +450,6 @@
       "input": "3pm nyc-london"
     },
     {
-      "id": 558,
-      "input": "Portland OR to Portland ME"
-    },
-    {
       "id": 585,
       "input": "half past three London to NYC"
     },
@@ -480,22 +476,6 @@
     {
       "id": 598,
       "input": "Georgia the country"
-    },
-    {
-      "id": 607,
-      "input": "An Najaf"
-    },
-    {
-      "id": 631,
-      "input": "Warsaw IN"
-    },
-    {
-      "id": 632,
-      "input": "Belfast ME"
-    },
-    {
-      "id": 633,
-      "input": "Newcastle OK"
     }
   ]
 }
