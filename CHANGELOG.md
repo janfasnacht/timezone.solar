@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Cities carry their accents: Bogotá, Málaga and Gdańsk, as São Paulo already did.
+  Typing them without still works
 - Under "Your city" in the settings, `port` offers Port Harcourt and Porto Alegre
   before villages, namesakes show their state, and a misspelled `zrich` finds Zürich
 - The map names Memphis, not its suburb New South Memphis

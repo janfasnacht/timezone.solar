@@ -3404,7 +3404,7 @@ var CITY_DATA = [
   },
   {
     slug: "bogota",
-    displayName: "Bogota",
+    displayName: "Bogot\xE1",
     country: "Colombia",
     countryCode: "CO",
     iana: "America/Bogota",
@@ -3440,7 +3440,7 @@ var CITY_DATA = [
   },
   {
     slug: "cordoba-argentina",
-    displayName: "Cordoba",
+    displayName: "C\xF3rdoba",
     country: "Argentina",
     countryCode: "AR",
     iana: "America/Argentina/Cordoba",
@@ -3476,7 +3476,7 @@ var CITY_DATA = [
   },
   {
     slug: "brasilia",
-    displayName: "Brasilia",
+    displayName: "Bras\xEDlia",
     country: "Brazil",
     countryCode: "BR",
     iana: "America/Sao_Paulo",
@@ -3500,7 +3500,7 @@ var CITY_DATA = [
   },
   {
     slug: "valparaiso",
-    displayName: "Valparaiso",
+    displayName: "Valpara\xEDso",
     country: "Chile",
     countryCode: "CL",
     iana: "America/Santiago",
@@ -3524,7 +3524,7 @@ var CITY_DATA = [
   },
   {
     slug: "medellin",
-    displayName: "Medellin",
+    displayName: "Medell\xEDn",
     country: "Colombia",
     countryCode: "CO",
     iana: "America/Bogota",
@@ -3837,7 +3837,7 @@ var CITY_DATA = [
   },
   {
     slug: "reykjavik",
-    displayName: "Reykjavik",
+    displayName: "Reykjav\xEDk",
     country: "Iceland",
     countryCode: "IS",
     iana: "Atlantic/Reykjavik",
@@ -4077,7 +4077,7 @@ var CITY_DATA = [
   },
   {
     slug: "giessen",
-    displayName: "Giessen",
+    displayName: "Gie\xDFen",
     country: "Germany",
     countryCode: "DE",
     iana: "Europe/Berlin",
@@ -4197,7 +4197,7 @@ var CITY_DATA = [
   },
   {
     slug: "cordoba-spain",
-    displayName: "Cordoba",
+    displayName: "C\xF3rdoba",
     country: "Spain",
     countryCode: "ES",
     iana: "Europe/Madrid",
@@ -4209,7 +4209,7 @@ var CITY_DATA = [
   },
   {
     slug: "a-coruna",
-    displayName: "A Coruna",
+    displayName: "A Coru\xF1a",
     country: "Spain",
     countryCode: "ES",
     iana: "Europe/Madrid",
@@ -4221,7 +4221,7 @@ var CITY_DATA = [
   },
   {
     slug: "gijon",
-    displayName: "Gijon",
+    displayName: "Gij\xF3n",
     country: "Spain",
     countryCode: "ES",
     iana: "Europe/Madrid",
@@ -4245,7 +4245,7 @@ var CITY_DATA = [
   },
   {
     slug: "malaga",
-    displayName: "Malaga",
+    displayName: "M\xE1laga",
     country: "Spain",
     countryCode: "ES",
     iana: "Europe/Madrid",
@@ -4737,7 +4737,7 @@ var CITY_DATA = [
   },
   {
     slug: "gdansk",
-    displayName: "Gdansk",
+    displayName: "Gda\u0144sk",
     country: "Poland",
     countryCode: "PL",
     iana: "Europe/Warsaw",
@@ -4749,7 +4749,7 @@ var CITY_DATA = [
   },
   {
     slug: "poznan",
-    displayName: "Poznan",
+    displayName: "Pozna\u0144",
     country: "Poland",
     countryCode: "PL",
     iana: "Europe/Warsaw",
@@ -4761,7 +4761,7 @@ var CITY_DATA = [
   },
   {
     slug: "swiebodzin",
-    displayName: "Swiebodzin",
+    displayName: "\u015Awiebodzin",
     country: "Poland",
     countryCode: "PL",
     iana: "Europe/Warsaw",
@@ -4773,7 +4773,7 @@ var CITY_DATA = [
   },
   {
     slug: "wroclaw",
-    displayName: "Wroclaw",
+    displayName: "Wroc\u0142aw",
     country: "Poland",
     countryCode: "PL",
     iana: "Europe/Warsaw",
@@ -4833,7 +4833,7 @@ var CITY_DATA = [
   },
   {
     slug: "guimaraes",
-    displayName: "Guimaraes",
+    displayName: "Guimar\xE3es",
     country: "Portugal",
     countryCode: "PT",
     iana: "Europe/Lisbon",
@@ -4869,7 +4869,7 @@ var CITY_DATA = [
   },
   {
     slug: "nazare",
-    displayName: "Nazare",
+    displayName: "Nazar\xE9",
     country: "Portugal",
     countryCode: "PT",
     iana: "Europe/Lisbon",
@@ -6541,7 +6541,7 @@ var CITY_DATA = [
   },
   {
     slug: "noumea",
-    displayName: "Noumea",
+    displayName: "Noum\xE9a",
     country: "New Caledonia",
     countryCode: "NC",
     iana: "Pacific/Noumea",
@@ -6758,7 +6758,7 @@ var CITY_DATA = [
   },
   {
     slug: "soufriere",
-    displayName: "Soufriere",
+    displayName: "Soufri\xE8re",
     country: "Saint Lucia",
     countryCode: "LC",
     iana: "America/St_Lucia",
