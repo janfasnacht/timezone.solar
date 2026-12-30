@@ -16,10 +16,14 @@ interface EntityLayerProps {
   /** Catchments and the pointer lookup, built over the same entities. */
   index: DotIndex
   roles: ReadonlyMap<string, EntityRole>
+  /** Places with their name beside them, whose dots are drawn stronger. */
+  named: ReadonlySet<string>
   hoveredSlug: string | null
   /** Below this rank a dot is an incidental mark, or null when none are. */
   minorBelow: number | null
-  /** The settled map scale the marks are sized against. */
+  /** One screen pixel in map units at the settled scale. Sizes the marks. */
+  px: number
+  /** The settled map scale. Sizes what a pointer can hit. */
   zoom: number
   onHover: (entity: Entity | null) => void
   onClick: (entity: Entity) => void
@@ -29,10 +33,11 @@ interface EntityLayerProps {
 const dotAt = (p: ProjectedEntity) => `M${p.x.toFixed(2)} ${p.y.toFixed(2)}l0 0`
 
 interface Bulk {
-  /** Path data for every dot at this size, drawn as one element. */
+  tier: 'minor' | 'plain' | 'named'
+  /** Path data for every dot of this tier, drawn as one element. */
   d: string
   radius: number
-  opacity: number
+  opacity: number | string
 }
 
 /**
@@ -42,28 +47,26 @@ interface Bulk {
  */
 function buildBulk(
   entities: readonly ProjectedEntity[],
-  skip: ReadonlySet<string>,
+  roles: ReadonlyMap<string, EntityRole>,
+  named: ReadonlySet<string>,
   minorBelow: number | null,
-  zoom: number
+  px: number
 ): Bulk[] {
-  const plain: string[] = []
-  const minor: string[] = []
+  // In drawing order, so a named dot lies on top of its neighbors.
+  const parts: Record<Bulk['tier'], string[]> = { minor: [], plain: [], named: [] }
   for (const p of entities) {
-    if (p.entity.kind === 'airport' || skip.has(p.entity.slug)) continue
+    if (p.entity.kind === 'airport' || roles.has(p.entity.slug)) continue
     const isMinor = minorBelow !== null && p.rank < minorBelow
-    ;(isMinor ? minor : plain).push(dotAt(p))
+    parts[named.has(p.entity.slug) ? 'named' : isMinor ? 'minor' : 'plain'].push(dotAt(p))
   }
-  const tier = (parts: string[], isMinor: boolean): Bulk[] =>
-    parts.length === 0
-      ? []
-      : [
-          {
-            d: parts.join(''),
-            radius: cityDotRadius('none', isMinor, false) / zoom,
-            opacity: dotOpacity('none', isMinor, false),
-          },
-        ]
-  return [...tier(plain, false), ...tier(minor, true)]
+  return (['minor', 'plain', 'named'] as const)
+    .filter((tier) => parts[tier].length > 0)
+    .map((tier) => ({
+      tier,
+      d: parts[tier].join(''),
+      radius: cityDotRadius('none', tier === 'minor', false) * px,
+      opacity: dotOpacity('none', tier === 'minor', false, tier === 'named'),
+    }))
 }
 
 /**
@@ -93,8 +96,10 @@ export const EntityLayer = memo(function EntityLayer({
   entities,
   index,
   roles,
+  named,
   hoveredSlug,
   minorBelow,
+  px,
   zoom,
   onHover,
   onClick,
@@ -115,8 +120,8 @@ export const EntityLayer = memo(function EntityLayer({
   // over — its mark is wider and opaque — so a pointer move never rebuilds the
   // path.
   const bulk = useMemo(
-    () => buildBulk(entities, new Set(roles.keys()), minorBelow, zoom),
-    [entities, roles, minorBelow, zoom]
+    () => buildBulk(entities, roles, named, minorBelow, px),
+    [entities, roles, named, minorBelow, px]
   )
   const catchments = useMemo(() => buildCatchments(entities, index.radii), [entities, index])
 
@@ -160,16 +165,15 @@ export const EntityLayer = memo(function EntityLayer({
 
   return (
     <>
-      {bulk.map(({ d, radius, opacity }) => (
+      {bulk.map(({ tier, d, radius, opacity }) => (
         <path
-          key={radius}
+          key={tier}
           d={d}
           fill="none"
-          stroke="var(--color-accent)"
+          stroke="var(--map-mark)"
           strokeWidth={radius * 2}
           strokeLinecap="round"
-          opacity={opacity}
-          style={{ pointerEvents: 'none' }}
+          style={{ opacity, pointerEvents: 'none' }}
         />
       ))}
 
@@ -182,7 +186,8 @@ export const EntityLayer = memo(function EntityLayer({
           role={roles.get(p.entity.slug) ?? 'none'}
           minor={minorBelow !== null && p.rank < minorBelow}
           hovered={hoveredSlug === p.entity.slug}
-          zoom={zoom}
+          named={named.has(p.entity.slug)}
+          px={px}
         />
       ))}
 
@@ -210,7 +215,7 @@ export interface PlacedLabel {
   text: string
   x: number
   y: number
-  anchor: 'start' | 'end'
+  anchor: 'start' | 'middle' | 'end'
 }
 
 interface LabelLayerProps {
@@ -235,9 +240,9 @@ export const LabelLayer = memo(function LabelLayer({ labels, font }: LabelLayerP
           stroke="var(--color-background)"
           strokeOpacity={0.5}
           paintOrder="stroke"
-          opacity={0.75}
+          opacity={0.9}
           fontSize={font}
-          strokeWidth={font * 0.15}
+          strokeWidth={font * 0.2}
           style={{ pointerEvents: 'none' }}
         >
           {label.text}

@@ -24,7 +24,9 @@ import { EntityLayer, LabelLayer, type PlacedLabel, type ProjectedEntity } from 
 import { BaseLayers, TerminatorLayer } from './BaseLayers'
 import { EntityCard } from './EntityCard'
 import { EdgeMarker } from './EdgeMarker'
-import { panToCenter, panToShow, placePins, sideFor, type Area, type Point } from './cardPlacement'
+import { panToCenter, panToShow, placePins, sideFor, TOP_SAFE_PX, type Area, type Point } from './cardPlacement'
+import { airportMarkSize, ARC_PX, cityDotRadius, NAME_GAP_PX, NAME_PX, OFFSET_PX, sizeStep } from './markStyle'
+import { dotCounter, placeName, type PlacedName } from './namePlacement'
 import { TimezoneOverlay, type HighlightedZone } from './TimezoneOverlay'
 import { MapZoomControl } from './MapZoomControl'
 import { useTimezoneData } from '@/hooks/useTimezoneData'
@@ -65,10 +67,6 @@ const BUDGET = {
 } as const
 
 const lerp = (range: readonly [number, number], t: number) => range[0] + (range[1] - range[0]) * t
-
-const LABEL_PX = 10.5
-/** The offset on the arc, in frame units at the resting view. */
-const ARC_LABEL = 8
 
 /**
  * Pan and zoom run at two speeds: the transform follows the gesture frame by
@@ -265,6 +263,7 @@ export function WorldMap({
   // genuinely extends past the viewport, so panning reveals map instead of
   // sliding an already-clipped box off its own background.
   const cover = containerRect ? coverOf(containerRect.width, containerRect.height, frame) : null
+  const step = sizeStep(containerRect?.width ?? 0)
   const svgBox = cover && containerRect
     ? {
         width: frame.w * cover,
@@ -395,8 +394,9 @@ export function WorldMap({
   const toScreen = useCallback((p: Point) => toScreenAt(p, live), [toScreenAt, live])
 
   const area = useMemo<Area | null>(
-    () => containerRect && { width: containerRect.width, height: containerRect.height, bottom: isMobile ? 112 : 64 },
-    [containerRect, isMobile]
+    () =>
+      containerRect && { width: containerRect.width, height: containerRect.height, bottom: isMobile ? 112 : 64, step },
+    [containerRect, isMobile, step]
   )
 
   /** The query's places, each with a card on it or a marker toward it. */
@@ -467,75 +467,6 @@ export function WorldMap({
     return [...pinnedProjected, ...cities.picks, ...airports.picks]
   }, [cityDensity, airportDensity, view, cityPool, airportPool, pinnedProjected])
 
-  /**
-   * Same greedy pass on the text's own box, so two labels can never collide.
-   *
-   * The box is padded well beyond the glyphs. Without it the megacities clump —
-   * Mumbai, Delhi, Karachi and Dhaka all fit inside a few hundred kilometres and
-   * would take four of the slots, leaving Europe and Africa bare.
-   */
-  const cityLabels = useMemo<PlacedLabel[]>(() => {
-    if (labelDensity === 'none' || !view) return []
-
-    const { padPx, limit } = BUDGET.label[labelDensity]
-    const font = LABEL_PX / view.ppu
-    const gap = 5 / view.ppu
-    const padX = padPx / view.ppu
-    // Deliberately not square. Labels are wide and short, so horizontal crowding
-    // is what makes them unreadable; matching padY to padX costs whole cities —
-    // at 0.45 Istanbul's box swallows Cairo.
-    const padY = (padPx * 0.32) / view.ppu
-    const pinned = new Set(pinnedProjected.map((p) => p.entity.slug))
-    // Rough advance width for the label font; only the collision test reads it.
-    const widthOf = (text: string) => text.length * font * 0.52
-
-    // The cards go first; a name under one could not be read.
-    const cards = placedAt(committed).map(({ placement: { box } }) => ({
-      x: view.x0 + box.x / view.ppu,
-      y: view.y0 + box.y / view.ppu,
-      w: box.w / view.ppu,
-      h: box.h / view.ppu,
-    }))
-
-    const spots = new Map<string, Omit<PlacedLabel, 'slug'>>()
-
-    const chosen = selectSpaced(projectedEntities, {
-      limit,
-      cell: Math.max(padX, font * 8),
-      boxFor: (p) => {
-        // The pinned pair already carries a card with its name and time.
-        if (pinned.has(p.entity.slug)) return null
-        // An unnamed dot is never "a city nobody has heard of" — only a named
-        // one is. So the eligibility floor lands here rather than on the dots,
-        // and the resting view names curated places only.
-        if (p.rank < rankFloor(p.entity.kind === 'airport' ? 'airport' : 'city', view.t)) return null
-        if (p.x < view.x0 || p.x > view.x1 || p.y < view.y0 || p.y > view.y1) return null
-        const text = p.entity.kind === 'airport' ? p.entity.iata : p.entity.displayName
-        const w = widthOf(text)
-        const flip = p.x + gap + w > view.x1
-        const left = flip ? p.x - gap - w : p.x + gap
-        const words = { x: left - gap, y: p.y - font, w: w + gap * 2, h: font * 2 }
-        if (cards.some((card) => intersects(card, words))) return null
-        spots.set(p.entity.slug, {
-          text,
-          x: flip ? p.x - gap : p.x + gap,
-          y: p.y + font * 0.36,
-          anchor: flip ? 'end' : 'start',
-        })
-        return { x: left - padX / 2, y: p.y - font * 0.5 - padY, w: w + padX, h: font + padY * 2 }
-      },
-    })
-
-    return chosen.map((p) => ({ slug: p.entity.slug, ...spots.get(p.entity.slug)! }))
-  }, [labelDensity, view, projectedEntities, pinnedProjected, placedAt, committed])
-
-  /** Label size in map units at the resting view; the live zoom divides it down. */
-  const labelUnits = LABEL_PX / (cover ?? 1)
-
-  // How much room each dot may claim, and which one a pointer is on — the dots
-  // are drawn a few thousand to a path, so the browser cannot answer the second.
-  const dotIndex = useMemo(() => indexDots(projectedEntities), [projectedEntities])
-
   // Great-circle path between source and target. We oversample the geodesic
   // explicitly because d3-geo's default adaptive resampling is too coarse at
   // this scale (visibly polygonal). geoPath still handles antimeridian
@@ -545,7 +476,7 @@ export function WorldMap({
     const a: [number, number] = [sourceProjected.entity.lng, sourceProjected.entity.lat]
     const b: [number, number] = [targetProjected.entity.lng, targetProjected.entity.lat]
     const interp = geoInterpolate(a, b)
-    const N = 128
+    const N = 512
     const coordinates: [number, number][] = []
     for (let i = 0; i <= N; i++) {
       coordinates.push(interp(i / N) as [number, number])
@@ -559,8 +490,117 @@ export function WorldMap({
     if (!d) return null
     const midProjected = projection(interp(0.5))
     if (!midProjected) return null
-    return { d, midX: midProjected[0], midY: midProjected[1] }
+    const points = coordinates.flatMap((c) => {
+      const at = projection(c)
+      return at ? [{ x: at[0], y: at[1] }] : []
+    })
+    return { d, points, midX: midProjected[0], midY: midProjected[1] }
   }, [sourceProjected, targetProjected, isSameCity, pathGenerator, projection])
+
+  /**
+   * Same greedy pass on the text's own box, so two labels can never collide.
+   *
+   * The box is padded well beyond the glyphs. Without it the megacities clump —
+   * Mumbai, Delhi, Karachi and Dhaka all fit inside a few hundred kilometres and
+   * would take four of the slots, leaving Europe and Africa bare.
+   */
+  const cityLabels = useMemo<PlacedLabel[]>(() => {
+    if (labelDensity === 'none' || !view || !area) return []
+
+    const { padPx, limit } = BUDGET.label[labelDensity]
+    const px = step / view.ppu
+    const font = NAME_PX * px
+    const padX = padPx / view.ppu
+    // Deliberately not square. Labels are wide and short, so horizontal crowding
+    // is what makes them unreadable; matching padY to padX costs whole cities —
+    // at 0.45 Istanbul's box swallows Cairo.
+    const padY = (padPx * 0.32) / view.ppu
+    const pinned = new Set(pinnedProjected.map((p) => p.entity.slug))
+    // Rough advance width for the label font; only the collision test reads it.
+    const widthOf = (text: string) => (text.length * 0.53 + 0.6) * font
+
+    // The cards and the controls go first; a name under one could not be read.
+    const { width, height, bottom } = area
+    const controls: Box[] = [
+      { x: 0, y: 0, w: width, h: TOP_SAFE_PX },
+      { x: 0, y: height - bottom, w: width, h: bottom },
+      // The zoom control, above the row along the bottom.
+      ...(isMobile ? [] : [{ x: 0, y: height - 112, w: 144, h: 112 }]),
+    ]
+    const cards = placedAt(committed).map(({ placement: { box } }) => ({
+      x: box.x - NAME_GAP_PX,
+      y: box.y - NAME_GAP_PX,
+      w: box.w + NAME_GAP_PX * 2,
+      h: box.h + NAME_GAP_PX * 2,
+    }))
+    const blocked = [...controls, ...cards].map((box) => ({
+      x: view.x0 + box.x / view.ppu,
+      y: view.y0 + box.y / view.ppu,
+      w: box.w / view.ppu,
+      h: box.h / view.ppu,
+    }))
+    if (arcData) {
+      const em = OFFSET_PX * px
+      blocked.push({ x: arcData.midX - em * 1.5, y: arcData.midY - em * 2, w: em * 3, h: em * 2 })
+    }
+
+    const dots = new Map(
+      projectedEntities.map((p) => {
+        const role = pinned.has(p.entity.slug) ? 'source' : 'none'
+        const minor = cityDensity === 'all' && p.rank < MINOR_RANK
+        const r =
+          p.entity.kind === 'airport' ? airportMarkSize(role, minor, false) / 2 : cityDotRadius(role, minor, false)
+        return [p, { x: p.x, y: p.y, r: r * px }]
+      })
+    )
+    const cell = 32 / view.ppu
+    const countDots = dotCounter([...dots.values()], cell)
+    // The arc is as bad to lie on as one dot, however much of it a name covers.
+    const countArc = dotCounter((arcData?.points ?? []).map((p) => ({ ...p, r: ARC_PX.line * px })), cell)
+    const inView = { x: view.x0, y: view.y0, w: view.x1 - view.x0, h: view.y1 - view.y0 }
+
+    const spots = new Map<string, PlacedName & { text: string }>()
+
+    const chosen = selectSpaced(projectedEntities, {
+      limit,
+      cell: Math.max(padX, font * 8),
+      boxFor: (p) => {
+        // The pinned pair already carries a card with its name and time.
+        if (pinned.has(p.entity.slug)) return null
+        // An unnamed dot is never "a city nobody has heard of" — only a named
+        // one is. So the eligibility floor lands here rather than on the dots,
+        // and the resting view names curated places only.
+        if (p.rank < rankFloor(p.entity.kind === 'airport' ? 'airport' : 'city', view.t)) return null
+        if (p.x < view.x0 || p.x > view.x1 || p.y < view.y0 || p.y > view.y1) return null
+        const text = p.entity.kind === 'airport' ? p.entity.iata : p.entity.displayName
+        const dot = dots.get(p)!
+        const name = placeName(dot, {
+          width: widthOf(text),
+          font,
+          gap: NAME_GAP_PX * px,
+          view: inView,
+          blocked,
+          countTouched: (box) => countDots(box, dot) + Math.min(1, countArc(box)),
+        })
+        if (!name) return null
+        spots.set(p.entity.slug, { ...name, text })
+        // The dot claims its space too, or another name could cover it.
+        const { box } = name
+        const x0 = Math.min(box.x, dot.x - dot.r)
+        const x1 = Math.max(box.x + box.w, dot.x + dot.r)
+        const y0 = Math.min(box.y, dot.y - dot.r)
+        const y1 = Math.max(box.y + box.h, dot.y + dot.r)
+        return { x: x0 - padX / 2, y: y0 - padY, w: x1 - x0 + padX, h: y1 - y0 + padY * 2 }
+      },
+    })
+
+    return chosen.map((p) => ({ slug: p.entity.slug, ...spots.get(p.entity.slug)! }))
+  }, [labelDensity, cityDensity, view, area, step, isMobile, projectedEntities, pinnedProjected, arcData, placedAt, committed])
+  const namedSlugs = useMemo(() => new Set(cityLabels.map((label) => label.slug)), [cityLabels])
+
+  // How much room each dot may claim, and which one a pointer is on — the dots
+  // are drawn a few thousand to a path, so the browser cannot answer the second.
+  const dotIndex = useMemo(() => indexDots(projectedEntities), [projectedEntities])
 
   const svgRef = useRef<SVGSVGElement>(null)
 
@@ -919,18 +959,22 @@ export function WorldMap({
   }, [sourceProjected, targetProjected])
 
   /**
-   * Anything *sized* rather than *placed* divides this out. The wrapper's CSS
-   * transform scales stroke weight and type along with position, so without it
-   * a coastline becomes a band and a 9px tooltip becomes a 72px one at 8x.
+   * One screen pixel in map units, times the size step. Anything *sized* rather
+   * than *placed* is a multiple of this: the map is scaled to cover the screen
+   * and again by the zoom, and neither may turn a coastline into a band.
    *
    * Only the marks that can be counted follow the live scale — the coastline,
    * the graticule, the arc, twenty labels, one tooltip. The dots take the
    * settled scale, since there are thousands of them.
    */
-  const zoomInv = 1 / live.scale
+  const px = step / ((cover ?? 1) * live.scale)
+  const settledPx = step / ((cover ?? 1) * committed.scale)
 
   const arcOpacity = 0.45
-  const labelOpacity = 0.75
+
+  // The open card says the name already.
+  const cardSlug = settledEntity && hoveredEntity?.slug
+  const shownLabels = useMemo(() => cityLabels.filter((label) => label.slug !== cardSlug), [cityLabels, cardSlug])
 
   // Check if hovered city is a pinned city (source or target)
   const hoveredIsPinned = hoveredEntity && conversion
@@ -940,7 +984,7 @@ export function WorldMap({
 
   // The label on the arc sits at its middle, which for two close places is under a card.
   const arcLabelAt = arcData && toScreen({ x: arcData.midX, y: arcData.midY })
-  const arcFont = ARC_LABEL * (cover ?? 1)
+  const arcFont = OFFSET_PX * step
   const arcLabelIsClear =
     arcLabelAt &&
     !placed.some(({ placement }) =>
@@ -973,7 +1017,7 @@ export function WorldMap({
       >
         <BaseLayers
           frame={frame}
-          zoom={live.scale}
+          px={px}
           landPath={landPath}
           countriesPath={countriesPath}
           graticulePath={graticulePath}
@@ -985,22 +1029,21 @@ export function WorldMap({
           <TimezoneOverlay
             data={tzData}
             pathGenerator={pathGenerator}
-            zoom={live.scale}
+            px={px}
             highlight={highlightZones}
           />
         )}
 
         <TerminatorLayer d={terminatorPath} />
 
-        {/* Great-circle connection arc. Stroke and type are divided by the
-            zoom, so the line stays a line instead of becoming a band. */}
+        {/* Great-circle connection arc */}
         {arcData && (
           <>
             <path
               d={arcData.d}
               fill="none"
-              stroke="var(--color-accent)"
-              strokeWidth={3.5 * zoomInv}
+              stroke="var(--map-mark)"
+              strokeWidth={ARC_PX.glow * px}
               strokeOpacity={arcOpacity * 0.3}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -1008,8 +1051,8 @@ export function WorldMap({
             <path
               d={arcData.d}
               fill="none"
-              stroke="var(--color-accent)"
-              strokeWidth={1.2 * zoomInv}
+              stroke="var(--map-mark)"
+              strokeWidth={ARC_PX.line * px}
               strokeOpacity={arcOpacity}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -1018,12 +1061,15 @@ export function WorldMap({
             {arcLabelIsClear && conversion?.offsetDifference && (
               <text
                 x={arcData.midX}
-                y={arcData.midY - 5 * zoomInv}
+                y={arcData.midY - 8 * px}
                 textAnchor="middle"
-                fill="var(--color-accent)"
-                fontSize={ARC_LABEL * zoomInv}
+                fill="var(--map-mark)"
+                stroke="var(--color-background)"
+                strokeOpacity={0.5}
+                strokeWidth={OFFSET_PX * 0.2 * px}
+                paintOrder="stroke"
+                fontSize={OFFSET_PX * px}
                 fontFamily="var(--font-mono)"
-                opacity={labelOpacity}
               >
                 {conversion.offsetDifference}
               </text>
@@ -1036,14 +1082,16 @@ export function WorldMap({
           entities={projectedEntities}
           index={dotIndex}
           roles={roles}
+          named={namedSlugs}
           hoveredSlug={hoveredEntity?.slug ?? null}
           minorBelow={cityDensity === 'all' ? MINOR_RANK : null}
+          px={settledPx}
           zoom={committed.scale}
           onHover={handleHover}
           onClick={handleClick}
         />
 
-        <LabelLayer labels={cityLabels} font={labelUnits * zoomInv} />
+        <LabelLayer labels={shownLabels} font={NAME_PX * px} />
       </svg>
 
       </div>
@@ -1058,6 +1106,7 @@ export function WorldMap({
             name={name}
             time={time}
             box={placement.box}
+            step={step}
             angle={placement.angle}
             onClick={() => {
               const at = toScreenAt(point, transformRef.current)
@@ -1073,6 +1122,7 @@ export function WorldMap({
             containerWidth={area!.width}
             containerHeight={area!.height}
             side={placement.side}
+            step={step}
             size={hoveredEntity?.slug === entity.slug ? 'full' : 'compact'}
             pinnedTime={time}
             onHoverChange={(over) => handleHover(over ? entity : null)}
@@ -1104,6 +1154,7 @@ export function WorldMap({
           containerWidth={area.width}
           containerHeight={area.height}
           side={sideFor(hoverPos, area)}
+          step={step}
           size="full"
           onHoverChange={(over) => handleHover(over ? hoveredEntity : null)}
           now={now}

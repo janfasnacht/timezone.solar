@@ -8,9 +8,8 @@ type TzData = FeatureCollection<Geometry, GeoJsonProperties>
 interface TimezoneOverlayProps {
   data: TzData
   pathGenerator: GeoPath<unknown, GeoPermissibleObjects>
-  /** Map zoom. The tooltip is drawn in map units, so every measurement on it
-   *  divides this out to hold one size on screen. */
-  zoom?: number
+  /** One screen pixel in map units. The tooltip and the labels are sized by it. */
+  px: number
   /** Zones the query named outright rather than by place. Their bands are lit,
    *  the rest fall back, and each carries the answer the card would have. */
   highlight?: readonly HighlightedZone[]
@@ -114,7 +113,7 @@ const NO_HIGHLIGHT: readonly HighlightedZone[] = []
 export function TimezoneOverlay({
   data,
   pathGenerator,
-  zoom = 1,
+  px,
   highlight = NO_HIGHLIGHT,
 }: TimezoneOverlayProps) {
   const [hoveredOffset, setHoveredOffset] = useState<number | null>(null)
@@ -183,9 +182,9 @@ export function TimezoneOverlay({
   )
 
   const tooltipLabel = hoveredOffset !== null ? formatOffset(hoveredOffset) : ''
-  const tooltipWidth = (tooltipLabel.length * 6 + 16) / zoom
-  const tooltipHeight = 20 / zoom
-  const gap = 10 / zoom
+  const tooltipWidth = (tooltipLabel.length * 8 + 20) * px
+  const tooltipHeight = 26 * px
+  const gap = 14 * px
 
   return (
     <g className="timezone-overlay" style={{ transition: 'opacity 200ms ease-out' }}>
@@ -198,8 +197,8 @@ export function TimezoneOverlay({
       />
 
       {litLabels.map(({ offset, label, at }) => {
-        const width = (label.length * 6 + 18) / zoom
-        const height = 22 / zoom
+        const width = (label.length * 8 + 24) * px
+        const height = 28 * px
         return (
           <g key={offset} style={{ pointerEvents: 'none' }}>
             <rect
@@ -207,12 +206,12 @@ export function TimezoneOverlay({
               y={at[1] - height / 2}
               width={width}
               height={height}
-              rx={5 / zoom}
+              rx={7 * px}
               fill="var(--color-surface)"
               fillOpacity={0.94}
               stroke="var(--color-accent)"
               strokeOpacity={0.5}
-              strokeWidth={0.6 / zoom}
+              strokeWidth={px}
             />
             <text
               x={at[0]}
@@ -220,7 +219,7 @@ export function TimezoneOverlay({
               textAnchor="middle"
               dominantBaseline="central"
               fill="var(--color-foreground)"
-              fontSize={9.5 / zoom}
+              fontSize={13 * px}
               fontFamily="var(--font-mono)"
             >
               {label}
@@ -236,11 +235,11 @@ export function TimezoneOverlay({
             y={mousePos.y - tooltipHeight / 2}
             width={tooltipWidth}
             height={tooltipHeight}
-            rx={4 / zoom}
+            rx={6 * px}
             fill="var(--color-surface)"
             fillOpacity={0.92}
             stroke="var(--color-border)"
-            strokeWidth={0.5 / zoom}
+            strokeWidth={0.8 * px}
           />
           <text
             x={mousePos.x + gap + tooltipWidth / 2}
@@ -248,7 +247,7 @@ export function TimezoneOverlay({
             textAnchor="middle"
             dominantBaseline="central"
             fill="var(--color-foreground)"
-            fontSize={9 / zoom}
+            fontSize={12 * px}
             fontFamily="var(--font-mono)"
           >
             {tooltipLabel}

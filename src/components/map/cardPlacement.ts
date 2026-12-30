@@ -23,11 +23,13 @@ export interface Point {
   y: number
 }
 
-/** The screen, and how much of its bottom the controls cover. */
+/** The screen, how much of its bottom the controls cover, and how large cards are drawn on it. */
 export interface Area {
   width: number
   height: number
   bottom: number
+  /** See `sizeStep` in markStyle.ts. */
+  step: number
 }
 
 export type Side = 'above' | 'below' | 'left' | 'right'
@@ -47,12 +49,12 @@ const SIDES: readonly Side[] = ['above', 'below', 'right', 'left']
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value))
 
 /** Close enough to choose a side by. The browser has the last word on the width. */
-function cardSize({ name, time }: Pin) {
-  return { w: Math.min(CARD_MAX_WIDTH, Math.max(name.length * 6.6, time.length * 8.4) + 18), h: 46 }
+function cardSize({ name, time }: Pin, { step }: Area) {
+  return { w: Math.min(CARD_MAX_WIDTH, Math.max(name.length * 6.6, time.length * 8.4) + 18) * step, h: 46 * step }
 }
 
-function markerWidth({ name, time }: Pin) {
-  return Math.min(160, Math.max(name.length * 6.6, time.length * 7.4) + 48)
+function markerWidth({ name, time }: Pin, { step }: Area) {
+  return Math.min(160, Math.max(name.length * 6.6, time.length * 7.4) + 48) * step
 }
 
 function isInView({ x, y }: Point, area: Area) {
@@ -60,7 +62,7 @@ function isInView({ x, y }: Point, area: Area) {
 }
 
 function cardBox(pin: Pin, side: Side, area: Area): Box {
-  const { w, h } = cardSize(pin)
+  const { w, h } = cardSize(pin, area)
   if (side === 'above' || side === 'below') {
     return {
       x: clamp(pin.x - w / 2, CARD_MARGIN, area.width - w - CARD_MARGIN),
@@ -107,8 +109,8 @@ function placeInView(pins: readonly Pin[], area: Area): Extract<Placement, { kin
 
 /** At the edge nearest the place, slid along it until it is clear of everything taken. */
 function placeMarker(pin: Pin, taken: readonly Box[], area: Area): Extract<Placement, { kind: 'marker' }> {
-  const w = markerWidth(pin)
-  const h = MARKER_HEIGHT
+  const w = markerWidth(pin, area)
+  const h = MARKER_HEIGHT * area.step
   const maxX = area.width - w - MARKER_MARGIN
   const maxY = area.height - MARKER_BOTTOM - h
   const alongSide = pin.x < 0 || pin.x > area.width
@@ -153,7 +155,8 @@ export function placePins(pins: readonly Pin[], area: Area): Placement[] {
 
 /** The side for a card on any other dot, which is always in view. */
 export function sideFor(dot: Point, area: Area): Side {
-  return dot.y - CARD_GAP - 96 >= TOP_SAFE_PX ? 'above' : dot.y + CARD_GAP + 96 <= area.height - 8 ? 'below' : 'right'
+  const reach = CARD_GAP + 96 * area.step
+  return dot.y - reach >= TOP_SAFE_PX ? 'above' : dot.y + reach <= area.height - 8 ? 'below' : 'right'
 }
 
 /** Where a place is easy to see, clear of the controls and with room for its card. */

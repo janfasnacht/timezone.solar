@@ -2,8 +2,8 @@ import { memo } from 'react'
 
 interface BaseLayersProps {
   frame: { x: number; y: number; w: number; h: number }
-  /** Live map scale. Stroke weights divide it out so a coastline stays a line. */
-  zoom: number
+  /** One screen pixel in map units, so a coastline stays a line. */
+  px: number
   landPath: string
   countriesPath: string
   graticulePath: string
@@ -18,14 +18,13 @@ interface BaseLayersProps {
  */
 export const BaseLayers = memo(function BaseLayers({
   frame,
-  zoom,
+  px,
   landPath,
   countriesPath,
   graticulePath,
   showGrid,
   showBorders,
 }: BaseLayersProps) {
-  const zoomInv = 1 / zoom
   return (
     <>
       <rect x={frame.x} y={frame.y} width={frame.w} height={frame.h} fill="var(--color-background)" />
@@ -35,7 +34,7 @@ export const BaseLayers = memo(function BaseLayers({
           d={graticulePath}
           fill="none"
           stroke="var(--color-border)"
-          strokeWidth={0.4 * zoomInv}
+          strokeWidth={0.65 * px}
           strokeOpacity={0.7}
         />
       )}
@@ -44,7 +43,7 @@ export const BaseLayers = memo(function BaseLayers({
         d={landPath}
         fill="var(--color-muted)"
         stroke="var(--color-border)"
-        strokeWidth={0.5 * zoomInv}
+        strokeWidth={0.8 * px}
       />
 
       {showBorders && (
@@ -53,7 +52,7 @@ export const BaseLayers = memo(function BaseLayers({
           fill="none"
           stroke="var(--color-muted-foreground)"
           strokeOpacity={0.5}
-          strokeWidth={0.3 * zoomInv}
+          strokeWidth={0.5 * px}
           style={{ pointerEvents: 'none' }}
         />
       )}
@@ -65,8 +64,7 @@ export const TerminatorLayer = memo(function TerminatorLayer({ d }: { d: string 
   return (
     <path
       d={d}
-      fill="rgba(0, 0, 0, 0.25)"
-      className="dark:fill-[rgba(0,0,0,0.4)]"
+      fill="var(--map-night)"
       style={{ pointerEvents: 'none' }}
     />
   )

@@ -12,12 +12,14 @@ interface EntityDotProps {
   minor?: boolean
   /** True when this entity is hovered — including via its label or hover card. */
   hovered?: boolean
+  /** True when its name stands beside it. */
+  named?: boolean
   /**
-   * The *settled* map scale, not the live one. Every measurement divides it out
-   * so a mark holds one size on screen; mid-gesture marks ride the map's own
-   * transform and come back to size when it stops.
+   * One screen pixel in map units, at the *settled* scale and not the live one:
+   * mid-gesture marks ride the map's own transform and come back to size when
+   * it stops.
    */
-  zoom?: number
+  px: number
 }
 
 // Lucide-react Plane icon path (24x24 viewBox, MIT). Inlined rather than
@@ -34,22 +36,22 @@ export const EntityDot = memo(function EntityDot({
   role,
   minor = false,
   hovered = false,
-  zoom = 1,
+  named = false,
+  px,
 }: EntityDotProps) {
-  const opacity = dotOpacity(role, minor, hovered)
+  const opacity = dotOpacity(role, minor, hovered, named)
 
   if (entity.kind === 'airport') {
     // Lucide Plane silhouette, filled (no stroke), centered on (x, y).
     // Filled solid so the marker reads at the same optical weight as the
     // city dots without an outline ringing the shape.
-    const scale = airportMarkSize(role, minor, hovered) / zoom / 24
+    const scale = (airportMarkSize(role, minor, hovered) * px) / 24
     return (
       <path
         d={PLANE_PATH}
-        fill="var(--color-accent)"
-        opacity={opacity}
+        fill="var(--map-mark)"
         transform={`translate(${x} ${y}) scale(${scale}) translate(-12 -12)`}
-        style={{ pointerEvents: 'none' }}
+        style={{ opacity, pointerEvents: 'none' }}
       />
     )
   }
@@ -58,11 +60,10 @@ export const EntityDot = memo(function EntityDot({
     <circle
       cx={x}
       cy={y}
-      r={cityDotRadius(role, minor, hovered) / zoom}
-      fill="var(--color-accent)"
-      opacity={opacity}
+      r={cityDotRadius(role, minor, hovered) * px}
+      fill="var(--map-mark)"
       className="transition-opacity duration-150"
-      style={{ pointerEvents: 'none' }}
+      style={{ opacity, pointerEvents: 'none' }}
     />
   )
 })
