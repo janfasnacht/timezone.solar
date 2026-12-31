@@ -5,7 +5,7 @@ import { placeLabel } from '@/engine/place-label'
 import { placeOfDot } from '@/engine/place-link'
 import { zoneClock } from '@/lib/zoneClock'
 import type { HomeCity } from '@/lib/preferences'
-import { CARD_GAP, CARD_MARGIN, CARD_MAX_WIDTH, TOP_SAFE_PX, type Side } from './cardPlacement'
+import { CARD_CORNER, CARD_GAP, CARD_MARGIN, CARD_MAX_WIDTH, TOP_SAFE_PX, type Align, type Side } from './cardPlacement'
 
 interface EntityCardProps {
   entity: Entity
@@ -16,6 +16,7 @@ interface EntityCardProps {
   containerHeight: number
   /** Which side of the dot it hangs on. See cardPlacement.ts. */
   side: Side
+  align?: Align
   /** How much larger it is drawn on a large screen. See `sizeStep`. */
   step: number
   /** The source and target rest at name and time. Any card being pointed at says it all. */
@@ -53,6 +54,7 @@ export function EntityCard({
   containerWidth,
   containerHeight,
   side,
+  align = 'center',
   step,
   expanded,
   now,
@@ -80,13 +82,14 @@ export function EntityCard({
   // Percentages in a translate are of the card itself, whatever its text made it.
   const lastX = `calc(${containerWidth - CARD_MARGIN}px - 100%)`
   const lastY = `calc(${containerHeight - 8}px - 100%)`
-  const centeredX = `clamp(${CARD_MARGIN}px, calc(${x}px - 50%), ${lastX})`
-  const centeredY = `clamp(${TOP_SAFE_PX}px, calc(${y}px - 50%), ${lastY})`
+  const before = { center: '50%', start: `${CARD_CORNER}px`, end: `(100% - ${CARD_CORNER}px)` }[align]
+  const alignedX = `clamp(${CARD_MARGIN}px, calc(${x}px - ${before}), ${lastX})`
+  const alignedY = `clamp(${TOP_SAFE_PX}px, calc(${y}px - ${before}), ${lastY})`
   const shift = {
-    above: { x: centeredX, y: `max(${TOP_SAFE_PX}px, calc(${y}px - 100%))`, gap: 'paddingBottom' },
-    below: { x: centeredX, y: `min(${y}px, ${lastY})`, gap: 'paddingTop' },
-    left: { x: `max(${CARD_MARGIN}px, calc(${x}px - 100%))`, y: centeredY, gap: 'paddingRight' },
-    right: { x: `min(${x}px, ${lastX})`, y: centeredY, gap: 'paddingLeft' },
+    above: { x: alignedX, y: `max(${TOP_SAFE_PX}px, calc(${y}px - 100%))`, gap: 'paddingBottom' },
+    below: { x: alignedX, y: `min(${y}px, ${lastY})`, gap: 'paddingTop' },
+    left: { x: `max(${CARD_MARGIN}px, calc(${x}px - 100%))`, y: alignedY, gap: 'paddingRight' },
+    right: { x: `min(${x}px, ${lastX})`, y: alignedY, gap: 'paddingLeft' },
   }[side]
 
   return (

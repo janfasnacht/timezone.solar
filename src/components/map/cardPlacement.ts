@@ -33,9 +33,14 @@ export interface Area {
 }
 
 export type Side = 'above' | 'below' | 'left' | 'right'
+/** Which part of that side is at the dot: its middle, or near its left or top end, or the other. */
+export type Align = 'center' | 'start' | 'end'
+/** From the dot to the end of a card that hangs by one. */
+export const CARD_CORNER = 14
 
 export type Placement =
-  | { kind: 'card'; side: Side; box: Box }
+  /** `open` is the room it takes once pointed at. */
+  | { kind: 'card'; side: Side; box: Box; open: Box }
   /** For a place out of view. `angle` is where it lies, in degrees clockwise from the right. */
   | { kind: 'marker'; box: Box; angle: number }
 
@@ -53,6 +58,9 @@ function cardSize({ name, time }: Pin, { step }: Area) {
   return { w: Math.min(CARD_MAX_WIDTH, Math.max(name.length * 6.6, time.length * 8.4) + 18) * step, h: 46 * step }
 }
 
+/** A card pointed at, at its largest: an airport's has a line more than a city's. */
+const openSize = ({ step }: Area) => ({ w: CARD_MAX_WIDTH * step, h: 84 * step })
+
 function markerWidth({ name, time }: Pin, { step }: Area) {
   return Math.min(160, Math.max(name.length * 6.6, time.length * 7.4) + 48) * step
 }
@@ -61,11 +69,11 @@ function isInView({ x, y }: Point, area: Area) {
   return x >= 0 && x <= area.width && y >= DOT_TOP && y <= area.height - area.bottom
 }
 
-function cardBox(pin: Pin, side: Side, area: Area): Box {
-  const { w, h } = cardSize(pin, area)
+function cardBox(pin: Point, side: Side, area: Area, { w, h }: { w: number; h: number }, align: Align = 'center'): Box {
+  const before = (size: number) => (align === 'center' ? size / 2 : align === 'start' ? CARD_CORNER : size - CARD_CORNER)
   if (side === 'above' || side === 'below') {
     return {
-      x: clamp(pin.x - w / 2, CARD_MARGIN, area.width - w - CARD_MARGIN),
+      x: clamp(pin.x - before(w), CARD_MARGIN, area.width - w - CARD_MARGIN),
       y: side === 'above' ? pin.y - CARD_GAP - h : pin.y + CARD_GAP,
       w,
       h,
@@ -73,7 +81,7 @@ function cardBox(pin: Pin, side: Side, area: Area): Box {
   }
   return {
     x: side === 'left' ? pin.x - CARD_GAP - w : pin.x + CARD_GAP,
-    y: clamp(pin.y - h / 2, TOP_SAFE_PX, area.height - area.bottom - h),
+    y: clamp(pin.y - before(h), TOP_SAFE_PX, area.height - area.bottom - h),
     w,
     h,
   }
@@ -82,8 +90,16 @@ function cardBox(pin: Pin, side: Side, area: Area): Box {
 const around = ({ x, y }: Point, r: number): Box => ({ x: x - r, y: y - r, w: r * 2, h: r * 2 })
 const grow = ({ x, y, w, h }: Box, by: number): Box => ({ x: x - by, y: y - by, w: w + by * 2, h: h + by * 2 })
 
+/** The room a card takes once open, with a margin. At the edge of the screen it slides over its dot. */
+function openBox(pin: Point, side: Side, area: Area, align?: Align): Box {
+  const box = cardBox(pin, side, area, openSize(area), align)
+  const x = clamp(box.x, CARD_MARGIN, area.width - box.w - CARD_MARGIN)
+  const y = clamp(box.y, TOP_SAFE_PX, area.height - box.h - 8)
+  return grow({ ...box, x, y }, CARD_MARGIN)
+}
+
 /** How bad a side is. Its place in the list settles a tie. */
-function cost(box: Box, side: Side, others: readonly Pin[], area: Area) {
+function cost(box: Box, side: Side, others: readonly Point[], area: Area) {
   const fits =
     box.x >= 0 && box.x + box.w <= area.width && box.y >= TOP_SAFE_PX && box.y + box.h <= area.height - area.bottom
   return SIDES.indexOf(side) + (fits ? 0 : 100) + (others.some((o) => intersects(box, around(o, 6))) ? 20 : 0)
@@ -92,19 +108,26 @@ function cost(box: Box, side: Side, others: readonly Pin[], area: Area) {
 function placeInView(pins: readonly Pin[], area: Area): Extract<Placement, { kind: 'card' }>[] {
   const options = pins.map((pin) =>
     SIDES.map((side) => {
-      const box = cardBox(pin, side, area)
-      return { kind: 'card' as const, side, box, cost: cost(box, side, pins.filter((p) => p !== pin), area) }
+      const box = cardBox(pin, side, area, cardSize(pin, area))
+      return { kind: 'card' as const, side, box, open: openBox(pin, side, area), cost: cost(box, side, pins.filter((p) => p !== pin), area) }
     })
   )
   const [first, second] = options
   if (!first) return []
   const combinations = second ? first.flatMap((a) => second.map((b) => [a, b])) : first.map((a) => [a])
-  const total = (set: typeof first) =>
-    set.reduce((sum, { cost }) => sum + cost, 0) +
-    (set.length === 2 && intersects(grow(set[0].box, CARD_MARGIN), set[1].box) ? 200 : 0)
+  // Sides are chosen with room for either card to open, so that none has to move
+  // when it does.
+  const total = (set: typeof first) => {
+    const sum = set.reduce((sum, { cost }) => sum + cost, 0)
+    if (set.length < 2) return sum
+    const [a, b] = set
+    const collide = intersects(grow(a.box, CARD_MARGIN), b.box)
+    const collideOpen = intersects(a.open, b.box) || intersects(a.box, b.open)
+    return sum + (collide ? 200 : 0) + (collideOpen ? 50 : 0)
+  }
   return combinations
     .reduce((best, set) => (total(set) < total(best) ? set : best))
-    .map(({ kind, side, box }) => ({ kind, side, box }))
+    .map(({ kind, side, box, open }) => ({ kind, side, box, open }))
 }
 
 /** At the edge nearest the place, slid along it until it is clear of everything taken. */
@@ -123,19 +146,42 @@ function placeMarker(pin: Pin, taken: readonly Box[], area: Area): Extract<Place
   const free = (box: Box) => !taken.some((t) => intersects(grow(box, CARD_MARGIN), t))
 
   // Slid from where it rests, which for a place far off is already a corner.
+  // Where the whole edge is taken, the next row in from it.
   const rest = at(0)
   const reach = alongSide ? maxY : maxX
+  const inward = rest.y > area.height / 2 ? -1 : 1
   let box = rest
-  for (let step = 0; step <= reach && !free(box); step += 4) {
-    const moved = [step, -step].map((by) =>
-      alongSide
-        ? { ...rest, y: clamp(rest.y + by, TOP_SAFE_PX, maxY) }
-        : { ...rest, x: clamp(rest.x + by, MARKER_MARGIN, maxX) }
-    )
-    box = moved.find(free) ?? rest
+  for (let row = 0; row < (alongSide ? 1 : 4) && !free(box); row++) {
+    const y = clamp(rest.y + inward * row * (h + CARD_MARGIN), TOP_SAFE_PX, maxY)
+    for (let step = 0; step <= reach && !free(box); step += 4) {
+      const moved = [step, -step].map((by) =>
+        alongSide
+          ? { ...rest, y: clamp(rest.y + by, TOP_SAFE_PX, maxY) }
+          : { ...rest, y, x: clamp(rest.x + by, MARKER_MARGIN, maxX) }
+      )
+      box = moved.find(free) ?? rest
+    }
   }
   const angle = (Math.atan2(pin.y - (box.y + h / 2), pin.x - (box.x + w / 2)) * 180) / Math.PI
   return { kind: 'marker', box, angle }
+}
+
+/** Whether two markers on one edge lie the other way round than their places. */
+function isSwapped([a, b]: readonly Pin[], [boxA, boxB]: readonly Box[], area: Area) {
+  const edge = ({ x, y }: Point) => (x < 0 ? 'left' : x > area.width ? 'right' : y < area.height / 2 ? 'top' : 'bottom')
+  if (edge(a) !== edge(b)) return false
+  return a.x < 0 || a.x > area.width ? (a.y - b.y) * (boxA.y - boxB.y) < 0 : (a.x - b.x) * (boxA.x - boxB.x) < 0
+}
+
+/** The first of two to be placed gets the better spot, so the order they lie in decides who that is. */
+function placeMarkers(pins: readonly Pin[], taken: readonly Box[], area: Area) {
+  const inTurn = (order: readonly Pin[]) => {
+    const placed = new Map<Pin, Extract<Placement, { kind: 'marker' }>>()
+    for (const pin of order) placed.set(pin, placeMarker(pin, [...taken, ...[...placed.values()].map((p) => p.box)], area))
+    return pins.map((pin) => placed.get(pin)!)
+  }
+  const markers = inTurn(pins)
+  return pins.length === 2 && isSwapped(pins, markers.map((m) => m.box), area) ? inTurn([pins[1], pins[0]]) : markers
 }
 
 /**
@@ -143,20 +189,34 @@ function placeMarker(pin: Pin, taken: readonly Box[], area: Area): Extract<Place
  * marker at the edge that points to it. Takes one place or two, in any order.
  */
 export function placePins(pins: readonly Pin[], area: Area): Placement[] {
-  const placed = new Map<Pin, Placement>()
   const inView = pins.filter((pin) => isInView(pin, area))
-  placeInView(inView, area).forEach((card, i) => placed.set(inView[i], card))
-  // North to south, so two on one side stay in the order they have on the map.
-  for (const pin of pins.filter((p) => !placed.has(p)).sort((a, b) => a.y - b.y)) {
-    placed.set(pin, placeMarker(pin, [...placed.values()].map((p) => p.box), area))
-  }
-  return pins.map((pin) => placed.get(pin)!)
+  const outOfView = pins.filter((pin) => !inView.includes(pin))
+  const cards = placeInView(inView, area)
+  // A marker leaves room for the other place's card to open, and for its dot.
+  const taken = cards.flatMap(({ open }, i) => [open, around(inView[i], 6)])
+  const markers = placeMarkers(outOfView, taken, area)
+  return pins.map((pin) => cards[inView.indexOf(pin)] ?? markers[outOfView.indexOf(pin)])
 }
 
-/** The side for a card on any other dot, which is always in view. */
-export function sideFor(dot: Point, area: Area): Side {
-  const reach = CARD_GAP + 96 * area.step
-  return dot.y - reach >= TOP_SAFE_PX ? 'above' : dot.y + reach <= area.height - 8 ? 'below' : 'right'
+/** Where the open card of any other dot goes, clear of the cards and markers there are. */
+export function placeOpen(dot: Point, taken: readonly Box[], area: Area): { side: Side; align: Align; open: Box } {
+  const options = (['center', 'start', 'end'] as const).flatMap((align) =>
+    SIDES.map((side) => {
+      const open = openBox(dot, side, area, align)
+      const isTaken = taken.some((t) => intersects(open, t))
+      return {
+        side,
+        align,
+        open,
+        cost:
+          cost(cardBox(dot, side, area, openSize(area), align), side, [], area) +
+          (align === 'center' ? 0 : SIDES.length) +
+          (isTaken ? 200 : 0),
+      }
+    })
+  )
+  const { side, align, open } = options.reduce((best, option) => (option.cost < best.cost ? option : best))
+  return { side, align, open }
 }
 
 /** Where a place is easy to see, clear of the controls and with room for its card. */

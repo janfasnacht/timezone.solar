@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A long place name on the card breaks after a comma and keeps its menu arrow, clear
   of the time
 - Tapping "Your city" on an iPhone no longer zooms the page
+- Cards on the map no longer cover each other. A place that leaves the screen closes
+  its open card and keeps only the marker at the edge, and two markers on one edge
+  stand in the order their places lie on the map
 - Everyday questions get an answer: `what's the time in London`, `how late is it in
   Tokyo`, `London local time`, `it's 3pm in London, what time is it in Tokyo`.
   `what's` and `late` were taken for places. `give me the time in Paris`,
