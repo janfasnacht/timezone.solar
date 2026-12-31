@@ -60,14 +60,14 @@ export function ResultCard({ result, matchType, onSwap, onChoosePlace }: ResultC
 
       <div className="p-5 md:p-[2rem]">
         {/* Source row — two-column baseline */}
-        <div className="flex items-baseline justify-between">
+        <div className="flex items-baseline justify-between gap-4">
           <PlaceLabel
             place={source}
             location={result.intent.source}
             at={result.sourceDateTime}
             onChoose={(name) => onChoosePlace('source', name)}
           />
-          <div className="text-right">
+          <div className="shrink-0 whitespace-nowrap">
             <span className="text-[1.1rem] md:text-[1.3rem] font-semibold">
               <RollingTime key={sourceLabel} time={source[timeKey]} at={at} />
             </span>

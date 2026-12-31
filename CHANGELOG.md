@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- On phones, the cursor no longer lands on the search bar's arrow. A search too long
+  for the bar fades out instead of being cut through a letter
+- A long place name on the card breaks after a comma and keeps its menu arrow, clear
+  of the time
+- Tapping "Your city" on an iPhone no longer zooms the page
 - Everyday questions get an answer: `what's the time in London`, `how late is it in
   Tokyo`, `London local time`, `it's 3pm in London, what time is it in Tokyo`.
   `what's` and `late` were taken for places. `give me the time in Paris`,

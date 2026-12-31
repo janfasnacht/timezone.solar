@@ -451,7 +451,7 @@ function App() {
                 </div>
 
                 {error && (
-                  <div className={`col-start-2 ${isActive ? 'row-start-2' : 'row-start-3'}`}>
+                  <div className="col-start-2 row-start-2 mt-3 max-md:col-span-full">
                     <ErrorDisplay error={error} onRunQuery={handleSubmit} />
                   </div>
                 )}

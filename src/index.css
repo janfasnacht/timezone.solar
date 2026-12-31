@@ -105,6 +105,18 @@ body {
   }
 }
 
+/* The search text fades out where it runs on, rather than being cut through a letter. */
+.query-field {
+  caret-color: var(--color-accent);
+  --fade-left: 0px;
+  --fade-right: 0px;
+}
+.query-field[data-hidden*='left'] { --fade-left: 1.5rem; }
+.query-field[data-hidden*='right'] { --fade-right: 1.5rem; }
+.query-field:not([data-hidden='']) {
+  mask: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent) content-box no-clip;
+}
+
 /**
  * What a finger can hit, at least 44 px each way and centered on the control.
  * In a layer, so a control that is `absolute` stays so.
