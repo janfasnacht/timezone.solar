@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest'
+import { geoPlaces, type GeoPlace } from '../../scripts/lib/geonames'
+import { COUNTRY_ROWS } from './countries'
 import { loadPlacesFor, readQuery } from './read-query'
+import { resolveLocation } from './resolver'
 
 function places(input: string) {
   const { parsed } = readQuery(input)
@@ -182,5 +185,39 @@ describe('places the bundled table lacks', () => {
     expect(loadPlacesFor('what time is it')).toBeNull()
     expect(loadPlacesFor('show me the time in london at 5')).toBeNull()
     expect(loadPlacesFor('between london and tokyo')).toBeNull()
+  })
+})
+
+describe('a country behind a city', () => {
+  const placeIn = async (query: string) => {
+    await loadPlacesFor(query)
+    const { parsed } = readQuery(query)
+    return parsed?.sourceLocation ? resolveLocation(parsed.sourceLocation)?.primary.placeId : undefined
+  }
+
+  it('may go by any of its names, ours or those of GeoNames', async () => {
+    const largest = new Map<string, GeoPlace>()
+    for (const p of geoPlaces()) {
+      if (p.pop > (largest.get(p.country.iso2)?.pop ?? -1)) largest.set(p.country.iso2, p)
+    }
+    const missed: string[] = []
+    for (const [code, city] of largest) {
+      const [name, , , aliases = []] = COUNTRY_ROWS.find((row) => row[2] === code) ?? [city.country.name]
+      for (const country of new Set([name, ...aliases, city.country.name])) {
+        const query = `3pm ${city.name}, ${country} to Tokyo`
+        if ((await placeIn(query)) !== city.id) missed.push(country)
+      }
+    }
+    // Its `and` joins two names, and nobody lives there.
+    expect(missed).toEqual(['South Georgia and the South Sandwich Islands'])
+  })
+
+  it('is not where a city of another country is', async () => {
+    expect(readQuery('Oslo, Czechia').parsed?.sourceLocation).toBeNull()
+    expect(resolveLocation('Oslo, Czechia')).toBeNull()
+  })
+
+  it('may be England for any place in the United Kingdom', () => {
+    expect(resolveLocation('Edinburgh, England')?.primary.displayName).toBe('Edinburgh')
   })
 })

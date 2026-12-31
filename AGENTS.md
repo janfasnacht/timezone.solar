@@ -92,7 +92,7 @@ our own.
 ### Aliases and Location Data
 
 - `src/engine/entities.ts` — curated cities with their aliases (NYC, SF)
-- `src/engine/countries.ts` — country names, capitals and codes
+- `src/engine/countries.ts` — country names, capitals and codes; the one list of a country's other names, alone or behind a city (`Brno, Czechia`)
 - `src/engine/aliases.ts` — names whose usual meaning is not the largest place, US state→IANA mappings, informal regions (east coast, pacific time)
 - `src/engine/constants.ts` — timezone abbreviations (EST, PST, JST), connector words, named times (noon, midnight)
 

@@ -10,6 +10,7 @@
  */
 
 import { CITY_HEAD, CONTESTED_NAMES, PIECES, PIECES_VERSION } from './city-data.generated'
+import { COUNTRY_KEYS } from './countries'
 import { normalize } from './normalize'
 
 export interface CityRow {
@@ -61,7 +62,7 @@ const byNameAndWhere = new Map<string, CityRow[]>()
 const byId = new Map<number, CityRow>()
 /** For each name, the places that have it other than as their own. */
 const translations = new Map<string, Map<CityRow, NameKind>>()
-const qualifiers = new Set<string>()
+const qualifiers = new Set<string>(COUNTRY_KEYS)
 
 /** `*` marks a name that needs a state or country beside it, `~` a rare one. */
 function file(marked: string, row: CityRow, kind: NameKind): string {
@@ -274,7 +275,7 @@ export function isContestedName(normalizedKey: string): boolean {
   return others.some((row) => row.timezone !== first.timezone && isLikely(normalizedKey, row))
 }
 
-/** Every country, ISO code and region of the places loaded so far. */
+/** Every name of a country, and the ISO codes and regions of the places loaded so far. */
 export function getQualifierVocabulary(): ReadonlySet<string> {
   getHeadCities()
   return qualifiers

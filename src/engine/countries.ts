@@ -135,7 +135,7 @@ export const COUNTRY_ROWS: readonly CountryRow[] = [
   ['Switzerland', 'Bern', 'CH'],
   ['Turkey', 'Ankara', 'TR', ['türkiye']],
   ['Ukraine', 'Kyiv', 'UA'],
-  ['United Kingdom', 'London', 'GB', ['uk', 'great britain', 'britain']],
+  ['United Kingdom', 'London', 'GB', ['uk', 'great britain', 'britain', 'england']],
   ['Vatican City', 'Vatican City', 'VA', ['vatican']],
 
   // --- Africa ---
@@ -288,6 +288,9 @@ for (const [name, capital, , aliases = []] of COUNTRY_ROWS) {
 export function lookupCountry(input: string): Country | null {
   return byName.get(normalize(input)) ?? null
 }
+
+/** Every name of every country, normalized. */
+export const COUNTRY_KEYS: readonly string[] = [...byName.keys()]
 
 /** Every spelling the parser has to keep in one piece: `Trinidad and Tobago`. */
 export const COUNTRY_PHRASES: readonly string[] = COUNTRY_ROWS.flatMap(([name, , , aliases = []]) => [name, ...aliases])
