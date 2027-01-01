@@ -49,7 +49,7 @@ export function getDstWarning(
         zone = referenceDate.setZone(targetIana).toFormat('ZZZZ')
       }
 
-      return `Clocks change ${dateStr}${zone ? ` in ${zone}` : ''} \u2014 offset becomes ${offsetStr}`
+      return `clocks change ${dateStr}${zone ? ` in ${zone}` : ''}, then ${offsetStr}`
     }
   }
 

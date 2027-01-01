@@ -2,8 +2,8 @@
   "adapter": "v2-noise-tolerant",
   "fixture": {
     "caseCount": 734,
-    "expectationsHash": "sha256:507a79a513905e4ad0dec75acceb13b879f6282aa524590952bf387e0bfde1e6",
-    "resolutionHash": "sha256:64f4825a8174da9cb4574ef5fc4d4cb13207cd1d13f9470c9744c9019eb1cbc8",
+    "expectationsHash": "sha256:5d005125def4b1d270d11c689b6021cb0312908ea24b05edea866bf6c305fdc4",
+    "resolutionHash": "sha256:0d11d1ebce9a7b286ba0d28c8d750c55dea7996135d4f75547500bbc61045ea6",
     "setCounts": {
       "realistic": 318,
       "edge": 235,
@@ -12,7 +12,7 @@
   },
   "metrics": {
     "accuracy.overall": {
-      "value": 0.9019,
+      "value": 0.9033,
       "n": 734
     },
     "accuracy.set.realistic": {
@@ -20,7 +20,7 @@
       "n": 318
     },
     "accuracy.set.edge": {
-      "value": 0.983,
+      "value": 0.9872,
       "n": 235
     },
     "accuracy.set.adversarial": {
@@ -28,19 +28,19 @@
       "n": 181
     },
     "accuracy.field.source": {
-      "value": 0.9401,
+      "value": 0.9414,
       "n": 734
     },
     "accuracy.field.target": {
-      "value": 0.9346,
+      "value": 0.936,
       "n": 734
     },
     "accuracy.field.time": {
-      "value": 0.9796,
+      "value": 0.9837,
       "n": 734
     },
     "accuracy.field.dateMod": {
-      "value": 0.9837,
+      "value": 0.985,
       "n": 734
     },
     "accuracy.tag.parse-failure": {
@@ -64,7 +64,7 @@
       "n": 21
     },
     "accuracy.tag.completeness": {
-      "value": 0.9412,
+      "value": 1,
       "n": 17
     },
     "accuracy.tag.typo": {
@@ -156,11 +156,11 @@
       "n": 10
     },
     "tierSafety": {
-      "value": 0.9217,
-      "n": 600
+      "value": 0.9222,
+      "n": 604
     },
     "tierAccuracy": {
-      "value": 0.827,
+      "value": 0.8283,
       "n": 734
     },
     "accuracy.provenance.generated-from-parser": {
@@ -168,7 +168,7 @@
       "n": 243
     },
     "accuracy.provenance.hand-written": {
-      "value": 0.9516,
+      "value": 0.9548,
       "n": 310
     },
     "accuracy.provenance.adversarial": {
@@ -176,12 +176,12 @@
       "n": 181
     },
     "resolution.answerRate": {
-      "value": 0.846,
-      "n": 695
+      "value": 0.8484,
+      "n": 699
     },
     "resolution.confidentAnswerable": {
       "value": 1,
-      "n": 695
+      "n": 699
     },
     "resolution.accuracy": {
       "value": 0.7327,
@@ -208,7 +208,7 @@
       "n": 181
     },
     "resolution.confidentCorrect": {
-      "value": 0.9846,
+      "value": 0.9847,
       "n": 318
     },
     "resolution.ambiguityRecall": {
@@ -228,10 +228,6 @@
     {
       "id": 334,
       "input": "3pm London GMT to Tokyo JST"
-    },
-    {
-      "id": 409,
-      "input": "9-5 London to NYC"
     },
     {
       "id": 418,

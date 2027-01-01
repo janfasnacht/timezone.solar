@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { DateTime, Settings } from 'luxon'
-import { convert, dayMismatch } from './converter'
+import { convert, moveResult, replaceInResult, swapResult } from './converter'
 import { loadPlacesFor, readQuery } from './read-query'
 import { resolveLocation } from './resolver'
 
@@ -8,16 +8,17 @@ import { resolveLocation } from './resolver'
  * Searches put together from parts, answered as the app does. What they check is
  * the moment, since a day or a number that was dropped leaves no other trace.
  */
-async function ask(query: string, now: string): Promise<string> {
+async function answer(query: string, now: string) {
   Settings.now = () => Date.parse(now)
   await loadPlacesFor(query)
   const { parsed, problem } = readQuery(query)
-  if (!parsed) return `error: ${problem ?? ''}`
+  if (!parsed) return { moment: `error: ${problem ?? ''}`, notes: [] }
   const place = (name: string | null) => resolveLocation(name ?? 'Zurich')!.primary
-  const result = convert({ source: place(parsed.sourceLocation), target: place(parsed.targetLocation), time: parsed.time, dateModifier: parsed.dateModifier })
-  const mismatch = dayMismatch(result, parsed.weekday)
-  return mismatch ? `error: ${mismatch}` : result.sourceDateTime.slice(0, 16)
+  const { sourceDateTime, notes } = convert({ ...parsed, source: place(parsed.sourceLocation), target: place(parsed.targetLocation) })
+  return { moment: sourceDateTime.slice(0, 16), notes }
 }
+
+const ask = async (query: string, now: string) => (await answer(query, now)).moment
 
 afterEach(() => { Settings.now = () => Date.now() })
 
@@ -68,32 +69,73 @@ describe('the same moment in other words', () => {
   })
 })
 
-describe('what cannot be used is an error, not dropped', () => {
-  const extras = [
-    // No single day.
-    'next week', 'this weekend', 'next month', 'in 2 months', 'last night',
-    // No day at all.
-    '31 april', '31.04.2027', '14.13.2027', '30-02-2027',
+describe('what is not used is noted, not dropped', () => {
+  it.each([
     // Another day than the one beside it.
-    'yesterday', 'monday', '15 march', 'last friday', 'friday next week',
+    'yesterday', 'monday', '15 march', 'last friday', 'friday next week', 'next week', 'this weekend', 'next month', 'in 2 months',
     // No time.
-    '25:00', '12:60', '9-5', '15:00-16:00', '2028', '4 hours', '30 minutes later',
-    // Another moment.
-    'in 2 hours',
-  ]
-  it.each(extras)('%s', async (extra) => {
-    for (const words of [`8 january 3pm ${extra}`, `${extra} 3pm 8 january`]) {
-      for (const answer of await inFrames(words, WEDNESDAY_NOON)) expect(answer, words).toMatch(/^error: \S/)
+    '25:00', '12:60', '9-25', '2028', '4 hours', '30 minutes later', 'every week',
+  ])('%s', async (extra) => {
+    for (const frame of FRAMES) {
+      const { moment, notes } = await answer(frame.replace('X', `8 january 3pm ${extra}`), WEDNESDAY_NOON)
+      expect(moment, frame).toBe('2027-01-08T15:00')
+      expect(notes, frame).toHaveLength(1)
     }
   })
 
-  it('tells when a day and a stretch of time disagree', async () => {
-    expect(await ask('in 13 hours today Oslo to Delhi', WEDNESDAY_NOON)).toBe('error: That is 7 January 2027 in Oslo, not today.')
-    expect(await ask('in 2 hours today Oslo to Delhi', WEDNESDAY_NOON)).toBe('2027-01-06T14:00')
+  it.each([
+    // A longer time is answered for its first day.
+    ['next week 3pm', '2027-01-11T15:00', ['start of “next week”']],
+    ['this weekend 3pm', '2027-01-09T15:00', ['start of “this weekend”']],
+    ['last weekend 3pm', '2027-01-02T15:00', ['start of “last weekend”']],
+    ['next month 3pm', '2027-02-01T15:00', ['start of “next month”']],
+    ['last year 3pm', '2026-01-01T15:00', ['start of “last year”']],
+    ['9-5 monday to friday', '2027-01-11T09:00', ['start of “9-5” and “monday to friday”']],
+    ['9am mon-fri', '2027-01-11T09:00', ['start of “mon-fri”']],
+    ['between monday and friday 9am', '2027-01-11T09:00', ['start of “between monday and friday”']],
+    ['14-16 march 3pm', '2027-03-14T15:00', ['start of “14-16 march”']],
+    ['march 14 to 16 3pm', '2027-03-14T15:00', ['start of “march 14 to 16”']],
+    ['today to friday 3pm', '2027-01-06T15:00', ['start of “today to friday”']],
+    // These say one day.
+    ['friday 3pm next week', '2027-01-15T15:00', []],
+    ['in 2 months 3pm', '2027-03-06T15:00', []],
+    ['last night at 10', '2027-01-05T22:00', []],
+    // An exact day counts before a vague one, and else the first.
+    ['tomorrow 14 march 3pm', '2027-03-14T15:00', ['“tomorrow” ignored']],
+    ['today or tomorrow 3pm', '2027-01-06T15:00', ['“tomorrow” ignored']],
+    ['saturday and friday 3pm', '2027-01-09T15:00', ['“friday” ignored']],
+    ['in 2 hours tomorrow 3pm', '2027-01-06T14:00', ['“3pm” and “tomorrow” ignored']],
+    // What the calendar says.
+    ['31 april 3pm', '2027-04-30T15:00', ['no April 31, so April 30']],
+    ['30 february 3pm', '2027-02-28T15:00', ['no February 30, so February 28']],
+    ['friday 14 march 3pm', '2027-03-14T15:00', ['March 14 is a Sunday']],
+    ['last friday 15 january 3pm', '2027-01-15T15:00', ['January 15, not January 1']],
+    ['last friday 8 january 2021 3pm', '2021-01-08T15:00', ['January 8, 2021, not January 1']],
+    ['in 2 hours today', '2027-01-06T14:00', []],
+  ])('%s', async (words, moment, notes) => {
+    for (const frame of FRAMES) expect(await answer(frame.replace('X', words), WEDNESDAY_NOON), frame).toEqual({ moment, notes })
+  })
+
+  it('tells when a stretch of time leaves the day', async () => {
+    expect(await answer('in 13 hours today Oslo to Delhi', WEDNESDAY_NOON)).toEqual({
+      moment: '2027-01-07T01:00', notes: ['January 7 in Oslo, not today'],
+    })
   })
 
   it('tells when a place skipped the day', async () => {
-    expect(await ask('30 december 2011 3pm Apia', WEDNESDAY_NOON)).toBe('error: That date does not exist in Apia.')
+    expect(await answer('30 december 2011 3pm Apia', WEDNESDAY_NOON)).toEqual({
+      moment: '2011-12-31T15:00', notes: ['no December 30 in Apia, so December 31, 2011'],
+    })
+  })
+
+  it('keeps the note with another second place, and drops it with another time', () => {
+    Settings.now = () => Date.parse(WEDNESDAY_NOON)
+    const place = (name: string) => resolveLocation(name)!.primary
+    const result = convert({ ...readQuery('31 april 3pm Oslo to Delhi').parsed!, source: place('Oslo'), target: place('Delhi') })
+    expect(replaceInResult(result, 'target', place('Tokyo')).notes).toEqual(result.notes)
+    expect(moveResult(result, DateTime.now()).notes).toEqual([])
+    expect(moveResult(result, null).notes).toEqual([])
+    expect(swapResult(result).notes).toEqual([])
   })
 
   it('leaves numbers that belong to a name or an offset', async () => {
@@ -102,6 +144,45 @@ describe('what cannot be used is an error, not dropped', () => {
     expect(await ask('3pm Sector 3 to London', WEDNESDAY_NOON)).toBe('2027-01-06T15:00')
     expect(await ask('3pm Paris 3e', WEDNESDAY_NOON)).toBe('2027-01-06T15:00')
     expect(await ask('3pm 10115 Berlin', WEDNESDAY_NOON)).toBe('2027-01-06T15:00')
+  })
+})
+
+describe('a second time is noted, and the first answered', () => {
+  it.each([
+    // The start of a range, in the half of the day the end calls for.
+    ['3pm to 4pm', '15:00', ['start of “3pm to 4pm”']],
+    ['3-4pm', '15:00', ['start of “3-4pm”']],
+    ['3 – 4pm', '15:00', ['start of “3 – 4pm”']],
+    ['3-3:30pm', '15:00', ['start of “3-3:30pm”']],
+    ['9-5pm', '09:00', ['start of “9-5pm”']],
+    ['11-1pm', '11:00', ['start of “11-1pm”']],
+    ['12-1pm', '12:00', ['start of “12-1pm”']],
+    ['10-2am', '22:00', ['start of “10-2am”']],
+    ['12-1am', '00:00', ['start of “12-1am”']],
+    ['9-5', '09:00', ['start of “9-5”']],
+    ['15:00-16:00', '15:00', ['start of “15:00-16:00”']],
+    ['between 3pm and 4pm', '15:00', ['start of “between 3pm and 4pm”']],
+    ['noon to midnight', '12:00', ['start of “noon to midnight”']],
+    // Two times without a range. A number alone gives way.
+    ['3pm and 4pm', '15:00', ['“4pm” ignored']],
+    ['7 3pm', '15:00', ['“7” ignored']],
+    ['3pm 7', '15:00', ['“7” ignored']],
+    // One time, said twice.
+    ['12pm noon', '12:00', undefined],
+  ])('%s', (words, clock, notes) => {
+    for (const frame of FRAMES) {
+      const { parsed } = readQuery(frame.replace('X', words))
+      const [hour, minute] = clock.split(':').map(Number)
+      expect(parsed?.time, frame).toEqual({ type: 'absolute', hour, minute })
+      expect(parsed?.notes, frame).toEqual(notes)
+      // `to` in a range is no direction.
+      expect(parsed?.sourceLocation, frame).toBe('Oslo')
+    }
+  })
+
+  it('leaves the time of each place to its place', () => {
+    expect(readQuery('3pm Oslo 4pm Delhi').parsed).toMatchObject({ sourceLocation: 'Oslo', targetLocation: 'Delhi', time: { hour: 15 } })
+    expect(readQuery('3pm Paris 17 to London').parsed).toMatchObject({ sourceLocation: 'Paris', targetLocation: 'London', time: { hour: 15 } })
   })
 })
 

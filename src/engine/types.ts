@@ -55,10 +55,13 @@ export type DayOfWeekModifier = {
   anchor: 'next' | 'this' | 'last' | 'bare' | 'this-week' | 'next-week' | 'last-week'
 }
 
-/** `in 3 days`, `a week ago`. */
+/** `in 3 days`, `a week ago`, `in 2 months`. */
 export type DaysFromToday = {
   type: 'days'
   days: number
+  months?: number
+  /** Counted from the first of the month or year: `next month`. */
+  from?: 'month' | 'year'
 }
 
 /**
@@ -89,8 +92,10 @@ export interface ParsedQuery {
   targetLocation: string | null
   time: TimeRef
   dateModifier: DateModifier
-  /** Named on top of `dateModifier`, which has to fall on it: `friday 12 march`. */
+  /** Named on top of `dateModifier`, which should fall on it: `friday 12 march`. */
   weekday?: DayOfWeekModifier
+  /** What was assumed or left out: `start of “3pm to 4pm”`. */
+  notes?: string[]
 }
 
 // --- ResolveResult ---
@@ -127,6 +132,8 @@ export interface ConversionIntent {
   target: LocationRef
   time: TimeRef
   dateModifier: DateModifier
+  weekday?: DayOfWeekModifier
+  notes?: string[]
 }
 
 // --- ConversionResult ---
@@ -143,6 +150,8 @@ export interface ConversionResult {
   targetDateTime: string
   anchoredToTomorrow: boolean
   anchorNote: string | null
+  /** What the answer assumes about the search. They go when the time changes. */
+  notes: string[]
 }
 
 export interface ConversionError {

@@ -1,4 +1,4 @@
-import type { DateModifier, Token, ParsedQuery, TimeRef } from './types'
+import type { DayOfWeekModifier, Token, ParsedQuery, TimeRef } from './types'
 import { DATE_MODIFIERS } from './constants'
 import {
   parseTimeToken,
@@ -247,39 +247,53 @@ function isVisitorsTime(tokens: ExtendedToken[]): boolean {
 /** `25:00`, `9-5` or `2028`, but not `Paris 3e`. No time has five digits, and a postal code may. */
 const isUnreadNumber = (t: ExtendedToken) => t.type === 'NOISE' && /^[^\p{L}]*\d[^\p{L}]*$/u.test(t.value) && !/^\d{5,}$/.test(t.value)
 
-const quote = (words: string) => `"${words.trim()}"`
+/**
+ * The time to answer for, and the ones left over. A number alone may be anything,
+ * so in `3pm Paris 17` and `7 3pm` the other one counts.
+ */
+function pickTime(tokens: ExtendedToken[]): { rest: ExtendedToken[]; unused: string | null } {
+  const times = tokens.filter((t) => t.type === 'TIME')
+  const kept = times.find((t) => !/^\d+[,;]?$/.test(t.value)) ?? times[0]
+  const asKey = (t: ExtendedToken) => JSON.stringify(parseTimeToken(t.value))
+  return {
+    rest: tokens.filter((t) => t.type !== 'TIME' || t === kept),
+    // `12pm noon` says one time twice.
+    unused: times.find((t) => asKey(t) !== asKey(kept))?.value ?? null,
+  }
+}
+
+const quote = (words: string) => `“${words.trim()}”`
+
+/** An exact date first, then `tomorrow` or `in 3 days`, a weekday, and last a longer time such as `next week`. */
+function vagueness({ day, isStart }: NamedDay): number {
+  const type = typeof day === 'object' ? day?.type : null
+  if (type === 'date') return 0
+  if (isStart) return 3
+  return type === 'day-of-week' ? 2 : 1
+}
 
 /**
- * One day out of all that were named, or what is wrong with them. Nothing about
- * time is dropped unsaid: an answer for another moment looks just as sure.
+ * The day to answer for, out of all that were named, and the words left over. A
+ * weekday beside another day is kept as well, to be checked against the answer.
  */
-function settleDay(
-  named: NamedDay[],
-  unread: string | null,
-  relative: string | null,
-  clock: string | undefined,
-): { dateModifier: DateModifier; weekday?: ParsedQuery['weekday']; problem?: string } {
-  const fail = (problem: string) => ({ dateModifier: null, problem })
-  const missing = named.find(({ day }) => day === null)
-  if (missing) return fail(`There is no ${quote(missing.words)}.`)
-  if (unread) return fail(`Can't tell when ${quote(unread)} is. Try one day or one time.`)
-
-  const isWeekday = ({ day }: NamedDay) => typeof day === 'object' && day?.type === 'day-of-week'
-  const weekdays = named.filter(isWeekday)
-  const dates = named.filter((n) => !isWeekday(n))
-  for (const [first, ...others] of [dates, weekdays]) {
-    const other = others.find(({ day }) => JSON.stringify(day) !== JSON.stringify(first.day))
-    if (other) return fail(`Which day, ${quote(first.words)} or ${quote(other.words)}?`)
+function pickDay(named: NamedDay[], isRelative: boolean): Pick<ParsedQuery, 'dateModifier' | 'weekday'> & { start: string | null; unused: string[] } {
+  // `in 2 hours` is a moment already, and only `today` can be held against it.
+  const candidates = isRelative ? named.filter(({ day }) => day === 'today') : named
+  const kept = [...candidates].sort((a, b) => vagueness(a) - vagueness(b))[0]
+  const isWeekday = (n: NamedDay) => vagueness(n) === 2
+  // `friday 3pm next week`
+  const week = named.find(({ day, isStart }) => isStart && typeof day === 'object' && day?.type === 'day-of-week' && day.day === 'monday' && day.anchor.endsWith('-week'))
+  if (week && kept && typeof kept.day === 'object' && kept.day?.type === 'day-of-week' && kept.day.anchor === 'bare' && !kept.isStart) {
+    const day: DayOfWeekModifier = { ...kept.day, anchor: (week.day as DayOfWeekModifier).anchor }
+    return pickDay([{ words: kept.words, day }, ...named.filter((n) => n !== week && n !== kept)], isRelative)
   }
-  // `in 2 hours today` is checked against the answer.
-  const other = named.find(({ day }) => day !== 'today')?.words ?? clock
-  if (relative && other) return fail(`Which one, ${quote(relative)} or ${quote(other)}?`)
-
-  const weekday = weekdays[0]?.day ?? null
-  if (dates.length === 0) return { dateModifier: weekday }
+  const beside = kept && isWeekday(kept) ? undefined : named.find(isWeekday)
+  const isSame = (n: NamedDay, other?: NamedDay) => !!other && JSON.stringify(n.day) === JSON.stringify(other.day)
   return {
-    dateModifier: dates[0].day,
-    ...(typeof weekday === 'object' && weekday?.type === 'day-of-week' && { weekday }),
+    dateModifier: kept?.day ?? null,
+    ...(beside && { weekday: beside.day as DayOfWeekModifier }),
+    start: kept?.isStart ? kept.words : null,
+    unused: named.filter((n) => !isSame(n, kept) && !isSame(n, beside)).map(({ words }) => words),
   }
 }
 
@@ -288,21 +302,34 @@ export function parse(input: string, nameAt: NameAt = () => 0, isFiller: IsFille
   if (!raw) return { parsed: null, matchType: 'none', noiseCount: 0 }
 
   // Pre-process
-  const { cleaned, relativeMinutes, relativeWords, days, unread } = preprocess(raw)
+  const { cleaned, relativeMinutes, days, range, unread } = preprocess(raw)
   if (!cleaned) return { parsed: null, matchType: 'none', noiseCount: 0 }
 
   // Tokenize with extended classifier
-  const allTokens = tokenize(cleaned, nameAt, isFiller)
+  const { rest, unused: otherTime } = pickTime(tokenize(cleaned, nameAt, isFiller))
+  const numbers = rest.filter(isUnreadNumber).map((t) => t.value)
+  const allTokens = rest.filter((t) => !isUnreadNumber(t))
+  const clock = allTokens.find((t) => t.type === 'TIME')?.value
+  const isRelative = relativeMinutes !== null
 
   const afterDateMod = allTokens.filter((t) => t.type !== 'DATE_MODIFIER')
   const dayTokens = allTokens.filter((t) => t.type === 'DATE_MODIFIER').map((t) => stemOf(t.value))
-  const { dateModifier, weekday, problem } = settleDay(
-    [...days, ...dayTokens.map((words) => ({ words, day: DATE_MODIFIERS[words] }))],
-    unread ?? allTokens.find(isUnreadNumber)?.value ?? null,
-    relativeMinutes === null ? null : relativeWords,
-    allTokens.find((t) => t.type === 'TIME')?.value,
-  )
-  if (problem) return { parsed: null, matchType: 'none', noiseCount: 0, problem }
+  const named = [...days, ...dayTokens.map((words) => ({ words, day: DATE_MODIFIERS[words] }))]
+
+  // Beside a time, what cannot be read is left out and noted. Alone it leaves nothing to answer for.
+  const fail = (problem: string) => ({ parsed: null, matchType: 'none' as const, noiseCount: 0, problem })
+  const impossible = named.find(({ day }) => day === null)
+  if (impossible) return fail(`There is no ${quote(impossible.words)}.`)
+  const unreadable = [...unread, ...numbers]
+  if (unreadable.length > 0 && !clock && !isRelative) return fail(`Can't tell when ${quote(unreadable[0])} is. Try one day or one time.`)
+
+  const { dateModifier, weekday, start, unused: otherDays } = pickDay(named, isRelative)
+  const starts = [!isRelative && range, start].filter((words): words is string => !!words)
+  const unused = [isRelative && (range ?? clock), otherTime, ...otherDays, ...unreadable].filter((words): words is string => !!words)
+  const notes = [
+    ...(starts.length > 0 ? [`start of ${starts.map(quote).join(' and ')}`] : []),
+    ...(unused.length > 0 ? [`${unused.map(quote).join(' and ')} ignored`] : []),
+  ]
 
   // Separate noise from signal
   const noiseTokens = afterDateMod.filter((t) => t.type === 'NOISE')
@@ -320,6 +347,7 @@ export function parse(input: string, nameAt: NameAt = () => 0, isFiller: IsFille
     ...buildParsedQuery(isBackwards ? backwards(found) : found, relativeMinutes, isVisitorsTime(afterDateMod)),
     dateModifier,
     ...(weekday && { weekday }),
+    ...(notes.length > 0 && { notes }),
   })
   const patternResult = tryPatternMatch(cleanedTokens)
   if (patternResult) {

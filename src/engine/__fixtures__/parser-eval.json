@@ -9348,21 +9348,28 @@
   {
     "id": 497,
     "input": "next month 3pm Tokyo",
-    "expectedSource": null,
+    "expectedSource": "Tokyo",
     "expectedTarget": null,
     "expectedTime": {
-      "type": "now"
+      "type": "absolute",
+      "hour": 15,
+      "minute": 0
     },
-    "expectedDateModifier": null,
-    "expectedTier": 3,
+    "expectedDateModifier": {
+      "type": "days",
+      "days": 0,
+      "months": 1,
+      "from": "month"
+    },
+    "expectedTier": 1,
     "difficultyTags": [
       "date-format"
     ],
-    "notes": "Names no day. Today would be a wrong answer that looks sure, so an error has to name the words.",
+    "notes": "A month is answered for its first day, and the card says so.",
     "set": "adversarial",
     "split": "dev",
     "provenance": "adversarial",
-    "expectedSourceIana": null
+    "expectedSourceIana": "Asia/Tokyo"
   },
   {
     "id": 498,
@@ -14178,13 +14185,19 @@
   {
     "id": 735,
     "input": "9am Lima to Madrid next weekend",
-    "expectedSource": null,
-    "expectedTarget": null,
+    "expectedSource": "Lima",
+    "expectedTarget": "Madrid",
     "expectedTime": {
-      "type": "now"
+      "type": "absolute",
+      "hour": 9,
+      "minute": 0
     },
-    "expectedDateModifier": null,
-    "expectedTier": 3,
+    "expectedDateModifier": {
+      "type": "day-of-week",
+      "day": "saturday",
+      "anchor": "next"
+    },
+    "expectedTier": 1,
     "difficultyTags": [
       "day-named"
     ],
@@ -14196,17 +14209,24 @@
   {
     "id": 736,
     "input": "31 june 9am Lima to Madrid",
-    "expectedSource": null,
-    "expectedTarget": null,
+    "expectedSource": "Lima",
+    "expectedTarget": "Madrid",
     "expectedTime": {
-      "type": "now"
+      "type": "absolute",
+      "hour": 9,
+      "minute": 0
     },
-    "expectedDateModifier": null,
-    "expectedTier": 3,
+    "expectedDateModifier": {
+      "type": "date",
+      "year": null,
+      "month": 6,
+      "day": 31
+    },
+    "expectedTier": 1,
     "difficultyTags": [
       "day-named"
     ],
-    "notes": "",
+    "notes": "The converter takes 30 June, and the card says so.",
     "set": "realistic",
     "split": "dev",
     "provenance": "hand-written"
@@ -14214,17 +14234,23 @@
   {
     "id": 737,
     "input": "monday or tuesday 9am Lima to Madrid",
-    "expectedSource": null,
-    "expectedTarget": null,
+    "expectedSource": "Lima",
+    "expectedTarget": "Madrid",
     "expectedTime": {
-      "type": "now"
+      "type": "absolute",
+      "hour": 9,
+      "minute": 0
     },
-    "expectedDateModifier": null,
-    "expectedTier": 3,
+    "expectedDateModifier": {
+      "type": "day-of-week",
+      "day": "monday",
+      "anchor": "bare"
+    },
+    "expectedTier": 1,
     "difficultyTags": [
       "day-named"
     ],
-    "notes": "",
+    "notes": "The first day counts, and the card names the other.",
     "set": "realistic",
     "split": "dev",
     "provenance": "hand-written"

@@ -54,7 +54,7 @@ describe('runConversion', () => {
 
   it('has no answer where the page shows an error', () => {
     expect(runConversion('3pm London to Xyzzyx')).toBeNull()
-    expect(runConversion('friday 14 march 2027 3pm London')).toBeNull()
+    expect(runConversion('25:00 London')).toBeNull()
   })
 
   describe('passthrough', () => {

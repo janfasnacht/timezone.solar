@@ -1,4 +1,4 @@
-import type { Token, DayOfWeek, DateModifier, AbsoluteDate } from './types'
+import type { Token, DayOfWeek, DateModifier, AbsoluteDate, DaysFromToday } from './types'
 import { DATE_MODIFIERS, NAMED_TIMES } from './constants'
 
 const TIME_REGEX = /^(\d{1,2})([:.](\d{2}))?\s*(am|pm)?$/i
@@ -73,19 +73,22 @@ export function mergeLocationTokens(tokens: Token[]): Token[] {
 
 // --- Pre-processing: extract relative time and strip noise from raw input ---
 
-/** A day the query names. `day` is null when no calendar has it: `31 april`. */
+/** A day the query names. `day` is null when no calendar has it: `45 march`. */
 export interface NamedDay {
   words: string
   day: DateModifier
+  /** The first day of what the words say: `next week`, `friday to sunday`. */
+  isStart?: boolean
 }
 
 interface PreprocessResult {
   cleaned: string
   relativeMinutes: number | null
-  relativeWords: string
   days: NamedDay[]
-  /** Words about time that do not say when: `next week`, `2 hours`. */
-  unread: string | null
+  /** The whole of `3pm to 4pm`, of which `cleaned` keeps the start. */
+  range: string | null
+  /** Words about time that do not say when, and are not in `cleaned`: `every week`, `2 hours`. */
+  unread: string[]
 }
 
 const MONTH_NAMES: Record<string, number> = {
@@ -139,10 +142,9 @@ function expandYear(raw: string | undefined): number | null {
   return raw.length === 2 ? 2000 + n : n
 }
 
+/** `31 april` passes: the converter takes the last day of the month, and says so. */
 function calendarDay(year: number | null, month: number, day: number): AbsoluteDate | null {
-  // Without a year, February has 29 days: the converter picks a year that does.
-  const exists = month >= 1 && month <= 12 && day >= 1 && day <= new Date(Date.UTC(year ?? 2000, month, 0)).getUTCDate()
-  return exists ? { type: 'date', year, month, day } : null
+  return month >= 1 && month <= 12 && day >= 1 && day <= 31 ? { type: 'date', year, month, day } : null
 }
 
 const DAY_NAMES: Record<string, DayOfWeek> = {
@@ -156,6 +158,7 @@ const DAY_NAMES: Record<string, DayOfWeek> = {
 }
 const DAY_PATTERN = Object.keys(DAY_NAMES).join('|')
 const NAMED_TIME = Object.keys(NAMED_TIMES).join('|')
+const RELATIVE_DAY = `(?:${Object.keys(DATE_MODIFIERS).join('|')})`
 /** `sun` also begins places such as Sun City, so alone it is a day only in front of a time. */
 const LONE_DAY_PATTERN = `${DAY_PATTERN.replace(/\|sun$/, '')}|sun(?=,?\\s+(?:at\\s+)?(?:\\d|${NAMED_TIME}))`
 
@@ -168,13 +171,18 @@ const weekday = (name: string, anchor: 'next' | 'this' | 'last' | 'bare' | `${We
 /** A time that cannot be a date, nor the offset in `UTC+5:30`. `5.30pm` does not count: who writes that may write `3.30` too. */
 const CLOCK = new RegExp(`(?<![\\d.+-])\\d{1,2}(?::\\d{2}|(?::\\d{2})?[ap]m\\b|\\s+(?:in the|at night|tonight))|\\b(?:${NAMED_TIME})\\b`, 'i')
 
+const startOf = (day: DateModifier) => ({ start: day })
+const TO = '[-–—]|(?:to|until|till|through)(?![\\p{L}])'
+/** The rest of `14-16 march`. */
+const TO_DAY = `\\s*(?:${TO}|(?:and|or)(?![\\p{L}]))\\s*\\d{1,2}(?![\\d:.]|[ap]m)(?:st|nd|rd|th)?`
+
 /**
  * Every way to name a day, tried in this order. Each is taken out before the
  * tokenizer sees it, so that no month or weekday passes for a place. A reader
  * gets the groups and the rest of the query, and returns undefined when the
  * words are no day after all.
  */
-const DAY_READERS: [RegExp, (groups: string[], rest: string) => DateModifier | undefined][] = [
+const DAY_READERS: [RegExp, (groups: string[], rest: string) => DateModifier | { start: DateModifier } | undefined][] = [
   [/\b(\d{4})([-/.])(\d{1,2})\2(\d{1,2})\b/g, ([year, , month, day]) => calendarDay(Number(year), Number(month), Number(day))],
   // One number may only fit the day; otherwise the user's own locale decides.
   [/\b(\d{1,2})(?:\/(\d{1,2})(?:\/(\d{4}|\d{2})|,?\s+((?:19|20)\d{2}))?|-(\d{1,2})-(\d{4}))\b/g, ([first, slashed, slashedYear, looseYear, dashed, dashedYear]) => {
@@ -190,22 +198,39 @@ const DAY_READERS: [RegExp, (groups: string[], rest: string) => DateModifier | u
       : undefined,
   ],
   // Not `6th of October City`, in Egypt.
-  [word(`(?<![:.])(\\d{1,2})(?:st|nd|rd|th|\\.)?\\s+(?:of\\s+)?(${MONTH_PATTERN})(?!\\s+city)(?:,?\\s*(\\d{4}))?`, 'gi'),
-    ([day, month, year]) => calendarDay(expandYear(year), MONTH_NAMES[month.toLowerCase()], Number(day))],
-  [word(`(${MONTH_PATTERN})\\s+(?:the\\s+)?(\\d{1,2})(?![:.]\\d)(?:st|nd|rd|th)?(?:,?\\s*(\\d{4}))?`, 'gi'),
-    ([month, day, year]) => calendarDay(expandYear(year), MONTH_NAMES[month.toLowerCase()], Number(day))],
+  [word(`(?<![:.])(\\d{1,2})(?:st|nd|rd|th|\\.)?(${TO_DAY})?\\s+(?:of\\s+)?(${MONTH_PATTERN})(?!\\s+city)(?:,?\\s*(\\d{4}))?`, 'gi'),
+    ([day, last, month, year]) => dayOfMonth(day, last, month, year)],
+  [word(`(${MONTH_PATTERN})\\s+(?:the\\s+)?(\\d{1,2})(?![:.]\\d)(?:st|nd|rd|th)?(${TO_DAY})?(?:,?\\s*(\\d{4}))?`, 'gi'),
+    ([month, day, last, year]) => dayOfMonth(day, last, month, year)],
   [word(`(${DAY_PATTERN})\\s+(?:of\\s+)?(this|next|last)\\s+week`, 'gi'), ([day, week]) => weekday(day, `${week.toLowerCase() as Week}-week`)],
   [word(`(this|next|last)\\s+week,?\\s+(?:on\\s+)?(${DAY_PATTERN})`, 'gi'), ([week, day]) => weekday(day, `${week.toLowerCase() as Week}-week`)],
   [word(`(?:this\\s+)?coming\\s+(${DAY_PATTERN})`, 'gi'), ([day]) => weekday(day, 'next')],
   [word(`(this|next|last)\\s+(${DAY_PATTERN})`, 'gi'), ([anchor, day]) => weekday(day, anchor.toLowerCase() as Week)],
-  [word(`(${LONE_DAY_PATTERN})`, 'gi'), ([day]) => weekday(day, 'bare')],
+  [word(`(?:every\\s+)?(${LONE_DAY_PATTERN})`, 'gi'), ([day]) => weekday(day, 'bare')],
   [word('(?:the\\s+)?day\\s+after\\s+tomorrow', 'gi'), () => ({ type: 'days', days: 2 })],
   [word('(?:the\\s+)?day\\s+before\\s+yesterday', 'gi'), () => ({ type: 'days', days: -2 })],
+  [word('(?:the\\s+)?(?:next|following)\\s+day', 'gi'), () => 'tomorrow'],
+  // `last night at 10`: the part of the day is read with the hour, and says too little without one.
+  [word('(next|last)(?=\\s+(?:morning|afternoon|evening|night))', 'gi'), ([side], rest) =>
+    new RegExp(`\\d|\\b(?:${NAMED_TIME})\\b`, 'i').test(rest) ? (/last/i.test(side) ? 'yesterday' : 'tomorrow') : undefined],
+  [word('(?<!every\\s+)(?:(this|coming|next|last)\\s+|(?:on|at|in)\\s+the\\s+)?weekend', 'gi'), ([side]) =>
+    startOf(weekday('saturday', /next/i.test(side) ? 'next' : /last/i.test(side) ? 'last-week' : 'this-week'))],
+  [word('(next|following|coming|last)\\s+(week|month|year)', 'gi'), ([side, unit]) => {
+    const isLast = /last/i.test(side)
+    if (/week/i.test(unit)) return startOf(weekday('monday', isLast ? 'last-week' : 'next-week'))
+    const from = unit.toLowerCase() as 'month' | 'year'
+    return startOf({ type: 'days', days: 0, months: (isLast ? -1 : 1) * (from === 'year' ? 12 : 1), from })
+  }],
 ]
+
+function dayOfMonth(day: string, last: string | undefined, month: string, year: string | undefined) {
+  const date = calendarDay(expandYear(year), MONTH_NAMES[month.toLowerCase()], Number(day))
+  return last ? startOf(date) : date
+}
 
 const NUMBER_WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 const AMOUNT = `\\d+(?:\\.\\d+)?|half\\s+an?|a\\s+half|an?|${NUMBER_WORDS.join('|')}`
-const UNIT = 'hours?|hrs?|h|minutes?|mins?|m|days?|weeks?'
+const UNIT = 'hours?|hrs?|h|minutes?|mins?|months?|m|days?|weeks?|years?'
 const QUANTITY = `(?:${AMOUNT})\\s*(?:${UNIT})`
 const SPAN = `${QUANTITY}(?:(?:,|\\s+and)?\\s*${QUANTITY})*(?:(?<=\\dh)\\d{1,2})?`
 const DURATION = word(`in\\s+(?:${SPAN})|(?:${SPAN})\\s+(?:ago|from\\s+(?:now|today))`, 'i')
@@ -220,34 +245,47 @@ function amountOf(words: string): number {
  * `in 2 hours`, `in 1h30`, `3 days ago`, `in 2 days and 3 hours`. Whole days keep
  * the time of day, so they name a day. Anything finer is a stretch from now.
  */
-function takeDuration(input: string): { cleaned: string; words: string; minutes: number | null; days: number | null } {
+function takeDuration(input: string): { cleaned: string; words: string; minutes: number | null; day: DaysFromToday | null } {
+  const none = { cleaned: input, words: '', minutes: null, day: null }
   const words = input.match(DURATION)?.[0]
-  if (!words) return { cleaned: input, words: '', minutes: null, days: null }
+  if (!words) return none
 
   let minutes = 0
+  let months = 0
   let isWholeDays = true
   for (const [, amount, unit] of words.matchAll(new RegExp(`(?<=^|\\dh|[^a-z])(${AMOUNT})\\s*(${UNIT})(?![a-z])`, 'gi'))) {
+    if (/^(mo|y)/i.test(unit)) {
+      months += amountOf(amount) * (/^y/i.test(unit) ? 12 : 1)
+      continue
+    }
     minutes += amountOf(amount) * { h: 60, m: 1, d: 24 * 60, w: 7 * 24 * 60 }[unit[0].toLowerCase() as 'h' | 'm' | 'd' | 'w']
     if (!/[dw]/i.test(unit)) isWholeDays = false
   }
   minutes += Number(words.match(/\dh(\d{1,2})$/i)?.[1] ?? 0)
-  if (/ago$/i.test(words)) minutes = -minutes
+  // Months differ in length, so they go with whole days only.
+  if (!Number.isInteger(months) || (months && !isWholeDays)) return none
+  if (/ago$/i.test(words)) [minutes, months] = [-minutes, -months]
 
   const cleaned = input.replace(words, ' ').trim()
   const days = minutes / (24 * 60)
   return isWholeDays && Number.isInteger(days)
-    ? { cleaned, words, minutes: null, days }
-    : { cleaned, words, minutes: Math.round(minutes), days: null }
+    ? { cleaned, words, minutes: null, day: { type: 'days', days, ...(months && { months }) } }
+    : { cleaned, words, minutes: Math.round(minutes), day: null }
 }
 
 /** What is left about time once all days and durations are out. `this week` holds today. */
 const UNREAD = word(
-  '(?:(?:this|next|last|every|coming)\\s+|in\\s+the\\s+)?weekends?' +
+  '(?:every\\s+)?weekends?' +
   '|(?:next|last|every|coming|following)\\s+(?:days?|weeks?|months?|years?|mornings?|afternoons?|evenings?|nights?)' +
   `|in\\s+(?:${AMOUNT})\\s+(?:months?|years?)` +
   '|\\d+(?:\\.\\d+)?\\s*(?:hours?|hrs?|minutes?|mins?|days?|weeks?|months?|years?)(?:\\s+(?:ago|later))?',
-  'i',
+  'gi',
 )
+
+/** Holds the place of a day that was taken out. */
+const MARK = 0xe000
+/** `friday to sunday`, `between monday and friday`, and the `or` of `today or tomorrow`. */
+const JOINED_DAYS = word(`(between\\s+)?([\uE000-\uE0FF]|${RELATIVE_DAY})(?:\\s*([-–—])\\s*|\\s+(to|until|till|through|and|or)\\s+)([\uE000-\uE0FF]|${RELATIVE_DAY})`, 'gi')
 
 function takeDays(input: string): { cleaned: string; days: NamedDay[] } {
   const days: NamedDay[] = []
@@ -257,11 +295,22 @@ function takeDays(input: string): { cleaned: string; days: NamedDay[] } {
       const query = found[found.length - 1]
       const day = read(found, query.replace(words, ' '))
       if (day === undefined) return words
-      days.push({ words, day })
-      return ' '
+      const isStart = typeof day === 'object' && day !== null && 'start' in day
+      days.push({ words, ...(isStart ? { day: day.start, isStart } : { day }) })
+      return ` ${String.fromCharCode(MARK + days.length - 1)} `
     })
   }
-  return { cleaned: cleaned.replace(/\s+/g, ' ').trim(), days }
+
+  const dayAt = (word: string): NamedDay => days[word.charCodeAt(0) - MARK] ?? { words: word, day: DATE_MODIFIERS[word.toLowerCase()] }
+  cleaned = cleaned.replace(JOINED_DAYS, (_, between: string | undefined, first: string, dash: string | undefined, joint: string | undefined, second: string) => {
+    if (!dash && !between && /^(and|or)$/i.test(joint!)) return ` ${first} ${second} `
+    const words = `${between ? 'between ' : ''}${dayAt(first).words}${dash ?? ` ${joint} `}${dayAt(second).words}`
+    days.push({ words, day: dayAt(first).day, isStart: true })
+    return ` ${String.fromCharCode(MARK + days.length - 1)} `
+  })
+  // In the order they were written.
+  const marks = cleaned.match(/[\uE000-\uE0FF]/g) ?? []
+  return { cleaned: cleaned.replace(/[\uE000-\uE0FF]/g, ' ').replace(/\s+/g, ' ').trim(), days: marks.map(dayAt) }
 }
 
 /**
@@ -300,7 +349,6 @@ function meridiemOf(hour: number, partOfDay: string): 'am' | 'pm' {
 
 const HOUR = "(?<![\\d:.])(\\d{1,2})([:.]\\d{2})?(?![\\d:.]|[ap]m)(?:\\s+o['’]?clock)?"
 const PART_OF_DAY = '(morning|afternoon|evening|night|tonight)'
-const RELATIVE_DAY = `(?:${Object.keys(DATE_MODIFIERS).join('|')})`
 const HOUR_THEN_PART = word(`${HOUR}((?:\\s+${RELATIVE_DAY})?)(?:\\s+(?:in\\s+the|at|this))?\\s+${PART_OF_DAY}`, 'gi')
 const PART_THEN_HOUR = word(`${PART_OF_DAY},?(?:\\s+at)?\\s+${HOUR}`, 'gi')
 
@@ -318,6 +366,31 @@ function normalizePartOfDay(input: string): string {
     .replace(PART_THEN_HOUR, (whole, part: string, digits: string, minutes: string | undefined) => at(whole, digits, minutes, part))
 }
 
+const RANGE_END = `(?:\\d{1,2}(?:[:.]\\d{2})?(?:[ap]m)?|${NAMED_TIME})`
+const RANGE = new RegExp(
+  `(?<![\\p{L}\\d:.+/-])(?:(${RANGE_END})\\s*(?:[-–—]|\\b(?:to|until|till)\\b)\\s*(${RANGE_END})|between\\s+(${RANGE_END})\\s+and\\s+(${RANGE_END}))(?![\\p{L}\\d:/-]|\\.\\d)`,
+  'iu',
+)
+
+/** `9-5` and `3 to 4pm` are read as their start. A start without am or pm is the last one before the end. */
+function takeRange(input: string): { cleaned: string; range: string | null } {
+  const found = input.match(RANGE)
+  const [first, last] = found ? [found[1] ?? found[3], found[2] ?? found[4]] : ['', '']
+  const from = parseTimeToken(first)
+  const to = parseTimeToken(last)
+  if (!found || !from || !to) return { cleaned: input, range: null }
+
+  let start = first
+  const isBare = /^\d/.test(first) && !/m$/i.test(first) && from.hour >= 1 && from.hour <= 12
+  if (isBare && /m$/i.test(last)) {
+    const halfDay = 12 * 60
+    const end = to.hour * 60 + to.minute
+    const before = (end - (from.hour * 60 + from.minute) + 2 * halfDay) % halfDay || halfDay
+    start += (end - before + 2 * halfDay) % (2 * halfDay) < halfDay ? 'am' : 'pm'
+  }
+  return { cleaned: input.replace(found[0], start), range: found[0] }
+}
+
 export function preprocess(input: string): PreprocessResult {
   let cleaned = input
 
@@ -331,16 +404,17 @@ export function preprocess(input: string): PreprocessResult {
   cleaned = cleaned.replace(/\b(utc|gmt)\s+(?=[+-]\d)/i, '$1')
 
   // Before tokenization, so that `in` is no connector and a month no place
-  const { cleaned: afterDuration, words: durationWords, minutes: relativeMinutes, days: dayCount } = takeDuration(cleaned)
+  const { cleaned: afterDuration, words: durationWords, minutes: relativeMinutes, day: dayFromNow } = takeDuration(cleaned)
   const { cleaned: afterDays, days } = takeDays(afterDuration)
-  if (dayCount !== null) days.push({ words: durationWords, day: { type: 'days', days: dayCount } })
-  const unread = afterDays.match(UNREAD)?.[0] ?? null
-  cleaned = normalizePartOfDay(afterDays)
+  if (dayFromNow) days.push({ words: durationWords, day: dayFromNow })
+  const unread = afterDays.match(UNREAD) ?? []
+  const { cleaned: afterRange, range } = takeRange(normalizePartOfDay(afterDays.replace(UNREAD, ' ')))
+  cleaned = afterRange
 
   // Strip standalone "now" (no-op — equivalent to no time specified)
   cleaned = cleaned.replace(/\bnow\b/gi, ' ').replace(/\s+/g, ' ').trim()
 
-  return { cleaned, relativeMinutes, relativeWords: durationWords, days, unread }
+  return { cleaned, relativeMinutes, days, range, unread }
 }
 
 // --- Post-tokenize cleanup ---
