@@ -7405,6 +7405,7 @@ function mergeLocationTokens(tokens) {
   }
   return merged;
 }
+var quote = (words) => `\u201C${words.trim()}\u201D`;
 var MONTH_NAMES = {
   january: 1,
   jan: 1,
@@ -7483,9 +7484,9 @@ var weekday = (name, anchor) => ({
   anchor
 });
 var CLOCK = new RegExp(`(?<![\\d.+-])\\d{1,2}(?::\\d{2}|(?::\\d{2})?[ap]m\\b|\\s+(?:in the|at night|tonight))|\\b(?:${NAMED_TIME})\\b`, "i");
-var startOf = (day) => ({ start: day });
+var startOf = (day, lasts) => ({ start: day, lasts });
 var TO = "[-\u2013\u2014]|(?:to|until|till|through)(?![\\p{L}])";
-var TO_DAY = `\\s*(?:${TO}|(?:and|or)(?![\\p{L}]))\\s*\\d{1,2}(?![\\d:.]|[ap]m)(?:st|nd|rd|th)?`;
+var TO_DAY = `\\s*(?:${TO}|(?:and|or)(?![\\p{L}]))\\s*(\\d{1,2})(?!\\d|[:.]\\d|[ap]m)(?:st|nd|rd|th|\\.)?`;
 var DAY_READERS = [
   [/\b(\d{4})([-/.])(\d{1,2})\2(\d{1,2})\b/g, ([year, , month, day]) => calendarDay(Number(year), Number(month), Number(day))],
   // One number may only fit the day; otherwise the user's own locale decides.
@@ -7502,12 +7503,21 @@ var DAY_READERS = [
   ],
   // Not `6th of October City`, in Egypt.
   [
-    word(`(?<![:.])(\\d{1,2})(?:st|nd|rd|th|\\.)?(${TO_DAY})?\\s+(?:of\\s+)?(${MONTH_PATTERN})(?!\\s+city)(?:,?\\s*(\\d{4}))?`, "gi"),
-    ([day, last, month, year]) => dayOfMonth(day, last, month, year)
+    word(`(?<![:.])(\\d{1,2})(?:st|nd|rd|th|\\.)?${TO_DAY}\\s+(?:of\\s+)?(${MONTH_PATTERN})(?!\\s+city)(?:,?\\s*(\\d{4}))?`, "gi"),
+    ([day, last, month, year]) => firstOfDays(day, last, month, year)
   ],
   [
-    word(`(${MONTH_PATTERN})\\s+(?:the\\s+)?(\\d{1,2})(?![:.]\\d)(?:st|nd|rd|th)?(${TO_DAY})?(?:,?\\s*(\\d{4}))?`, "gi"),
-    ([month, day, last, year]) => dayOfMonth(day, last, month, year)
+    word(`(${MONTH_PATTERN})\\s+(?:the\\s+)?(\\d{1,2})(?![:.]\\d)(?:st|nd|rd|th)?${TO_DAY}(?:,?\\s*(\\d{4}))?`, "gi"),
+    ([month, day, last, year]) => firstOfDays(day, last, month, year)
+  ],
+  // The 5 of `9-5 march 14` is a time.
+  [
+    word(`(?<![:.]|\\d\\s*(?:${TO})\\s*)(\\d{1,2})(?:st|nd|rd|th|\\.)?\\s+(?:of\\s+)?(${MONTH_PATTERN})(?!\\s+city)(?:,?\\s*(\\d{4}))?`, "gi"),
+    ([day, month, year]) => calendarDay(expandYear(year), MONTH_NAMES[month.toLowerCase()], Number(day))
+  ],
+  [
+    word(`(${MONTH_PATTERN})\\s+(?:the\\s+)?(\\d{1,2})(?![:.]\\d)(?:st|nd|rd|th)?(?:,?\\s*(\\d{4}))?`, "gi"),
+    ([month, day, year]) => calendarDay(expandYear(year), MONTH_NAMES[month.toLowerCase()], Number(day))
   ],
   [word(`(${DAY_PATTERN})\\s+(?:of\\s+)?(this|next|last)\\s+week`, "gi"), ([day, week]) => weekday(day, `${week.toLowerCase()}-week`)],
   [word(`(this|next|last)\\s+week,?\\s+(?:on\\s+)?(${DAY_PATTERN})`, "gi"), ([week, day]) => weekday(day, `${week.toLowerCase()}-week`)],
@@ -7519,17 +7529,18 @@ var DAY_READERS = [
   [word("(?:the\\s+)?(?:next|following)\\s+day", "gi"), () => "tomorrow"],
   // `last night at 10`: the part of the day is read with the hour, and says too little without one.
   [word("(next|last)(?=\\s+(?:morning|afternoon|evening|night))", "gi"), ([side], rest) => new RegExp(`\\d|\\b(?:${NAMED_TIME})\\b`, "i").test(rest) ? /last/i.test(side) ? "yesterday" : "tomorrow" : void 0],
-  [word("(?<!every\\s+)(?:(this|coming|next|last)\\s+|(?:on|at|in)\\s+the\\s+)?weekend", "gi"), ([side]) => startOf(weekday("saturday", /next/i.test(side) ? "next" : /last/i.test(side) ? "last-week" : "this-week"))],
+  [word("(?<!every\\s+)(?:(this|coming|next|last)\\s+|(?:on|at|in)\\s+the\\s+)?weekend", "gi"), ([side]) => startOf(weekday("saturday", /next/i.test(side) ? "next" : /last/i.test(side) ? "last-week" : "this-week"), { days: 2 })],
   [word("(next|following|coming|last)\\s+(week|month|year)", "gi"), ([side, unit]) => {
     const isLast = /last/i.test(side);
-    if (/week/i.test(unit)) return startOf(weekday("monday", isLast ? "last-week" : "next-week"));
+    if (/week/i.test(unit)) return startOf(weekday("monday", isLast ? "last-week" : "next-week"), { days: 7 });
     const from = unit.toLowerCase();
-    return startOf({ type: "days", days: 0, months: (isLast ? -1 : 1) * (from === "year" ? 12 : 1), from });
+    const months2 = from === "year" ? 12 : 1;
+    return startOf({ type: "days", days: 0, months: isLast ? -months2 : months2, from }, { months: months2 });
   }]
 ];
-function dayOfMonth(day, last, month, year) {
-  const date = calendarDay(expandYear(year), MONTH_NAMES[month.toLowerCase()], Number(day));
-  return last ? startOf(date) : date;
+function firstOfDays(day, last, month, year) {
+  if (Number(last) <= Number(day)) return void 0;
+  return startOf(calendarDay(expandYear(year), MONTH_NAMES[month.toLowerCase()], Number(day)));
 }
 var NUMBER_WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 var AMOUNT = `\\d+(?:\\.\\d+)?|half\\s+an?|a\\s+half|an?|${NUMBER_WORDS.join("|")}`;
@@ -7565,7 +7576,7 @@ function takeDuration(input) {
   return isWholeDays && Number.isInteger(days) ? { cleaned, words, minutes: null, day: { type: "days", days, ...months2 && { months: months2 } } } : { cleaned, words, minutes: Math.round(minutes), day: null };
 }
 var UNREAD = word(
-  `(?:every\\s+)?weekends?|(?:next|last|every|coming|following)\\s+(?:days?|weeks?|months?|years?|mornings?|afternoons?|evenings?|nights?)|in\\s+(?:${AMOUNT})\\s+(?:months?|years?)|\\d+(?:\\.\\d+)?\\s*(?:hours?|hrs?|minutes?|mins?|days?|weeks?|months?|years?)(?:\\s+(?:ago|later))?`,
+  `(?:every\\s+)?weekends?|(?:next|last|every|coming|following)\\s+(?:days?|weeks?|months?|years?|mornings?|afternoons?|evenings?|nights?)|in\\s+(?:${AMOUNT})\\s+(?:months?|years?)|\\d+(?:\\.\\d+)?\\s*(?:hours?|hrs?|minutes?|mins?|days?|weeks?|months?|years?)(?:\\s+(?:ago|later))?|(?:${AMOUNT})\\s+(?:days?|weeks?|months?|years?)\\s+from`,
   "gi"
 );
 var MARK = 57344;
@@ -7579,7 +7590,7 @@ function takeDays(input) {
       const day = read2(found, query.replace(words, " "));
       if (day === void 0) return words;
       const isStart = typeof day === "object" && day !== null && "start" in day;
-      days.push({ words, ...isStart ? { day: day.start, isStart } : { day } });
+      days.push({ words, ...isStart ? { day: day.start, isStart, ...day.lasts && { lasts: day.lasts } } : { day } });
       return ` ${String.fromCharCode(MARK + days.length - 1)} `;
     });
   }
@@ -7638,12 +7649,12 @@ function normalizePartOfDay(input) {
 }
 var RANGE_END = `(?:\\d{1,2}(?:[:.]\\d{2})?(?:[ap]m)?|${NAMED_TIME})`;
 var RANGE = new RegExp(
-  `(?<![\\p{L}\\d:.+/-])(?:(${RANGE_END})\\s*(?:[-\u2013\u2014]|\\b(?:to|until|till)\\b)\\s*(${RANGE_END})|between\\s+(${RANGE_END})\\s+and\\s+(${RANGE_END}))(?![\\p{L}\\d:/-]|\\.\\d)`,
+  `(?<![\\p{L}\\d:.+/-])(?:(${RANGE_END})\\s*(?:[-\u2013\u2014]|\\b(?:to|until|till|through|(or|and))\\b)\\s*(${RANGE_END})|between\\s+(${RANGE_END})\\s+and\\s+(${RANGE_END}))(?![\\p{L}\\d:/-]|\\.\\d)`,
   "iu"
 );
 function takeRange(input) {
   const found = input.match(RANGE);
-  const [first, last] = found ? [found[1] ?? found[3], found[2] ?? found[4]] : ["", ""];
+  const [first, last] = found ? [found[1] ?? found[4], found[3] ?? found[5]] : ["", ""];
   const from = parseTimeToken(first);
   const to = parseTimeToken(last);
   if (!found || !from || !to) return { cleaned: input, range: null };
@@ -7655,7 +7666,7 @@ function takeRange(input) {
     const before = (end - (from.hour * 60 + from.minute) + 2 * halfDay) % halfDay || halfDay;
     start += (end - before + 2 * halfDay) % (2 * halfDay) < halfDay ? "am" : "pm";
   }
-  return { cleaned: input.replace(found[0], start), range: found[0] };
+  return found[2] ? { cleaned: input.replace(found[0], `${start} ${last}`), range: null } : { cleaned: input.replace(found[0], start), range: found[0] };
 }
 function preprocess(input) {
   let cleaned = input;
@@ -8204,12 +8215,12 @@ function pickTime(tokens) {
   const kept = times.find((t) => !/^\d+[,;]?$/.test(t.value)) ?? times[0];
   const asKey = (t) => JSON.stringify(parseTimeToken(t.value));
   return {
-    rest: tokens.filter((t) => t.type !== "TIME" || t === kept),
+    // Between two times, `or` is not Oregon.
+    rest: tokens.filter((t, i) => t === kept || t.type !== "TIME" && !(/^or$/i.test(t.value) && tokens[i - 1]?.type === "TIME" && tokens[i + 1]?.type === "TIME")),
     // `12pm noon` says one time twice.
-    unused: times.find((t) => asKey(t) !== asKey(kept))?.value ?? null
+    unused: times.filter((t) => asKey(t) !== asKey(kept)).map((t) => t.value.replace(/[,;]$/, ""))
   };
 }
-var quote = (words) => `\u201C${words.trim()}\u201D`;
 function vagueness({ day, isStart }) {
   const type = typeof day === "object" ? day?.type : null;
   if (type === "date") return 0;
@@ -8219,27 +8230,19 @@ function vagueness({ day, isStart }) {
 function pickDay(named, isRelative) {
   const candidates = isRelative ? named.filter(({ day }) => day === "today") : named;
   const kept = [...candidates].sort((a, b) => vagueness(a) - vagueness(b))[0];
-  const isWeekday = (n2) => vagueness(n2) === 2;
   const week = named.find(({ day, isStart }) => isStart && typeof day === "object" && day?.type === "day-of-week" && day.day === "monday" && day.anchor.endsWith("-week"));
   if (week && kept && typeof kept.day === "object" && kept.day?.type === "day-of-week" && kept.day.anchor === "bare" && !kept.isStart) {
     const day = { ...kept.day, anchor: week.day.anchor };
     return pickDay([{ words: kept.words, day }, ...named.filter((n2) => n2 !== week && n2 !== kept)], isRelative);
   }
-  const beside = kept && isWeekday(kept) ? void 0 : named.find(isWeekday);
-  const isSame = (n2, other) => !!other && JSON.stringify(n2.day) === JSON.stringify(other.day);
-  return {
-    dateModifier: kept?.day ?? null,
-    ...beside && { weekday: beside.day },
-    start: kept?.isStart ? kept.words : null,
-    unused: named.filter((n2) => !isSame(n2, kept) && !isSame(n2, beside)).map(({ words }) => words)
-  };
+  return { kept, otherDays: named.filter((n2) => JSON.stringify(n2.day) !== JSON.stringify(kept?.day)) };
 }
 function parse(input, nameAt = () => 0, isFiller = () => false) {
   const raw = input.trim();
   if (!raw) return { parsed: null, matchType: "none", noiseCount: 0 };
   const { cleaned, relativeMinutes, days, range, unread } = preprocess(raw);
   if (!cleaned) return { parsed: null, matchType: "none", noiseCount: 0 };
-  const { rest, unused: otherTime } = pickTime(tokenize(cleaned, nameAt, isFiller));
+  const { rest, unused: otherTimes } = pickTime(tokenize(cleaned, nameAt, isFiller));
   const numbers = rest.filter(isUnreadNumber).map((t) => t.value);
   const allTokens = rest.filter((t) => !isUnreadNumber(t));
   const clock = allTokens.find((t) => t.type === "TIME")?.value;
@@ -8252,13 +8255,10 @@ function parse(input, nameAt = () => 0, isFiller = () => false) {
   if (impossible) return fail(`There is no ${quote(impossible.words)}.`);
   const unreadable = [...unread, ...numbers];
   if (unreadable.length > 0 && !clock && !isRelative) return fail(`Can't tell when ${quote(unreadable[0])} is. Try one day or one time.`);
-  const { dateModifier, weekday: weekday2, start, unused: otherDays } = pickDay(named, isRelative);
-  const starts = [!isRelative && range, start].filter((words) => !!words);
-  const unused = [isRelative && (range ?? clock), otherTime, ...otherDays, ...unreadable].filter((words) => !!words);
-  const notes = [
-    ...starts.length > 0 ? [`start of ${starts.map(quote).join(" and ")}`] : [],
-    ...unused.length > 0 ? [`${unused.map(quote).join(" and ")} ignored`] : []
-  ];
+  const { kept, otherDays } = pickDay(named, isRelative);
+  const isWords = (words) => !!words;
+  const starts = [!isRelative && range, kept?.isStart && kept.words].filter(isWords);
+  const ignored = [isRelative && (range ?? clock), ...otherTimes, ...unreadable].filter(isWords);
   const noiseTokens = afterDateMod.filter((t) => t.type === "NOISE");
   const signalTokens = afterDateMod.filter((t) => t.type !== "NOISE");
   const noiseCount = noiseTokens.length;
@@ -8268,9 +8268,10 @@ function parse(input, nameAt = () => 0, isFiller = () => false) {
   const isBackwards = isAskedBackwards(allTokens);
   const build = (found) => ({
     ...buildParsedQuery(isBackwards ? backwards(found) : found, relativeMinutes, isVisitorsTime(afterDateMod)),
-    dateModifier,
-    ...weekday2 && { weekday: weekday2 },
-    ...notes.length > 0 && { notes }
+    dateModifier: kept?.day ?? null,
+    ...otherDays.length > 0 && { otherDays },
+    ...ignored.length > 0 && { ignored },
+    ...starts.length > 0 && { notes: [`start of ${starts.map(quote).join(" and ")}`] }
   });
   const patternResult = tryPatternMatch(cleanedTokens);
   if (patternResult) {
@@ -15355,13 +15356,24 @@ function getDayBoundary(sourceDt, targetDt) {
   if (diff2 > 0) return `+${diff2} days`;
   return `${diff2} days`;
 }
-function applyAbsoluteDate(dt, date) {
+function isWithin({ day, lasts }, dt, today) {
+  if (typeof day === "object" && day?.type === "date" && day.year === null) return dt.month === day.month && dt.day === day.day;
+  const start = onDay(today, day).startOf("day");
+  return dt >= start && dt < start.plus(lasts ?? { days: 1 });
+}
+function applyAbsoluteDate(dt, date, otherDays) {
   const inYear = (year2) => dt.set({ year: year2, month: date.month, day: Math.min(date.day, DateTime.utc(year2, date.month).daysInMonth ?? 31) });
   if (date.year !== null) return inYear(date.year);
+  for (const other of otherDays) {
+    const { year: year2 } = onDay(dt, other.day);
+    const settled = [year2, year2 + 1].map(inYear).find((moved) => isWithin(other, moved, dt));
+    if (settled) return settled;
+  }
   const isLeapDay = date.month === 2 && date.day === 29;
   let year = dt.year;
   while (inYear(year).startOf("day") < dt.startOf("day") || isLeapDay && inYear(year).day !== 29) year++;
-  return inYear(year);
+  const isOnWeekday = (moved) => otherDays.some(({ day }) => isWeekday(day) && moved.weekday === WEEKDAY_MAP[day.day]);
+  return !isOnWeekday(inYear(year)) && isOnWeekday(inYear(year - 1)) ? inYear(year - 1) : inYear(year);
 }
 function getDstNote(sourceDt, targetDt) {
   const sourceInDst = sourceDt.isInDST;
@@ -15422,7 +15434,8 @@ function dayOfWeekOffset(mod, currentWeekday) {
       return diff2 - 7;
   }
 }
-function onDay(dt, day) {
+var isWeekday = (day) => typeof day === "object" && day?.type === "day-of-week";
+function onDay(dt, day, otherDays = []) {
   if (day === null || day === "today") return dt;
   if (day === "tomorrow") return dt.plus({ days: 1 });
   if (day === "yesterday") return dt.minus({ days: 1 });
@@ -15435,32 +15448,34 @@ function onDay(dt, day) {
     case "day-of-week":
       return dt.plus({ days: dayOfWeekOffset(day, dt.weekday) });
     case "date":
-      return applyAbsoluteDate(dt, day);
+      return applyAbsoluteDate(dt, day, otherDays);
   }
 }
-function dayNotes({ source, time, dateModifier, weekday: weekday2 }, moment, now2) {
+function dayNotes({ source, time, dateModifier, otherDays = [], ignored = [] }, moment, now2) {
   const today = now2.setZone(source.iana);
   const date = (dt) => dt.toFormat(dt.year === today.year ? "LLLL d" : "LLLL d, yyyy");
-  const notes = [];
+  const notes = /* @__PURE__ */ new Set();
   if (typeof dateModifier === "object" && dateModifier?.type === "date" && moment.day !== dateModifier.day) {
     const { month, day } = dateModifier;
     const where = day <= (DateTime.utc(moment.year, month).daysInMonth ?? 31) ? ` in ${source.displayName}` : "";
-    notes.push(`no ${DateTime.utc(2e3, month).toFormat("LLLL")} ${day}${where}, so ${date(moment)}`);
+    notes.add(`no ${DateTime.utc(2e3, month).toFormat("LLLL")} ${day}${where}, so ${date(moment)}`);
   }
   if (time.type === "relative" && dateModifier === "today" && !moment.hasSame(today, "day")) {
-    notes.push(`${date(moment)} in ${source.displayName}, not today`);
+    notes.add(`${date(moment)} in ${source.displayName}, not today`);
   }
-  if (weekday2) {
-    const meant = onDay(today, weekday2);
-    if (moment.weekday !== WEEKDAY_MAP[weekday2.day]) notes.push(`${date(moment)} is a ${moment.toFormat("cccc")}`);
-    else if (weekday2.anchor !== "bare" && weekday2.anchor !== "next" && !moment.hasSame(meant, "day")) {
-      notes.push(`${date(moment)}, not ${date(meant)}`);
-    }
+  const left = [...ignored];
+  for (const other of otherDays) {
+    const { words, day, isStart } = other;
+    if (isWithin(other, moment, today)) continue;
+    if (!isWeekday(day) || isStart || isWeekday(dateModifier)) left.push(words);
+    else if (moment.weekday !== WEEKDAY_MAP[day.day]) notes.add(`${date(moment)} is a ${moment.toFormat("cccc")}`);
+    else if (day.anchor !== "bare" && day.anchor !== "next") notes.add(`${date(moment)}, not ${date(onDay(today, day))}`);
   }
-  return notes;
+  if (left.length > 0) notes.add(`${left.map(quote).join(" and ")} ignored`);
+  return [...notes];
 }
 function convert(intent) {
-  const { source, time, dateModifier } = intent;
+  const { source, time, dateModifier, otherDays } = intent;
   const now2 = DateTime.now();
   let anchoredToTomorrow = false;
   let anchorNote = null;
@@ -15472,7 +15487,7 @@ function convert(intent) {
       { year: day2.year, month: day2.month, day: day2.day, hour: time.hour, minute: time.minute },
       { zone: source.iana }
     );
-    const day = onDay(now2.setZone(source.iana).startOf("day"), dateModifier);
+    const day = onDay(now2.setZone(source.iana).startOf("day"), dateModifier, otherDays);
     sourceDt = at(day);
     if (sourceDt < now2 && dateModifier === null) {
       sourceDt = at(day.plus({ days: 1 }));
@@ -15485,7 +15500,7 @@ function convert(intent) {
       sourceDt = at(day.plus({ days: 7 }));
     }
   } else {
-    sourceDt = onDay(now2.setZone(source.iana), dateModifier);
+    sourceDt = onDay(now2.setZone(source.iana), dateModifier, otherDays);
   }
   return { ...resultAt(intent, sourceDt), anchoredToTomorrow, anchorNote, notes: [...intent.notes ?? [], ...dayNotes(intent, sourceDt, now2)] };
 }
@@ -15607,7 +15622,7 @@ function runConversion(q) {
   const source = placeOf(parsed.sourceLocation);
   const target = placeOf(parsed.targetLocation);
   if (!source || !target) return null;
-  return convert({ source, target, time: parsed.time, dateModifier: parsed.dateModifier });
+  return convert({ source, target, time: parsed.time, dateModifier: parsed.dateModifier, otherDays: parsed.otherDays });
 }
 function BrandedCard() {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(

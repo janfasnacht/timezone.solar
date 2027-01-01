@@ -92,8 +92,9 @@ export function buildCanonicalParams(result: ConversionResult): URLSearchParams 
 
   const mod = result.intent.dateModifier
   // `in 3 days` and `friday next week` would mean another day to whoever opens the link later,
-  // and `31 april` is no day.
-  const isMoved = typeof mod === 'object' && mod?.type === 'date' && mod.day !== Number(result.sourceDateTime.slice(8, 10))
+  // `31 april` is no day, and the year of `yesterday 5 january` is told by the word beside it.
+  const isMoved = typeof mod === 'object' && mod?.type === 'date' &&
+    (mod.day !== Number(result.sourceDateTime.slice(8, 10)) || (mod.year === null && result.intent.otherDays !== undefined))
   const d = typeof mod === 'object' && (isMoved || mod?.type === 'days' || (mod?.type === 'day-of-week' && mod.anchor.endsWith('-week')))
     ? result.sourceDateTime.slice(0, 10)
     : serializeDateModifier(mod)

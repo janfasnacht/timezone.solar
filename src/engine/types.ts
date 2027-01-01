@@ -86,15 +86,27 @@ export type DateModifier =
   | AbsoluteDate
   | null
 
+/** A day the query names. `day` is null when no calendar has it: `45 march`. */
+export interface NamedDay {
+  words: string
+  day: DateModifier
+  /** The first day of what the words say: `next week`, `friday to sunday`. */
+  isStart?: boolean
+  /** How long `next week` lasts. Anything else is one day. */
+  lasts?: { days: number } | { months: number }
+}
+
 /** Null is the place of whoever asks. At least one of the two is named. */
 export interface ParsedQuery {
   sourceLocation: string | null
   targetLocation: string | null
   time: TimeRef
   dateModifier: DateModifier
-  /** Named on top of `dateModifier`, which should fall on it: `friday 12 march`. */
-  weekday?: DayOfWeekModifier
-  /** What was assumed or left out: `start of “3pm to 4pm”`. */
+  /** Named on top of `dateModifier`, which should fall on them: `friday 12 march`. */
+  otherDays?: NamedDay[]
+  /** Words with no part in the answer, such as a second time. */
+  ignored?: string[]
+  /** What was assumed: `start of “3pm to 4pm”`. */
   notes?: string[]
 }
 
@@ -132,7 +144,8 @@ export interface ConversionIntent {
   target: LocationRef
   time: TimeRef
   dateModifier: DateModifier
-  weekday?: DayOfWeekModifier
+  otherDays?: NamedDay[]
+  ignored?: string[]
   notes?: string[]
 }
 
