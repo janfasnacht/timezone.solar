@@ -26,7 +26,7 @@ import { BaseLayers, TerminatorLayer } from './BaseLayers'
 import { EntityCard } from './EntityCard'
 import { EdgeMarker } from './EdgeMarker'
 import { arcPieces, drawMs, LANDED } from './arcMotion'
-import { panToCenter, panToShow, placePins, sideFor, TOP_SAFE_PX, type Area, type Point } from './cardPlacement'
+import { panToCenter, panToShow, placeOpen, placePins, TOP_SAFE_PX, type Area, type Point } from './cardPlacement'
 import { airportMarkSize, ARC_PX, cityDotRadius, NAME_GAP_PX, NAME_PX, OFFSET_PX, sizeStep } from './markStyle'
 import { dotCounter, placeName, type PlacedName } from './namePlacement'
 import { TimezoneOverlay, type HighlightedZone } from './TimezoneOverlay'
@@ -999,9 +999,15 @@ export function WorldMap({
   const cardSlug = settledEntity?.slug
   const shownLabels = useMemo(() => cityLabels.filter((label) => label.slug !== cardSlug), [cityLabels, cardSlug])
 
-  // Source and target have a card already, which grows. Any other dot gets one.
+  // Source and target have a card or a marker already. Any other dot gets a card,
+  // for as long as it is on screen.
   const openPin = placed.find(({ projected }) => projected.entity.slug === cardSlug)
-  const openCard = cardPos && area && openPin?.placement.kind !== 'card' ? settledEntity : null
+  const isOnScreen =
+    cardPos && area && cardPos.x >= 0 && cardPos.x <= area.width && cardPos.y >= 0 && cardPos.y <= area.height
+  const openCard = isOnScreen && !openPin ? settledEntity : null
+  const openAt = openCard && placeOpen(cardPos!, placed.map(({ placement }) => placement.box), area!)
+  // Where there is no room beside the other cards, those under the open one make way.
+  const openBox = openAt?.open ?? (openPin?.placement.kind === 'card' ? openPin.placement.open : null)
 
   /**
    * A zoom takes hit areas out from under the pointer, and the browser never
@@ -1140,7 +1146,7 @@ export function WorldMap({
         // and stays.
         <div
           key={entity.slug}
-          className="map-fade"
+          className={`map-fade ${entity.slug !== cardSlug && openBox && intersects(openBox, placement.box) ? 'map-yields' : ''}`}
           style={
             entity.slug === clickedSlug
               ? ({ '--fade-ms': '0ms' } as React.CSSProperties)
@@ -1203,11 +1209,12 @@ export function WorldMap({
             y={cardPos!.y}
             containerWidth={area!.width}
             containerHeight={area!.height}
-            side={sideFor(cardPos!, area!)}
+            side={openAt!.side}
+            align={openAt!.align}
             step={step}
             expanded
             onHoverChange={(over) => handleHover(over ? openCard : null)}
-            onClick={openPin ? undefined : () => choose(openCard)}
+            onClick={() => choose(openCard)}
             now={now}
             use24h={use24h}
             homeCity={homeCity}

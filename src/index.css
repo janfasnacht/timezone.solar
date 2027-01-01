@@ -135,9 +135,16 @@ body {
 }
 
 /* How things on the map arrive. Each ends at the element's own style. */
+/* A card or marker under an open card. */
+.map-yields {
+  opacity: 0;
+  visibility: hidden;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .map-fade {
     animation: map-fade var(--fade-ms, 150ms) ease-out backwards;
+    transition: opacity 150ms ease-out, visibility 150ms;
   }
   /* A card growing in place. */
   .map-card {

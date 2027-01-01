@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { intersects, type Box } from '@/engine/map-density'
-import { panToShow, placePins, type Area, type Pin } from './cardPlacement'
+import { panToShow, placeOpen, placePins, type Area, type Pin } from './cardPlacement'
 
 const PHONE: Area = { width: 393, height: 735, bottom: 112, step: 1 }
 const pin = (x: number, y: number, name = 'Beijing'): Pin => ({ x, y, name, time: '05:06' })
@@ -21,6 +21,11 @@ describe('placePins', () => {
         const where = `${x},${y}`
         expect(isOnScreen(placed.box), where).toBe(true)
         expect(intersects(placed.box, other.box), where).toBe(false)
+        // An open card leaves the marker of the other place alone.
+        if (placed.kind !== other.kind) {
+          const [card, marker] = placed.kind === 'card' ? [placed, other] : [other, placed]
+          expect(card.kind === 'card' && intersects(card.open, marker.box), where).toBe(false)
+        }
         const isVisible = x >= 0 && x <= 393 && y >= 92 && y <= 623
         expect(placed.kind, where).toBe(isVisible ? 'card' : 'marker')
         if (isVisible) expect(distance(beijing, placed.box), where).toBeLessThanOrEqual(13)
@@ -46,6 +51,14 @@ describe('placePins', () => {
     expect(sanFrancisco.box.x).toBe(newYork.box.x)
   })
 
+  it('keeps that order in a corner, where both want the same spot', () => {
+    // North to south off the left edge, far below the last place for a marker.
+    const [north, south] = placePins([pin(-500, 900, 'Zurich'), pin(-200, 1200, 'Sofia')], PHONE)
+    expect(north.box.y).toBeLessThan(south.box.y)
+    const [west, east] = placePins([pin(100, -900, 'Oslo'), pin(110, -300, 'Rome')], PHONE)
+    expect(west.box.x).toBeLessThan(east.box.x)
+  })
+
   it.each([
     ['side by side', 223, 214, 237, 194],
     ['under the search bar', 200, 110, 206, 112],
@@ -57,6 +70,23 @@ describe('placePins', () => {
     expect(intersects(a.box, b.box)).toBe(false)
     expect(distance(pins[0], a.box)).toBeLessThanOrEqual(13)
     expect(distance(pins[1], b.box)).toBeLessThanOrEqual(13)
+  })
+})
+
+describe('placeOpen', () => {
+  const box = (x: number, y: number): Box => ({ x, y, w: 70, h: 46 })
+
+  it('opens above its dot when nothing is there', () => {
+    expect(placeOpen({ x: 200, y: 400 }, [], PHONE)).toMatchObject({ side: 'above', align: 'center' })
+  })
+
+  it.each([
+    ['above', [box(165, 330)]],
+    ['above and below', [box(130, 330), box(130, 420)]],
+    ['above to the left', [box(130, 330)]],
+  ])('opens clear of a card %s', (_, taken) => {
+    const { open } = placeOpen({ x: 200, y: 400 }, taken, { ...PHONE, width: 700 })
+    expect(taken.some((t) => intersects(open, t))).toBe(false)
   })
 })
 
