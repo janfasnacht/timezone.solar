@@ -175,21 +175,6 @@ export function parseUtcOffset(input: string): LocationRef | null {
 
 // --- Qualifiers ---
 
-const COUNTRY_ALIASES: Record<string, string> = {
-  usa: 'united states',
-  us: 'united states',
-  america: 'united states',
-  'united states of america': 'united states',
-  uk: 'united kingdom',
-  gb: 'united kingdom',
-  britain: 'united kingdom',
-  england: 'united kingdom',
-  uae: 'united arab emirates',
-}
-
-/** `united arab emirates` is the longest we accept. */
-const MAX_QUALIFIER_WORDS = 3
-
 const STATE_NAMES = new Set(Object.values(SUBNATIONAL_ABBREVIATIONS))
 
 function matchesQualifier(entry: CityRow, qualifier: string): boolean {
@@ -201,9 +186,7 @@ function matchesQualifier(entry: CityRow, qualifier: string): boolean {
   const province = SUBNATIONAL_ABBREVIATIONS[qualifier]
   if (province && normalize(entry.province) === province) return true
 
-  const country = entry.country.toLowerCase()
-  const wanted = COUNTRY_ALIASES[qualifier] ?? qualifier
-  if (country === wanted) return true
+  if (lookupCountry(qualifier)?.name === entry.country) return true
   if (normalize(entry.country) === qualifier) return true
 
   if (entry.iso2 && entry.iso2.toLowerCase() === qualifier) return true
@@ -215,7 +198,6 @@ function matchesQualifier(entry: CityRow, qualifier: string): boolean {
 
 function looksLikeQualifier(qualifier: string): boolean {
   if (qualifier in US_STATE_TIMEZONES) return true
-  if (qualifier in COUNTRY_ALIASES) return true
   if (qualifier in SUBNATIONAL_ABBREVIATIONS) return true
   return getQualifierVocabulary().has(qualifier)
 }
@@ -242,8 +224,7 @@ function matchQualified(normalizedKey: string): { matched: CityRow[]; sameNamed:
 
   let contradicted = false
   // `Red Hill South Carolina` is in South Carolina, not a Red Hill South in Carolina.
-  for (let take = Math.min(MAX_QUALIFIER_WORDS, words.length - 1); take > 0; take--) {
-    const cut = words.length - take
+  for (let cut = 1; cut < words.length; cut++) {
     const qualifier = words.slice(cut).join(' ')
     if (!looksLikeQualifier(qualifier)) continue
 

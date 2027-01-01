@@ -23,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Cards on the map no longer cover each other. A place that leaves the screen closes
   its open card and keeps only the marker at the edge, and two markers on one edge
   stand in the order their places lie on the map
+- A country behind a city can go by any of its names: `Brno, Czechia`, `Amsterdam,
+  The Netherlands`, `Kinshasa, Democratic Republic of the Congo`. So can a province
+  with a long name, such as `Lamanon, Provence-Alpes-Côte d'Azur`
 - Everyday questions get an answer: `what's the time in London`, `how late is it in
   Tokyo`, `London local time`, `it's 3pm in London, what time is it in Tokyo`.
   `what's` and `late` were taken for places. `give me the time in Paris`,
