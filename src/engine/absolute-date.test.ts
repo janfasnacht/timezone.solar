@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { Settings, DateTime } from 'luxon'
 import { parse } from '@/engine/parser'
-import { convert, weekdayMismatch } from '@/engine/converter'
+import { convert, dayMismatch } from '@/engine/converter'
 import { resolveLocation } from '@/engine/resolver'
 import { serializeDateModifier, parseDateModifier } from '@/lib/canonicalUrl'
 import { setDayFirstForTests } from '@/engine/parser-utils'
@@ -105,8 +105,8 @@ describe('parsing named dates', () => {
     ['31 april', 'There is no "31 april".'],
     ['29 february 2027', 'There is no "29 february 2027".'],
     ['2027-02-30', 'There is no "2027-02-30".'],
-    ['next week', `Can't tell which day "next week" is. Try a weekday or a date.`],
-    ['this weekend', `Can't tell which day "this weekend" is. Try a weekday or a date.`],
+    ['next week', `Can't tell when "next week" is. Try one day or one time.`],
+    ['this weekend', `Can't tell when "this weekend" is. Try one day or one time.`],
     ['tomorrow 14 march', 'Which day, "14 march" or "tomorrow"?'],
     ['friday or saturday', 'Which day, "friday" or "saturday"?'],
     ['in 2 hours tomorrow', 'Which one, "in 2 hours" or "tomorrow"?'],
@@ -172,9 +172,9 @@ describe('converting to a named date', () => {
 
   it('checks a weekday that came with the date', () => {
     const result = convertOn({ type: 'date', year: 2027, month: 3, day: 14 })
-    expect(weekdayMismatch(result, 'sunday')).toBeNull()
-    expect(weekdayMismatch(result, 'friday')).toBe('14 March 2027 is a Sunday, not a Friday.')
-    expect(parse('3pm friday 14 march nyc to london').parsed?.weekday).toBe('friday')
+    expect(dayMismatch(result, { type: 'day-of-week', day: 'sunday', anchor: 'bare' })).toBeNull()
+    expect(dayMismatch(result, { type: 'day-of-week', day: 'friday', anchor: 'bare' })).toBe('14 March 2027 is a Sunday, not a Friday.')
+    expect(parse('3pm friday 14 march nyc to london').parsed?.weekday?.day).toBe('friday')
   })
 
   it('carries the date across the timezone conversion', () => {

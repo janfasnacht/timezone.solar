@@ -90,7 +90,7 @@ export interface ParsedQuery {
   time: TimeRef
   dateModifier: DateModifier
   /** Named on top of `dateModifier`, which has to fall on it: `friday 12 march`. */
-  weekday?: DayOfWeek
+  weekday?: DayOfWeekModifier
 }
 
 // --- ResolveResult ---

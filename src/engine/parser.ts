@@ -222,40 +222,47 @@ function isVisitorsTime(tokens: ExtendedToken[]): boolean {
   const isConnector = (t: ExtendedToken) => t.type === 'CONNECTOR'
   const own = findOwnClock(tokens)
 
+  const gap = place < time ? tokens.slice(place, time) : []
+  const isAsked = (at: number) => tokens.slice(0, at).some((t) => stemOf(t.value) === 'time')
+  const isPlaceAsked = gap.some(isWhen) || (isAsked(place) && gap.some(isConnector))
+
   if (own && own.start > time) {
     const between = tokens.slice(time + 1, own.start)
     if (between.some((t) => t.type === 'LOCATION')) return false
     // `Tokyo 6pm in my time` is to be taken home; `Tokyo when it is 6pm in my time` is not.
-    const isPlaceBeside = place < time && !tokens.slice(place, time).some(isWhen)
-    return !(isPlaceBeside && between.some(isConnector))
+    return place > time || isPlaceAsked || !between.some(isConnector)
   }
   if (own && own.end <= time) {
+    // `what time here is 6pm in Tokyo` asks for the visitor's.
+    if (isAsked(own.start)) return false
     return !tokens.slice(own.end, time).some((t) => t.type === 'LOCATION' || isConnector(t) || isWhen(t))
   }
   if (time < place) {
     const connector = tokens.slice(time, place).filter(isConnector).pop()
     return !!connector && /^(to|→|->|=>)$/i.test(connector.value)
   }
-  const gap = tokens.slice(place, time)
-  const asksTime = tokens.slice(0, place).some((t) => stemOf(t.value) === 'time')
-  return gap.some(isWhen) || (asksTime && gap.some(isConnector))
+  return isPlaceAsked
 }
+
+/** `25:00`, `9-5` or `2028`, but not `Paris 3e`. No time has five digits, and a postal code may. */
+const isUnreadNumber = (t: ExtendedToken) => t.type === 'NOISE' && /^[^\p{L}]*\d[^\p{L}]*$/u.test(t.value) && !/^\d{5,}$/.test(t.value)
 
 const quote = (words: string) => `"${words.trim()}"`
 
 /**
- * One day out of all that were named, or what is wrong with them. A day is
- * never dropped: an answer for another one looks just as sure.
+ * One day out of all that were named, or what is wrong with them. Nothing about
+ * time is dropped unsaid: an answer for another moment looks just as sure.
  */
 function settleDay(
   named: NamedDay[],
   unread: string | null,
   relative: string | null,
+  clock: string | undefined,
 ): { dateModifier: DateModifier; weekday?: ParsedQuery['weekday']; problem?: string } {
   const fail = (problem: string) => ({ dateModifier: null, problem })
   const missing = named.find(({ day }) => day === null)
   if (missing) return fail(`There is no ${quote(missing.words)}.`)
-  if (unread) return fail(`Can't tell which day ${quote(unread)} is. Try a weekday or a date.`)
+  if (unread) return fail(`Can't tell when ${quote(unread)} is. Try one day or one time.`)
 
   const isWeekday = ({ day }: NamedDay) => typeof day === 'object' && day?.type === 'day-of-week'
   const weekdays = named.filter(isWeekday)
@@ -264,14 +271,15 @@ function settleDay(
     const other = others.find(({ day }) => JSON.stringify(day) !== JSON.stringify(first.day))
     if (other) return fail(`Which day, ${quote(first.words)} or ${quote(other.words)}?`)
   }
-  const other = relative && named.find(({ day }) => day !== 'today')
-  if (other) return fail(`Which one, ${quote(relative)} or ${quote(other.words)}?`)
+  // `in 2 hours today` is checked against the answer.
+  const other = named.find(({ day }) => day !== 'today')?.words ?? clock
+  if (relative && other) return fail(`Which one, ${quote(relative)} or ${quote(other)}?`)
 
   const weekday = weekdays[0]?.day ?? null
   if (dates.length === 0) return { dateModifier: weekday }
   return {
     dateModifier: dates[0].day,
-    ...(weekday && typeof weekday === 'object' && weekday.type === 'day-of-week' && { weekday: weekday.day }),
+    ...(typeof weekday === 'object' && weekday?.type === 'day-of-week' && { weekday }),
   }
 }
 
@@ -280,7 +288,7 @@ export function parse(input: string, nameAt: NameAt = () => 0, isFiller: IsFille
   if (!raw) return { parsed: null, matchType: 'none', noiseCount: 0 }
 
   // Pre-process
-  const { cleaned, relativeMinutes, relativeWords, days, unreadDay } = preprocess(raw)
+  const { cleaned, relativeMinutes, relativeWords, days, unread } = preprocess(raw)
   if (!cleaned) return { parsed: null, matchType: 'none', noiseCount: 0 }
 
   // Tokenize with extended classifier
@@ -290,8 +298,9 @@ export function parse(input: string, nameAt: NameAt = () => 0, isFiller: IsFille
   const dayTokens = allTokens.filter((t) => t.type === 'DATE_MODIFIER').map((t) => stemOf(t.value))
   const { dateModifier, weekday, problem } = settleDay(
     [...days, ...dayTokens.map((words) => ({ words, day: DATE_MODIFIERS[words] }))],
-    unreadDay,
+    unread ?? allTokens.find(isUnreadNumber)?.value ?? null,
     relativeMinutes === null ? null : relativeWords,
+    allTokens.find((t) => t.type === 'TIME')?.value,
   )
   if (problem) return { parsed: null, matchType: 'none', noiseCount: 0, problem }
 

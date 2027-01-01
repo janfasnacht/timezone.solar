@@ -32,11 +32,12 @@ describe('an ordinary question about any large city', () => {
     ['if it is 3pm in X what time is it in Zurich', 'X', 'Zurich', AT_THREE],
     ['what time is it in Zurich when it is 3pm in X', 'X', 'Zurich', AT_THREE],
   ])('%s', (question, source, target, time) => {
+    const day = /tomorrow/.exec(question)?.[0] ?? (question.startsWith('friday') ? { type: 'day-of-week', day: 'friday', anchor: 'bare' } : null)
     const misread = cities.filter((city) => {
       const name = (place: string | null) => place && place.replace('X', city)
       const { parsed } = readQuery(question.replace('X', city))
       return !parsed || parsed.sourceLocation !== name(source) || parsed.targetLocation !== name(target)
-        || JSON.stringify(parsed.time) !== JSON.stringify(time)
+        || JSON.stringify([parsed.time, parsed.dateModifier]) !== JSON.stringify([time, day])
     })
     expect(misread).toEqual([])
   })

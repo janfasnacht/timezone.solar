@@ -2,7 +2,7 @@ import { useState, useCallback, useMemo, useRef } from 'react'
 import { loadPlacesFor, readQuery } from '@/engine/read-query'
 import type { MatchType } from '@/engine/confidence'
 import { resolveLocation, resolvePlaceId } from '@/engine/resolver'
-import { convert, refreshResult, weekdayMismatch } from '@/engine/converter'
+import { convert, dayMismatch, refreshResult } from '@/engine/converter'
 import { suggestPlace } from '@/engine/place-choices'
 import { loadLinkParts, placeOfZone, resolveLinkPart } from '@/engine/place-link'
 import type { CanonicalQuery } from '@/lib/canonicalUrl'
@@ -124,7 +124,7 @@ export function useConversion(): UseConversionReturn {
     }
 
     const conversionResult = convert({ ...resolved, time: parsed.time, dateModifier: parsed.dateModifier })
-    const mismatch = parsed.weekday && weekdayMismatch(conversionResult, parsed.weekday)
+    const mismatch = dayMismatch(conversionResult, parsed.weekday)
     if (mismatch) {
       setError({ type: 'parse', message: mismatch })
       return
@@ -174,13 +174,15 @@ export function useConversion(): UseConversionReturn {
         setError({ type, message: `Couldn't find "${part}"`, hint: NOT_FOUND_HINT })
         return
       }
-      setError(null)
       const linked = convert({
         source,
         target,
         time: hour !== null && minute !== null ? { type: 'absolute', hour, minute } : { type: 'now' },
         dateModifier,
       })
+      const mismatch = dayMismatch(linked)
+      setError(mismatch ? { type: 'parse', message: mismatch } : null)
+      if (mismatch) return
       setAnswered(linked)
       onAnswer(linked)
     })

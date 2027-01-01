@@ -98,6 +98,7 @@ describe('a time with one place', () => {
     ['Tokyo 6pm in my time', 'Tokyo', null],
     ['if it is 6pm in Tokyo what time is it here', 'Tokyo', null],
     ['what is my time at 6pm in Tokyo', 'Tokyo', null],
+    ['what time here is 6pm in Tokyo', 'Tokyo', null],
     // The visitor's own.
     ['6pm my time in Tokyo', null, 'Tokyo'],
     ['Tokyo at 6pm my time', null, 'Tokyo'],
@@ -105,6 +106,7 @@ describe('a time with one place', () => {
     ['here it is 3pm, what time in Tokyo', null, 'Tokyo'],
     ['what time is it in Tokyo at 6pm', null, 'Tokyo'],
     ['6pm to Tokyo', null, 'Tokyo'],
+    ['what time is it in Tokyo at 6pm in my time', null, 'Tokyo'],
     // It says when, not what the clock shows there.
     ['in 2 hours in Tokyo', null, 'Tokyo'],
   ])('%s', (input, source, target) => {

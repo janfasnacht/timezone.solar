@@ -196,11 +196,30 @@ function onDay(dt: DateTime, day: DateModifier): DateTime {
   }
 }
 
-/** What to say when the weekday someone wrote is not the one their date falls on. */
-export function weekdayMismatch(result: ConversionResult, weekday: DayOfWeek): string | null {
+/**
+ * What to say when the answer is not on the day asked for, which only shows once
+ * the place is known: `friday 14 march` on a Sunday, `in 9 hours today` past
+ * midnight, a date the calendar or the place skipped.
+ */
+export function dayMismatch(result: ConversionResult, weekday?: DayOfWeekModifier): string | null {
+  const { time, dateModifier } = result.intent
   const moment = sourceMoment(result)
-  if (moment.weekday === WEEKDAY_MAP[weekday]) return null
-  return `${moment.toFormat("d LLLL yyyy 'is a' cccc")}, not a ${weekday[0].toUpperCase()}${weekday.slice(1)}.`
+  const today = DateTime.now().setZone(result.source.iana)
+  const date = (dt: DateTime) => dt.toFormat('d LLLL yyyy')
+
+  if (typeof dateModifier === 'object' && dateModifier?.type === 'date' && moment.day !== dateModifier.day) {
+    return `That date does not exist in ${result.source.city}.`
+  }
+  if (time.type === 'relative' && dateModifier === 'today' && !moment.hasSame(today, 'day')) {
+    return `That is ${date(moment)} in ${result.source.city}, not today.`
+  }
+  if (!weekday) return null
+  const name = `${weekday.day[0].toUpperCase()}${weekday.day.slice(1)}`
+  if (moment.weekday !== WEEKDAY_MAP[weekday.day]) return `${moment.toFormat("d LLLL yyyy 'is a' cccc")}, not a ${name}.`
+  // People differ on which one `next friday` is, and beside it the date settles that.
+  if (weekday.anchor === 'bare' || weekday.anchor === 'next') return null
+  const meant = onDay(today, weekday)
+  return moment.hasSame(meant, 'day') ? null : `Which day, ${date(moment)} or ${name} ${date(meant)}?`
 }
 
 export function convert(intent: ConversionIntent): ConversionResult {
@@ -216,23 +235,16 @@ export function convert(intent: ConversionIntent): ConversionResult {
     // Relative time: now + offset in source zone (no anchoring, no date modifier)
     sourceDt = now.plus({ minutes: time.minutes }).setZone(source.iana)
   } else if (time.type === 'absolute') {
-    sourceDt = DateTime.fromObject(
-      { hour: time.hour, minute: time.minute },
-      { zone: source.iana }
+    // The day first: a time today's clock change skips may exist on the day asked for.
+    const at = (day: DateTime) => DateTime.fromObject(
+      { year: day.year, month: day.month, day: day.day, hour: time.hour, minute: time.minute },
+      { zone: source.iana },
     )
-    // If the resulting time is ambiguous, use today's date
-    if (!sourceDt.isValid) {
-      sourceDt = DateTime.fromObject(
-        { year: now.year, month: now.month, day: now.day, hour: time.hour, minute: time.minute },
-        { zone: source.iana }
-      )
-    }
-
-    const isPast = sourceDt < now
-    sourceDt = onDay(sourceDt, dateModifier)
-    if (isPast && dateModifier === null) {
+    const day = onDay(now.setZone(source.iana).startOf('day'), dateModifier)
+    sourceDt = at(day)
+    if (sourceDt < now && dateModifier === null) {
       // No day named: the next time the clock shows this
-      sourceDt = sourceDt.plus({ days: 1 })
+      sourceDt = at(day.plus({ days: 1 }))
       anchoredToTomorrow = true
       const h12 = time.hour === 0 ? 12 : time.hour > 12 ? time.hour - 12 : time.hour
       const ampm = time.hour >= 12 ? 'pm' : 'am'
@@ -240,7 +252,7 @@ export function convert(intent: ConversionIntent): ConversionResult {
       anchorNote = `Showing tomorrow — ${h12}${minStr}${ampm} has passed in ${source.displayName}`
     } else if (sourceDt < now && typeof dateModifier === 'object' && dateModifier?.type === 'day-of-week' && dateModifier.anchor === 'bare') {
       // `friday 9am`, asked on a Friday at noon
-      sourceDt = sourceDt.plus({ days: 7 })
+      sourceDt = at(day.plus({ days: 7 }))
     }
   } else {
     sourceDt = onDay(now.setZone(source.iana), dateModifier)
