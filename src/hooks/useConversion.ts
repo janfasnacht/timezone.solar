@@ -123,8 +123,8 @@ export function useConversion(): UseConversionReturn {
       resolved[side] = { ...found.primary, input: name }
     }
 
-    const { time, dateModifier, weekday, notes } = parsed
-    setAnswered(convert({ ...resolved, time, dateModifier, weekday, notes }))
+    const { time, dateModifier, otherDays, ignored, notes } = parsed
+    setAnswered(convert({ ...resolved, time, dateModifier, otherDays, ignored, notes }))
     setIsImplicitLocal(places.source === null || places.target === null)
   }, [])
 

@@ -1,12 +1,12 @@
-import type { DayOfWeekModifier, Token, ParsedQuery, TimeRef } from './types'
+import type { DayOfWeekModifier, NamedDay, Token, ParsedQuery, TimeRef } from './types'
 import { DATE_MODIFIERS } from './constants'
 import {
   parseTimeToken,
   preprocess,
+  quote,
   mergeLocationTokens,
   removeConnectorBeforeTime,
   stripOuterConnectors,
-  type NamedDay,
 } from './parser-utils'
 import { classifyToken, stemOf, type TokenTypeExtended } from './noise-words'
 import { CITY_ALIASES, US_STATE_TIMEZONES } from './aliases'
@@ -251,18 +251,18 @@ const isUnreadNumber = (t: ExtendedToken) => t.type === 'NOISE' && /^[^\p{L}]*\d
  * The time to answer for, and the ones left over. A number alone may be anything,
  * so in `3pm Paris 17` and `7 3pm` the other one counts.
  */
-function pickTime(tokens: ExtendedToken[]): { rest: ExtendedToken[]; unused: string | null } {
+function pickTime(tokens: ExtendedToken[]): { rest: ExtendedToken[]; unused: string[] } {
   const times = tokens.filter((t) => t.type === 'TIME')
   const kept = times.find((t) => !/^\d+[,;]?$/.test(t.value)) ?? times[0]
   const asKey = (t: ExtendedToken) => JSON.stringify(parseTimeToken(t.value))
   return {
-    rest: tokens.filter((t) => t.type !== 'TIME' || t === kept),
+    // Between two times, `or` is not Oregon.
+    rest: tokens.filter((t, i) => t === kept || (t.type !== 'TIME' &&
+      !(/^or$/i.test(t.value) && tokens[i - 1]?.type === 'TIME' && tokens[i + 1]?.type === 'TIME'))),
     // `12pm noon` says one time twice.
-    unused: times.find((t) => asKey(t) !== asKey(kept))?.value ?? null,
+    unused: times.filter((t) => asKey(t) !== asKey(kept)).map((t) => t.value.replace(/[,;]$/, '')),
   }
 }
-
-const quote = (words: string) => `“${words.trim()}”`
 
 /** An exact date first, then `tomorrow` or `in 3 days`, a weekday, and last a longer time such as `next week`. */
 function vagueness({ day, isStart }: NamedDay): number {
@@ -272,29 +272,18 @@ function vagueness({ day, isStart }: NamedDay): number {
   return type === 'day-of-week' ? 2 : 1
 }
 
-/**
- * The day to answer for, out of all that were named, and the words left over. A
- * weekday beside another day is kept as well, to be checked against the answer.
- */
-function pickDay(named: NamedDay[], isRelative: boolean): Pick<ParsedQuery, 'dateModifier' | 'weekday'> & { start: string | null; unused: string[] } {
+/** The day to answer for, out of all that were named. The answer shows whether the others agree. */
+function pickDay(named: NamedDay[], isRelative: boolean): { kept: NamedDay | undefined; otherDays: NamedDay[] } {
   // `in 2 hours` is a moment already, and only `today` can be held against it.
   const candidates = isRelative ? named.filter(({ day }) => day === 'today') : named
   const kept = [...candidates].sort((a, b) => vagueness(a) - vagueness(b))[0]
-  const isWeekday = (n: NamedDay) => vagueness(n) === 2
   // `friday 3pm next week`
   const week = named.find(({ day, isStart }) => isStart && typeof day === 'object' && day?.type === 'day-of-week' && day.day === 'monday' && day.anchor.endsWith('-week'))
   if (week && kept && typeof kept.day === 'object' && kept.day?.type === 'day-of-week' && kept.day.anchor === 'bare' && !kept.isStart) {
     const day: DayOfWeekModifier = { ...kept.day, anchor: (week.day as DayOfWeekModifier).anchor }
     return pickDay([{ words: kept.words, day }, ...named.filter((n) => n !== week && n !== kept)], isRelative)
   }
-  const beside = kept && isWeekday(kept) ? undefined : named.find(isWeekday)
-  const isSame = (n: NamedDay, other?: NamedDay) => !!other && JSON.stringify(n.day) === JSON.stringify(other.day)
-  return {
-    dateModifier: kept?.day ?? null,
-    ...(beside && { weekday: beside.day as DayOfWeekModifier }),
-    start: kept?.isStart ? kept.words : null,
-    unused: named.filter((n) => !isSame(n, kept) && !isSame(n, beside)).map(({ words }) => words),
-  }
+  return { kept, otherDays: named.filter((n) => JSON.stringify(n.day) !== JSON.stringify(kept?.day)) }
 }
 
 export function parse(input: string, nameAt: NameAt = () => 0, isFiller: IsFiller = () => false): ParseResult {
@@ -306,7 +295,7 @@ export function parse(input: string, nameAt: NameAt = () => 0, isFiller: IsFille
   if (!cleaned) return { parsed: null, matchType: 'none', noiseCount: 0 }
 
   // Tokenize with extended classifier
-  const { rest, unused: otherTime } = pickTime(tokenize(cleaned, nameAt, isFiller))
+  const { rest, unused: otherTimes } = pickTime(tokenize(cleaned, nameAt, isFiller))
   const numbers = rest.filter(isUnreadNumber).map((t) => t.value)
   const allTokens = rest.filter((t) => !isUnreadNumber(t))
   const clock = allTokens.find((t) => t.type === 'TIME')?.value
@@ -323,13 +312,10 @@ export function parse(input: string, nameAt: NameAt = () => 0, isFiller: IsFille
   const unreadable = [...unread, ...numbers]
   if (unreadable.length > 0 && !clock && !isRelative) return fail(`Can't tell when ${quote(unreadable[0])} is. Try one day or one time.`)
 
-  const { dateModifier, weekday, start, unused: otherDays } = pickDay(named, isRelative)
-  const starts = [!isRelative && range, start].filter((words): words is string => !!words)
-  const unused = [isRelative && (range ?? clock), otherTime, ...otherDays, ...unreadable].filter((words): words is string => !!words)
-  const notes = [
-    ...(starts.length > 0 ? [`start of ${starts.map(quote).join(' and ')}`] : []),
-    ...(unused.length > 0 ? [`${unused.map(quote).join(' and ')} ignored`] : []),
-  ]
+  const { kept, otherDays } = pickDay(named, isRelative)
+  const isWords = (words: string | false | null | undefined): words is string => !!words
+  const starts = [!isRelative && range, kept?.isStart && kept.words].filter(isWords)
+  const ignored = [isRelative && (range ?? clock), ...otherTimes, ...unreadable].filter(isWords)
 
   // Separate noise from signal
   const noiseTokens = afterDateMod.filter((t) => t.type === 'NOISE')
@@ -345,9 +331,10 @@ export function parse(input: string, nameAt: NameAt = () => 0, isFiller: IsFille
   const isBackwards = isAskedBackwards(allTokens)
   const build = (found: Extracted): ParsedQuery => ({
     ...buildParsedQuery(isBackwards ? backwards(found) : found, relativeMinutes, isVisitorsTime(afterDateMod)),
-    dateModifier,
-    ...(weekday && { weekday }),
-    ...(notes.length > 0 && { notes }),
+    dateModifier: kept?.day ?? null,
+    ...(otherDays.length > 0 && { otherDays }),
+    ...(ignored.length > 0 && { ignored }),
+    ...(starts.length > 0 && { notes: [`start of ${starts.map(quote).join(' and ')}`] }),
   })
   const patternResult = tryPatternMatch(cleanedTokens)
   if (patternResult) {

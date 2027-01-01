@@ -34,6 +34,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - No other day or number is dropped unsaid either. The card tells what it left out of
   `tomorrow 14 march`, that `31 april` is shown as the 30th, and that 14 March is no
   Friday. A search with nothing else to go on, such as `25:00`, is an error
+- After a reload, the search bar keeps the day of a search without a time:
+  `in two weeks Oslo to Delhi`
 - On the day the clocks go forward, `2:30am tomorrow` stays 2:30
 - `29 february` waits for the next leap year, `tomorrow evening 8` is 8pm, and
   `15:30 march 14` is the 14th, not the 30th

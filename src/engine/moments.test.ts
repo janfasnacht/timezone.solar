@@ -3,6 +3,7 @@ import { DateTime, Settings } from 'luxon'
 import { convert, moveResult, replaceInResult, swapResult } from './converter'
 import { loadPlacesFor, readQuery } from './read-query'
 import { resolveLocation } from './resolver'
+import { buildCanonicalParams } from '../lib/canonicalUrl'
 
 /**
  * Searches put together from parts, answered as the app does. What they check is
@@ -69,6 +70,54 @@ describe('the same moment in other words', () => {
   })
 })
 
+describe('two names for one day', () => {
+  /** Every way to name the day `days` from `now`. */
+  const namesOf = (now: DateTime, days: number) => {
+    const day = now.plus({ days })
+    const weeks = Math.round(day.startOf('week').diff(now.startOf('week'), 'weeks').weeks)
+    const week = { [-1]: 'last', 0: 'this', 1: 'next' }[weeks]
+    const months = (day.year - now.year) * 12 + day.month - now.month
+    return [
+      day.toFormat('d LLLL'), day.toFormat('LLLL d yyyy'), day.toFormat('cccc'),
+      days < 0 ? `${-days} days ago` : days > 0 ? `in ${days} days` : 'today',
+      ...(days === 1 ? ['tomorrow'] : days === -1 ? ['yesterday'] : []),
+      ...(week ? [`${day.toFormat('cccc')} ${week} week`] : []),
+      ...(weeks === 1 ? ['next week'] : weeks === -1 ? ['last week'] : []),
+      ...(months === 1 ? ['next month'] : months === -1 ? ['last month'] : []),
+      ...(day.year === now.year + 1 ? ['next year'] : day.year === now.year - 1 ? ['last year'] : []),
+    ]
+  }
+  // What says too little alone, and is settled by the other.
+  const isVague = (name: string) => /^(?:\w+day|(?:next|last) (?:week|month|year))$/.test(name) && !/^(?:to|yester)day$/.test(name)
+
+  // Two weekdays are two days: `friday or monday next week`.
+  const isWeekday = (name: string) => /^\w+day\b/.test(name) && !/^(?:to|yester)day$/.test(name)
+
+  it.each(['2027-01-06T11:00:00Z', '2026-12-30T11:00:00Z', '2028-02-28T11:00:00Z'])('agree, asked at %s', async (at) => {
+    const now = DateTime.fromISO(at, { zone: 'Europe/Oslo' })
+    for (let days = -20; days <= 40; days++) {
+      const names = namesOf(now, days)
+      for (const one of names) for (const other of names) {
+        if (one === other || (isVague(one) && isVague(other)) || (isWeekday(one) && isWeekday(other))) continue
+        const query = `${one} ${other} 3pm Oslo to Delhi`
+        expect(await answer(query, at), query).toEqual({ moment: `${now.plus({ days }).toISODate()}T15:00`, notes: [] })
+      }
+    }
+  }, 60_000)
+
+  it('settle the year', async () => {
+    expect(await answer('14 march next year 3pm Oslo', WEDNESDAY_NOON)).toEqual({ moment: '2028-03-14T15:00', notes: [] })
+    expect(await answer('14 march last year 3pm Oslo', WEDNESDAY_NOON)).toEqual({ moment: '2026-03-14T15:00', notes: [] })
+  })
+
+  it('reach whoever opens the link later', () => {
+    Settings.now = () => Date.parse(WEDNESDAY_NOON)
+    const place = (name: string) => resolveLocation(name)!.primary
+    const result = convert({ ...readQuery('yesterday 5 january 3pm Oslo to Delhi').parsed!, source: place('Oslo'), target: place('Delhi') })
+    expect(buildCanonicalParams(result)?.get('d')).toBe('2027-01-05')
+  })
+})
+
 describe('what is not used is noted, not dropped', () => {
   it.each([
     // Another day than the one beside it.
@@ -105,6 +154,10 @@ describe('what is not used is noted, not dropped', () => {
     ['today or tomorrow 3pm', '2027-01-06T15:00', ['“tomorrow” ignored']],
     ['saturday and friday 3pm', '2027-01-09T15:00', ['“friday” ignored']],
     ['in 2 hours tomorrow 3pm', '2027-01-06T14:00', ['“3pm” and “tomorrow” ignored']],
+    ['9-5 march 14', '2027-03-14T09:00', ['start of “9-5”']],
+    ['14.-16. march 3pm', '2027-03-14T15:00', ['start of “14.-16. march”']],
+    ['a week from friday 3pm', '2027-01-08T15:00', ['“a week from” ignored']],
+    ['3pm, 4pm or 5pm', '2027-01-06T15:00', ['“4pm” and “5pm” ignored']],
     // What the calendar says.
     ['31 april 3pm', '2027-04-30T15:00', ['no April 31, so April 30']],
     ['30 february 3pm', '2027-02-28T15:00', ['no February 30, so February 28']],
@@ -165,16 +218,19 @@ describe('a second time is noted, and the first answered', () => {
     ['noon to midnight', '12:00', ['start of “noon to midnight”']],
     // Two times without a range. A number alone gives way.
     ['3pm and 4pm', '15:00', ['“4pm” ignored']],
+    ['3pm or 4pm', '15:00', ['“4pm” ignored']],
+    ['3 or 4pm', '15:00', ['“4pm” ignored']],
+    ['3pm through 5pm', '15:00', ['start of “3pm through 5pm”']],
     ['7 3pm', '15:00', ['“7” ignored']],
     ['3pm 7', '15:00', ['“7” ignored']],
     // One time, said twice.
-    ['12pm noon', '12:00', undefined],
-  ])('%s', (words, clock, notes) => {
+    ['12pm noon', '12:00', []],
+  ])('%s', async (words, clock, notes) => {
     for (const frame of FRAMES) {
       const { parsed } = readQuery(frame.replace('X', words))
       const [hour, minute] = clock.split(':').map(Number)
       expect(parsed?.time, frame).toEqual({ type: 'absolute', hour, minute })
-      expect(parsed?.notes, frame).toEqual(notes)
+      expect((await answer(frame.replace('X', words), WEDNESDAY_NOON)).notes, frame).toEqual(notes)
       // `to` in a range is no direction.
       expect(parsed?.sourceLocation, frame).toBe('Oslo')
     }

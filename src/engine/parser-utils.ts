@@ -1,4 +1,4 @@
-import type { Token, DayOfWeek, DateModifier, AbsoluteDate, DaysFromToday } from './types'
+import type { Token, DayOfWeek, DateModifier, AbsoluteDate, DaysFromToday, NamedDay } from './types'
 import { DATE_MODIFIERS, NAMED_TIMES } from './constants'
 
 const TIME_REGEX = /^(\d{1,2})([:.](\d{2}))?\s*(am|pm)?$/i
@@ -73,14 +73,6 @@ export function mergeLocationTokens(tokens: Token[]): Token[] {
 
 // --- Pre-processing: extract relative time and strip noise from raw input ---
 
-/** A day the query names. `day` is null when no calendar has it: `45 march`. */
-export interface NamedDay {
-  words: string
-  day: DateModifier
-  /** The first day of what the words say: `next week`, `friday to sunday`. */
-  isStart?: boolean
-}
-
 interface PreprocessResult {
   cleaned: string
   relativeMinutes: number | null
@@ -90,6 +82,8 @@ interface PreprocessResult {
   /** Words about time that do not say when, and are not in `cleaned`: `every week`, `2 hours`. */
   unread: string[]
 }
+
+export const quote = (words: string) => `“${words.trim()}”`
 
 const MONTH_NAMES: Record<string, number> = {
   january: 1, jan: 1,
@@ -171,10 +165,10 @@ const weekday = (name: string, anchor: 'next' | 'this' | 'last' | 'bare' | `${We
 /** A time that cannot be a date, nor the offset in `UTC+5:30`. `5.30pm` does not count: who writes that may write `3.30` too. */
 const CLOCK = new RegExp(`(?<![\\d.+-])\\d{1,2}(?::\\d{2}|(?::\\d{2})?[ap]m\\b|\\s+(?:in the|at night|tonight))|\\b(?:${NAMED_TIME})\\b`, 'i')
 
-const startOf = (day: DateModifier) => ({ start: day })
+const startOf = (day: DateModifier, lasts?: NamedDay['lasts']) => ({ start: day, lasts })
 const TO = '[-–—]|(?:to|until|till|through)(?![\\p{L}])'
 /** The rest of `14-16 march`. */
-const TO_DAY = `\\s*(?:${TO}|(?:and|or)(?![\\p{L}]))\\s*\\d{1,2}(?![\\d:.]|[ap]m)(?:st|nd|rd|th)?`
+const TO_DAY = `\\s*(?:${TO}|(?:and|or)(?![\\p{L}]))\\s*(\\d{1,2})(?!\\d|[:.]\\d|[ap]m)(?:st|nd|rd|th|\\.)?`
 
 /**
  * Every way to name a day, tried in this order. Each is taken out before the
@@ -182,7 +176,7 @@ const TO_DAY = `\\s*(?:${TO}|(?:and|or)(?![\\p{L}]))\\s*\\d{1,2}(?![\\d:.]|[ap]m
  * gets the groups and the rest of the query, and returns undefined when the
  * words are no day after all.
  */
-const DAY_READERS: [RegExp, (groups: string[], rest: string) => DateModifier | { start: DateModifier } | undefined][] = [
+const DAY_READERS: [RegExp, (groups: string[], rest: string) => DateModifier | ReturnType<typeof startOf> | undefined][] = [
   [/\b(\d{4})([-/.])(\d{1,2})\2(\d{1,2})\b/g, ([year, , month, day]) => calendarDay(Number(year), Number(month), Number(day))],
   // One number may only fit the day; otherwise the user's own locale decides.
   [/\b(\d{1,2})(?:\/(\d{1,2})(?:\/(\d{4}|\d{2})|,?\s+((?:19|20)\d{2}))?|-(\d{1,2})-(\d{4}))\b/g, ([first, slashed, slashedYear, looseYear, dashed, dashedYear]) => {
@@ -198,10 +192,15 @@ const DAY_READERS: [RegExp, (groups: string[], rest: string) => DateModifier | {
       : undefined,
   ],
   // Not `6th of October City`, in Egypt.
-  [word(`(?<![:.])(\\d{1,2})(?:st|nd|rd|th|\\.)?(${TO_DAY})?\\s+(?:of\\s+)?(${MONTH_PATTERN})(?!\\s+city)(?:,?\\s*(\\d{4}))?`, 'gi'),
-    ([day, last, month, year]) => dayOfMonth(day, last, month, year)],
-  [word(`(${MONTH_PATTERN})\\s+(?:the\\s+)?(\\d{1,2})(?![:.]\\d)(?:st|nd|rd|th)?(${TO_DAY})?(?:,?\\s*(\\d{4}))?`, 'gi'),
-    ([month, day, last, year]) => dayOfMonth(day, last, month, year)],
+  [word(`(?<![:.])(\\d{1,2})(?:st|nd|rd|th|\\.)?${TO_DAY}\\s+(?:of\\s+)?(${MONTH_PATTERN})(?!\\s+city)(?:,?\\s*(\\d{4}))?`, 'gi'),
+    ([day, last, month, year]) => firstOfDays(day, last, month, year)],
+  [word(`(${MONTH_PATTERN})\\s+(?:the\\s+)?(\\d{1,2})(?![:.]\\d)(?:st|nd|rd|th)?${TO_DAY}(?:,?\\s*(\\d{4}))?`, 'gi'),
+    ([month, day, last, year]) => firstOfDays(day, last, month, year)],
+  // The 5 of `9-5 march 14` is a time.
+  [word(`(?<![:.]|\\d\\s*(?:${TO})\\s*)(\\d{1,2})(?:st|nd|rd|th|\\.)?\\s+(?:of\\s+)?(${MONTH_PATTERN})(?!\\s+city)(?:,?\\s*(\\d{4}))?`, 'gi'),
+    ([day, month, year]) => calendarDay(expandYear(year), MONTH_NAMES[month.toLowerCase()], Number(day))],
+  [word(`(${MONTH_PATTERN})\\s+(?:the\\s+)?(\\d{1,2})(?![:.]\\d)(?:st|nd|rd|th)?(?:,?\\s*(\\d{4}))?`, 'gi'),
+    ([month, day, year]) => calendarDay(expandYear(year), MONTH_NAMES[month.toLowerCase()], Number(day))],
   [word(`(${DAY_PATTERN})\\s+(?:of\\s+)?(this|next|last)\\s+week`, 'gi'), ([day, week]) => weekday(day, `${week.toLowerCase() as Week}-week`)],
   [word(`(this|next|last)\\s+week,?\\s+(?:on\\s+)?(${DAY_PATTERN})`, 'gi'), ([week, day]) => weekday(day, `${week.toLowerCase() as Week}-week`)],
   [word(`(?:this\\s+)?coming\\s+(${DAY_PATTERN})`, 'gi'), ([day]) => weekday(day, 'next')],
@@ -214,18 +213,20 @@ const DAY_READERS: [RegExp, (groups: string[], rest: string) => DateModifier | {
   [word('(next|last)(?=\\s+(?:morning|afternoon|evening|night))', 'gi'), ([side], rest) =>
     new RegExp(`\\d|\\b(?:${NAMED_TIME})\\b`, 'i').test(rest) ? (/last/i.test(side) ? 'yesterday' : 'tomorrow') : undefined],
   [word('(?<!every\\s+)(?:(this|coming|next|last)\\s+|(?:on|at|in)\\s+the\\s+)?weekend', 'gi'), ([side]) =>
-    startOf(weekday('saturday', /next/i.test(side) ? 'next' : /last/i.test(side) ? 'last-week' : 'this-week'))],
+    startOf(weekday('saturday', /next/i.test(side) ? 'next' : /last/i.test(side) ? 'last-week' : 'this-week'), { days: 2 })],
   [word('(next|following|coming|last)\\s+(week|month|year)', 'gi'), ([side, unit]) => {
     const isLast = /last/i.test(side)
-    if (/week/i.test(unit)) return startOf(weekday('monday', isLast ? 'last-week' : 'next-week'))
+    if (/week/i.test(unit)) return startOf(weekday('monday', isLast ? 'last-week' : 'next-week'), { days: 7 })
     const from = unit.toLowerCase() as 'month' | 'year'
-    return startOf({ type: 'days', days: 0, months: (isLast ? -1 : 1) * (from === 'year' ? 12 : 1), from })
+    const months = from === 'year' ? 12 : 1
+    return startOf({ type: 'days', days: 0, months: isLast ? -months : months, from }, { months })
   }],
 ]
 
-function dayOfMonth(day: string, last: string | undefined, month: string, year: string | undefined) {
-  const date = calendarDay(expandYear(year), MONTH_NAMES[month.toLowerCase()], Number(day))
-  return last ? startOf(date) : date
+/** `14-16 march`, but not the 9 and 5 of `9-5 march 14`. */
+function firstOfDays(day: string, last: string, month: string, year: string | undefined) {
+  if (Number(last) <= Number(day)) return undefined
+  return startOf(calendarDay(expandYear(year), MONTH_NAMES[month.toLowerCase()], Number(day)))
 }
 
 const NUMBER_WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
@@ -278,7 +279,8 @@ const UNREAD = word(
   '(?:every\\s+)?weekends?' +
   '|(?:next|last|every|coming|following)\\s+(?:days?|weeks?|months?|years?|mornings?|afternoons?|evenings?|nights?)' +
   `|in\\s+(?:${AMOUNT})\\s+(?:months?|years?)` +
-  '|\\d+(?:\\.\\d+)?\\s*(?:hours?|hrs?|minutes?|mins?|days?|weeks?|months?|years?)(?:\\s+(?:ago|later))?',
+  '|\\d+(?:\\.\\d+)?\\s*(?:hours?|hrs?|minutes?|mins?|days?|weeks?|months?|years?)(?:\\s+(?:ago|later))?' +
+  `|(?:${AMOUNT})\\s+(?:days?|weeks?|months?|years?)\\s+from`,
   'gi',
 )
 
@@ -296,7 +298,7 @@ function takeDays(input: string): { cleaned: string; days: NamedDay[] } {
       const day = read(found, query.replace(words, ' '))
       if (day === undefined) return words
       const isStart = typeof day === 'object' && day !== null && 'start' in day
-      days.push({ words, ...(isStart ? { day: day.start, isStart } : { day }) })
+      days.push({ words, ...(isStart ? { day: day.start, isStart, ...(day.lasts && { lasts: day.lasts }) } : { day }) })
       return ` ${String.fromCharCode(MARK + days.length - 1)} `
     })
   }
@@ -368,14 +370,14 @@ function normalizePartOfDay(input: string): string {
 
 const RANGE_END = `(?:\\d{1,2}(?:[:.]\\d{2})?(?:[ap]m)?|${NAMED_TIME})`
 const RANGE = new RegExp(
-  `(?<![\\p{L}\\d:.+/-])(?:(${RANGE_END})\\s*(?:[-–—]|\\b(?:to|until|till)\\b)\\s*(${RANGE_END})|between\\s+(${RANGE_END})\\s+and\\s+(${RANGE_END}))(?![\\p{L}\\d:/-]|\\.\\d)`,
+  `(?<![\\p{L}\\d:.+/-])(?:(${RANGE_END})\\s*(?:[-–—]|\\b(?:to|until|till|through|(or|and))\\b)\\s*(${RANGE_END})|between\\s+(${RANGE_END})\\s+and\\s+(${RANGE_END}))(?![\\p{L}\\d:/-]|\\.\\d)`,
   'iu',
 )
 
-/** `9-5` and `3 to 4pm` are read as their start. A start without am or pm is the last one before the end. */
+/** `9-5` and `3 to 4pm` are read as their start, and `3 or 4pm` as two times. A start without am or pm is the last one before the end. */
 function takeRange(input: string): { cleaned: string; range: string | null } {
   const found = input.match(RANGE)
-  const [first, last] = found ? [found[1] ?? found[3], found[2] ?? found[4]] : ['', '']
+  const [first, last] = found ? [found[1] ?? found[4], found[3] ?? found[5]] : ['', '']
   const from = parseTimeToken(first)
   const to = parseTimeToken(last)
   if (!found || !from || !to) return { cleaned: input, range: null }
@@ -388,7 +390,9 @@ function takeRange(input: string): { cleaned: string; range: string | null } {
     const before = (end - (from.hour * 60 + from.minute) + 2 * halfDay) % halfDay || halfDay
     start += (end - before + 2 * halfDay) % (2 * halfDay) < halfDay ? 'am' : 'pm'
   }
-  return { cleaned: input.replace(found[0], start), range: found[0] }
+  return found[2]
+    ? { cleaned: input.replace(found[0], `${start} ${last}`), range: null }
+    : { cleaned: input.replace(found[0], start), range: found[0] }
 }
 
 export function preprocess(input: string): PreprocessResult {

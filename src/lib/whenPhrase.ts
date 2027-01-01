@@ -46,10 +46,10 @@ export function whenPhrase(target: DateTime, now: DateTime, use24h: boolean): st
   return date ? `${time} ${date}` : time
 }
 
-/** Every phrasing of the moment, shortest first. */
-export function whenPhraseCandidates(target: DateTime, now: DateTime, use24h: boolean): string[] {
-  const time = timePhrase(target, use24h)
-  return dateRungs(target, now).map((date) => (date ? `${time} ${date}` : time))
+/** Every phrasing of the moment, shortest first. `isLive` leaves the time out: `tomorrow` is then this time tomorrow. */
+export function whenPhraseCandidates(target: DateTime, now: DateTime, use24h: boolean, isLive = false): string[] {
+  const time = isLive ? '' : timePhrase(target, use24h)
+  return dateRungs(target, now).map((date) => `${time} ${date ?? ''}`.trim())
 }
 
 function stubLocation(iana: string, displayName: string): LocationRef {
@@ -90,8 +90,9 @@ export function verifiedWhenPhrase(
   from: string,
   to: string,
   sourceIana: string,
+  isLive = false,
 ): string {
-  const candidates = whenPhraseCandidates(target, now, use24h)
+  const candidates = whenPhraseCandidates(target, now, use24h, isLive)
   // Compared as instants, so the zone it came back in doesn't matter.
   const wanted = target.startOf('minute').toMillis()
 

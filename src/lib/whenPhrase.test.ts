@@ -87,6 +87,11 @@ describe('verifiedWhenPhrase — the shortest phrase that provably round-trips',
     expect(verify(at('2027-03-14T09:00'), true)).toBe('09:00 14 march 2027')
   })
 
+  it('names only the day when no time was asked for', () => {
+    const live = (days: number) => verifiedWhenPhrase(now.plus({ days }), now, false, 'nyc', 'london', zone, true)
+    expect([0, 1, -1, 3, 14, -14, 200].map(live)).toEqual(['', 'tomorrow', 'yesterday', 'friday', '29 september', '1 september 2026', '3 april 2027'])
+  })
+
   it('never returns a phrase that lands on a different instant', () => {
     const targets = [
       '2026-09-15T00:30', '2026-09-15T09:00', '2026-09-15T12:00', '2026-09-15T23:45',

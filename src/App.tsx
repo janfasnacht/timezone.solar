@@ -55,10 +55,10 @@ function queryWords(result: ConversionResult) {
 /** An answer as a search that leads back to it. */
 function writeQuery(result: ConversionResult, use24h: boolean) {
   const { from, to } = queryWords(result)
-  if (result.intent.time.type === 'now') return `${from} to ${to}`
   const zone = result.source.iana
   const at = DateTime.fromISO(result.sourceDateTime, { zone })
-  return `${verifiedWhenPhrase(at, DateTime.now().setZone(zone), use24h, from, to, zone)} ${from} to ${to}`
+  const isLive = result.intent.time.type === 'now'
+  return `${verifiedWhenPhrase(at, DateTime.now().setZone(zone), use24h, from, to, zone, isLive)} ${from} to ${to}`.trim()
 }
 
 const layerVisible = { opacity: 1, scale: 1, visibility: 'visible' } as const

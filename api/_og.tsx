@@ -66,7 +66,7 @@ export function runConversion(q: string): ConversionResult | null {
   const target = placeOf(parsed.targetLocation)
   if (!source || !target) return null
 
-  return convert({ source, target, time: parsed.time, dateModifier: parsed.dateModifier })
+  return convert({ source, target, time: parsed.time, dateModifier: parsed.dateModifier, otherDays: parsed.otherDays })
 }
 
 function BrandedCard() {
