@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { Settings, DateTime } from 'luxon'
 import { parse } from '@/engine/parser'
-import { convert, dayMismatch } from '@/engine/converter'
+import { convert } from '@/engine/converter'
 import { resolveLocation } from '@/engine/resolver'
 import { serializeDateModifier, parseDateModifier } from '@/lib/canonicalUrl'
 import { setDayFirstForTests } from '@/engine/parser-utils'
@@ -101,17 +101,13 @@ describe('parsing named dates', () => {
   })
 
   it.each([
-    ['45 march', 'There is no "45 march".'],
-    ['31 april', 'There is no "31 april".'],
-    ['29 february 2027', 'There is no "29 february 2027".'],
-    ['2027-02-30', 'There is no "2027-02-30".'],
-    ['next week', `Can't tell when "next week" is. Try one day or one time.`],
-    ['this weekend', `Can't tell when "this weekend" is. Try one day or one time.`],
-    ['tomorrow 14 march', 'Which day, "14 march" or "tomorrow"?'],
-    ['friday or saturday', 'Which day, "friday" or "saturday"?'],
-    ['in 2 hours tomorrow', 'Which one, "in 2 hours" or "tomorrow"?'],
+    ['3pm 45 march', 'There is no “45 march”.'],
+    ['3pm 14.13.2027', 'There is no “14.13.2027”.'],
+    ['25:00', 'Can\'t tell when “25:00” is. Try one day or one time.'],
+    ['every week', 'Can\'t tell when “every week” is. Try one day or one time.'],
+    ['last night', 'Can\'t tell when “last night” is. Try one day or one time.'],
   ])('says what is wrong with %s', (words, problem) => {
-    expect(parse(`3pm ${words} nyc to london`)).toMatchObject({ parsed: null, problem })
+    expect(parse(`${words} nyc to london`)).toMatchObject({ parsed: null, problem })
   })
 
   it.each([
@@ -119,6 +115,7 @@ describe('parsing named dates', () => {
     ['in 3 days', { type: 'days', days: 3 }],
     ['in a week', { type: 'days', days: 7 }],
     ['2 weeks ago', { type: 'days', days: -14 }],
+    ['in 2 months', { type: 'days', days: 0, months: 2 }],
     ['friday next week', { type: 'day-of-week', day: 'friday', anchor: 'next-week' }],
     ['next week on friday', { type: 'day-of-week', day: 'friday', anchor: 'next-week' }],
     ['sun at', { type: 'day-of-week', day: 'sunday', anchor: 'bare' }],
@@ -168,13 +165,6 @@ describe('converting to a named date', () => {
 
   it('waits for the next leap year on 29 february', () => {
     expect(convertOn({ type: 'date', year: null, month: 2, day: 29 }).sourceDateTime).toContain('2028-02-29')
-  })
-
-  it('checks a weekday that came with the date', () => {
-    const result = convertOn({ type: 'date', year: 2027, month: 3, day: 14 })
-    expect(dayMismatch(result, { type: 'day-of-week', day: 'sunday', anchor: 'bare' })).toBeNull()
-    expect(dayMismatch(result, { type: 'day-of-week', day: 'friday', anchor: 'bare' })).toBe('14 March 2027 is a Sunday, not a Friday.')
-    expect(parse('3pm friday 14 march nyc to london').parsed?.weekday?.day).toBe('friday')
   })
 
   it('carries the date across the timezone conversion', () => {

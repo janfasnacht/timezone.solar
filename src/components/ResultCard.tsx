@@ -148,9 +148,11 @@ export function ResultCard({ result, matchType, onSwap, onChoosePlace }: ResultC
         {/* No DST note: the abbreviation already carries it — EDT vs EST, BST
             vs GMT. Only an upcoming transition is worth spelling out, which is
             what dstWarning below does. */}
-        {/* DST Warning */}
-        {dstWarning && (
-          <p className="mt-2 text-xs text-muted-foreground">{dstWarning}</p>
+        {(result.notes.length > 0 || dstWarning) && (
+          <div className="mt-3 space-y-0.5 font-serif text-[0.85rem] italic text-muted-foreground">
+            {result.notes.map((note) => <p key={note}>{note}</p>)}
+            {dstWarning && <p>{dstWarning}</p>}
+          </div>
         )}
 
       </div>

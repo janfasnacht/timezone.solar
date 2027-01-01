@@ -53,19 +53,15 @@ function getDayBoundary(sourceDt: DateTime, targetDt: DateTime): ConversionResul
  * year rolls forward, which is what "the 14th of March" means in September.
  */
 function applyAbsoluteDate(dt: DateTime, date: AbsoluteDate): DateTime {
-  // A day the month does not have would be moved to the last one it has.
-  const inYear = (year: number) => {
-    const moved = dt.set({ year, month: date.month, day: date.day })
-    return moved.isValid && moved.day === date.day ? moved : null
-  }
-  if (date.year !== null) return inYear(date.year) ?? dt
+  // A day the month does not have, `31 april`, is the last one it has.
+  const inYear = (year: number) =>
+    dt.set({ year, month: date.month, day: Math.min(date.day, DateTime.utc(year, date.month).daysInMonth ?? 31) })
+  if (date.year !== null) return inYear(date.year)
 
-  // 29 February may be up to eight years away.
-  for (let year = dt.year; year <= dt.year + 8; year++) {
-    const moved = inYear(year)
-    if (moved && moved.startOf('day') >= dt.startOf('day')) return moved
-  }
-  return dt
+  const isLeapDay = date.month === 2 && date.day === 29
+  let year = dt.year
+  while (inYear(year).startOf('day') < dt.startOf('day') || (isLeapDay && inYear(year).day !== 29)) year++
+  return inYear(year)
 }
 
 function getDstNote(sourceDt: DateTime, targetDt: DateTime): string | null {
@@ -104,6 +100,7 @@ function resultAt(intent: ConversionIntent, sourceDt: DateTime): ConversionResul
     targetDateTime: targetDt.toISO() ?? '',
     anchoredToTomorrow: false,
     anchorNote: null,
+    notes: [],
   }
 }
 
@@ -132,7 +129,7 @@ function sourceMoment({ sourceDateTime, source }: ConversionResult): DateTime {
 
 /** The same two places at another moment, or now. Their names are not read again. */
 export function moveResult({ intent, source }: ConversionResult, to: DateTime | null): ConversionResult {
-  if (!to) return convert({ ...intent, time: { type: 'now' }, dateModifier: null })
+  if (!to) return convert({ source: intent.source, target: intent.target, time: { type: 'now' }, dateModifier: null })
   const moment = to.setZone(source.iana)
   return resultAt(intentAt(moment, intent.source, intent.target, intent.dateModifier !== null), moment)
 }
@@ -146,7 +143,7 @@ export function swapResult({ intent, target, targetDateTime }: ConversionResult)
 /** Another place on one side. A new source gives the time asked for a new meaning; a new target does not. */
 export function replaceInResult(result: ConversionResult, side: 'source' | 'target', place: LocationRef): ConversionResult {
   const intent = { ...result.intent, [side]: place }
-  return side === 'source' ? convert(intent) : resultAt(intent, sourceMoment(result))
+  return side === 'source' ? convert(intent) : { ...resultAt(intent, sourceMoment(result)), notes: result.notes }
 }
 
 /** The answer as it reads now: without a time it follows the clock, with one only `in 2 hours` counts down. */
@@ -190,7 +187,11 @@ function onDay(dt: DateTime, day: DateModifier): DateTime {
   if (day === 'tomorrow') return dt.plus({ days: 1 })
   if (day === 'yesterday') return dt.minus({ days: 1 })
   switch (day.type) {
-    case 'days': return dt.plus({ days: day.days })
+    case 'days': {
+      const moved = dt.plus({ months: day.months ?? 0, days: day.days })
+      if (!day.from) return moved
+      return moved.set(day.from === 'year' ? { month: 1, day: 1 } : { day: 1 })
+    }
     case 'day-of-week': return dt.plus({ days: dayOfWeekOffset(day, dt.weekday) })
     case 'date': return applyAbsoluteDate(dt, day)
   }
@@ -198,28 +199,32 @@ function onDay(dt: DateTime, day: DateModifier): DateTime {
 
 /**
  * What to say when the answer is not on the day asked for, which only shows once
- * the place is known: `friday 14 march` on a Sunday, `in 9 hours today` past
- * midnight, a date the calendar or the place skipped.
+ * the place is known: `31 april`, `friday 14 march` on a Sunday, `in 9 hours
+ * today` past midnight, a day the place skipped.
  */
-export function dayMismatch(result: ConversionResult, weekday?: DayOfWeekModifier): string | null {
-  const { time, dateModifier } = result.intent
-  const moment = sourceMoment(result)
-  const today = DateTime.now().setZone(result.source.iana)
-  const date = (dt: DateTime) => dt.toFormat('d LLLL yyyy')
+function dayNotes({ source, time, dateModifier, weekday }: ConversionIntent, moment: DateTime, now: DateTime): string[] {
+  const today = now.setZone(source.iana)
+  const date = (dt: DateTime) => dt.toFormat(dt.year === today.year ? 'LLLL d' : 'LLLL d, yyyy')
+  const notes: string[] = []
 
   if (typeof dateModifier === 'object' && dateModifier?.type === 'date' && moment.day !== dateModifier.day) {
-    return `That date does not exist in ${result.source.city}.`
+    const { month, day } = dateModifier
+    // Samoa had no 30 December 2011, although December has one.
+    const where = day <= (DateTime.utc(moment.year, month).daysInMonth ?? 31) ? ` in ${source.displayName}` : ''
+    notes.push(`no ${DateTime.utc(2000, month).toFormat('LLLL')} ${day}${where}, so ${date(moment)}`)
   }
   if (time.type === 'relative' && dateModifier === 'today' && !moment.hasSame(today, 'day')) {
-    return `That is ${date(moment)} in ${result.source.city}, not today.`
+    notes.push(`${date(moment)} in ${source.displayName}, not today`)
   }
-  if (!weekday) return null
-  const name = `${weekday.day[0].toUpperCase()}${weekday.day.slice(1)}`
-  if (moment.weekday !== WEEKDAY_MAP[weekday.day]) return `${moment.toFormat("d LLLL yyyy 'is a' cccc")}, not a ${name}.`
-  // People differ on which one `next friday` is, and beside it the date settles that.
-  if (weekday.anchor === 'bare' || weekday.anchor === 'next') return null
-  const meant = onDay(today, weekday)
-  return moment.hasSame(meant, 'day') ? null : `Which day, ${date(moment)} or ${name} ${date(meant)}?`
+  if (weekday) {
+    const meant = onDay(today, weekday)
+    if (moment.weekday !== WEEKDAY_MAP[weekday.day]) notes.push(`${date(moment)} is a ${moment.toFormat('cccc')}`)
+    // People differ on which one `next friday` is, and beside it the date settles that.
+    else if (weekday.anchor !== 'bare' && weekday.anchor !== 'next' && !moment.hasSame(meant, 'day')) {
+      notes.push(`${date(moment)}, not ${date(meant)}`)
+    }
+  }
+  return notes
 }
 
 export function convert(intent: ConversionIntent): ConversionResult {
@@ -258,5 +263,5 @@ export function convert(intent: ConversionIntent): ConversionResult {
     sourceDt = onDay(now.setZone(source.iana), dateModifier)
   }
 
-  return { ...resultAt(intent, sourceDt), anchoredToTomorrow, anchorNote }
+  return { ...resultAt(intent, sourceDt), anchoredToTomorrow, anchorNote, notes: [...(intent.notes ?? []), ...dayNotes(intent, sourceDt, now)] }
 }

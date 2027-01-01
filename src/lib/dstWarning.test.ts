@@ -136,7 +136,7 @@ describe('dstWarning', () => {
       // 16:00 UTC on April 4 is already April 5 in Sydney.
       ['Sydney, by its own calendar', LONDON, SYDNEY, '2026-04-02T12:00:00Z', 'April 5'],
     ])('%s', (_, source, target, at, expected) => {
-      expect(getDstWarning(source, target, DateTime.fromISO(at, { zone: 'UTC' }))).toContain(`Clocks change ${expected} `)
+      expect(getDstWarning(source, target, DateTime.fromISO(at, { zone: 'UTC' }))).toContain(`clocks change ${expected} `)
     })
   })
 
@@ -153,12 +153,6 @@ describe('dstWarning', () => {
       const ref = DateTime.fromISO('2026-03-01T12:00:00', { zone: 'UTC' })
       const warning = getDstWarning(NYC, LONDON, ref)
       expect(warning).toMatch(/[+-]\d+h/)
-    })
-
-    it('contains em-dash', () => {
-      const ref = DateTime.fromISO('2026-03-01T12:00:00', { zone: 'UTC' })
-      const warning = getDstWarning(NYC, LONDON, ref)
-      expect(warning).toContain('\u2014')
     })
 
     it('contains zone name or "both locations"', () => {

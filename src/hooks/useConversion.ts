@@ -2,7 +2,7 @@ import { useState, useCallback, useMemo, useRef } from 'react'
 import { loadPlacesFor, readQuery } from '@/engine/read-query'
 import type { MatchType } from '@/engine/confidence'
 import { resolveLocation, resolvePlaceId } from '@/engine/resolver'
-import { convert, dayMismatch, refreshResult } from '@/engine/converter'
+import { convert, refreshResult } from '@/engine/converter'
 import { suggestPlace } from '@/engine/place-choices'
 import { loadLinkParts, placeOfZone, resolveLinkPart } from '@/engine/place-link'
 import type { CanonicalQuery } from '@/lib/canonicalUrl'
@@ -123,13 +123,8 @@ export function useConversion(): UseConversionReturn {
       resolved[side] = { ...found.primary, input: name }
     }
 
-    const conversionResult = convert({ ...resolved, time: parsed.time, dateModifier: parsed.dateModifier })
-    const mismatch = dayMismatch(conversionResult, parsed.weekday)
-    if (mismatch) {
-      setError({ type: 'parse', message: mismatch })
-      return
-    }
-    setAnswered(conversionResult)
+    const { time, dateModifier, weekday, notes } = parsed
+    setAnswered(convert({ ...resolved, time, dateModifier, weekday, notes }))
     setIsImplicitLocal(places.source === null || places.target === null)
   }, [])
 
@@ -180,9 +175,7 @@ export function useConversion(): UseConversionReturn {
         time: hour !== null && minute !== null ? { type: 'absolute', hour, minute } : { type: 'now' },
         dateModifier,
       })
-      const mismatch = dayMismatch(linked)
-      setError(mismatch ? { type: 'parse', message: mismatch } : null)
-      if (mismatch) return
+      setError(null)
       setAnswered(linked)
       onAnswer(linked)
     })

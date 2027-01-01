@@ -33,7 +33,7 @@ function dateModifierEqual(a: DateModifier, b: DateModifier): boolean {
   if (a.type === 'date' && b.type === 'date') {
     return a.year === b.year && a.month === b.month && a.day === b.day
   }
-  if (a.type === 'days' && b.type === 'days') return a.days === b.days
+  if (a.type === 'days' && b.type === 'days') return a.days === b.days && a.months === b.months && a.from === b.from
   if (a.type === 'day-of-week' && b.type === 'day-of-week') {
     return a.day === b.day && a.anchor === b.anchor
   }

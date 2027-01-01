@@ -6,7 +6,7 @@ import { gunzipSync } from 'node:zlib'
 import { loadPlacesFor, readQuery } from '../src/engine/read-query'
 import { resolveLocation } from '../src/engine/resolver'
 import { setPieceReader } from '../src/engine/city-table'
-import { convert, dayMismatch } from '../src/engine/converter'
+import { convert } from '../src/engine/converter'
 import { loadLinkParts, resolveLinkPart } from '../src/engine/place-link'
 import { placeLabel } from '../src/engine/place-label'
 import { parseDateModifier } from '../src/lib/canonicalUrl'
@@ -52,8 +52,7 @@ export function runCanonicalConversion(from: string, to: string, t: string, d?: 
     time: { type: 'absolute', hour, minute },
     dateModifier,
   }
-  const result = convert(intent)
-  return dayMismatch(result) ? null : result
+  return convert(intent)
 }
 
 export function runConversion(q: string): ConversionResult | null {
@@ -67,8 +66,7 @@ export function runConversion(q: string): ConversionResult | null {
   const target = placeOf(parsed.targetLocation)
   if (!source || !target) return null
 
-  const result = convert({ source, target, time: parsed.time, dateModifier: parsed.dateModifier })
-  return dayMismatch(result, parsed.weekday) ? null : result
+  return convert({ source, target, time: parsed.time, dateModifier: parsed.dateModifier })
 }
 
 function BrandedCard() {
