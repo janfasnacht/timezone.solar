@@ -111,8 +111,8 @@ describe('verifiedWhenPhrase — the shortest phrase that provably round-trips',
   })
 
   it('falls back to the most explicit rung rather than emitting a wrong one', () => {
-    // No candidate can survive a target the locations swallow, so the floor holds.
-    const phrase = verifiedWhenPhrase(at('2026-09-15T17:00'), now, false, 'nyc', '', zone)
+    // `same` is also a town, but the parser drops the word, so no candidate survives.
+    const phrase = verifiedWhenPhrase(at('2026-09-15T17:00'), now, false, 'nyc', 'same', zone)
     expect(phrase).toBe(whenPhraseCandidates(at('2026-09-15T17:00'), now, false).at(-1))
   })
 })

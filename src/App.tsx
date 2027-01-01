@@ -215,9 +215,12 @@ function App() {
     const next = replaceInResult(refreshResult(result), side, { ...place, input: name })
     const written = ({ input, displayName }: LocationRef) => [input ?? '', displayName]
     const query = replacePlace(currentInputValue, side, written(result.intent[side]), name)
-      // The home city is a source nobody typed, so it goes in front of the target.
+      // Nobody typed the home city, so a place instead of it goes beside the other one.
       ?? (side === 'source' && !source.input
         ? replacePlace(currentInputValue, 'target', written(target), `${name} to ${queryWords(result).to}`)
+        : null)
+      ?? (side === 'target' && !target.input
+        ? replacePlace(currentInputValue, 'source', written(source), `${queryWords(result).from} to ${name}`)
         : null)
       // Not there while the search bar is being edited.
       ?? writeQuery(next, use24h)

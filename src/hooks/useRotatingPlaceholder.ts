@@ -61,7 +61,7 @@ export interface GeneratedExample {
 //   "Chicago to New York"     — two places, no time         15%
 //   "Tokyo"                   — current time somewhere      15%
 //   "noon Tokyo to London"    — time city to city           15%
-//   "6pm in Tokyo"            — time in city (user's tz)    12%
+//   "6pm in Tokyo"            — time in city, shown in ours 12%
 //   "14 march 3pm Berlin"     — absolute date               12%
 //   "in 2 hours in Berlin"    — relative time               10%
 //   "3pm JFK to LHR"          — time IATA to IATA            8%

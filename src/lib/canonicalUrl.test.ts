@@ -103,6 +103,16 @@ describe('buildCanonicalParams', () => {
     expect(params!.get('d')).toBe('tomorrow')
   })
 
+  it('links the date of a day that was counted from today', () => {
+    for (const dateModifier of [
+      { type: 'days', days: 3 } as const,
+      { type: 'day-of-week', day: 'friday', anchor: 'next-week' } as const,
+    ]) {
+      const result = makeResult({ intent: { ...makeResult().intent, dateModifier } })
+      expect(buildCanonicalParams(result)!.get('d')).toBe(result.sourceDateTime.slice(0, 10))
+    }
+  })
+
   it('returns params without t for now time', () => {
     const result = makeResult({
       intent: { ...makeResult().intent, time: { type: 'now' } },

@@ -44,7 +44,17 @@ describe('runConversion', () => {
   })
 
   it('starts from UTC when the query names no source', () => {
-    expect(runConversion('3pm in London')!.source.iana).toBe('UTC')
+    expect(runConversion('in 2 hours in London')!.source.iana).toBe('UTC')
+  })
+
+  it('answers in UTC for a time in one place', () => {
+    const { source, target } = runConversion('3pm in Tokyo')!
+    expect([source.iana, target.iana]).toEqual(['Asia/Tokyo', 'UTC'])
+  })
+
+  it('has no answer where the page shows an error', () => {
+    expect(runConversion('3pm London to Xyzzyx')).toBeNull()
+    expect(runConversion('friday 14 march 2027 3pm London')).toBeNull()
   })
 
   describe('passthrough', () => {

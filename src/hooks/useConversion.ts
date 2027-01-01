@@ -2,14 +2,14 @@ import { useState, useCallback, useMemo, useRef } from 'react'
 import { loadPlacesFor, readQuery } from '@/engine/read-query'
 import type { MatchType } from '@/engine/confidence'
 import { resolveLocation, resolvePlaceId } from '@/engine/resolver'
-import { convert, refreshResult } from '@/engine/converter'
+import { convert, dayMismatch, refreshResult } from '@/engine/converter'
 import { suggestPlace } from '@/engine/place-choices'
 import { loadLinkParts, placeOfZone, resolveLinkPart } from '@/engine/place-link'
 import type { CanonicalQuery } from '@/lib/canonicalUrl'
 import { replacePlace } from '@/lib/replacePlace'
 import { useMinuteTick } from '@/hooks/useMinuteTick'
 import { getSnapshot } from '@/lib/preferences'
-import type { ConversionResult, ConversionError, LocationRef, ConversionIntent } from '@/engine/types'
+import type { ConversionResult, ConversionError, LocationRef } from '@/engine/types'
 
 interface UseConversionReturn {
   /** Kept current by the minute. */
@@ -96,51 +96,41 @@ export function useConversion(): UseConversionReturn {
     setMatchType('none')
 
     // Parse
-    const { parsed, matchType: mt } = readQuery(query)
+    const { parsed, matchType: mt, problem } = readQuery(query)
     setMatchType(mt)
     if (!parsed) {
-      setError({
-        type: 'parse',
-        message: "I didn't understand that query.",
-        hint: 'Try something like "3pm London to Tokyo"',
-      })
+      setError(problem
+        ? { type: 'parse', message: problem }
+        : {
+            type: 'parse',
+            message: "I didn't understand that query.",
+            hint: 'Try something like "3pm London to Tokyo"',
+          })
       return
     }
 
-    // Resolve source
-    let source: LocationRef
-    const implicitLocal = parsed.sourceLocation === null
-
-    if (parsed.sourceLocation === null) {
-      // Use browser's local timezone
-      source = getLocalTimezone()
-    } else {
-      const sourceResult = resolveLocation(parsed.sourceLocation)
-      if (!sourceResult) {
-        setError(notFound(query, 'source', parsed.sourceLocation))
+    // A place nobody named is where the visitor is.
+    const places = { source: parsed.sourceLocation, target: parsed.targetLocation }
+    const resolved = { source: getLocalTimezone(), target: getLocalTimezone() }
+    for (const side of ['source', 'target'] as const) {
+      const name = places[side]
+      if (name === null) continue
+      const found = resolveLocation(name)
+      if (!found) {
+        setError(notFound(query, side, name))
         return
       }
-      source = sourceResult.primary
+      resolved[side] = { ...found.primary, input: name }
     }
 
-    // Resolve target
-    const targetResult = resolveLocation(parsed.targetLocation)
-    if (!targetResult) {
-      setError(notFound(query, 'target', parsed.targetLocation))
+    const conversionResult = convert({ ...resolved, time: parsed.time, dateModifier: parsed.dateModifier })
+    const mismatch = dayMismatch(conversionResult, parsed.weekday)
+    if (mismatch) {
+      setError({ type: 'parse', message: mismatch })
       return
     }
-    const target = targetResult.primary
-
-    // Build intent and convert
-    const intent: ConversionIntent = {
-      source: { ...source, input: parsed.sourceLocation ?? undefined },
-      target: { ...target, input: parsed.targetLocation },
-      time: parsed.time,
-      dateModifier: parsed.dateModifier,
-    }
-    const conversionResult = convert(intent)
     setAnswered(conversionResult)
-    setIsImplicitLocal(implicitLocal)
+    setIsImplicitLocal(places.source === null || places.target === null)
   }, [])
 
   /** Answers now, or once the places it needs have arrived. */
@@ -184,13 +174,15 @@ export function useConversion(): UseConversionReturn {
         setError({ type, message: `Couldn't find "${part}"`, hint: NOT_FOUND_HINT })
         return
       }
-      setError(null)
       const linked = convert({
         source,
         target,
         time: hour !== null && minute !== null ? { type: 'absolute', hour, minute } : { type: 'now' },
         dateModifier,
       })
+      const mismatch = dayMismatch(linked)
+      setError(mismatch ? { type: 'parse', message: mismatch } : null)
+      if (mismatch) return
       setAnswered(linked)
       onAnswer(linked)
     })

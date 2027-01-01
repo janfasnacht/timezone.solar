@@ -592,11 +592,10 @@ describe('converter', () => {
       expect(result.source.formattedTime24).toBe('15:00')
     })
 
-    it('this Friday from Sunday resolves to past Friday 2026-02-27', () => {
+    it('this Friday from Sunday is the coming one, 2026-03-06', () => {
       const mod = { type: 'day-of-week' as const, day: 'friday' as const, anchor: 'this' as const }
       const result = convert(intent(NYC, LONDON, { type: 'absolute', hour: 12, minute: 0 }, mod))
-      // Sunday weekday=7, Friday weekday=5, diff = 5-7 = -2 → this week's Friday (past)
-      expect(result.sourceDateTime).toContain('2026-02-27')
+      expect(result.sourceDateTime).toContain('2026-03-06')
     })
 
     it('last Saturday resolves to 2026-02-28', () => {
@@ -609,6 +608,20 @@ describe('converter', () => {
       const mod = { type: 'day-of-week' as const, day: 'monday' as const, anchor: 'bare' as const }
       const result = convert(intent(NYC, TOKYO, { type: 'absolute', hour: 9, minute: 0 }, mod))
       expect(result.sourceDateTime).toContain('2026-03-02')
+    })
+
+    it.each([
+      ['bare', 15, '2026-03-01'],
+      // It is 10am in New York.
+      ['bare', 9, '2026-03-08'],
+      ['this', 9, '2026-03-01'],
+      ['last', 15, '2026-02-22'],
+      ['this-week', 15, '2026-03-01'],
+      ['next-week', 15, '2026-03-08'],
+      ['last-week', 15, '2026-02-22'],
+    ] as const)('%s Sunday at %i:00, on a Sunday, is %s', (anchor, hour, date) => {
+      const result = convert(intent(NYC, LONDON, { type: 'absolute', hour, minute: 0 }, { type: 'day-of-week', day: 'sunday', anchor }))
+      expect(result.sourceDateTime).toContain(date)
     })
 
     it('day-of-week prevents temporal anchoring', () => {

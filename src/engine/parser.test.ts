@@ -113,15 +113,15 @@ describe('parser', () => {
       // mergeLocationTokens merges adjacent LOCATION tokens,
       // so "Boston California" becomes one location → single-location pattern
       const { parsed } = parse('6pm Boston California')
-      expect(parsed?.sourceLocation).toBeNull()
-      expect(parsed?.targetLocation).toBe('Boston California')
+      expect(parsed?.sourceLocation).toBe('Boston California')
+      expect(parsed?.targetLocation).toBeNull()
       expect(parsed?.time).toEqual({ type: 'absolute', hour: 18, minute: 0 })
     })
 
     it('pattern 7: LOC LOC TIME — adjacent locations merge', () => {
       const { parsed } = parse('Boston California 6pm')
-      expect(parsed?.sourceLocation).toBeNull()
-      expect(parsed?.targetLocation).toBe('Boston California')
+      expect(parsed?.sourceLocation).toBe('Boston California')
+      expect(parsed?.targetLocation).toBeNull()
       expect(parsed?.time).toEqual({ type: 'absolute', hour: 18, minute: 0 })
     })
 
@@ -180,24 +180,24 @@ describe('parser', () => {
   // --- Single-location / implicit source ---
 
   describe('single-location patterns', () => {
-    it('pattern 10: TIME CONN LOC (implicit source)', () => {
+    it('pattern 10: TIME CONN LOC (implicit target)', () => {
       const { parsed } = parse('6pm in California')
-      expect(parsed?.sourceLocation).toBeNull()
-      expect(parsed?.targetLocation).toBe('California')
+      expect(parsed?.sourceLocation).toBe('California')
+      expect(parsed?.targetLocation).toBeNull()
       expect(parsed?.time).toEqual({ type: 'absolute', hour: 18, minute: 0 })
     })
 
-    it('pattern 11: LOC TIME (implicit source)', () => {
+    it('pattern 11: LOC TIME (implicit target)', () => {
       const { parsed } = parse('London 5pm')
-      expect(parsed?.sourceLocation).toBeNull()
-      expect(parsed?.targetLocation).toBe('London')
+      expect(parsed?.sourceLocation).toBe('London')
+      expect(parsed?.targetLocation).toBeNull()
       expect(parsed?.time).toEqual({ type: 'absolute', hour: 17, minute: 0 })
     })
 
-    it('pattern 12: TIME LOC (implicit source)', () => {
+    it('pattern 12: TIME LOC (implicit target)', () => {
       const { parsed } = parse('5pm London')
-      expect(parsed?.sourceLocation).toBeNull()
-      expect(parsed?.targetLocation).toBe('London')
+      expect(parsed?.sourceLocation).toBe('London')
+      expect(parsed?.targetLocation).toBeNull()
       expect(parsed?.time).toEqual({ type: 'absolute', hour: 17, minute: 0 })
     })
 
@@ -435,7 +435,7 @@ describe('parser', () => {
     it('removes leading "at" before time in single-location', () => {
       const { parsed } = parse('at 6pm London')
       expect(parsed?.time).toEqual({ type: 'absolute', hour: 18, minute: 0 })
-      expect(parsed?.targetLocation).toBe('London')
+      expect(parsed?.sourceLocation).toBe('London')
     })
   })
 
@@ -460,8 +460,8 @@ describe('parser', () => {
 
     it('parses "this Friday"', () => {
       const { parsed } = parse('this Friday noon London')
-      expect(parsed?.sourceLocation).toBeNull()
-      expect(parsed?.targetLocation).toBe('London')
+      expect(parsed?.sourceLocation).toBe('London')
+      expect(parsed?.targetLocation).toBeNull()
       expect(parsed?.time).toEqual({ type: 'absolute', hour: 12, minute: 0 })
       expect(parsed?.dateModifier).toEqual({ type: 'day-of-week', day: 'friday', anchor: 'this' })
     })
@@ -499,8 +499,8 @@ describe('parser', () => {
 
     it('parses "next Sunday" with named time', () => {
       const { parsed } = parse('next Sunday midnight NYC')
-      expect(parsed?.sourceLocation).toBeNull()
-      expect(parsed?.targetLocation).toBe('NYC')
+      expect(parsed?.sourceLocation).toBe('NYC')
+      expect(parsed?.targetLocation).toBeNull()
       expect(parsed?.time).toEqual({ type: 'absolute', hour: 0, minute: 0 })
       expect(parsed?.dateModifier).toEqual({ type: 'day-of-week', day: 'sunday', anchor: 'next' })
     })
