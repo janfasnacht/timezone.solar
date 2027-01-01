@@ -62,8 +62,9 @@ describe('names with a word the parser would drop or misread', () => {
     ['Lake in the Hills', null, 'Lake in the Hills'],
     ['time in in salah', null, 'in salah'],
     // `Thu` and `sat` are days, but not before a letter with an accent.
-    ['3pm Buôn Ma Thuột', null, 'Buôn Ma Thuột'],
+    ['3pm Buôn Ma Thuột', 'Buôn Ma Thuột', null],
     ['Bārāsat to nyc', 'Bārāsat', 'nyc'],
+    ['6th of October City to nyc', '6th of October City', 'nyc'],
     // Postal codes.
     ['Belfast ME', null, 'Belfast ME'],
     ['Portland OR to Portland ME', 'Portland OR', 'Portland ME'],
@@ -75,15 +76,38 @@ describe('names with a word the parser would drop or misread', () => {
 
   it.each([
     // An hour, not the arrondissement.
-    ['Paris 17', null, 'Paris'],
+    ['Paris 17', 'Paris', null],
     ['WARSAW IN TOKYO', 'WARSAW', 'TOKYO'],
-    ['3pm new york me', null, 'new york'],
+    ['3pm new york me', 'new york', null],
     // The Cape and Hoa An are villages.
     ['the Cape Town time', null, 'Cape Town'],
     ['Thanh Hoa an hour ahead', null, 'Thanh Hoa'],
     ['서울 to Tokyo', '서울', 'Tokyo'],
   ])('%s keeps its other meaning', async (input, source, target) => {
     await loadPlacesFor(input)
+    expect(places(input)).toEqual([source, target])
+  })
+})
+
+describe('a time with one place', () => {
+  it.each([
+    ['6pm in Tokyo', 'Tokyo', null],
+    ['Tokyo at 6pm', 'Tokyo', null],
+    ['9am PST', 'PST', null],
+    ['6pm in Tokyo in my time', 'Tokyo', null],
+    ['Tokyo 6pm in my time', 'Tokyo', null],
+    ['if it is 6pm in Tokyo what time is it here', 'Tokyo', null],
+    ['what is my time at 6pm in Tokyo', 'Tokyo', null],
+    // The visitor's own.
+    ['6pm my time in Tokyo', null, 'Tokyo'],
+    ['Tokyo at 6pm my time', null, 'Tokyo'],
+    ['3pm tomorrow our local time in London', null, 'London'],
+    ['here it is 3pm, what time in Tokyo', null, 'Tokyo'],
+    ['what time is it in Tokyo at 6pm', null, 'Tokyo'],
+    ['6pm to Tokyo', null, 'Tokyo'],
+    // It says when, not what the clock shows there.
+    ['in 2 hours in Tokyo', null, 'Tokyo'],
+  ])('%s', (input, source, target) => {
     expect(places(input)).toEqual([source, target])
   })
 })

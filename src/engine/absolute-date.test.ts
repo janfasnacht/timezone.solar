@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { Settings, DateTime } from 'luxon'
 import { parse } from '@/engine/parser'
-import { convert } from '@/engine/converter'
+import { convert, weekdayMismatch } from '@/engine/converter'
 import { resolveLocation } from '@/engine/resolver'
 import { serializeDateModifier, parseDateModifier } from '@/lib/canonicalUrl'
 import { setDayFirstForTests } from '@/engine/parser-utils'
@@ -80,16 +80,60 @@ describe('parsing named dates', () => {
   })
 
   it('leaves dotted times alone', () => {
-    // "3.30" is a time to plenty of people; only slashes mean a date.
+    // "3.30" is a time to plenty of people.
     expect(dateOf('3.30pm nyc to london')).toBeNull()
+    expect(dateOf('14.03 nyc to london')).toBeNull()
+    expect(dateOf('9.10 to 5.30pm nyc to london')).toBeNull()
   })
 
-  it('rejects impossible dates', () => {
-    expect(dateOf('3pm 45 march nyc to london')).toBeNull()
+  it('reads a dotted date with a year, a second dot or a time beside it', () => {
+    const march = { type: 'date', year: null, month: 3, day: 14 }
+    expect(dateOf('14.3. nyc to london')).toEqual(march)
+    expect(dateOf('14.03 3pm nyc to london')).toEqual(march)
+    expect(dateOf('15:30 14.03 nyc to london')).toEqual(march)
+    expect(dateOf('14.03.2027 nyc to london')).toEqual({ ...march, year: 2027 })
   })
 
-  it('lets an explicit tomorrow win over a named date', () => {
-    expect(dateOf('3pm tomorrow 14 march nyc to london')).toBe('tomorrow')
+  it('takes the date after a time apart from its minutes', () => {
+    const { parsed } = parse('15:30 march 14 nyc to london')
+    expect(parsed?.time).toEqual({ type: 'absolute', hour: 15, minute: 30 })
+    expect(parsed?.dateModifier).toEqual({ type: 'date', year: null, month: 3, day: 14 })
+  })
+
+  it.each([
+    ['45 march', 'There is no "45 march".'],
+    ['31 april', 'There is no "31 april".'],
+    ['29 february 2027', 'There is no "29 february 2027".'],
+    ['2027-02-30', 'There is no "2027-02-30".'],
+    ['next week', `Can't tell which day "next week" is. Try a weekday or a date.`],
+    ['this weekend', `Can't tell which day "this weekend" is. Try a weekday or a date.`],
+    ['tomorrow 14 march', 'Which day, "14 march" or "tomorrow"?'],
+    ['friday or saturday', 'Which day, "friday" or "saturday"?'],
+    ['in 2 hours tomorrow', 'Which one, "in 2 hours" or "tomorrow"?'],
+  ])('says what is wrong with %s', (words, problem) => {
+    expect(parse(`3pm ${words} nyc to london`)).toMatchObject({ parsed: null, problem })
+  })
+
+  it.each([
+    ['day after tomorrow', { type: 'days', days: 2 }],
+    ['in 3 days', { type: 'days', days: 3 }],
+    ['in a week', { type: 'days', days: 7 }],
+    ['2 weeks ago', { type: 'days', days: -14 }],
+    ['friday next week', { type: 'day-of-week', day: 'friday', anchor: 'next-week' }],
+    ['next week on friday', { type: 'day-of-week', day: 'friday', anchor: 'next-week' }],
+    ['sun at', { type: 'day-of-week', day: 'sunday', anchor: 'bare' }],
+  ])('reads %s', (words, day) => {
+    expect(dateOf(`${words} 3pm nyc to london`)).toEqual(day)
+  })
+
+  it.each([
+    ['tomorrow evening 8', 20],
+    ['8 friday evening', 20],
+    ['friday night at 1', 1],
+    ['tomorrow morning at 9', 9],
+    ['14 march 8 in the evening', 20],
+  ])('reads the hour of %s', (words, hour) => {
+    expect(parse(`${words} nyc to london`).parsed?.time).toEqual({ type: 'absolute', hour, minute: 0 })
   })
 })
 
@@ -120,6 +164,17 @@ describe('converting to a named date', () => {
   it('without a year, keeps a date still ahead this year', () => {
     const result = convertOn({ type: 'date', year: null, month: 12, day: 1 })
     expect(DateTime.fromISO(result.sourceDateTime).setZone('America/New_York').toISODate()).toBe('2026-12-01')
+  })
+
+  it('waits for the next leap year on 29 february', () => {
+    expect(convertOn({ type: 'date', year: null, month: 2, day: 29 }).sourceDateTime).toContain('2028-02-29')
+  })
+
+  it('checks a weekday that came with the date', () => {
+    const result = convertOn({ type: 'date', year: 2027, month: 3, day: 14 })
+    expect(weekdayMismatch(result, 'sunday')).toBeNull()
+    expect(weekdayMismatch(result, 'friday')).toBe('14 March 2027 is a Sunday, not a Friday.')
+    expect(parse('3pm friday 14 march nyc to london').parsed?.weekday).toBe('friday')
   })
 
   it('carries the date across the timezone conversion', () => {

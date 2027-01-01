@@ -51,7 +51,14 @@ export type DayOfWeek = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'frida
 export type DayOfWeekModifier = {
   type: 'day-of-week'
   day: DayOfWeek
-  anchor: 'next' | 'this' | 'last' | 'bare'
+  /** `next` is the first one after today; `next-week` is the one in the week after this. */
+  anchor: 'next' | 'this' | 'last' | 'bare' | 'this-week' | 'next-week' | 'last-week'
+}
+
+/** `in 3 days`, `a week ago`. */
+export type DaysFromToday = {
+  type: 'days'
+  days: number
 }
 
 /**
@@ -72,14 +79,18 @@ export type DateModifier =
   | 'yesterday'
   | 'today'
   | DayOfWeekModifier
+  | DaysFromToday
   | AbsoluteDate
   | null
 
+/** Null is the place of whoever asks. At least one of the two is named. */
 export interface ParsedQuery {
   sourceLocation: string | null
-  targetLocation: string
+  targetLocation: string | null
   time: TimeRef
   dateModifier: DateModifier
+  /** Named on top of `dateModifier`, which has to fall on it: `friday 12 march`. */
+  weekday?: DayOfWeek
 }
 
 // --- ResolveResult ---

@@ -33,11 +33,15 @@ function dateModifierEqual(a: DateModifier, b: DateModifier): boolean {
   if (a.type === 'date' && b.type === 'date') {
     return a.year === b.year && a.month === b.month && a.day === b.day
   }
+  if (a.type === 'days' && b.type === 'days') return a.days === b.days
   if (a.type === 'day-of-week' && b.type === 'day-of-week') {
     return a.day === b.day && a.anchor === b.anchor
   }
   return false
 }
+
+/** A case without any place has no answer. Without a target, the answer is for the visitor. */
+export const wantsNoAnswer = (tc: TestCase) => tc.expectedSource === null && tc.expectedTarget === null
 
 export function assertParseResult(adapter: ParserAdapter, tc: TestCase): ParseAssertionResult {
   return assertParsed(adapter.parse(tc.input), tc)
@@ -46,7 +50,7 @@ export function assertParseResult(adapter: ParserAdapter, tc: TestCase): ParseAs
 export function assertParsed(result: ParserResult, tc: TestCase): ParseAssertionResult {
   const { parsed } = result
 
-  if (tc.expectedTarget === null) {
+  if (wantsNoAnswer(tc)) {
     const parseReturned = parsed !== null
     return {
       passed: parsed === null,
@@ -112,10 +116,10 @@ export function assertResolution(result: ParserResult, tc: TestCase): ResolveAss
 
 /** Null for cases whose expected answer is "no answer". */
 function answered(result: ParserResult, tc: TestCase): boolean | null {
-  if (tc.expectedTarget === null) return null
+  if (wantsNoAnswer(tc)) return null
   const { parsed, resolution } = result
   if (!parsed || !resolution) return false
-  if (resolution.targetIana === null) return false
+  if (parsed.targetLocation !== null && resolution.targetIana === null) return false
   if (parsed.sourceLocation !== null && resolution.sourceIana === null) return false
   return true
 }

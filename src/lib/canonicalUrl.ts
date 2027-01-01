@@ -1,5 +1,5 @@
 import { linkPart } from '../engine/place-link'
-import type { ConversionResult, DateModifier, DayOfWeek } from '../engine/types'
+import type { ConversionResult, DateModifier, DayOfWeek, DaysFromToday } from '../engine/types'
 
 export interface CanonicalQuery {
   /** As in the link. `place-link.ts` reads them. */
@@ -22,7 +22,7 @@ const VALID_DAYS: Record<string, DayOfWeek> = {
 
 const VALID_ANCHORS = ['next', 'this', 'last'] as const
 
-export function serializeDateModifier(mod: DateModifier): string | null {
+export function serializeDateModifier(mod: Exclude<DateModifier, DaysFromToday>): string | null {
   if (!mod) return null
   if (typeof mod === 'string') return mod // 'tomorrow' | 'yesterday' | 'today'
   if (mod.type === 'date') {
@@ -90,7 +90,11 @@ export function buildCanonicalParams(result: ConversionResult): URLSearchParams 
     params.set('t', `${String(result.intent.time.hour).padStart(2, '0')}:${String(result.intent.time.minute).padStart(2, '0')}`)
   }
 
-  const d = serializeDateModifier(result.intent.dateModifier)
+  const mod = result.intent.dateModifier
+  // `in 3 days` and `friday next week` would mean another day to whoever opens the link later.
+  const d = typeof mod === 'object' && (mod?.type === 'days' || (mod?.type === 'day-of-week' && mod.anchor.endsWith('-week')))
+    ? result.sourceDateTime.slice(0, 10)
+    : serializeDateModifier(mod)
   if (d) params.set('d', d)
 
   return params

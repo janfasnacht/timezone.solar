@@ -1,6 +1,6 @@
 import { DateTime } from 'luxon'
 import { keepsSeveralTimes, lookupCountry } from './countries'
-import type { TimezoneInfo, ConversionResult, ConversionIntent, LocationRef, DayOfWeekModifier, DayOfWeek, AbsoluteDate } from './types'
+import type { TimezoneInfo, ConversionResult, ConversionIntent, LocationRef, DateModifier, DayOfWeekModifier, DayOfWeek, AbsoluteDate } from './types'
 
 function buildTimezoneInfo(dt: DateTime, loc: LocationRef): TimezoneInfo {
   const country = loc.kind === 'country' ? lookupCountry(loc.displayName) : null
@@ -53,17 +53,19 @@ function getDayBoundary(sourceDt: DateTime, targetDt: DateTime): ConversionResul
  * year rolls forward, which is what "the 14th of March" means in September.
  */
 function applyAbsoluteDate(dt: DateTime, date: AbsoluteDate): DateTime {
-  if (date.year !== null) {
-    const exact = dt.set({ year: date.year, month: date.month, day: date.day })
-    return exact.isValid ? exact : dt
+  // A day the month does not have would be moved to the last one it has.
+  const inYear = (year: number) => {
+    const moved = dt.set({ year, month: date.month, day: date.day })
+    return moved.isValid && moved.day === date.day ? moved : null
   }
+  if (date.year !== null) return inYear(date.year) ?? dt
 
-  const thisYear = dt.set({ year: dt.year, month: date.month, day: date.day })
-  if (!thisYear.isValid) return dt
-  if (thisYear.startOf('day') >= dt.startOf('day')) return thisYear
-
-  const nextYear = dt.set({ year: dt.year + 1, month: date.month, day: date.day })
-  return nextYear.isValid ? nextYear : thisYear
+  // 29 February may be up to eight years away.
+  for (let year = dt.year; year <= dt.year + 8; year++) {
+    const moved = inYear(year)
+    if (moved && moved.startOf('day') >= dt.startOf('day')) return moved
+  }
+  return dt
 }
 
 function getDstNote(sourceDt: DateTime, targetDt: DateTime): string | null {
@@ -164,16 +166,41 @@ function dayOfWeekOffset(mod: DayOfWeekModifier, currentWeekday: number): number
 
   switch (mod.anchor) {
     case 'next':
-    case 'bare':
       // Next occurrence, skip today
       return diff <= 0 ? diff + 7 : diff
     case 'this':
-      // This week's occurrence (can be past)
-      return diff
+    case 'bare':
+      // Next occurrence, which may be today
+      return (diff + 7) % 7
     case 'last':
       // Most recent past occurrence
       return diff >= 0 ? diff - 7 : diff
+    case 'this-week':
+      return diff
+    case 'next-week':
+      return diff + 7
+    case 'last-week':
+      return diff - 7
   }
+}
+
+/** The same time of day on the day named, counted from the day `dt` is on. */
+function onDay(dt: DateTime, day: DateModifier): DateTime {
+  if (day === null || day === 'today') return dt
+  if (day === 'tomorrow') return dt.plus({ days: 1 })
+  if (day === 'yesterday') return dt.minus({ days: 1 })
+  switch (day.type) {
+    case 'days': return dt.plus({ days: day.days })
+    case 'day-of-week': return dt.plus({ days: dayOfWeekOffset(day, dt.weekday) })
+    case 'date': return applyAbsoluteDate(dt, day)
+  }
+}
+
+/** What to say when the weekday someone wrote is not the one their date falls on. */
+export function weekdayMismatch(result: ConversionResult, weekday: DayOfWeek): string | null {
+  const moment = sourceMoment(result)
+  if (moment.weekday === WEEKDAY_MAP[weekday]) return null
+  return `${moment.toFormat("d LLLL yyyy 'is a' cccc")}, not a ${weekday[0].toUpperCase()}${weekday.slice(1)}.`
 }
 
 export function convert(intent: ConversionIntent): ConversionResult {
@@ -201,46 +228,22 @@ export function convert(intent: ConversionIntent): ConversionResult {
       )
     }
 
-    // Apply date modifier
-    if (dateModifier === 'tomorrow') {
+    const isPast = sourceDt < now
+    sourceDt = onDay(sourceDt, dateModifier)
+    if (isPast && dateModifier === null) {
+      // No day named: the next time the clock shows this
       sourceDt = sourceDt.plus({ days: 1 })
-    } else if (dateModifier === 'yesterday') {
-      sourceDt = sourceDt.minus({ days: 1 })
-    } else if (dateModifier === 'today') {
-      // Explicit "today" — no-op, but prevents auto-anchoring
-    } else if (typeof dateModifier === 'object' && dateModifier?.type === 'day-of-week') {
-      // Day-of-week modifier — resolve to concrete date offset
-      const offset = dayOfWeekOffset(dateModifier, sourceDt.weekday)
-      sourceDt = sourceDt.plus({ days: offset })
-    } else if (typeof dateModifier === 'object' && dateModifier?.type === 'date') {
-      sourceDt = applyAbsoluteDate(sourceDt, dateModifier)
-    } else {
-      // No explicit modifier — temporal anchoring
-      const nowInSource = now.setZone(source.iana)
-      if (sourceDt < nowInSource) {
-        sourceDt = sourceDt.plus({ days: 1 })
-        anchoredToTomorrow = true
-        const h12 = time.hour === 0 ? 12 : time.hour > 12 ? time.hour - 12 : time.hour
-        const ampm = time.hour >= 12 ? 'pm' : 'am'
-        const minStr = time.minute ? ':' + String(time.minute).padStart(2, '0') : ''
-        anchorNote = `Showing tomorrow — ${h12}${minStr}${ampm} has passed in ${source.displayName}`
-      }
+      anchoredToTomorrow = true
+      const h12 = time.hour === 0 ? 12 : time.hour > 12 ? time.hour - 12 : time.hour
+      const ampm = time.hour >= 12 ? 'pm' : 'am'
+      const minStr = time.minute ? ':' + String(time.minute).padStart(2, '0') : ''
+      anchorNote = `Showing tomorrow — ${h12}${minStr}${ampm} has passed in ${source.displayName}`
+    } else if (sourceDt < now && typeof dateModifier === 'object' && dateModifier?.type === 'day-of-week' && dateModifier.anchor === 'bare') {
+      // `friday 9am`, asked on a Friday at noon
+      sourceDt = sourceDt.plus({ days: 7 })
     }
   } else {
-    // type === 'now' — use current time in source timezone
-    sourceDt = now.setZone(source.iana)
-
-    // Apply date modifier even without explicit time
-    if (dateModifier === 'tomorrow') {
-      sourceDt = sourceDt.plus({ days: 1 })
-    } else if (dateModifier === 'yesterday') {
-      sourceDt = sourceDt.minus({ days: 1 })
-    } else if (typeof dateModifier === 'object' && dateModifier?.type === 'day-of-week') {
-      const offset = dayOfWeekOffset(dateModifier, sourceDt.weekday)
-      sourceDt = sourceDt.plus({ days: offset })
-    } else if (typeof dateModifier === 'object' && dateModifier?.type === 'date') {
-      sourceDt = applyAbsoluteDate(sourceDt, dateModifier)
-    }
+    sourceDt = onDay(now.setZone(source.iana), dateModifier)
   }
 
   return { ...resultAt(intent, sourceDt), anchoredToTomorrow, anchorNote }

@@ -1,4 +1,4 @@
-import type { Token, ParsedQuery, TimeRef } from './types'
+import type { DateModifier, Token, ParsedQuery, TimeRef } from './types'
 import { DATE_MODIFIERS } from './constants'
 import {
   parseTimeToken,
@@ -6,6 +6,7 @@ import {
   mergeLocationTokens,
   removeConnectorBeforeTime,
   stripOuterConnectors,
+  type NamedDay,
 } from './parser-utils'
 import { classifyToken, stemOf, type TokenTypeExtended } from './noise-words'
 import { CITY_ALIASES, US_STATE_TIMEZONES } from './aliases'
@@ -18,6 +19,8 @@ export interface ParseResult {
   parsed: ParsedQuery | null
   matchType: MatchType
   noiseCount: number
+  /** Why there is no answer, when the words about the day are to blame. */
+  problem?: string
 }
 
 interface ExtendedToken {
@@ -93,11 +96,13 @@ interface TimeValueInternal {
   minute: number
 }
 
-function tryPatternMatch(tokens: Token[]): {
+interface Extracted {
   sourceLocation: string | null
   targetLocation: string
   time: TimeValueInternal | null
-} | null {
+}
+
+function tryPatternMatch(tokens: Token[]): Extracted | null {
   const types = tokens.map((t) => t.type).join(' ')
 
   // Pattern 1: LOC TIME CONN LOC
@@ -156,11 +161,7 @@ function tryPatternMatch(tokens: Token[]): {
   return null
 }
 
-function greedyExtract(tokens: Token[]): {
-  sourceLocation: string | null
-  targetLocation: string
-  time: TimeValueInternal | null
-} | null {
+function greedyExtract(tokens: Token[]): Extracted | null {
   const timeTokens = tokens.filter((t) => t.type === 'TIME')
   const locationTokens = tokens.filter((t) => t.type === 'LOCATION')
 
@@ -195,35 +196,104 @@ function isAskedBackwards(tokens: ExtendedToken[]): boolean {
   return after.includes('TIME') && after.includes('LOCATION')
 }
 
+const isWhen = (t: ExtendedToken) => /^(when|if)$/i.test(t.value)
+
+/** The words for the visitor's own clock: `here`, `my time`, `our local time`. */
+function findOwnClock(tokens: ExtendedToken[]): { start: number; end: number } | null {
+  const words = tokens.map((t) => (t.type === 'NOISE' ? stemOf(t.value) : ''))
+  for (let start = 0; start < words.length; start++) {
+    if (words[start] === 'here') return { start, end: start + 1 }
+    if (words[start] !== 'my' && words[start] !== 'our') continue
+    const noun = /^(local|current)$/.test(words[start + 1]) ? start + 2 : start + 1
+    if (/^(time|timezone)$/.test(words[noun])) return { start, end: noun + 1 }
+  }
+  return null
+}
+
+/**
+ * With one place and a time, whose time it is. It belongs to the place, as in
+ * `6pm in Tokyo`, unless the words beside it say it is the visitor's (`6pm my
+ * time in Tokyo`), it is to be taken there (`6pm to Tokyo`), or the place's time
+ * is what is asked for (`what time is it in Tokyo at 6pm`).
+ */
+function isVisitorsTime(tokens: ExtendedToken[]): boolean {
+  const time = tokens.findIndex((t) => t.type === 'TIME')
+  const place = tokens.findIndex((t) => t.type === 'LOCATION')
+  const isConnector = (t: ExtendedToken) => t.type === 'CONNECTOR'
+  const own = findOwnClock(tokens)
+
+  if (own && own.start > time) {
+    const between = tokens.slice(time + 1, own.start)
+    if (between.some((t) => t.type === 'LOCATION')) return false
+    // `Tokyo 6pm in my time` is to be taken home; `Tokyo when it is 6pm in my time` is not.
+    const isPlaceBeside = place < time && !tokens.slice(place, time).some(isWhen)
+    return !(isPlaceBeside && between.some(isConnector))
+  }
+  if (own && own.end <= time) {
+    return !tokens.slice(own.end, time).some((t) => t.type === 'LOCATION' || isConnector(t) || isWhen(t))
+  }
+  if (time < place) {
+    const connector = tokens.slice(time, place).filter(isConnector).pop()
+    return !!connector && /^(to|→|->|=>)$/i.test(connector.value)
+  }
+  const gap = tokens.slice(place, time)
+  const asksTime = tokens.slice(0, place).some((t) => stemOf(t.value) === 'time')
+  return gap.some(isWhen) || (asksTime && gap.some(isConnector))
+}
+
+const quote = (words: string) => `"${words.trim()}"`
+
+/**
+ * One day out of all that were named, or what is wrong with them. A day is
+ * never dropped: an answer for another one looks just as sure.
+ */
+function settleDay(
+  named: NamedDay[],
+  unread: string | null,
+  relative: string | null,
+): { dateModifier: DateModifier; weekday?: ParsedQuery['weekday']; problem?: string } {
+  const fail = (problem: string) => ({ dateModifier: null, problem })
+  const missing = named.find(({ day }) => day === null)
+  if (missing) return fail(`There is no ${quote(missing.words)}.`)
+  if (unread) return fail(`Can't tell which day ${quote(unread)} is. Try a weekday or a date.`)
+
+  const isWeekday = ({ day }: NamedDay) => typeof day === 'object' && day?.type === 'day-of-week'
+  const weekdays = named.filter(isWeekday)
+  const dates = named.filter((n) => !isWeekday(n))
+  for (const [first, ...others] of [dates, weekdays]) {
+    const other = others.find(({ day }) => JSON.stringify(day) !== JSON.stringify(first.day))
+    if (other) return fail(`Which day, ${quote(first.words)} or ${quote(other.words)}?`)
+  }
+  const other = relative && named.find(({ day }) => day !== 'today')
+  if (other) return fail(`Which one, ${quote(relative)} or ${quote(other.words)}?`)
+
+  const weekday = weekdays[0]?.day ?? null
+  if (dates.length === 0) return { dateModifier: weekday }
+  return {
+    dateModifier: dates[0].day,
+    ...(weekday && typeof weekday === 'object' && weekday.type === 'day-of-week' && { weekday: weekday.day }),
+  }
+}
+
 export function parse(input: string, nameAt: NameAt = () => 0, isFiller: IsFiller = () => false): ParseResult {
   const raw = input.trim()
   if (!raw) return { parsed: null, matchType: 'none', noiseCount: 0 }
 
   // Pre-process
-  const { cleaned, relativeMinutes, dayOfWeek, absoluteDate } = preprocess(raw)
+  const { cleaned, relativeMinutes, relativeWords, days, unreadDay } = preprocess(raw)
   if (!cleaned) return { parsed: null, matchType: 'none', noiseCount: 0 }
 
   // Tokenize with extended classifier
   const allTokens = tokenize(cleaned, nameAt, isFiller)
 
-  // Extract date modifiers — token-based (tomorrow/yesterday/today) takes priority over day-of-week
-  let dateModifier: ParsedQuery['dateModifier'] = null
-  const afterDateMod = allTokens.filter((t) => {
-    if (t.type === 'DATE_MODIFIER') {
-      dateModifier = DATE_MODIFIERS[stemOf(t.value)] ?? null
-      return false
-    }
-    return true
-  })
-  // A named date is more specific than a weekday, which is more specific than
-  // nothing — but an explicit today/tomorrow token still wins, as it did before.
-  if (!dateModifier && absoluteDate) {
-    dateModifier = absoluteDate
-  }
-
-  if (!dateModifier && dayOfWeek) {
-    dateModifier = dayOfWeek
-  }
+  const afterDateMod = allTokens.filter((t) => t.type !== 'DATE_MODIFIER')
+  const dayTokens = allTokens.filter((t) => t.type === 'DATE_MODIFIER').map((t) => stemOf(t.value))
+  const { dateModifier, weekday, problem } = settleDay(
+    [...days, ...dayTokens.map((words) => ({ words, day: DATE_MODIFIERS[words] }))],
+    unreadDay,
+    relativeMinutes === null ? null : relativeWords,
+  )
+  if (problem) return { parsed: null, matchType: 'none', noiseCount: 0, problem }
 
   // Separate noise from signal
   const noiseTokens = afterDateMod.filter((t) => t.type === 'NOISE')
@@ -237,11 +307,16 @@ export function parse(input: string, nameAt: NameAt = () => 0, isFiller: IsFille
 
   // Pass 1: exact pattern match on cleaned signal tokens
   const isBackwards = isAskedBackwards(allTokens)
+  const build = (found: Extracted): ParsedQuery => ({
+    ...buildParsedQuery(isBackwards ? backwards(found) : found, relativeMinutes, isVisitorsTime(afterDateMod)),
+    dateModifier,
+    ...(weekday && { weekday }),
+  })
   const patternResult = tryPatternMatch(cleanedTokens)
   if (patternResult) {
     const matchType: MatchType = noiseCount === 0 ? 'exact' : 'exact-noisy'
     return {
-      parsed: buildParsedQuery(isBackwards ? backwards(patternResult) : patternResult, relativeMinutes, dateModifier),
+      parsed: build(patternResult),
       matchType,
       noiseCount,
     }
@@ -251,7 +326,7 @@ export function parse(input: string, nameAt: NameAt = () => 0, isFiller: IsFille
   const greedyResult = greedyExtract(cleanedTokens)
   if (greedyResult) {
     return {
-      parsed: buildParsedQuery(isBackwards ? backwards(greedyResult) : greedyResult, relativeMinutes, dateModifier),
+      parsed: build(greedyResult),
       matchType: 'greedy',
       noiseCount,
     }
@@ -260,31 +335,26 @@ export function parse(input: string, nameAt: NameAt = () => 0, isFiller: IsFille
   return { parsed: null, matchType: 'none', noiseCount }
 }
 
-function backwards<T extends { sourceLocation: string | null; targetLocation: string }>(found: T): T {
+function backwards(found: Extracted): Extracted {
   if (found.sourceLocation === null) return found
   return { ...found, sourceLocation: found.targetLocation, targetLocation: found.sourceLocation }
 }
 
 function buildParsedQuery(
-  extracted: { sourceLocation: string | null; targetLocation: string; time: TimeValueInternal | null },
+  { sourceLocation, targetLocation, time }: Extracted,
   relativeMinutes: number | null,
-  dateModifier: ParsedQuery['dateModifier'],
-): ParsedQuery {
-  let timeRef: TimeRef
-  if (relativeMinutes !== null) {
-    timeRef = { type: 'relative', minutes: relativeMinutes }
-  } else if (extracted.time !== null) {
-    timeRef = { type: 'absolute', hour: extracted.time.hour, minute: extracted.time.minute }
-  } else {
-    timeRef = { type: 'now' }
-  }
-
+  isVisitors: boolean,
+): Omit<ParsedQuery, 'dateModifier'> {
   // `it's 3pm in London, what time is it in Tokyo`
   const withoutComma = (name: string) => name.replace(/[,;:!]+$/, '')
-  return {
-    sourceLocation: extracted.sourceLocation && withoutComma(extracted.sourceLocation),
-    targetLocation: withoutComma(extracted.targetLocation),
-    time: timeRef,
-    dateModifier,
+  const places = {
+    sourceLocation: sourceLocation && withoutComma(sourceLocation),
+    targetLocation: withoutComma(targetLocation),
   }
+  if (relativeMinutes !== null) return { ...places, time: { type: 'relative', minutes: relativeMinutes } }
+  if (time === null) return { ...places, time: { type: 'now' } }
+
+  const timeRef: TimeRef = { type: 'absolute', hour: time.hour, minute: time.minute }
+  if (sourceLocation !== null || isVisitors) return { ...places, time: timeRef }
+  return { sourceLocation: places.targetLocation, targetLocation: null, time: timeRef }
 }

@@ -53,8 +53,9 @@ function isPlaceAndNearMiss(first: string, second: string): boolean {
  * slip from a name, `san fransisco` or `paris frnce`, before the halves are guessed at.
  */
 function splitAdjacentPlaces(parsed: ParsedQuery): ParsedQuery {
-  const joined = parsed.targetLocation
-  if (parsed.sourceLocation !== null || resolveExactly(joined)) return parsed
+  if (parsed.sourceLocation !== null && parsed.targetLocation !== null) return parsed
+  const joined = parsed.sourceLocation ?? parsed.targetLocation
+  if (joined === null || resolveExactly(joined)) return parsed
 
   // `London-Tokyo` and `London/Tokyo` too.
   const cuts = [...joined.matchAll(/[\s,/–-]+/g)].filter(({ index }) => index > 0)
@@ -214,7 +215,7 @@ export function readQuery(input: string): ParseResult {
     result.parsed = {
       ...result.parsed,
       sourceLocation: source && withoutPossessive(source),
-      targetLocation: withoutPossessive(targetLocation),
+      targetLocation: targetLocation && withoutPossessive(targetLocation),
     }
   }
   return result.parsed ? { ...result, parsed: splitAdjacentPlaces(result.parsed) } : result

@@ -6,11 +6,11 @@ import { gunzipSync } from 'node:zlib'
 import { loadPlacesFor, readQuery } from '../src/engine/read-query'
 import { resolveLocation } from '../src/engine/resolver'
 import { setPieceReader } from '../src/engine/city-table'
-import { convert } from '../src/engine/converter'
+import { convert, weekdayMismatch } from '../src/engine/converter'
 import { loadLinkParts, resolveLinkPart } from '../src/engine/place-link'
 import { placeLabel } from '../src/engine/place-label'
 import { parseDateModifier } from '../src/lib/canonicalUrl'
-import type { ConversionResult, ConversionIntent } from '../src/engine/types'
+import type { ConversionResult, ConversionIntent, LocationRef } from '../src/engine/types'
 
 export const config = { runtime: 'nodejs', maxDuration: 10 }
 
@@ -59,21 +59,15 @@ export function runConversion(q: string): ConversionResult | null {
   const { parsed } = readQuery(q)
   if (!parsed) return null
 
-  const target = resolveLocation(parsed.targetLocation)
-  if (!target) return null
+  // Nobody knows where the reader of a preview is.
+  const utc: LocationRef = { iana: 'UTC', displayName: 'UTC', kind: 'timezone', resolveMethod: 'abbreviation' }
+  const placeOf = (name: string | null) => (name === null ? utc : resolveLocation(name)?.primary)
+  const source = placeOf(parsed.sourceLocation)
+  const target = placeOf(parsed.targetLocation)
+  if (!source || !target) return null
 
-  let source = parsed.sourceLocation ? resolveLocation(parsed.sourceLocation) : null
-  if (!source) {
-    source = { primary: { iana: 'UTC', displayName: 'UTC', kind: 'timezone', resolveMethod: 'abbreviation' as const }, alternatives: [] }
-  }
-
-  const intent: ConversionIntent = {
-    source: source.primary,
-    target: target.primary,
-    time: parsed.time,
-    dateModifier: parsed.dateModifier,
-  }
-  return convert(intent)
+  const result = convert({ source, target, time: parsed.time, dateModifier: parsed.dateModifier })
+  return parsed.weekday && weekdayMismatch(result, parsed.weekday) ? null : result
 }
 
 function BrandedCard() {

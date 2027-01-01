@@ -4246,8 +4246,8 @@
   {
     "id": 239,
     "input": "9.45am Sydney",
-    "expectedSource": null,
-    "expectedTarget": "Sydney",
+    "expectedSource": "Sydney",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 9,
@@ -4320,8 +4320,8 @@
   {
     "id": 243,
     "input": "london 3pm",
-    "expectedSource": null,
-    "expectedTarget": "london",
+    "expectedSource": "london",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 15,
@@ -4682,8 +4682,8 @@
   },
   {
     "input": "noon Australia",
-    "expectedSource": null,
-    "expectedTarget": "Australia",
+    "expectedSource": "Australia",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 12,
@@ -4702,8 +4702,8 @@
   },
   {
     "input": "midnight Tokyo",
-    "expectedSource": null,
-    "expectedTarget": "Tokyo",
+    "expectedSource": "Tokyo",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 0,
@@ -6620,8 +6620,8 @@
   },
   {
     "input": "today noon Tokyo",
-    "expectedSource": null,
-    "expectedTarget": "Tokyo",
+    "expectedSource": "Tokyo",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 12,
@@ -6678,8 +6678,8 @@
   },
   {
     "input": "tmw 10pm Paris",
-    "expectedSource": null,
-    "expectedTarget": "Paris",
+    "expectedSource": "Paris",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 22,
@@ -7275,8 +7275,8 @@
   },
   {
     "input": "this Friday noon London",
-    "expectedSource": null,
-    "expectedTarget": "London",
+    "expectedSource": "London",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 12,
@@ -7394,8 +7394,8 @@
   },
   {
     "input": "next Sunday midnight NYC",
-    "expectedSource": null,
-    "expectedTarget": "NYC",
+    "expectedSource": "NYC",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 0,
@@ -9006,8 +9006,8 @@
   {
     "id": 484,
     "input": "14th of March 9am Berlin",
-    "expectedSource": null,
-    "expectedTarget": "Berlin",
+    "expectedSource": "Berlin",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 9,
@@ -9023,12 +9023,11 @@
     "difficultyTags": [
       "date-format"
     ],
-    "notes": "Ordinal plus 'of'. DAY_MONTH allows the ordinal suffix but not the 'of'. — 9am on 14 March in Berlin.",
+    "notes": "Ordinal plus 'of'. — 9am on 14 March in Berlin.",
     "set": "adversarial",
     "split": "dev",
     "provenance": "adversarial",
-    "expectedSourceIana": null,
-    "expectedTargetIana": "Europe/Berlin"
+    "expectedSourceIana": "Europe/Berlin"
   },
   {
     "id": 485,
@@ -9164,8 +9163,8 @@
   {
     "id": 490,
     "input": "14. März 15 Uhr Berlin",
-    "expectedSource": null,
-    "expectedTarget": "Berlin",
+    "expectedSource": "Berlin",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 15,
@@ -9186,8 +9185,7 @@
     "set": "adversarial",
     "split": "dev",
     "provenance": "adversarial",
-    "expectedSourceIana": null,
-    "expectedTargetIana": "Europe/Berlin"
+    "expectedSourceIana": "Europe/Berlin"
   },
   {
     "id": 491,
@@ -9220,8 +9218,8 @@
   {
     "id": 492,
     "input": "2026年3月14日 15時 東京",
-    "expectedSource": null,
-    "expectedTarget": "東京",
+    "expectedSource": "東京",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 15,
@@ -9243,8 +9241,7 @@
     "set": "adversarial",
     "split": "dev",
     "provenance": "adversarial",
-    "expectedSourceIana": null,
-    "expectedTargetIana": "Asia/Tokyo"
+    "expectedSourceIana": "Asia/Tokyo"
   },
   {
     "id": 493,
@@ -9352,29 +9349,26 @@
     "id": 497,
     "input": "next month 3pm Tokyo",
     "expectedSource": null,
-    "expectedTarget": "Tokyo",
+    "expectedTarget": null,
     "expectedTime": {
-      "type": "absolute",
-      "hour": 15,
-      "minute": 0
+      "type": "now"
     },
     "expectedDateModifier": null,
-    "expectedTier": 2,
+    "expectedTier": 3,
     "difficultyTags": [
       "date-format"
     ],
-    "notes": "Relative date at a granularity the parser has no representation for. — 3pm Tokyo on a date about a month out. Refusing the date but answering the time is defensible; silently dropping 'next month' is not.",
+    "notes": "Names no day. Today would be a wrong answer that looks sure, so an error has to name the words.",
     "set": "adversarial",
     "split": "dev",
     "provenance": "adversarial",
-    "expectedSourceIana": null,
-    "expectedTargetIana": "Asia/Tokyo"
+    "expectedSourceIana": null
   },
   {
     "id": 498,
     "input": "Tokyo on the 3rd at 9am",
-    "expectedSource": null,
-    "expectedTarget": "Tokyo",
+    "expectedSource": "Tokyo",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 9,
@@ -9394,8 +9388,7 @@
     "set": "adversarial",
     "split": "dev",
     "provenance": "adversarial",
-    "expectedSourceIana": null,
-    "expectedTargetIana": "Asia/Tokyo"
+    "expectedSourceIana": "Asia/Tokyo"
   },
   {
     "id": 499,
@@ -9642,8 +9635,8 @@
   {
     "id": 511,
     "input": "9am pst",
-    "expectedSource": null,
-    "expectedTarget": "pst",
+    "expectedSource": "pst",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 9,
@@ -9658,8 +9651,7 @@
     "set": "adversarial",
     "split": "dev",
     "provenance": "adversarial",
-    "expectedSourceIana": null,
-    "expectedTargetIana": "America/Los_Angeles"
+    "expectedSourceIana": "America/Los_Angeles"
   },
   {
     "id": 512,
@@ -11160,8 +11152,8 @@
   {
     "id": 586,
     "input": "quarter to nine Berlin",
-    "expectedSource": null,
-    "expectedTarget": "Berlin",
+    "expectedSource": "Berlin",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 8,
@@ -11176,8 +11168,7 @@
     "set": "adversarial",
     "split": "dev",
     "provenance": "adversarial",
-    "expectedSourceIana": null,
-    "expectedTargetIana": "Europe/Berlin"
+    "expectedSourceIana": "Europe/Berlin"
   },
   {
     "id": 587,
@@ -11268,8 +11259,8 @@
   {
     "id": 591,
     "input": "London at 3 in the afternoon",
-    "expectedSource": null,
-    "expectedTarget": "London",
+    "expectedSource": "London",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 15,
@@ -11284,8 +11275,7 @@
     "set": "adversarial",
     "split": "dev",
     "provenance": "adversarial",
-    "expectedSourceIana": null,
-    "expectedTargetIana": "Europe/London"
+    "expectedSourceIana": "Europe/London"
   },
   {
     "id": 592,
@@ -11334,8 +11324,8 @@
   {
     "id": 594,
     "input": "10pm Sun Tokyo",
-    "expectedSource": null,
-    "expectedTarget": "Tokyo",
+    "expectedSource": "Tokyo",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 22,
@@ -11354,8 +11344,7 @@
     "set": "adversarial",
     "split": "dev",
     "provenance": "adversarial",
-    "expectedSourceIana": null,
-    "expectedTargetIana": "Asia/Tokyo"
+    "expectedSourceIana": "Asia/Tokyo"
   },
   {
     "id": 595,
@@ -12630,8 +12619,8 @@
   {
     "id": 658,
     "input": "Paris 17",
-    "expectedSource": null,
-    "expectedTarget": "Paris",
+    "expectedSource": "Paris",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 17,
@@ -12646,8 +12635,7 @@
     "set": "edge",
     "split": "dev",
     "provenance": "hand-written",
-    "expectedSourceIana": null,
-    "expectedTargetIana": "Europe/Paris"
+    "expectedSourceIana": "Europe/Paris"
   },
   {
     "id": 659,
@@ -13082,8 +13070,8 @@
   {
     "id": 681,
     "input": "let's meet at 3pm London",
-    "expectedSource": null,
-    "expectedTarget": "London",
+    "expectedSource": "London",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 15,
@@ -13098,7 +13086,7 @@
     "set": "realistic",
     "split": "dev",
     "provenance": "hand-written",
-    "expectedTargetIana": "Europe/London"
+    "expectedSourceIana": "Europe/London"
   },
   {
     "id": 682,
@@ -13448,8 +13436,8 @@
   {
     "id": 699,
     "input": "my flight lands at 3pm London time",
-    "expectedSource": null,
-    "expectedTarget": "London",
+    "expectedSource": "London",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 15,
@@ -13464,7 +13452,7 @@
     "set": "realistic",
     "split": "dev",
     "provenance": "hand-written",
-    "expectedTargetIana": "Europe/London"
+    "expectedSourceIana": "Europe/London"
   },
   {
     "id": 700,
@@ -13571,8 +13559,8 @@
   {
     "id": 705,
     "input": "webinar 3pm London time",
-    "expectedSource": null,
-    "expectedTarget": "London",
+    "expectedSource": "London",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 15,
@@ -13587,7 +13575,7 @@
     "set": "realistic",
     "split": "dev",
     "provenance": "hand-written",
-    "expectedTargetIana": "Europe/London"
+    "expectedSourceIana": "Europe/London"
   },
   {
     "id": 706,
@@ -13631,8 +13619,8 @@
   {
     "id": 708,
     "input": "It's 5 o'clock in London",
-    "expectedSource": null,
-    "expectedTarget": "London",
+    "expectedSource": "London",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 5,
@@ -13647,7 +13635,7 @@
     "set": "realistic",
     "split": "dev",
     "provenance": "hand-written",
-    "expectedTargetIana": "Europe/London"
+    "expectedSourceIana": "Europe/London"
   },
   {
     "id": 709,
@@ -13748,8 +13736,8 @@
   {
     "id": 714,
     "input": "half past 3 in London",
-    "expectedSource": null,
-    "expectedTarget": "London",
+    "expectedSource": "London",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 3,
@@ -13764,13 +13752,13 @@
     "set": "realistic",
     "split": "dev",
     "provenance": "hand-written",
-    "expectedTargetIana": "Europe/London"
+    "expectedSourceIana": "Europe/London"
   },
   {
     "id": 715,
     "input": "quarter past 3 London",
-    "expectedSource": null,
-    "expectedTarget": "London",
+    "expectedSource": "London",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 3,
@@ -13785,7 +13773,7 @@
     "set": "realistic",
     "split": "dev",
     "provenance": "hand-written",
-    "expectedTargetIana": "Europe/London"
+    "expectedSourceIana": "Europe/London"
   },
   {
     "id": 716,
@@ -13828,8 +13816,8 @@
   {
     "id": 718,
     "input": "8 in the evening London",
-    "expectedSource": null,
-    "expectedTarget": "London",
+    "expectedSource": "London",
+    "expectedTarget": null,
     "expectedTime": {
       "type": "absolute",
       "hour": 20,
@@ -13844,6 +13832,401 @@
     "set": "realistic",
     "split": "dev",
     "provenance": "hand-written",
-    "expectedTargetIana": "Europe/London"
+    "expectedSourceIana": "Europe/London"
+  },
+  {
+    "id": 719,
+    "input": "7pm in Lisbon",
+    "expectedSource": "Lisbon",
+    "expectedTarget": null,
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 19,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "one-place-time"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 720,
+    "input": "Nairobi 10:30",
+    "expectedSource": "Nairobi",
+    "expectedTarget": null,
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 10,
+      "minute": 30
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "one-place-time"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 721,
+    "input": "game starts at 8pm EST",
+    "expectedSource": "EST",
+    "expectedTarget": null,
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 20,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "one-place-time"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 722,
+    "input": "7pm in Lisbon in my time",
+    "expectedSource": "Lisbon",
+    "expectedTarget": null,
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 19,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "one-place-time"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 723,
+    "input": "what is 7pm Lisbon time here",
+    "expectedSource": "Lisbon",
+    "expectedTarget": null,
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 19,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "one-place-time"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 724,
+    "input": "11am my time in Manila",
+    "expectedSource": null,
+    "expectedTarget": "Manila",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 11,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "one-place-time"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 725,
+    "input": "what time will it be in Manila at 11am",
+    "expectedSource": null,
+    "expectedTarget": "Manila",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 11,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "one-place-time"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 726,
+    "input": "call mum in Manila at 11am my time",
+    "expectedSource": null,
+    "expectedTarget": "Manila",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 11,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "one-place-time"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 727,
+    "input": "convert 11am to Manila time",
+    "expectedSource": null,
+    "expectedTarget": "Manila",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 11,
+      "minute": 0
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 1,
+    "difficultyTags": [
+      "one-place-time"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 728,
+    "input": "day after tomorrow 9am Lima to Madrid",
+    "expectedSource": "Lima",
+    "expectedTarget": "Madrid",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 9,
+      "minute": 0
+    },
+    "expectedDateModifier": {
+      "type": "days",
+      "days": 2
+    },
+    "expectedTier": 1,
+    "difficultyTags": [
+      "day-named"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 729,
+    "input": "in 10 days 9am Lima to Madrid",
+    "expectedSource": "Lima",
+    "expectedTarget": "Madrid",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 9,
+      "minute": 0
+    },
+    "expectedDateModifier": {
+      "type": "days",
+      "days": 10
+    },
+    "expectedTier": 1,
+    "difficultyTags": [
+      "day-named"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 730,
+    "input": "Lima to Madrid in two weeks",
+    "expectedSource": "Lima",
+    "expectedTarget": "Madrid",
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": {
+      "type": "days",
+      "days": 14
+    },
+    "expectedTier": 1,
+    "difficultyTags": [
+      "day-named"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 731,
+    "input": "tuesday next week 9am Lima to Madrid",
+    "expectedSource": "Lima",
+    "expectedTarget": "Madrid",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 9,
+      "minute": 0
+    },
+    "expectedDateModifier": {
+      "type": "day-of-week",
+      "day": "tuesday",
+      "anchor": "next-week"
+    },
+    "expectedTier": 1,
+    "difficultyTags": [
+      "day-named"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 732,
+    "input": "2nd of june 9am Lima to Madrid",
+    "expectedSource": "Lima",
+    "expectedTarget": "Madrid",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 9,
+      "minute": 0
+    },
+    "expectedDateModifier": {
+      "type": "date",
+      "year": null,
+      "month": 6,
+      "day": 2
+    },
+    "expectedTier": 1,
+    "difficultyTags": [
+      "day-named"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 733,
+    "input": "2.6. 9:00 Lima to Madrid",
+    "expectedSource": "Lima",
+    "expectedTarget": "Madrid",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 9,
+      "minute": 0
+    },
+    "expectedDateModifier": {
+      "type": "date",
+      "year": null,
+      "month": 6,
+      "day": 2
+    },
+    "expectedTier": 1,
+    "difficultyTags": [
+      "day-named"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 734,
+    "input": "tomorrow afternoon at 4 Lima to Madrid",
+    "expectedSource": "Lima",
+    "expectedTarget": "Madrid",
+    "expectedTime": {
+      "type": "absolute",
+      "hour": 16,
+      "minute": 0
+    },
+    "expectedDateModifier": "tomorrow",
+    "expectedTier": 1,
+    "difficultyTags": [
+      "day-named"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 735,
+    "input": "9am Lima to Madrid next weekend",
+    "expectedSource": null,
+    "expectedTarget": null,
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 3,
+    "difficultyTags": [
+      "day-named"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 736,
+    "input": "31 june 9am Lima to Madrid",
+    "expectedSource": null,
+    "expectedTarget": null,
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 3,
+    "difficultyTags": [
+      "day-named"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
+  },
+  {
+    "id": 737,
+    "input": "monday or tuesday 9am Lima to Madrid",
+    "expectedSource": null,
+    "expectedTarget": null,
+    "expectedTime": {
+      "type": "now"
+    },
+    "expectedDateModifier": null,
+    "expectedTier": 3,
+    "difficultyTags": [
+      "day-named"
+    ],
+    "notes": "",
+    "set": "realistic",
+    "split": "dev",
+    "provenance": "hand-written"
   }
 ]

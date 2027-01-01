@@ -6,6 +6,7 @@
 import { createHash } from 'node:crypto'
 import type { TestCase, EvalScorecard } from './types'
 import { filterBySet, groupByTag } from './fixture'
+import { wantsNoAnswer } from './scorecard'
 
 // --- Baseline shape ---
 
@@ -136,7 +137,7 @@ export function toMetricMap(sc: EvalScorecard, cases: TestCase[]): Record<string
 
   // --- Resolution ---
   const r = sc.resolution
-  const answerable = cases.filter((tc) => tc.expectedTarget !== null).length
+  const answerable = cases.filter((tc) => !wantsNoAnswer(tc)).length
 
   metrics['resolution.answerRate'] = { value: round(r.answerRate), n: answerable }
   metrics['resolution.confidentAnswerable'] = {

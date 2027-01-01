@@ -19,13 +19,13 @@ export const parserAdapter: ParserAdapter = {
 
     const parseConf = parseConfidence({ matchType, noiseCount })
 
-    const target = resolveLocation(parsed.targetLocation)
+    const target = parsed.targetLocation ? resolveLocation(parsed.targetLocation) : null
     const source = parsed.sourceLocation ? resolveLocation(parsed.sourceLocation) : null
 
     const confidenceOf = (result: ResolveResult | null) =>
       result ? resolveConfidence(result.primary, result.alternatives) : 0
     const resolveConf = Math.min(
-      confidenceOf(target),
+      parsed.targetLocation ? confidenceOf(target) : 1,
       parsed.sourceLocation ? confidenceOf(source) : 1,
     )
     const ambiguous = [source, target].some((r) => r !== null && r.alternatives.length > 0)

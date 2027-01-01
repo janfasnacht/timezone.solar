@@ -12,13 +12,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 65,000 smaller places, down to 500 people: `Giverny`, `Big Sur`, `Lake Louise`. One
   that shares its name with a larger place or an English word, or is a slip away from
   a big city, needs its state or country: `Quarter, Scotland`
+- More ways to name a day: `day after tomorrow`, `in 3 days`, `friday next week`,
+  `coming friday`, `sun 3pm`, `14th of march`, `14. march`, and `14.3.` or
+  `14.03 3pm`
 
 ### Changed
 
+- `6pm in Tokyo` is 6pm in Tokyo, shown in your time. It used to be your 6pm.
+  `6pm my time in Tokyo`, `6pm to Tokyo` and `what time is it in Tokyo at 6pm` still
+  start from yours
+- `friday`, asked on a Friday, is today unless the time has passed, and `this monday`
+  is never a day that is over
 - "Usage" in the settings is now "About", and the page has new examples
 
 ### Fixed
 
+- A day that cannot be read is an error that names it, where it used to be dropped
+  and today shown instead: `next week`, `this weekend`, `31 april`, `tomorrow 14
+  march`, or `friday 14 march` in a year when that is a Sunday
+- `29 february` waits for the next leap year, `tomorrow evening 8` is 8pm, and
+  `15:30 march 14` is the 14th, not the 30th
 - On phones, the cursor no longer lands on the search bar's arrow. A search too long
   for the bar fades out instead of being cut through a letter
 - A long place name on the card breaks after a comma and keeps its menu arrow, clear

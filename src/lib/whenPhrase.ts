@@ -66,7 +66,7 @@ function roundTrip(query: string, from: string, to: string, sourceIana: string):
   if (!parsed) return null
   // A query that reads back with different places is not the same question.
   if ((parsed.sourceLocation ?? '').toLowerCase() !== from.toLowerCase()) return null
-  if (parsed.targetLocation.toLowerCase() !== to.toLowerCase()) return null
+  if ((parsed.targetLocation ?? '').toLowerCase() !== to.toLowerCase()) return null
 
   const intent: ConversionIntent = {
     source: stubLocation(sourceIana, from),

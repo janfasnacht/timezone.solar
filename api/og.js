@@ -7433,8 +7433,6 @@ var MONTH_NAMES = {
 };
 var MONTH_PATTERN = Object.keys(MONTH_NAMES).sort((a, b) => b.length - a.length).join("|");
 var word = (pattern, flags) => new RegExp(`(?<![\\p{L}\\p{M}\\d_])(?:${pattern})(?![\\p{L}\\p{M}\\d_])`, `${flags}u`);
-var ISO_DATE = /\b(\d{4})-(\d{2})-(\d{2})\b/;
-var NUMERIC_DATE = /\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/;
 var dayFirstOverride = null;
 function resolvesDayFirst() {
   if (dayFirstOverride !== null) return dayFirstOverride;
@@ -7453,90 +7451,11 @@ function expandYear(raw) {
   const n2 = Number(raw);
   return raw.length === 2 ? 2e3 + n2 : n2;
 }
-var DAY_MONTH = word(`(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MONTH_PATTERN})(?:,?\\s*(\\d{4}))?`, "i");
-var MONTH_DAY = word(`(${MONTH_PATTERN})\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s*(\\d{4}))?`, "i");
-function validDate(year, month, day) {
-  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
-  return { type: "date", year, month, day };
+function calendarDay(year, month, day) {
+  const exists = month >= 1 && month <= 12 && day >= 1 && day <= new Date(Date.UTC(year ?? 2e3, month, 0)).getUTCDate();
+  return exists ? { type: "date", year, month, day } : null;
 }
-function extractAbsoluteDate(input) {
-  const iso = input.match(ISO_DATE);
-  if (iso) {
-    const date = validDate(Number(iso[1]), Number(iso[2]), Number(iso[3]));
-    if (date) return { cleaned: input.replace(ISO_DATE, " ").replace(/\s+/g, " ").trim(), absoluteDate: date };
-  }
-  const numeric = input.match(NUMERIC_DATE);
-  if (numeric) {
-    const a = Number(numeric[1]);
-    const b = Number(numeric[2]);
-    const year = expandYear(numeric[3]);
-    let month;
-    let dayNum;
-    if (a > 12 && b <= 12) {
-      dayNum = a;
-      month = b;
-    } else if (b > 12 && a <= 12) {
-      month = a;
-      dayNum = b;
-    } else if (resolvesDayFirst()) {
-      dayNum = a;
-      month = b;
-    } else {
-      month = a;
-      dayNum = b;
-    }
-    const date = validDate(year, month, dayNum);
-    if (date) return { cleaned: input.replace(NUMERIC_DATE, " ").replace(/\s+/g, " ").trim(), absoluteDate: date };
-  }
-  const dayFirst = input.match(DAY_MONTH);
-  if (dayFirst) {
-    const date = validDate(
-      dayFirst[3] ? Number(dayFirst[3]) : null,
-      MONTH_NAMES[dayFirst[2].toLowerCase()],
-      Number(dayFirst[1])
-    );
-    if (date) return { cleaned: input.replace(DAY_MONTH, " ").replace(/\s+/g, " ").trim(), absoluteDate: date };
-  }
-  const monthFirst = input.match(MONTH_DAY);
-  if (monthFirst) {
-    const date = validDate(
-      monthFirst[3] ? Number(monthFirst[3]) : null,
-      MONTH_NAMES[monthFirst[1].toLowerCase()],
-      Number(monthFirst[2])
-    );
-    if (date) return { cleaned: input.replace(MONTH_DAY, " ").replace(/\s+/g, " ").trim(), absoluteDate: date };
-  }
-  return { cleaned: input, absoluteDate: null };
-}
-function extractRelativeTime(input) {
-  const compoundMatch = input.match(/\bin\s+(\d+)\s*h\s*(\d+)\s*m?\b/i);
-  if (compoundMatch) {
-    const mins = parseInt(compoundMatch[1]) * 60 + parseInt(compoundMatch[2]);
-    return { cleaned: input.replace(compoundMatch[0], " ").trim(), relativeMinutes: mins };
-  }
-  const halfHourMatch = input.match(/\bin\s+(?:half\s+an?|a\s+half)\s+hour\b/i);
-  if (halfHourMatch) {
-    return { cleaned: input.replace(halfHourMatch[0], " ").trim(), relativeMinutes: 30 };
-  }
-  const anHourMatch = input.match(/\bin\s+an?\s+hour\b/i);
-  if (anHourMatch) {
-    return { cleaned: input.replace(anHourMatch[0], " ").trim(), relativeMinutes: 60 };
-  }
-  const hoursMatch = input.match(/\bin\s+(\d+(?:\.\d+)?)\s*(hours?|hrs?|h)\b/i);
-  if (hoursMatch) {
-    const mins = Math.round(parseFloat(hoursMatch[1]) * 60);
-    return { cleaned: input.replace(hoursMatch[0], " ").trim(), relativeMinutes: mins };
-  }
-  const minsMatch = input.match(/\bin\s+(\d+)\s*(minutes?|mins?|min|m)\b/i);
-  if (minsMatch) {
-    return { cleaned: input.replace(minsMatch[0], " ").trim(), relativeMinutes: parseInt(minsMatch[1]) };
-  }
-  return { cleaned: input, relativeMinutes: null };
-}
-var FULL_DAYS = word("monday|tuesday|wednesday|thursday|friday|saturday|sunday", "gi");
-var SHORT_DAYS_NO_SUN = word("mon|tue|tues|wed|thu|thur|thurs|fri|sat", "gi");
-var PREFIX_DAY = word("(?:next|this|last)\\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun)", "gi");
-var DAY_NAME_MAP = {
+var DAY_NAMES = {
   monday: "monday",
   mon: "monday",
   tuesday: "tuesday",
@@ -7555,40 +7474,94 @@ var DAY_NAME_MAP = {
   sunday: "sunday",
   sun: "sunday"
 };
-function extractDayOfWeek(input) {
+var DAY_PATTERN = Object.keys(DAY_NAMES).join("|");
+var LONE_DAY_PATTERN = `${DAY_PATTERN.replace(/\|sun$/, "")}|sun(?=,?\\s+(?:at\\s+)?\\d)`;
+var weekday = (name, anchor) => ({
+  type: "day-of-week",
+  day: DAY_NAMES[name.toLowerCase()],
+  anchor
+});
+var daysFromNow = (count, unit, sign = 1) => ({
+  type: "days",
+  days: sign * (/^an?$/i.test(count) ? 1 : Number(count)) * (/^week/i.test(unit) ? 7 : 1)
+});
+var CLOCK = /(?<![\d.])\d{1,2}(?::\d{2}|(?::\d{2})?[ap]m\b|\s+(?:in the|at night|tonight))/i;
+var DAY_READERS = [
+  [/\b(\d{4})([-/.])(\d{1,2})\2(\d{1,2})\b/g, ([year, , month, day]) => calendarDay(Number(year), Number(month), Number(day))],
+  // One number may only fit the day; otherwise the user's own locale decides.
+  [/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?\b/g, ([first, second, year]) => {
+    const [a, b] = [Number(first), Number(second)];
+    const isDayFirst = a > 12 || b <= 12 && resolvesDayFirst();
+    return isDayFirst ? calendarDay(expandYear(year), b, a) : calendarDay(expandYear(year), a, b);
+  }],
+  // `14.03` alone is a time. It is a date with a year, with a second dot, or beside a time.
+  [
+    /(?<![\w.:+-])(\d{1,2})\.(\d{1,2})(?:\.(\d{4}|\d{2})|(\.(?=\s)))?(?![\w:]|\.\d|\s*h(?:ou)?rs?\b)/gi,
+    ([day, month, year, dot], rest) => Number(month) >= 1 && Number(month) <= 12 && (year || dot || CLOCK.test(rest)) ? calendarDay(expandYear(year), Number(month), Number(day)) : void 0
+  ],
+  // Not `6th of October City`, in Egypt.
+  [
+    word(`(?<![:.])(\\d{1,2})(?:st|nd|rd|th|\\.)?\\s+(?:of\\s+)?(${MONTH_PATTERN})(?!\\s+city)(?:,?\\s*(\\d{4}))?`, "gi"),
+    ([day, month, year]) => calendarDay(expandYear(year), MONTH_NAMES[month.toLowerCase()], Number(day))
+  ],
+  [
+    word(`(${MONTH_PATTERN})\\s+(?:the\\s+)?(\\d{1,2})(?![:.]\\d)(?:st|nd|rd|th)?(?:,?\\s*(\\d{4}))?`, "gi"),
+    ([month, day, year]) => calendarDay(expandYear(year), MONTH_NAMES[month.toLowerCase()], Number(day))
+  ],
+  [word(`(${DAY_PATTERN})\\s+(?:of\\s+)?(this|next|last)\\s+week`, "gi"), ([day, week]) => weekday(day, `${week.toLowerCase()}-week`)],
+  [word(`(this|next|last)\\s+week,?\\s+(?:on\\s+)?(${DAY_PATTERN})`, "gi"), ([week, day]) => weekday(day, `${week.toLowerCase()}-week`)],
+  [word(`(?:this\\s+)?coming\\s+(${DAY_PATTERN})`, "gi"), ([day]) => weekday(day, "next")],
+  [word(`(this|next|last)\\s+(${DAY_PATTERN})`, "gi"), ([anchor, day]) => weekday(day, anchor.toLowerCase())],
+  [word(`(${LONE_DAY_PATTERN})`, "gi"), ([day]) => weekday(day, "bare")],
+  [word("(?:the\\s+)?day\\s+after\\s+tomorrow", "gi"), () => daysFromNow("2", "days")],
+  [word("(?:the\\s+)?day\\s+before\\s+yesterday", "gi"), () => daysFromNow("2", "days", -1)],
+  [word("(\\d+|an?)\\s+(days?|weeks?)\\s+ago", "gi"), ([count, unit]) => daysFromNow(count, unit, -1)],
+  [word("(\\d+|an?)\\s+(days?|weeks?)\\s+from\\s+(?:now|today)", "gi"), ([count, unit]) => daysFromNow(count, unit)],
+  // Not `in 2 days 3 hours`, where the 3 would be left standing as an hour.
+  [word("in\\s+(\\d+|an?)\\s+(days?|weeks?)(?!(?:\\s+and)?\\s+\\d+\\s*h)", "gi"), ([count, unit]) => daysFromNow(count, unit)]
+];
+var UNREAD_DAY = word(
+  "(?:(?:this|next|last|every|coming)\\s+|in\\s+(?:the|an?|\\d+)\\s+)?weekends?|(?:next|last|every|coming|following)\\s+(?:days?|weeks?|months?|years?)|in\\s+an?\\s+(?:month|year)|(?:in\\s+)?\\d+\\s+(?:days?|weeks?|months?|years?)(?:\\s+ago|(?:\\s+and)?\\s+\\d+\\s*h(?:ours?|rs?)?)?",
+  "i"
+);
+function takeDays(input) {
+  const days = [];
   let cleaned = input;
-  let dayOfWeek2 = null;
-  const prefixMatch = cleaned.match(PREFIX_DAY);
-  if (prefixMatch) {
-    const parts = prefixMatch[0].trim().toLowerCase().split(/\s+/);
-    const anchor = parts[0];
-    const day = DAY_NAME_MAP[parts[1]];
-    if (day) {
-      dayOfWeek2 = { type: "day-of-week", day, anchor };
-    }
-    cleaned = cleaned.replace(PREFIX_DAY, " ");
+  for (const [pattern, read2] of DAY_READERS) {
+    cleaned = cleaned.replace(pattern, (words, ...found) => {
+      const query = found[found.length - 1];
+      const day = read2(found, query.replace(words, " "));
+      if (day === void 0) return words;
+      days.push({ words, day });
+      return " ";
+    });
   }
-  if (!dayOfWeek2) {
-    const fullMatch = cleaned.match(FULL_DAYS);
-    if (fullMatch) {
-      const day = DAY_NAME_MAP[fullMatch[0].toLowerCase()];
-      if (day) {
-        dayOfWeek2 = { type: "day-of-week", day, anchor: "bare" };
-      }
-    }
+  return { cleaned: cleaned.replace(/\s+/g, " ").trim(), days };
+}
+function extractRelativeTime(input) {
+  const compoundMatch = input.match(/\bin\s+(\d+)\s*h\s*(\d+)\s*m?\b/i);
+  if (compoundMatch) {
+    const mins = parseInt(compoundMatch[1]) * 60 + parseInt(compoundMatch[2]);
+    return { cleaned: input.replace(compoundMatch[0], " ").trim(), relativeMinutes: mins, words: compoundMatch[0] };
   }
-  cleaned = cleaned.replace(FULL_DAYS, " ");
-  if (!dayOfWeek2) {
-    const shortMatch = cleaned.match(SHORT_DAYS_NO_SUN);
-    if (shortMatch) {
-      const day = DAY_NAME_MAP[shortMatch[0].toLowerCase()];
-      if (day) {
-        dayOfWeek2 = { type: "day-of-week", day, anchor: "bare" };
-      }
-    }
+  const halfHourMatch = input.match(/\bin\s+(?:half\s+an?|a\s+half)\s+hour\b/i);
+  if (halfHourMatch) {
+    return { cleaned: input.replace(halfHourMatch[0], " ").trim(), relativeMinutes: 30, words: halfHourMatch[0] };
   }
-  cleaned = cleaned.replace(SHORT_DAYS_NO_SUN, " ");
-  return { cleaned: cleaned.replace(/\s+/g, " ").trim(), dayOfWeek: dayOfWeek2 };
+  const anHourMatch = input.match(/\bin\s+an?\s+hour\b/i);
+  if (anHourMatch) {
+    return { cleaned: input.replace(anHourMatch[0], " ").trim(), relativeMinutes: 60, words: anHourMatch[0] };
+  }
+  const hoursMatch = input.match(/\bin\s+(\d+(?:\.\d+)?)\s*(hours?|hrs?|h)\b/i);
+  if (hoursMatch) {
+    const mins = Math.round(parseFloat(hoursMatch[1]) * 60);
+    return { cleaned: input.replace(hoursMatch[0], " ").trim(), relativeMinutes: mins, words: hoursMatch[0] };
+  }
+  const minsMatch = input.match(/\bin\s+(\d+)\s*(minutes?|mins?|min|m)\b/i);
+  if (minsMatch) {
+    return { cleaned: input.replace(minsMatch[0], " ").trim(), relativeMinutes: parseInt(minsMatch[1]), words: minsMatch[0] };
+  }
+  return { cleaned: input, relativeMinutes: null, words: "" };
 }
 function normalizeMeridiem(input) {
   return input.replace(
@@ -7596,14 +7569,6 @@ function normalizeMeridiem(input) {
     (_m, digit, ap) => `${digit}${ap.toLowerCase()}m`
   );
 }
-var DAYTIME = {
-  "in the morning": () => "am",
-  "in the afternoon": () => "pm",
-  "in the evening": () => "pm",
-  tonight: (hour) => hour === 12 ? "am" : "pm",
-  // One at night is after midnight, ten is before.
-  "at night": (hour) => hour < 6 || hour === 12 ? "am" : "pm"
-};
 function normalizeSpokenTime(input) {
   return input.replace(/\b(half|quarter)\s+(past|to)\s+(\d{1,2})(?![\d:.])/gi, (whole, part, side, digits) => {
     const hour = Number(digits);
@@ -7612,27 +7577,47 @@ function normalizeSpokenTime(input) {
     if (isTo && hour === 12) return whole;
     if (isTo) return `${hour === 1 ? 12 : hour - 1}:45`;
     return `${hour}:${part.toLowerCase() === "half" ? "30" : "15"}`;
-  }).replace(
-    /\b(\d{1,2})(:\d{2})?(?:\s+o['’]?clock)?\s+(in the (?:morning|afternoon|evening)|at night|tonight)\b/gi,
-    (whole, digits, minutes, when) => {
-      const hour = Number(digits);
-      return hour < 1 || hour > 12 ? whole : `${hour}${minutes ?? ""}${DAYTIME[when.toLowerCase()](hour)}`;
-    }
-  );
+  });
+}
+function meridiemOf(hour, partOfDay) {
+  switch (partOfDay.toLowerCase()) {
+    case "morning":
+      return "am";
+    case "tonight":
+      return hour === 12 ? "am" : "pm";
+    // One at night is after midnight, ten is before.
+    case "night":
+      return hour < 6 || hour === 12 ? "am" : "pm";
+    default:
+      return "pm";
+  }
+}
+var HOUR = "(?<![\\d:.])(\\d{1,2})(:\\d{2})?(?![\\d:.]|[ap]m)(?:\\s+o['\u2019]?clock)?";
+var PART_OF_DAY = "(morning|afternoon|evening|night|tonight)";
+var RELATIVE_DAY = `(?:${Object.keys(DATE_MODIFIERS).join("|")})`;
+var HOUR_THEN_PART = word(`${HOUR}((?:\\s+${RELATIVE_DAY})?)(?:\\s+(?:in\\s+the|at|this))?\\s+${PART_OF_DAY}`, "gi");
+var PART_THEN_HOUR = word(`${PART_OF_DAY},?(?:\\s+at)?\\s+${HOUR}`, "gi");
+function normalizePartOfDay(input) {
+  const at = (whole, digits, minutes, part) => {
+    const hour = Number(digits);
+    return hour < 1 || hour > 12 ? whole : `${hour}${minutes ?? ""}${meridiemOf(hour, part)}`;
+  };
+  return input.replace(HOUR_THEN_PART, (whole, digits, minutes, day, part) => {
+    const time = at(whole, digits, minutes, part);
+    return time === whole ? whole : time + day;
+  }).replace(PART_THEN_HOUR, (whole, part, digits, minutes) => at(whole, digits, minutes, part));
 }
 function preprocess(input) {
   let cleaned = input;
   cleaned = cleaned.replace(/\?+$/, "").trim();
   cleaned = normalizeSpokenTime(normalizeMeridiem(cleaned));
   cleaned = cleaned.replace(/\b((?:\d+(?:\.\d+)?|an?|half an?)\s*(?:hours?|hrs?|h|minutes?|mins?))\s+from\s+now\b/i, "in $1");
-  const { cleaned: afterRelative, relativeMinutes } = extractRelativeTime(cleaned);
-  cleaned = afterRelative;
-  const { cleaned: afterDate, absoluteDate } = extractAbsoluteDate(cleaned);
-  cleaned = afterDate;
-  const { cleaned: afterDayOfWeek, dayOfWeek: dayOfWeek2 } = extractDayOfWeek(cleaned);
-  cleaned = afterDayOfWeek;
+  const { cleaned: afterRelative, relativeMinutes, words: relativeWords } = extractRelativeTime(cleaned);
+  const { cleaned: afterDays, days } = takeDays(afterRelative);
+  const unreadDay = afterDays.match(UNREAD_DAY)?.[0] ?? null;
+  cleaned = normalizePartOfDay(afterDays);
   cleaned = cleaned.replace(/\bnow\b/gi, " ").replace(/\s+/g, " ").trim();
-  return { cleaned, relativeMinutes, dayOfWeek: dayOfWeek2, absoluteDate };
+  return { cleaned, relativeMinutes, relativeWords, days, unreadDay };
 }
 function removeConnectorBeforeTime(tokens) {
   const result = [];
@@ -8127,26 +8112,75 @@ function isAskedBackwards(tokens) {
   const after = from < 0 ? [] : tokens.slice(from).map((t) => t.type);
   return after.includes("TIME") && after.includes("LOCATION");
 }
+var isWhen = (t) => /^(when|if)$/i.test(t.value);
+function findOwnClock(tokens) {
+  const words = tokens.map((t) => t.type === "NOISE" ? stemOf(t.value) : "");
+  for (let start = 0; start < words.length; start++) {
+    if (words[start] === "here") return { start, end: start + 1 };
+    if (words[start] !== "my" && words[start] !== "our") continue;
+    const noun = /^(local|current)$/.test(words[start + 1]) ? start + 2 : start + 1;
+    if (/^(time|timezone)$/.test(words[noun])) return { start, end: noun + 1 };
+  }
+  return null;
+}
+function isVisitorsTime(tokens) {
+  const time = tokens.findIndex((t) => t.type === "TIME");
+  const place = tokens.findIndex((t) => t.type === "LOCATION");
+  const isConnector = (t) => t.type === "CONNECTOR";
+  const own = findOwnClock(tokens);
+  if (own && own.start > time) {
+    const between = tokens.slice(time + 1, own.start);
+    if (between.some((t) => t.type === "LOCATION")) return false;
+    const isPlaceBeside = place < time && !tokens.slice(place, time).some(isWhen);
+    return !(isPlaceBeside && between.some(isConnector));
+  }
+  if (own && own.end <= time) {
+    return !tokens.slice(own.end, time).some((t) => t.type === "LOCATION" || isConnector(t) || isWhen(t));
+  }
+  if (time < place) {
+    const connector = tokens.slice(time, place).filter(isConnector).pop();
+    return !!connector && /^(to|→|->|=>)$/i.test(connector.value);
+  }
+  const gap = tokens.slice(place, time);
+  const asksTime = tokens.slice(0, place).some((t) => stemOf(t.value) === "time");
+  return gap.some(isWhen) || asksTime && gap.some(isConnector);
+}
+var quote = (words) => `"${words.trim()}"`;
+function settleDay(named, unread, relative) {
+  const fail = (problem) => ({ dateModifier: null, problem });
+  const missing = named.find(({ day }) => day === null);
+  if (missing) return fail(`There is no ${quote(missing.words)}.`);
+  if (unread) return fail(`Can't tell which day ${quote(unread)} is. Try a weekday or a date.`);
+  const isWeekday = ({ day }) => typeof day === "object" && day?.type === "day-of-week";
+  const weekdays2 = named.filter(isWeekday);
+  const dates = named.filter((n2) => !isWeekday(n2));
+  for (const [first, ...others] of [dates, weekdays2]) {
+    const other2 = others.find(({ day }) => JSON.stringify(day) !== JSON.stringify(first.day));
+    if (other2) return fail(`Which day, ${quote(first.words)} or ${quote(other2.words)}?`);
+  }
+  const other = relative && named.find(({ day }) => day !== "today");
+  if (other) return fail(`Which one, ${quote(relative)} or ${quote(other.words)}?`);
+  const weekday2 = weekdays2[0]?.day ?? null;
+  if (dates.length === 0) return { dateModifier: weekday2 };
+  return {
+    dateModifier: dates[0].day,
+    ...weekday2 && typeof weekday2 === "object" && weekday2.type === "day-of-week" && { weekday: weekday2.day }
+  };
+}
 function parse(input, nameAt = () => 0, isFiller = () => false) {
   const raw = input.trim();
   if (!raw) return { parsed: null, matchType: "none", noiseCount: 0 };
-  const { cleaned, relativeMinutes, dayOfWeek: dayOfWeek2, absoluteDate } = preprocess(raw);
+  const { cleaned, relativeMinutes, relativeWords, days, unreadDay } = preprocess(raw);
   if (!cleaned) return { parsed: null, matchType: "none", noiseCount: 0 };
   const allTokens = tokenize(cleaned, nameAt, isFiller);
-  let dateModifier = null;
-  const afterDateMod = allTokens.filter((t) => {
-    if (t.type === "DATE_MODIFIER") {
-      dateModifier = DATE_MODIFIERS[stemOf(t.value)] ?? null;
-      return false;
-    }
-    return true;
-  });
-  if (!dateModifier && absoluteDate) {
-    dateModifier = absoluteDate;
-  }
-  if (!dateModifier && dayOfWeek2) {
-    dateModifier = dayOfWeek2;
-  }
+  const afterDateMod = allTokens.filter((t) => t.type !== "DATE_MODIFIER");
+  const dayTokens = allTokens.filter((t) => t.type === "DATE_MODIFIER").map((t) => stemOf(t.value));
+  const { dateModifier, weekday: weekday2, problem } = settleDay(
+    [...days, ...dayTokens.map((words) => ({ words, day: DATE_MODIFIERS[words] }))],
+    unreadDay,
+    relativeMinutes === null ? null : relativeWords
+  );
+  if (problem) return { parsed: null, matchType: "none", noiseCount: 0, problem };
   const noiseTokens = afterDateMod.filter((t) => t.type === "NOISE");
   const signalTokens = afterDateMod.filter((t) => t.type !== "NOISE");
   const noiseCount = noiseTokens.length;
@@ -8154,11 +8188,16 @@ function parse(input, nameAt = () => 0, isFiller = () => false) {
   const merged = mergeLocationTokens(baseTokens);
   const cleanedTokens = stripOuterConnectors(removeConnectorBeforeTime(merged));
   const isBackwards = isAskedBackwards(allTokens);
+  const build = (found) => ({
+    ...buildParsedQuery(isBackwards ? backwards(found) : found, relativeMinutes, isVisitorsTime(afterDateMod)),
+    dateModifier,
+    ...weekday2 && { weekday: weekday2 }
+  });
   const patternResult = tryPatternMatch(cleanedTokens);
   if (patternResult) {
     const matchType = noiseCount === 0 ? "exact" : "exact-noisy";
     return {
-      parsed: buildParsedQuery(isBackwards ? backwards(patternResult) : patternResult, relativeMinutes, dateModifier),
+      parsed: build(patternResult),
       matchType,
       noiseCount
     };
@@ -8166,7 +8205,7 @@ function parse(input, nameAt = () => 0, isFiller = () => false) {
   const greedyResult = greedyExtract(cleanedTokens);
   if (greedyResult) {
     return {
-      parsed: buildParsedQuery(isBackwards ? backwards(greedyResult) : greedyResult, relativeMinutes, dateModifier),
+      parsed: build(greedyResult),
       matchType: "greedy",
       noiseCount
     };
@@ -8177,22 +8216,17 @@ function backwards(found) {
   if (found.sourceLocation === null) return found;
   return { ...found, sourceLocation: found.targetLocation, targetLocation: found.sourceLocation };
 }
-function buildParsedQuery(extracted, relativeMinutes, dateModifier) {
-  let timeRef;
-  if (relativeMinutes !== null) {
-    timeRef = { type: "relative", minutes: relativeMinutes };
-  } else if (extracted.time !== null) {
-    timeRef = { type: "absolute", hour: extracted.time.hour, minute: extracted.time.minute };
-  } else {
-    timeRef = { type: "now" };
-  }
+function buildParsedQuery({ sourceLocation, targetLocation, time }, relativeMinutes, isVisitors) {
   const withoutComma = (name) => name.replace(/[,;:!]+$/, "");
-  return {
-    sourceLocation: extracted.sourceLocation && withoutComma(extracted.sourceLocation),
-    targetLocation: withoutComma(extracted.targetLocation),
-    time: timeRef,
-    dateModifier
+  const places = {
+    sourceLocation: sourceLocation && withoutComma(sourceLocation),
+    targetLocation: withoutComma(targetLocation)
   };
+  if (relativeMinutes !== null) return { ...places, time: { type: "relative", minutes: relativeMinutes } };
+  if (time === null) return { ...places, time: { type: "now" } };
+  const timeRef = { type: "absolute", hour: time.hour, minute: time.minute };
+  if (sourceLocation !== null || isVisitors) return { ...places, time: timeRef };
+  return { sourceLocation: places.targetLocation, targetLocation: null, time: timeRef };
 }
 
 // src/engine/place-label.ts
@@ -8535,8 +8569,9 @@ function isPlaceAndNearMiss(first, second) {
   return !source && !!target && isWellKnown(target) && suggestCity(first) !== null;
 }
 function splitAdjacentPlaces(parsed) {
-  const joined = parsed.targetLocation;
-  if (parsed.sourceLocation !== null || resolveExactly(joined)) return parsed;
+  if (parsed.sourceLocation !== null && parsed.targetLocation !== null) return parsed;
+  const joined = parsed.sourceLocation ?? parsed.targetLocation;
+  if (joined === null || resolveExactly(joined)) return parsed;
   const cuts = [...joined.matchAll(/[\s,/–-]+/g)].filter(({ index }) => index > 0);
   const splitWhere = (test) => {
     for (const { 0: gap, index } of cuts) {
@@ -8641,7 +8676,7 @@ function readQuery(input) {
     result.parsed = {
       ...result.parsed,
       sourceLocation: source && withoutPossessive(source),
-      targetLocation: withoutPossessive(targetLocation)
+      targetLocation: targetLocation && withoutPossessive(targetLocation)
     };
   }
   return result.parsed ? { ...result, parsed: splitAdjacentPlaces(result.parsed) } : result;
@@ -10086,8 +10121,8 @@ function isoWeekdayToLocal(isoWeekday, startOfWeek) {
   return (isoWeekday - startOfWeek + 7) % 7 + 1;
 }
 function gregorianToWeek(gregObj, minDaysInFirstWeek = 4, startOfWeek = 1) {
-  const { year, month, day } = gregObj, ordinal = computeOrdinal(year, month, day), weekday = isoWeekdayToLocal(dayOfWeek(year, month, day), startOfWeek);
-  let weekNumber = Math.floor((ordinal - weekday + 14 - minDaysInFirstWeek) / 7), weekYear;
+  const { year, month, day } = gregObj, ordinal = computeOrdinal(year, month, day), weekday2 = isoWeekdayToLocal(dayOfWeek(year, month, day), startOfWeek);
+  let weekNumber = Math.floor((ordinal - weekday2 + 14 - minDaysInFirstWeek) / 7), weekYear;
   if (weekNumber < 1) {
     weekYear = year - 1;
     weekNumber = weeksInWeekYear(weekYear, minDaysInFirstWeek, startOfWeek);
@@ -10097,11 +10132,11 @@ function gregorianToWeek(gregObj, minDaysInFirstWeek = 4, startOfWeek = 1) {
   } else {
     weekYear = year;
   }
-  return { weekYear, weekNumber, weekday, ...timeObject(gregObj) };
+  return { weekYear, weekNumber, weekday: weekday2, ...timeObject(gregObj) };
 }
 function weekToGregorian(weekData, minDaysInFirstWeek = 4, startOfWeek = 1) {
-  const { weekYear, weekNumber, weekday } = weekData, weekdayOfJan4 = isoWeekdayToLocal(dayOfWeek(weekYear, 1, minDaysInFirstWeek), startOfWeek), yearInDays = daysInYear(weekYear);
-  let ordinal = weekNumber * 7 + weekday - weekdayOfJan4 - 7 + minDaysInFirstWeek, year;
+  const { weekYear, weekNumber, weekday: weekday2 } = weekData, weekdayOfJan4 = isoWeekdayToLocal(dayOfWeek(weekYear, 1, minDaysInFirstWeek), startOfWeek), yearInDays = daysInYear(weekYear);
+  let ordinal = weekNumber * 7 + weekday2 - weekdayOfJan4 - 7 + minDaysInFirstWeek, year;
   if (ordinal < 1) {
     year = weekYear - 1;
     ordinal += daysInYear(year);
@@ -10663,7 +10698,7 @@ var Formatter = class _Formatter {
         return "Z";
       }
       return dt.isValid ? dt.zone.formatOffset(dt.ts, opts.format) : "";
-    }, meridiem = () => knownEnglish ? meridiemForDateTime(dt) : string({ hour: "numeric", hourCycle: "h12" }, "dayperiod"), month = (length, standalone) => knownEnglish ? monthForDateTime(dt, length) : string(standalone ? { month: length } : { month: length, day: "numeric" }, "month"), weekday = (length, standalone) => knownEnglish ? weekdayForDateTime(dt, length) : string(
+    }, meridiem = () => knownEnglish ? meridiemForDateTime(dt) : string({ hour: "numeric", hourCycle: "h12" }, "dayperiod"), month = (length, standalone) => knownEnglish ? monthForDateTime(dt, length) : string(standalone ? { month: length } : { month: length, day: "numeric" }, "month"), weekday2 = (length, standalone) => knownEnglish ? weekdayForDateTime(dt, length) : string(
       standalone ? { weekday: length } : { weekday: length, month: "long", day: "numeric" },
       "weekday"
     ), maybeMacro = (token) => {
@@ -10732,20 +10767,20 @@ var Formatter = class _Formatter {
         case "c":
           return this.num(dt.weekday);
         case "ccc":
-          return weekday("short", true);
+          return weekday2("short", true);
         case "cccc":
-          return weekday("long", true);
+          return weekday2("long", true);
         case "ccccc":
-          return weekday("narrow", true);
+          return weekday2("narrow", true);
         // weekdays - format
         case "E":
           return this.num(dt.weekday);
         case "EEE":
-          return weekday("short", false);
+          return weekday2("short", false);
         case "EEEE":
-          return weekday("long", false);
+          return weekday2("long", false);
         case "EEEEE":
-          return weekday("narrow", false);
+          return weekday2("narrow", false);
         // months - standalone
         case "L":
           return useDateTimeFormatter ? string({ month: "numeric", day: "numeric" }, "month") : this.num(dt.month);
@@ -14449,8 +14484,8 @@ var DateTime = class _DateTime {
     if (normalizedUnit === "weeks") {
       if (useLocaleWeeks) {
         const startOfWeek = this.loc.getStartOfWeek();
-        const { weekday } = this;
-        if (weekday < startOfWeek) {
+        const { weekday: weekday2 } = this;
+        if (weekday2 < startOfWeek) {
           o.weekNumber = this.weekNumber - 1;
         }
         o.weekday = startOfWeek;
@@ -15242,15 +15277,16 @@ function getDayBoundary(sourceDt, targetDt) {
   return `${diff2} days`;
 }
 function applyAbsoluteDate(dt, date) {
-  if (date.year !== null) {
-    const exact = dt.set({ year: date.year, month: date.month, day: date.day });
-    return exact.isValid ? exact : dt;
+  const inYear = (year) => {
+    const moved = dt.set({ year, month: date.month, day: date.day });
+    return moved.isValid && moved.day === date.day ? moved : null;
+  };
+  if (date.year !== null) return inYear(date.year) ?? dt;
+  for (let year = dt.year; year <= dt.year + 8; year++) {
+    const moved = inYear(year);
+    if (moved && moved.startOf("day") >= dt.startOf("day")) return moved;
   }
-  const thisYear = dt.set({ year: dt.year, month: date.month, day: date.day });
-  if (!thisYear.isValid) return dt;
-  if (thisYear.startOf("day") >= dt.startOf("day")) return thisYear;
-  const nextYear = dt.set({ year: dt.year + 1, month: date.month, day: date.day });
-  return nextYear.isValid ? nextYear : thisYear;
+  return dt;
 }
 function getDstNote(sourceDt, targetDt) {
   const sourceInDst = sourceDt.isInDST;
@@ -15282,6 +15318,9 @@ function resultAt(intent, sourceDt) {
     anchorNote: null
   };
 }
+function sourceMoment({ sourceDateTime, source }) {
+  return DateTime.fromISO(sourceDateTime, { zone: source.iana });
+}
 var WEEKDAY_MAP = {
   monday: 1,
   tuesday: 2,
@@ -15296,13 +15335,37 @@ function dayOfWeekOffset(mod, currentWeekday) {
   const diff2 = target - currentWeekday;
   switch (mod.anchor) {
     case "next":
-    case "bare":
       return diff2 <= 0 ? diff2 + 7 : diff2;
     case "this":
-      return diff2;
+    case "bare":
+      return (diff2 + 7) % 7;
     case "last":
       return diff2 >= 0 ? diff2 - 7 : diff2;
+    case "this-week":
+      return diff2;
+    case "next-week":
+      return diff2 + 7;
+    case "last-week":
+      return diff2 - 7;
   }
+}
+function onDay(dt, day) {
+  if (day === null || day === "today") return dt;
+  if (day === "tomorrow") return dt.plus({ days: 1 });
+  if (day === "yesterday") return dt.minus({ days: 1 });
+  switch (day.type) {
+    case "days":
+      return dt.plus({ days: day.days });
+    case "day-of-week":
+      return dt.plus({ days: dayOfWeekOffset(day, dt.weekday) });
+    case "date":
+      return applyAbsoluteDate(dt, day);
+  }
+}
+function weekdayMismatch(result, weekday2) {
+  const moment = sourceMoment(result);
+  if (moment.weekday === WEEKDAY_MAP[weekday2]) return null;
+  return `${moment.toFormat("d LLLL yyyy 'is a' cccc")}, not a ${weekday2[0].toUpperCase()}${weekday2.slice(1)}.`;
 }
 function convert(intent) {
   const { source, time, dateModifier } = intent;
@@ -15323,39 +15386,20 @@ function convert(intent) {
         { zone: source.iana }
       );
     }
-    if (dateModifier === "tomorrow") {
+    const isPast = sourceDt < now2;
+    sourceDt = onDay(sourceDt, dateModifier);
+    if (isPast && dateModifier === null) {
       sourceDt = sourceDt.plus({ days: 1 });
-    } else if (dateModifier === "yesterday") {
-      sourceDt = sourceDt.minus({ days: 1 });
-    } else if (dateModifier === "today") {
-    } else if (typeof dateModifier === "object" && dateModifier?.type === "day-of-week") {
-      const offset2 = dayOfWeekOffset(dateModifier, sourceDt.weekday);
-      sourceDt = sourceDt.plus({ days: offset2 });
-    } else if (typeof dateModifier === "object" && dateModifier?.type === "date") {
-      sourceDt = applyAbsoluteDate(sourceDt, dateModifier);
-    } else {
-      const nowInSource = now2.setZone(source.iana);
-      if (sourceDt < nowInSource) {
-        sourceDt = sourceDt.plus({ days: 1 });
-        anchoredToTomorrow = true;
-        const h12 = time.hour === 0 ? 12 : time.hour > 12 ? time.hour - 12 : time.hour;
-        const ampm = time.hour >= 12 ? "pm" : "am";
-        const minStr = time.minute ? ":" + String(time.minute).padStart(2, "0") : "";
-        anchorNote = `Showing tomorrow \u2014 ${h12}${minStr}${ampm} has passed in ${source.displayName}`;
-      }
+      anchoredToTomorrow = true;
+      const h12 = time.hour === 0 ? 12 : time.hour > 12 ? time.hour - 12 : time.hour;
+      const ampm = time.hour >= 12 ? "pm" : "am";
+      const minStr = time.minute ? ":" + String(time.minute).padStart(2, "0") : "";
+      anchorNote = `Showing tomorrow \u2014 ${h12}${minStr}${ampm} has passed in ${source.displayName}`;
+    } else if (sourceDt < now2 && typeof dateModifier === "object" && dateModifier?.type === "day-of-week" && dateModifier.anchor === "bare") {
+      sourceDt = sourceDt.plus({ days: 7 });
     }
   } else {
-    sourceDt = now2.setZone(source.iana);
-    if (dateModifier === "tomorrow") {
-      sourceDt = sourceDt.plus({ days: 1 });
-    } else if (dateModifier === "yesterday") {
-      sourceDt = sourceDt.minus({ days: 1 });
-    } else if (typeof dateModifier === "object" && dateModifier?.type === "day-of-week") {
-      const offset2 = dayOfWeekOffset(dateModifier, sourceDt.weekday);
-      sourceDt = sourceDt.plus({ days: offset2 });
-    } else if (typeof dateModifier === "object" && dateModifier?.type === "date") {
-      sourceDt = applyAbsoluteDate(sourceDt, dateModifier);
-    }
+    sourceDt = onDay(now2.setZone(source.iana), dateModifier);
   }
   return { ...resultAt(intent, sourceDt), anchoredToTomorrow, anchorNote };
 }
@@ -15472,19 +15516,13 @@ function runCanonicalConversion(from, to, t, d) {
 function runConversion(q) {
   const { parsed } = readQuery(q);
   if (!parsed) return null;
-  const target = resolveLocation(parsed.targetLocation);
-  if (!target) return null;
-  let source = parsed.sourceLocation ? resolveLocation(parsed.sourceLocation) : null;
-  if (!source) {
-    source = { primary: { iana: "UTC", displayName: "UTC", kind: "timezone", resolveMethod: "abbreviation" }, alternatives: [] };
-  }
-  const intent = {
-    source: source.primary,
-    target: target.primary,
-    time: parsed.time,
-    dateModifier: parsed.dateModifier
-  };
-  return convert(intent);
+  const utc = { iana: "UTC", displayName: "UTC", kind: "timezone", resolveMethod: "abbreviation" };
+  const placeOf = (name) => name === null ? utc : resolveLocation(name)?.primary;
+  const source = placeOf(parsed.sourceLocation);
+  const target = placeOf(parsed.targetLocation);
+  if (!source || !target) return null;
+  const result = convert({ source, target, time: parsed.time, dateModifier: parsed.dateModifier });
+  return parsed.weekday && weekdayMismatch(result, parsed.weekday) ? null : result;
 }
 function BrandedCard() {
   return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
