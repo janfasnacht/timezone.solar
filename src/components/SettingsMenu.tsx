@@ -156,9 +156,9 @@ function SettingsPanel({ iana, detected, dropUp, onNavigate }: { iana: string; d
           onNavigate()
           navigate('/about')
         }}
-        className="flex items-center text-[0.8rem] text-muted-foreground transition-colors hover:text-foreground pointer-coarse:min-h-11"
+        className="flex items-center text-[0.8rem] text-muted-foreground transition-colors hover:text-foreground pointer-coarse:-my-3 pointer-coarse:min-h-11"
       >
-        Usage
+        About
       </ActionLink>
     </div>
   )

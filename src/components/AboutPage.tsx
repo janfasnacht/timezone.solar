@@ -1,20 +1,11 @@
 import { Button, TextLink } from '@/components/ui/Button'
 import { SunDialLogo } from '@/components/SunDialLogo'
+import { ABOUT_EXAMPLES } from '@/lib/aboutExamples'
 import { navigate } from '@/lib/navigate'
 
 interface AboutPageProps {
   onRunQuery: (query: string) => void
 }
-
-/** Ordered simplest to hardest, so the range shows without being labeled. */
-const EXAMPLES = [
-  'Tokyo',
-  'JFK',
-  '6pm in Tokyo',
-  'noon Tokyo to London',
-  '14 march 3pm Berlin',
-  'in 2 hours',
-]
 
 /**
  * Laid out on the landing screen's grid — same top offset, same 520px column,
@@ -31,18 +22,22 @@ export function AboutPage({ onRunQuery }: AboutPageProps) {
       <SunDialLogo onClick={() => navigate('/')} />
 
       <p className="mt-5 text-[0.85rem] leading-relaxed text-muted-foreground">
-        timezone.solar converts times between places from natural language.
+        timezone.solar converts times between places.
       </p>
 
-      <div className="mt-7 flex flex-wrap justify-center gap-1.5">
-        {EXAMPLES.map((ex) => (
-          <Button
-            key={ex}
-            onClick={() => runQuery(ex)}
-            className="rounded-lg border border-border bg-surface px-2.5 py-1 pointer-coarse:min-h-11 font-mono text-[0.75rem] text-muted-foreground transition-colors hover:border-accent/40 hover:text-foreground"
-          >
-            {ex}
-          </Button>
+      <div className="mt-7 flex flex-col gap-4 md:gap-2.5">
+        {ABOUT_EXAMPLES.map((row) => (
+          <div key={row[0]} className="flex flex-wrap justify-center gap-1.5">
+            {row.map((query) => (
+              <Button
+                key={query}
+                onClick={() => runQuery(query)}
+                className="rounded-lg border border-border bg-surface px-2.5 py-1 pointer-coarse:min-h-11 font-mono text-[0.75rem] text-muted-foreground transition-colors hover:border-accent/40 hover:text-foreground"
+              >
+                {query}
+              </Button>
+            ))}
+          </div>
         ))}
       </div>
 
